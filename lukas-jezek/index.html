@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lukáš Ježek – Bystřice (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --night:#0E1B2C;   /* tma v rozvaděči */
+  --panel:#17283E;
+  --paper:#F2F5F0;   /* revizní zpráva */
+  --volt:#FFD400;    /* výstražná žlutá */
+  --ok:#25A866;      /* vyhověl */
+  --warn:#E5484D;    /* nevyhověl */
+  --steel:#9AA7B8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--night);background:var(--paper);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--volt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.strip{background:var(--volt);color:var(--night);font-size:13.5px;text-align:center;padding:8px 14px}
+
+nav{background:var(--night);color:#fff;border-bottom:1px solid #22364F}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px;gap:16px}
+.logo{display:flex;gap:12px;align-items:center;text-decoration:none;font-family:Unbounded;font-weight:700;font-size:18px}
+.logo small{display:block;font-family:"Plus Jakarta Sans";font-weight:500;font-size:12.5px;color:var(--steel);letter-spacing:.02em}
+.menu{display:flex;gap:26px;list-style:none}
+.menu a{text-decoration:none;color:#C9D3E0;font-weight:500}
+.menu a:hover{color:var(--volt)}
+.call{display:inline-flex;align-items:center;gap:9px;border:2px solid var(--volt);color:var(--volt);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;white-space:nowrap}
+.call:hover{background:var(--volt);color:var(--night)}
+
+/* hero s řadou jističů */
+.hero{background:var(--night);color:#fff;padding:70px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(34px,5.6vw,72px);font-weight:800;max-width:15ch}
+.hero p{font-size:19px;color:#C1CCDA;max-width:34em;margin-top:22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:16px;padding:15px 24px;border-radius:8px;border:0;cursor:pointer;font-family:inherit}
+.btn.v{background:var(--volt);color:var(--night)}
+.btn.v:hover{background:#fff}
+.btn.l{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #3A5373}
+.btn.l:hover{box-shadow:inset 0 0 0 2px #fff}
+.board{margin-top:60px;background:var(--panel);border-radius:18px 18px 0 0;padding:26px 26px 0;border:2px solid #2A4262;border-bottom:0}
+.rail{display:flex;gap:14px;overflow-x:auto;padding-bottom:26px;scrollbar-width:thin}
+.br{flex:1 0 96px;background:#E9EDF2;border-radius:6px;padding:12px 10px 10px;color:var(--night);text-align:center;position:relative}
+.br .lab{font-size:12.5px;font-weight:700;height:2.6em;display:flex;align-items:center;justify-content:center;line-height:1.2}
+.br .sw{width:34px;height:58px;margin:8px auto;background:#CBD3DC;border-radius:6px;position:relative}
+.br .sw i{position:absolute;left:4px;right:4px;height:24px;border-radius:4px;background:var(--night);top:30px;transition:top .25s ease}
+.br.on .sw i{top:4px}
+.br .led{width:10px;height:10px;border-radius:50%;background:#B7C0CA;margin:0 auto;transition:background .2s,box-shadow .2s}
+.br.on .led{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.br .a{font-family:Unbounded;font-size:13px;margin-top:6px;color:#56657A}
+
+section{padding:96px 0}
+h2{font-size:clamp(28px,3.8vw,46px);font-weight:800}
+.sub{color:#465569;font-size:18px;margin-top:14px;max-width:36em}
+
+/* služby */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:44px;border:2px solid var(--night);border-radius:14px;overflow:hidden;background:#fff}
+.svc article{padding:32px 28px}
+.svc article+article{border-left:2px solid var(--night)}
+.svc svg{margin-bottom:18px}
+.svc h3{font-size:21px;margin-bottom:10px}
+.svc p{color:#465569}
+
+/* kalkulačka revize */
+.rev{background:#fff}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:44px;align-items:start}
+fieldset{border:0}
+legend{font-weight:700;margin-bottom:12px;font-size:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;border:2px solid #D7DEE6;border-radius:10px;padding:13px 16px;cursor:pointer;background:#fff}
+.opt:hover{border-color:var(--night)}
+.opt input{accent-color:var(--night);width:18px;height:18px;flex:none}
+.opt:has(input:checked){border-color:var(--night);background:#FFF8CC}
+.opt small{display:block;color:#5B6A7E;font-size:14px}
+.yr{margin-top:26px}
+.yr select{font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--night);border-radius:10px;background:#fff;width:100%}
+.report{background:var(--paper);border-radius:14px;padding:30px;border:2px solid var(--night);position:sticky;top:20px}
+.report .hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#5B6A7E;border-bottom:2px solid var(--night);padding-bottom:12px;margin-bottom:18px;font-weight:600;letter-spacing:.04em}
+.report dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:16px}
+.report dt{color:#5B6A7E}
+.report dd{font-weight:700}
+.verdict{margin-top:22px;padding:18px;border-radius:10px;font-weight:700;font-size:18px;display:flex;gap:12px;align-items:center}
+.verdict.ok{background:#DDF3E6;color:#0F5A34}
+.verdict.soon{background:#FFF3B0;color:#5C4A00}
+.verdict.late{background:#FCE0E1;color:#8A1B1F}
+.verdict.unk{background:#E6EBF1;color:var(--night)}
+.verdict .dot{width:14px;height:14px;border-radius:50%;background:currentColor;flex:none}
+.report .fine{font-size:13.5px;color:#5B6A7E;margin-top:14px}
+.report .btn{margin-top:18px;width:100%;text-align:center}
+
+/* kdy revize */
+.when{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.when div{border-top:5px solid var(--volt);padding-top:16px}
+.when b{display:block;font-size:18px;margin-bottom:6px}
+.when p{color:#465569;font-size:16px}
+
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.ph{aspect-ratio:4/3;border-radius:12px;background:var(--panel);color:#C9D3E0;display:flex;align-items:flex-end;padding:18px;font-weight:600;position:relative;overflow:hidden}
+.ph::before{content:"";position:absolute;inset:16px 16px auto;height:40%;background:repeating-linear-gradient(90deg,#2A4262 0 26px,transparent 26px 34px);border-radius:4px}
+.ph:nth-child(2){background:#22364F}
+.ph span{position:relative}
+
+/* kontakt */
+.contact{background:var(--night);color:#fff}
+.cgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px}
+.card{background:var(--panel);border-radius:14px;padding:28px;margin-top:26px;display:grid;gap:14px}
+.card div span{display:block;font-size:13px;color:var(--steel)}
+.card a,.card strong{font-size:19px;font-weight:700;color:#fff;text-decoration:none}
+.card a:hover{color:var(--volt)}
+form{background:#fff;color:var(--night);border-radius:14px;padding:30px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border:2px solid #D7DEE6;border-radius:8px;width:100%;color:var(--night)}
+input:focus,textarea:focus{border-color:var(--night);outline:none}
+textarea{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg{display:none;background:#FFF8CC;border-left:5px solid var(--volt);padding:14px;font-weight:600;border-radius:6px}
+.msg.show{display:block}
+footer{background:#08111D;color:var(--steel);padding:28px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:920px){
+  .menu{display:none}
+  .svc,.rev-grid,.cgrid{grid-template-columns:1fr}
+  .svc article+article{border-left:0;border-top:2px solid var(--night)}
+  .when{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .report{position:static}
+  section{padding:66px 0}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .call .t{display:none}
+  .two,.when{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr}
+  .br{flex-basis:86px}
+  form,.report{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Lukáš Ježek</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Lukáš Ježek, elektro, úvod">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="9" fill="#FFD400"/><path d="M22 6 L11 22 h8 l-2 12 L29 17 h-8z" fill="#0E1B2C"/></svg>
+      <span>Lukáš Ježek<small>elektro a revize</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#revize">Termín revize</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="call" href="tel:+420724754287" aria-label="Zavolat 724 754 287"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="t">724 754 287</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Elektřina, která drží. A&nbsp;papír, že je v pořádku.</h1>
+    <p>Montáž, opravy, revize a zkoušky elektrických zařízení. Lukáš Ježek, elektrikář a revizní technik z Opřetic u Bystřice.</p>
+    <div class="btns">
+      <a class="btn v" href="#revize">Kdy mi končí revize?</a>
+      <a class="btn l" href="tel:+420724754287">Zavolat</a>
+    </div>
+    <div class="board" aria-hidden="true">
+      <div class="rail" id="rail">
+        <div class="br"><div class="lab">Hlavní vypínač</div><div class="sw"><i></i></div><div class="led"></div><div class="a">3×25 A</div></div>
+        <div class="br"><div class="lab">Světla</div><div class="sw"><i></i></div><div class="led"></div><div class="a">B10</div></div>
+        <div class="br"><div class="lab">Zásuvky obývák</div><div class="sw"><i></i></div><div class="led"></div><div class="a">B16</div></div>
+        <div class="br"><div class="lab">Kuchyň</div><div class="sw"><i></i></div><div class="led"></div><div class="a">B16</div></div>
+        <div class="br"><div class="lab">Koupelna</div><div class="sw"><i></i></div><div class="led"></div><div class="a">B16</div></div>
+        <div class="br"><div class="lab">Sporák</div><div class="sw"><i></i></div><div class="led"></div><div class="a">3×B16</div></div>
+        <div class="br"><div class="lab">Garáž</div><div class="sw"><i></i></div><div class="led"></div><div class="a">B16</div></div>
+        <div class="br"><div class="lab">Venku</div><div class="sw"><i></i></div><div class="led"></div><div class="a">B10</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="sluzby">
+  <div class="wrap">
+    <h2>Co pro vás udělám</h2>
+    <p class="sub">Od nové zásuvky po revizní zprávu pro celý dům. Všechno od jednoho člověka.</p>
+    <div class="svc">
+      <article>
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect x="8" y="6" width="30" height="34" rx="6" fill="none" stroke="#0E1B2C" stroke-width="3"/><circle cx="18" cy="23" r="2.5" fill="#0E1B2C"/><circle cx="28" cy="23" r="2.5" fill="#0E1B2C"/></svg>
+        <h3>Montáž</h3>
+        <p>Montáž elektrických zařízení a elektroinstalace v bytech, domech i dalších objektech.</p>
+      </article>
+      <article>
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M30 6a9 9 0 0 0-8 12L8 32l6 6 14-14a9 9 0 0 0 12-8l-6 4-5-1-1-5z" fill="#FFD400" stroke="#0E1B2C" stroke-width="3" stroke-linejoin="round"/></svg>
+        <h3>Opravy</h3>
+        <p>Vypadávají jističe, nejde zásuvka nebo světlo? Najdu příčinu a opravím ji.</p>
+      </article>
+      <article>
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect x="9" y="5" width="28" height="36" rx="3" fill="#fff" stroke="#0E1B2C" stroke-width="3"/><path d="M15 15h16M15 22h16M15 29h8" stroke="#0E1B2C" stroke-width="3"/><circle cx="32" cy="33" r="7" fill="#25A866"/><path d="M29 33l2 2 4-4" stroke="#fff" stroke-width="2.5" fill="none"/></svg>
+        <h3>Revize a zkoušky</h3>
+        <p>Revize a zkoušky elektrických zařízení. Dostanete revizní zprávu, kterou můžete předložit, kde je potřeba.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="revize" class="rev">
+  <div class="wrap">
+    <h2>Kdy vám končí revize?</h2>
+    <p class="sub">Vyberte, o jaký prostor jde, a rok poslední revize. Ukážu vám orientační termín další pravidelné revize.</p>
+    <div class="rev-grid">
+      <div>
+        <fieldset>
+          <legend>Jaký prostor?</legend>
+          <div class="opts" id="space">
+            <label class="opt"><input type="radio" name="sp" value="5" data-n="Byt, dům, kancelář" checked><span>Byt, dům nebo kancelář<small>běžné suché prostory</small></span></label>
+            <label class="opt"><input type="radio" name="sp" value="3" data-n="Sklep, prádelna, vlhké prostory"><span>Sklep, prádelna<small>vlhké prostory</small></span></label>
+            <label class="opt"><input type="radio" name="sp" value="4" data-n="Venkovní rozvody"><span>Venkovní rozvody<small>zahrada, venkovní zásuvky, přístřešek</small></span></label>
+            <label class="opt"><input type="radio" name="sp" value="1" data-n="Mokré prostory"><span>Mokré prostory<small>například mycí boxy</small></span></label>
+          </div>
+        </fieldset>
+        <div class="yr">
+          <label for="year">Rok poslední revize</label>
+          <select id="year"></select>
+        </div>
+      </div>
+      <div class="report" aria-live="polite">
+        <div class="hd"><span>ORIENTAČNÍ PŘEHLED</span><span>L. Ježek</span></div>
+        <dl>
+          <dt>Prostor</dt><dd id="oSpace">Byt, dům, kancelář</dd>
+          <dt>Interval</dt><dd id="oInt">5 let</dd>
+          <dt>Poslední revize</dt><dd id="oLast">2022</dd>
+          <dt>Další revize</dt><dd id="oNext">2027</dd>
+        </dl>
+        <div class="verdict ok" id="verdict"><span class="dot"></span><span id="vText">V pořádku</span></div>
+        <p class="fine">Intervaly jsou orientační podle ČSN 33 1500. Přesný termín určí revizní technik podle druhu prostoru a zařízení.</p>
+        <button class="btn v" type="button" id="toForm">Objednat revizi</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kdy se revize hodí</h2>
+    <div class="when">
+      <div><b>Nová elektroinstalace</b><p>Po dokončení nové instalace nebo větší úpravy.</p></div>
+      <div><b>Prodej a pronájem</b><p>Revizní zprávu často chce kupující nebo nájemník.</p></div>
+      <div><b>Pojišťovna</b><p>Při škodě se může ptát, zda máte platnou revizi.</p></div>
+      <div><b>Pravidelně</b><p>Aby rozvody byly bezpečné pro vás i vaši rodinu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Z mých zakázek</h2>
+    <div class="gal">
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Domluvme se</h2>
+      <p style="color:#C1CCDA;margin-top:12px">Zavolejte nebo napište, co potřebujete. Ozvu se vám.</p>
+      <div class="card">
+        <div><span>Telefon</span><a href="tel:+420724754287">+420 724 754 287</a></div>
+        <div><span>E-mail</span><a href="mailto:jezek.elektro@email.cz">jezek.elektro@email.cz</a></div>
+        <div><span>Adresa</span><strong>Opřetice 29, 257 51 Bystřice</strong></div>
+        <div><span>IČO</span><strong>03596834</strong></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label>Jméno<input name="jmeno" autocomplete="name"></label>
+        <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+      <label>Obec<input name="obec"></label>
+      <label>Zpráva<textarea id="zprava" name="zprava" placeholder="Co potřebujete udělat?"></textarea></label>
+      <button class="btn v" type="submit">Odeslat</button>
+      <p class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Lukáš Ježek</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* jističe se postupně zapnou */
+  var brs=document.querySelectorAll('.br');
+  brs.forEach(function(b,i){ if(reduce){b.classList.add('on')} else setTimeout(function(){b.classList.add('on')},500+i*260)});
+
+  var NOW=new Date().getFullYear();
+  var sel=document.getElementById('year');
+  var o=document.createElement('option');o.value='';o.textContent='Nevím / revize nebyla';sel.appendChild(o);
+  for(var y=NOW;y>=NOW-15;y--){var op=document.createElement('option');op.value=y;op.textContent=y;sel.appendChild(op)}
+  sel.value=NOW-4;
+  var msg='';
+  function upd(){
+    var r=document.querySelector('#space input:checked'),iv=+r.value,last=sel.value;
+    document.getElementById('oSpace').textContent=r.dataset.n;
+    document.getElementById('oInt').textContent=iv===1?'1 rok':(iv<5?iv+' roky':iv+' let');
+    var v=document.getElementById('verdict'),t=document.getElementById('vText');
+    if(!last){
+      document.getElementById('oLast').textContent='neznámá';
+      document.getElementById('oNext').textContent='co nejdřív';
+      v.className='verdict unk';t.textContent='Doporučuji revizi udělat';
+      msg='Dobrý den, mám zájem o revizi ('+r.dataset.n.toLowerCase()+'). Poslední revizi neznám.';
+      return;
+    }
+    var next=+last+iv;
+    document.getElementById('oLast').textContent=last;
+    document.getElementById('oNext').textContent=next;
+    if(next<NOW){v.className='verdict late';t.textContent='Revize je po termínu'}
+    else if(next===NOW){v.className='verdict soon';t.textContent='Revize vychází letos'}
+    else if(next===NOW+1){v.className='verdict soon';t.textContent='Revize vychází příští rok'}
+    else{v.className='verdict ok';t.textContent='Zatím v pořádku'}
+    msg='Dobrý den, mám zájem o revizi ('+r.dataset.n.toLowerCase()+'). Poslední revize byla v roce '+last+'.';
+  }
+  document.getElementById('space').addEventListener('change',upd);
+  sel.addEventListener('change',upd);upd();
+  document.getElementById('toForm').onclick=function(){
+    var z=document.getElementById('zprava');z.value=msg;
+    document.getElementById('kontakt').scrollIntoView({behavior:reduce?'auto':'smooth'});
+    setTimeout(function(){z.focus({preventScroll:true})},reduce?0:600);
+  };
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').classList.add('show')});
+})();
+</script>
+</body>
+</html>

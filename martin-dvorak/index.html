@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Martin Dvořák – Bystřice (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&family=Spline+Sans+Mono:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --sheet:#F3F6FA;   /* výkresový papír */
+  --ink:#12355B;     /* tuš výkresu */
+  --steel:#8FA3B8;   /* ocel */
+  --brass:#F2C14E;   /* mosaz */
+  --cool:#00A6A6;    /* chladicí emulze */
+  --grid:#DDE5EF;
+  --deep:#0B2540;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em}
+.mono{font-family:"Spline Sans Mono",monospace}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.strip{background:var(--deep);color:#B8C8DA;font-size:13.5px;text-align:center;padding:8px 14px}
+.strip b{color:#fff}
+
+nav{border-bottom:2px solid var(--ink);background:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;font-size:20px}
+.logo small{display:block;font-family:"Spline Sans Mono";font-weight:400;font-size:11.5px;letter-spacing:.04em;color:#4D6683}
+.menu{display:flex;gap:28px;list-style:none;font-weight:500}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--cool)}
+.call{display:inline-flex;gap:8px;align-items:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;white-space:nowrap}
+.call:hover{background:var(--cool)}
+
+/* hero: výkresový list */
+.hero{background:var(--sheet);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;padding:40px 0 60px}
+.frame{border:2px solid var(--ink);background:rgba(243,246,250,.6);position:relative;display:grid;grid-template-columns:1.1fr 1fr;min-height:520px}
+.frame::before{content:"";position:absolute;inset:8px;border:1px solid var(--steel);pointer-events:none}
+.hero-txt{padding:48px 40px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(40px,5.8vw,80px);font-weight:900}
+.hero p{font-size:19px;color:#34506F;margin:20px 0 28px;max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:15px 24px;border:2px solid var(--ink);font-family:inherit;font-size:16px;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.b{background:var(--ink);color:#fff}
+.btn.b:hover{background:var(--cool);border-color:var(--cool)}
+.btn:not(.b):hover{background:#fff}
+.lathe{display:flex;align-items:center;justify-content:center;padding:30px 20px 120px}
+.lathe svg{width:100%;max-width:520px;height:auto}
+.title-block{position:absolute;right:8px;bottom:8px;display:grid;grid-template-columns:auto auto;border-top:1px solid var(--ink);border-left:1px solid var(--ink);font-family:"Spline Sans Mono";font-size:12px;background:#fff}
+.title-block div{padding:6px 12px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.title-block div:last-child,.title-block div:nth-last-child(2){border-bottom:0}
+.title-block div:nth-child(even){border-right:0}
+.title-block b{font-family:"Schibsted Grotesk";font-size:14px}
+.spin{transform-origin:90px 150px;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{animation:fly 1.4s ease-out infinite;opacity:0}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(40px,60px) rotate(220deg)}}
+.tool{animation:feed 6s ease-in-out infinite alternate}
+@keyframes feed{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+
+section{padding:92px 0}
+h2{font-size:clamp(32px,4.4vw,54px);font-weight:900}
+.sub{color:#34506F;font-size:18px;margin-top:12px;max-width:36em}
+
+/* kusovník */
+.bom{width:100%;border-collapse:collapse;margin-top:40px;border:2px solid var(--ink)}
+.bom th{font-family:"Spline Sans Mono";font-weight:500;font-size:12.5px;text-align:left;letter-spacing:.06em;padding:10px 16px;background:var(--ink);color:#fff}
+.bom td{padding:22px 16px;border-top:1px solid #B8C6D6;vertical-align:top}
+.bom td:first-child{font-family:"Spline Sans Mono";font-size:14px;color:#4D6683;width:90px}
+.bom h3{font-size:24px;margin-bottom:4px}
+.bom p{color:#34506F}
+.bom .tag{display:inline-block;font-family:"Spline Sans Mono";font-size:12.5px;border:1px solid var(--ink);padding:2px 8px;margin:6px 6px 0 0}
+
+/* konfigurátor */
+.cfg{background:var(--deep);color:#fff}
+.cfg .sub{color:#B8C8DA}
+.cfg-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;margin-top:44px;align-items:start}
+.draw{background:var(--sheet);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;border:2px solid var(--steel);padding:14px}
+.draw svg{width:100%;height:auto;display:block}
+.draw .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:"Spline Sans Mono";font-size:13px;color:var(--ink);border-top:1px solid var(--ink);padding-top:10px;margin-top:6px}
+.ctl{display:grid;gap:22px}
+.ctl h3{font-size:15px;font-family:"Spline Sans Mono";font-weight:500;letter-spacing:.06em;color:#B8C8DA;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{font:inherit;font-size:15px;font-weight:500;padding:9px 14px;background:transparent;color:#fff;border:1.5px solid #3D5C80;cursor:pointer}
+.seg button:hover{border-color:var(--brass)}
+.seg button[aria-pressed=true]{background:var(--brass);color:var(--deep);border-color:var(--brass)}
+.sl{display:flex;justify-content:space-between;font-family:"Spline Sans Mono";font-size:14px;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--brass);height:26px}
+.qty{display:flex;align-items:center;gap:0;width:max-content;border:1.5px solid #3D5C80}
+.qty button{font:inherit;width:44px;height:44px;background:transparent;color:#fff;border:0;cursor:pointer;font-size:20px}
+.qty button:hover{background:#163A60}
+.qty output{min-width:70px;text-align:center;font-family:"Spline Sans Mono";font-size:18px}
+.cfg .btn{background:var(--brass);border-color:var(--brass);color:var(--deep);width:100%;text-align:center}
+.cfg .btn:hover{background:#fff;border-color:#fff}
+.small{font-size:13.5px;color:#9FB3C9}
+
+/* postup */
+.route{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-top:2px dashed var(--ink)}
+.route div{padding:22px 22px 0 0;position:relative}
+.route div::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;background:#fff;border:2px solid var(--ink);border-radius:50%}
+.route b{display:block;font-size:20px;margin:8px 0 6px}
+.route p{color:#34506F;font-size:16px}
+.route .mono{font-size:12.5px;color:var(--cool)}
+
+/* galerie */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-top:40px}
+.det{border:2px solid var(--ink);aspect-ratio:4/3;background:var(--sheet);position:relative;display:flex;align-items:flex-end;padding:14px;font-weight:500}
+.det::after{content:attr(data-d);position:absolute;top:10px;left:12px;font-family:"Spline Sans Mono";font-size:12px;color:#4D6683}
+.det svg{position:absolute;inset:0;margin:auto;width:46%;opacity:.35}
+.det:first-child{grid-row:span 2;aspect-ratio:auto}
+
+/* kontakt */
+.contact{background:var(--sheet)}
+.cgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px}
+.ctab{margin-top:24px;border:2px solid var(--ink);background:#fff}
+.ctab div{display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid #B8C6D6}
+.ctab div:last-child{border-bottom:0}
+.ctab span{font-family:"Spline Sans Mono";font-size:13px;padding:12px 14px;color:#4D6683;border-right:1px solid #B8C6D6}
+.ctab b,.ctab a{padding:12px 14px;font-weight:700}
+form{background:#fff;border:2px solid var(--ink);padding:30px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input[type=text],input[type=tel],input[type=email],textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #B8C6D6;width:100%;color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--ink);outline:none}
+textarea{min-height:150px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg{display:none;background:#E0F5F5;border-left:5px solid var(--cool);padding:14px;font-weight:500}
+.msg.show{display:block}
+footer{background:var(--deep);color:#9FB3C9;padding:28px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:920px){
+  .menu{display:none}
+  .frame{grid-template-columns:1fr}
+  .hero-txt{padding:34px 24px 10px}
+  .lathe{padding:10px 16px 150px}
+  .cfg-grid,.cgrid{grid-template-columns:1fr}
+  .route{grid-template-columns:1fr 1fr;row-gap:30px}
+  .gal{grid-template-columns:1fr 1fr}
+  .det:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:16/9}
+  section{padding:66px 0}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .call .t{display:none}
+  .two,.route{grid-template-columns:1fr}
+  .bom thead{display:none}
+  .bom tr,.bom td{display:block}
+  .bom td{border-top:0;padding:6px 16px}
+  .bom tr{border-top:1px solid #B8C6D6;padding:12px 0}
+  .bom td:first-child{display:none}
+  .ctab div{grid-template-columns:96px 1fr}
+  form{padding:22px}
+  .title-block{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.spin,.chip,.tool{animation:none}.chip{opacity:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Martin Dvořák</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Martin Dvořák, CNC soustružení, úvod">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#12355B" stroke-width="2.5"/><circle cx="20" cy="20" r="7" fill="#F2C14E" stroke="#12355B" stroke-width="2.5"/><path d="M20 2v8M20 30v8M2 20h8M30 20h8" stroke="#12355B" stroke-width="2.5"/></svg>
+      <span>Martin Dvořák<small>CNC SOUSTRUŽENÍ · BYSTŘICE</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#dil">Poptat díl</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="call" href="tel:+420777054464" aria-label="Zavolat 777 054 464"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="t">777 054 464</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="frame">
+      <div class="hero-txt">
+        <h1>Soustružené díly podle vašeho výkresu.</h1>
+        <p>Obrábění na CNC soustružnických strojích a drobné zámečnické práce. Dílna v Bystřici u Benešova, pondělí až pátek od 8 do 17 hodin.</p>
+        <div class="btns">
+          <a class="btn b" href="#dil">Poptat díl</a>
+          <a class="btn" href="tel:+420777054464">Zavolat 777 054 464</a>
+        </div>
+      </div>
+      <div class="lathe">
+        <svg viewBox="0 0 500 300" role="img" aria-label="Soustruh: obrobek se otáčí ve sklíčidle a nůž z něj odebírá třísku">
+          <rect x="40" y="70" width="90" height="160" fill="#fff" stroke="#12355B" stroke-width="3"/>
+          <rect x="128" y="88" width="34" height="124" fill="#8FA3B8" stroke="#12355B" stroke-width="3"/>
+          <g>
+            <rect x="160" y="118" width="250" height="64" fill="#F2C14E" stroke="#12355B" stroke-width="3"/>
+            <path d="M160 150 H410" stroke="#12355B" stroke-width="1.5" stroke-dasharray="14 5 3 5"/>
+            <g stroke="#12355B" stroke-width="1.2" opacity=".55"><path d="M190 118v64M230 118v64M270 118v64M310 118v64M350 118v64M390 118v64"/></g>
+          </g>
+          <g class="tool">
+            <path d="M380 210 L400 186 L418 186 L418 260 L380 260Z" fill="#12355B"/>
+            <path d="M400 186 L408 182 L418 186Z" fill="#00A6A6"/>
+            <g fill="#F2C14E" stroke="#12355B" stroke-width="1">
+              <path class="chip" d="M404 178 q6 -6 12 0 q-6 4 -12 0z"/>
+              <path class="chip" style="animation-delay:.5s" d="M404 178 q6 -6 12 0 q-6 4 -12 0z"/>
+              <path class="chip" style="animation-delay:1s" d="M404 178 q6 -6 12 0 q-6 4 -12 0z"/>
+            </g>
+          </g>
+          <path d="M160 270 H410" stroke="#12355B" stroke-width="1.5"/>
+          <path d="M160 262 v16 M410 262 v16" stroke="#12355B" stroke-width="1.5"/>
+          <text x="285" y="292" text-anchor="middle" font-family="Spline Sans Mono" font-size="15" fill="#12355B">L</text>
+          <path d="M440 118 V182" stroke="#12355B" stroke-width="1.5"/>
+          <path d="M432 118 h16 M432 182 h16" stroke="#12355B" stroke-width="1.5"/>
+          <text x="456" y="156" font-family="Spline Sans Mono" font-size="15" fill="#12355B">Ø</text>
+          <g class="spin"><path d="M90 150 m-30 0 a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0" fill="none" stroke="#12355B" stroke-width="3"/><path d="M90 120 v14 M90 166 v14 M60 150 h14 M106 150 h14" stroke="#12355B" stroke-width="4"/></g>
+        </svg>
+      </div>
+      <div class="title-block" aria-label="Razítko výkresu">
+        <div>Zhotovitel</div><div><b>Martin Dvořák</b></div>
+        <div>Místo</div><div>U stadionu 409, Bystřice</div>
+        <div>Provoz</div><div>Po až Pá 8:00 až 17:00</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="sluzby">
+  <div class="wrap">
+    <h2>Co pro vás vyrobím</h2>
+    <p class="sub">Kusovník mé dílny. Krátký, ale poctivý.</p>
+    <table class="bom">
+      <thead><tr><th scope="col">POZICE</th><th scope="col">SLUŽBA</th><th scope="col">POPIS</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><h3>CNC soustružení</h3></td><td><p>Obrábění rotačních dílů na CNC soustružnických strojích podle výkresu nebo vzorku.</p><span class="tag">hřídele</span><span class="tag">čepy</span><span class="tag">pouzdra</span><span class="tag">příruby</span></td></tr>
+        <tr><td>2</td><td><h3>Drobné zámečnické práce</h3></td><td><p>Menší zámečnické práce, úpravy a opravy kovových dílů.</p></td></tr>
+
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="dil" class="cfg">
+  <div class="wrap">
+    <h2>Nakreslete si svůj díl</h2>
+    <p class="sub">Zvolte tvar, rozměry a materiál. Náčrt se překreslí a parametry pošlete jako poptávku. Přesný výkres můžete poslat e-mailem.</p>
+    <div class="cfg-grid">
+      <div class="draw">
+        <svg id="part" viewBox="0 0 560 300" role="img" aria-label="Náčrt dílu s kótami"></svg>
+        <div class="cap"><span id="capMat">Materiál: ocel</span><span id="capQty">Kusů: 1</span></div>
+      </div>
+      <div class="ctl">
+        <div><h3 id="h-shape">TVAR</h3>
+          <div class="seg" role="group" aria-labelledby="h-shape" id="shape">
+            <button type="button" aria-pressed="true" data-v="hridel">Hřídel</button>
+            <button type="button" aria-pressed="false" data-v="pouzdro">Pouzdro</button>
+            <button type="button" aria-pressed="false" data-v="priruba">Příruba</button>
+          </div></div>
+        <div>
+          <div class="sl"><label for="dia">Průměr Ø</label><span id="diaO">40 mm</span></div>
+          <input type="range" id="dia" min="6" max="160" value="40">
+          <div class="sl" style="margin-top:12px"><label for="len">Délka L</label><span id="lenO">120 mm</span></div>
+          <input type="range" id="len" min="5" max="400" value="120">
+        </div>
+        <div><h3 id="h-mat">MATERIÁL</h3>
+          <div class="seg" role="group" aria-labelledby="h-mat" id="mat">
+            <button type="button" aria-pressed="true">ocel</button>
+            <button type="button" aria-pressed="false">nerez</button>
+            <button type="button" aria-pressed="false">hliník</button>
+            <button type="button" aria-pressed="false">mosaz</button>
+            <button type="button" aria-pressed="false">plast</button>
+          </div></div>
+        <div><h3 id="h-op">DALŠÍ OPERACE</h3>
+          <div class="seg" role="group" aria-labelledby="h-op" id="ops">
+            <button type="button" aria-pressed="false" data-v="zavit">závit</button>
+            <button type="button" aria-pressed="false" data-v="drazka">drážka</button>
+            <button type="button" aria-pressed="true" data-v="sraz">sražení hran</button>
+          </div></div>
+        <div><h3>POČET KUSŮ</h3>
+          <div class="qty"><button type="button" id="minus" aria-label="Méně kusů">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="Více kusů">+</button></div></div>
+        <button class="btn" type="button" id="toForm">Poslat poptávku tohoto dílu</button>
+        <p class="small">Rozměry slouží jen pro představu. Zda díl půjde vyrobit, ověříme po zaslání výkresu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Od výkresu k hotovému dílu</h2>
+    <div class="route">
+      <div><span class="mono">KROK 1</span><b>Výkres nebo vzorek</b><p>Pošlete výkres e-mailem nebo přivezte vzorek do dílny.</p></div>
+      <div><span class="mono">KROK 2</span><b>Nacenění</b><p>Projdu rozměry, materiál a množství a ozvu se s cenou a termínem.</p></div>
+      <div><span class="mono">KROK 3</span><b>Výroba</b><p>Díly vyrobím na CNC soustruhu.</p></div>
+      <div><span class="mono">KROK 4</span><b>Předání</b><p>Hotové díly si vyzvednete v Bystřici, nebo se domluvíme jinak.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Z dílny</h2>
+    <div class="gal">
+      <div class="det" data-d="DETAIL A"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#12355B" stroke-width="3"/><circle cx="50" cy="50" r="14" fill="none" stroke="#12355B" stroke-width="3"/></svg><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="det" data-d="DETAIL B"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="det" data-d="DETAIL C"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="det" data-d="DETAIL D"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="det" data-d="DETAIL E"><span>Sem přijdou fotky vašich zakázek</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Kontakt</h2>
+      <div class="ctab">
+        <div><span>Telefon</span><a href="tel:+420777054464">+420 777 054 464</a></div>
+        <div><span>E-mail</span><a href="mailto:dvorak.martin.1@seznam.cz">dvorak.martin.1@seznam.cz</a></div>
+        <div><span>Dílna</span><b>U stadionu 409, 257 51 Bystřice</b></div>
+        <div><span>Provoz</span><b>Po až Pá 8:00 až 17:00</b></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label>Jméno nebo firma<input type="text" name="jmeno" autocomplete="name"></label>
+        <label>Telefon<input type="tel" name="tel" autocomplete="tel"></label>
+      </div>
+      <label>E-mail<input type="email" name="email" autocomplete="email"></label>
+      <label>Poptávka<textarea id="zprava" name="zprava" placeholder="Popište díl, materiál a počet kusů"></textarea></label>
+      <button class="btn b" type="submit">Odeslat poptávku</button>
+      <p class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Martin Dvořák</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg=document.getElementById('part'),dia=document.getElementById('dia'),len=document.getElementById('len');
+  var qty=1;
+  var fills={ocel:'#B9C6D4',nerez:'#DCE3EA',hliník:'#E7ECF1',mosaz:'#F2C14E',plast:'#9FD8D8'};
+  function sel(id){return document.querySelector('#'+id+' [aria-pressed=true]')}
+  function seg(id,multi){var g=document.getElementById(id);g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(multi){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}
+    else g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()})}
+  seg('shape');seg('mat');seg('ops',true);
+  dia.oninput=draw;len.oninput=draw;
+  document.getElementById('minus').onclick=function(){qty=Math.max(1,qty-(qty>10?10:1));draw()};
+  document.getElementById('plus').onclick=function(){qty+=qty>=10?10:1;draw()};
+  function ops(){return [].map.call(document.querySelectorAll('#ops [aria-pressed=true]'),function(b){return b.dataset.v})}
+  function draw(){
+    var D=+dia.value,L=+len.value,sh=sel('shape').dataset.v,m=sel('mat').textContent,o=ops();
+    document.getElementById('diaO').textContent=D+' mm';document.getElementById('lenO').textContent=L+' mm';
+    document.getElementById('qty').textContent=qty;
+    document.getElementById('capMat').textContent='Materiál: '+m;
+    document.getElementById('capQty').textContent='Kusů: '+qty;
+    var maxW=400,maxH=190,s=Math.min(maxW/L,maxH/D,6);
+    var w=L*s,h=D*s,x=(560-w)/2-10,y=140-h/2,f=fills[m];
+    var c=o.indexOf('sraz')>-1?Math.min(8,h/6,w/6):0;
+    var out='<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v8" stroke="#12355B" stroke-width="1.2"/></pattern></defs>';
+    var body='M'+(x+c)+' '+y+' H'+(x+w-c)+' L'+(x+w)+' '+(y+c)+' V'+(y+h-c)+' L'+(x+w-c)+' '+(y+h)+' H'+(x+c)+' L'+x+' '+(y+h-c)+' V'+(y+c)+'Z';
+    out+='<path d="'+body+'" fill="'+f+'" stroke="#12355B" stroke-width="2.5"/>';
+    if(sh==='pouzdro'){var hh=h*.5;out+='<rect x="'+x+'" y="'+(140-hh/2)+'" width="'+w+'" height="'+hh+'" fill="url(#hat)" stroke="#12355B" stroke-width="1.5" stroke-dasharray="6 4"/>'}
+    if(sh==='priruba'){var hw=Math.min(w*.35,60);out+='<rect x="'+(x+w)+'" y="'+(140-h*.28)+'" width="'+hw+'" height="'+(h*.56)+'" fill="'+f+'" stroke="#12355B" stroke-width="2.5"/>';
+      [0.28,0.72].forEach(function(k){out+='<path d="M'+(x+4)+' '+(y+h*k)+' H'+(x+w-4)+'" stroke="#12355B" stroke-width="1.2" stroke-dasharray="6 4"/>'})}
+    if(o.indexOf('zavit')>-1){var tw=Math.min(w*.3,90);for(var i=x+w-tw;i<x+w-4;i+=6){out+='<path d="M'+i+' '+(y+2)+' l3 '+(h-4)+'" stroke="#12355B" stroke-width="1"/>'}}
+    if(o.indexOf('drazka')>-1){var gx=x+w*.35;out+='<rect x="'+gx+'" y="'+y+'" width="'+Math.max(6,w*.05)+'" height="'+(h*.14)+'" fill="#F3F6FA" stroke="#12355B" stroke-width="1.5"/><rect x="'+gx+'" y="'+(y+h-h*.14)+'" width="'+Math.max(6,w*.05)+'" height="'+(h*.14)+'" fill="#F3F6FA" stroke="#12355B" stroke-width="1.5"/>'}
+    out+='<path d="M'+(x-20)+' 140 H'+(x+w+(sh==='priruba'?Math.min(w*.35,60):0)+20)+'" stroke="#00A6A6" stroke-width="1.4" stroke-dasharray="16 5 3 5"/>';
+    var dy=y+h+34;
+    out+='<path d="M'+x+' '+(y+h+6)+' V'+(dy+6)+' M'+(x+w)+' '+(y+h+6)+' V'+(dy+6)+' M'+x+' '+dy+' H'+(x+w)+'" stroke="#12355B" stroke-width="1.3"/>';
+    out+='<path d="M'+x+' '+dy+' l8 -4 v8z M'+(x+w)+' '+dy+' l-8 -4 v8z" fill="#12355B"/>';
+    out+='<text x="'+(x+w/2)+'" y="'+(dy-6)+'" text-anchor="middle" font-family="Spline Sans Mono" font-size="15" fill="#12355B">'+L+'</text>';
+    var dx=x-34;
+    out+='<path d="M'+(x-6)+' '+y+' H'+(dx-6)+' M'+(x-6)+' '+(y+h)+' H'+(dx-6)+' M'+dx+' '+y+' V'+(y+h)+'" stroke="#12355B" stroke-width="1.3"/>';
+    out+='<path d="M'+dx+' '+y+' l-4 8 h8z M'+dx+' '+(y+h)+' l-4 -8 h8z" fill="#12355B"/>';
+    out+='<text x="'+(dx-8)+'" y="140" text-anchor="end" dominant-baseline="middle" font-family="Spline Sans Mono" font-size="15" fill="#12355B">Ø'+D+'</text>';
+    svg.innerHTML=out;
+  }
+  draw();
+  document.getElementById('toForm').onclick=function(){
+    var names={hridel:'hřídel',pouzdro:'pouzdro',priruba:'příruba'},on={zavit:'závit',drazka:'drážka',sraz:'sražení hran'};
+    var o=ops().map(function(k){return on[k]});
+    var z=document.getElementById('zprava');
+    z.value='Dobrý den, poptávám '+names[sel('shape').dataset.v]+', průměr '+dia.value+' mm, délka '+len.value+' mm, materiál '+sel('mat').textContent+(o.length?', '+o.join(', '):'')+'. Počet kusů: '+qty+'. Výkres pošlu e-mailem.';
+    document.getElementById('kontakt').scrollIntoView({behavior:reduce?'auto':'smooth'});
+    setTimeout(function(){z.focus({preventScroll:true})},reduce?0:600);
+  };
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').classList.add('show')});
+})();
+</script>
+</body>
+</html>

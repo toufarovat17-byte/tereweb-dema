@@ -493,5 +493,100 @@
     "hero": "interakce přímo v hero: split s textem vlevo a vpravo zaoblené SVG porovnání před a po (sedačka a koberec), posuvným jezdcem se odkrývá čistá a špinavá verze, ručně psaná nápověda",
     "interakce": "sestavte si, co vyčistit: položky koberec (m²), sedačka (místa), křeslo, interiér auta s tlačítky plus a minus, živý lístek a přenos do formuláře; v hero posuvník před a po",
     "layout": "3 pastelové karty s velkými SVG ilustracemi, tmavě petrolejová sekce s řádky položek a bílým lepícím lístkem vpravo, 2 recenze v mátových blocích, galerie 4 čtvercové dlaždice napůl špinavé, kontakt s telefonem podtrženým žlutě"
+  },
+  {
+    "slug": "popelky-v-akci",
+    "datum": "2026-11-30",
+    "obor": "úklid domácností pravidelný i jednorázový",
+    "pisma": [
+      "Bricolage Grotesque",
+      "Figtree"
+    ],
+    "paleta": [
+      "#1E2A5A",
+      "#F4F1FF",
+      "#6F7FF5",
+      "#FF9F8A",
+      "#FFE45C"
+    ],
+    "hero": "split na lila ploše: vlevo velký nadpis, vpravo SVG okno se zamlženým sklem, které stěrka setře v hadovitém tahu (maska) a odkryje krajinu s domky",
+    "interakce": "kalkulačka úklidu: druh (pravidelný 330, jednorázový 350, náročný 350 až 400 Kč/h), frekvence, zaměření (čipy), posuvníky hodin a km od Bystřice × 12 Kč, lístek s orientační cenou a přenos do formuláře",
+    "layout": "služby jako velká inkoustová karta + 2 menší (růžová, obrysová), inkoustová sekce kalkulačky s bílým lístkem, 3 kroky pod silnou linkou s velkými číslicemi, 3 bloky důvěry, galerie kruhy a zaoblené čtverce, kontakt s formulářem v lila"
+  },
+  {
+    "slug": "bescont",
+    "datum": "2026-11-30",
+    "obor": "klempířské, pokrývačské a zednické práce, sádrokarton, zateplení, zámková dlažba",
+    "pisma": [
+      "Epilogue",
+      "Rubik"
+    ],
+    "paleta": [
+      "#1F3140",
+      "#8A939B",
+      "#3FA7D6",
+      "#E0B341",
+      "#EEF2F4"
+    ],
+    "hero": "horizontální pás: přes celou šířku nahoře SVG okap, ze kterého kapou kapky, pod ním obří dvoubarevný verzálkový nadpis Od okapu po zámkovou dlažbu na břidlicové ploše a fakta se žlutou svislou linkou",
+    "interakce": "klikací řez domem (střecha, okapy, fasáda, interiér, dlažba) s výběrem částí, seznam prací s odebíráním, doplňující přepínače a přenos do formuláře",
+    "layout": "služby jako vrstvy domu shora dolů v řádcích (místo, název, popis) se značkami LINDAB SATJAM SAG, šedá sekce řezu domem, 3 barevné bloky postupu, galerie jako plechové lamely, břidlicový kontakt s obřím telefonem"
+  },
+  {
+    "slug": "lukas-jezek",
+    "datum": "2026-11-30",
+    "obor": "montáž, opravy, revize a zkoušky elektrických zařízení",
+    "pisma": [
+      "Unbounded",
+      "Plus Jakarta Sans"
+    ],
+    "paleta": [
+      "#0E1B2C",
+      "#F2F5F0",
+      "#FFD400",
+      "#25A866",
+      "#E5484D"
+    ],
+    "hero": "tmavý nadpis přes celou šířku a pod ním řada jističů v rozvaděči, které se při načtení postupně zapnou a rozsvítí zelené kontrolky",
+    "interakce": "kdy vám končí revize: výběr prostoru (běžný, vlhký, venkovní, mokrý dle ČSN 33 1500) a roku poslední revize, karta s intervalem, dalším termínem a barevným stavem, přenos do formuláře",
+    "layout": "3 služby v jedné obrysové kartě se svislými dělítky, bílá sekce kalkulačky s radio kartami a revizní kartou, 4 důvody se žlutými horními linkami, galerie 3 tmavé dlaždice s pruhy, tmavý kontakt s panelem údajů"
+  },
+  {
+    "slug": "dotek-bylinky",
+    "datum": "2026-11-30",
+    "obor": "Dornova metoda, těhotenské masáže, očista těla, konzultace, přírodní produkty",
+    "pisma": [
+      "DM Serif Display",
+      "Outfit"
+    ],
+    "paleta": [
+      "#1F3B2D",
+      "#F4F6EE",
+      "#A7C4A0",
+      "#F2C94C",
+      "#3E6E8E"
+    ],
+    "hero": "asymetrická 12sloupcová mřížka: vlevo patkový nadpis s chrpově modrou kurzívou, vpravo pootočený herbářový list s páskou, na kterém se bylinka nakreslí (stroke) a rozkvetou heřmánkové květy, herbářový štítek",
+    "interakce": "S čím přicházíte: 5 důvodů návštěvy (záda, těhotenství, očista, konzultace, obchůdek) a čas, pootočená karta doporučené péče a přenos do formuláře",
+    "layout": "nabídka ve 2 sloupcích s botanickými ikonami a horními linkami, lesně zelená sekce výběru, 3 kroky se šalvějovou svislou linkou, galerie 4 rámečky s posunutím, bílý kontakt se seznamem"
+  },
+  {
+    "slug": "martin-dvorak",
+    "datum": "2026-11-30",
+    "obor": "CNC soustružení a drobné zámečnické práce",
+    "pisma": [
+      "Schibsted Grotesk",
+      "Spline Sans Mono"
+    ],
+    "paleta": [
+      "#F3F6FA",
+      "#12355B",
+      "#8FA3B8",
+      "#F2C14E",
+      "#00A6A6"
+    ],
+    "hero": "výkresový list na milimetrovém papíru s dvojitým rámem a razítkem (zhotovitel, místo, provoz), vlevo nadpis, vpravo SVG soustruh s otáčejícím se sklíčidlem, posuvem nože a odletujícími třískami, kóty L a Ø",
+    "interakce": "nakreslete si svůj díl: tvar (hřídel, pouzdro, příruba), posuvníky průměru a délky, materiál, operace (závit, drážka, sražení hran), počet kusů, živý SVG náčrt s kótami a přenos do formuláře",
+    "layout": "služby jako tabulka kusovníku, tmavě modrá sekce konfigurátoru s výkresem vlevo, trasa 4 kroků na čárkované lince, galerie detailů A až E v rámech, kontakt jako tabulka razítka"
   }
 ]

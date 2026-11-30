@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bescont – Bystřice (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700;800;900&family=Rubik:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --slate:#1F3140;   /* mokrá břidlice */
+  --zinc:#8A939B;    /* pozinkovaný plech */
+  --rain:#3FA7D6;    /* dešťová voda */
+  --amber:#E0B341;   /* stavební žlutá */
+  --mist:#EEF2F4;    /* šedé nebe */
+  --paper:#FFFFFF;
+  --text2:#4C5A66;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Rubik,system-ui,sans-serif;color:var(--slate);background:var(--paper);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Epilogue,sans-serif;line-height:1.02;letter-spacing:-.025em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.strip{background:#0F1C26;color:#B9C6D0;font-size:13.5px;text-align:center;padding:8px 14px}
+.strip b{color:#fff}
+
+nav{background:var(--slate);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:18px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Epilogue;font-weight:900;font-size:23px;letter-spacing:.04em}
+.menu{display:flex;gap:28px;list-style:none;font-weight:500}
+.menu a{text-decoration:none;color:#D4DCE2}
+.menu a:hover{color:var(--amber)}
+.call{background:var(--amber);color:var(--slate);text-decoration:none;font-weight:600;padding:12px 20px;display:inline-flex;gap:10px;align-items:center;white-space:nowrap}
+.call:hover{background:#fff}
+
+/* hero: pás s okapem */
+.hero{background:var(--slate);color:#fff;position:relative;overflow:hidden}
+.gutter{position:relative;height:120px}
+.gutter svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{padding-top:40px;padding-bottom:110px;position:relative}
+.hero h1{font-size:clamp(46px,9vw,128px);font-weight:900;max-width:11ch}
+.hero h1 .thin{display:block;font-weight:500;color:var(--zinc)}
+.hero-row{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:end;margin-top:34px}
+.hero-row p{font-size:20px;color:#C9D3DA;max-width:34em}
+.facts{border-left:4px solid var(--amber);padding-left:20px;display:grid;gap:10px;font-weight:500}
+.facts span{display:block;color:var(--zinc);font-size:14px;font-weight:400}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:16px 26px;border:2px solid transparent;font-family:inherit;font-size:16px;cursor:pointer}
+.btn.y{background:var(--amber);color:var(--slate)}
+.btn.y:hover{background:#fff}
+.btn.o{border-color:#5B6D7A;color:#fff;background:transparent}
+.btn.o:hover{border-color:#fff}
+.drop{animation:fall 2.4s linear infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(110px);opacity:0}}
+
+section{padding:96px 0}
+h2{font-size:clamp(34px,5vw,60px);font-weight:900}
+.lead2{font-size:19px;color:var(--text2);max-width:36em;margin-top:16px}
+
+/* služby jako vrstvy domu */
+.layers{margin-top:50px;border-top:4px solid var(--slate)}
+.layer{display:grid;grid-template-columns:220px 1fr 1.1fr;gap:30px;padding:28px 0;border-bottom:1px solid #D5DCE1;align-items:start}
+.layer .where{font-family:Epilogue;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--zinc);display:flex;gap:12px;align-items:center}
+.layer h3{font-size:30px;font-weight:800}
+.layer p{color:var(--text2)}
+.layer .brands{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.layer .brands b{font-size:13px;letter-spacing:.06em;border:1.5px solid var(--slate);padding:3px 9px}
+
+/* interakce: řez domem */
+.house{background:var(--mist)}
+.house-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center;margin-top:40px}
+.house svg{width:100%;height:auto;display:block}
+.part{cursor:pointer;transition:fill .2s}
+.part:focus{outline:none}
+.part:focus-visible .hit,.part:hover .hit{stroke:var(--amber);stroke-width:5}
+.part.on .fillme{fill:var(--amber)}
+.hit{fill:transparent;stroke:transparent}
+.list{background:#fff;padding:30px;border-top:6px solid var(--slate)}
+.list h3{font-size:24px}
+.list ul{list-style:none;margin:16px 0;display:grid;gap:8px;min-height:60px}
+.list li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--mist);padding:10px 14px;font-weight:500}
+.list li button{font:inherit;border:0;background:none;cursor:pointer;color:var(--text2);font-size:20px;line-height:1;padding:2px 6px}
+.list .empty{color:var(--text2);font-size:15px;background:none;padding:0}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tg{font:inherit;font-size:14.5px;font-weight:500;padding:8px 13px;border:2px solid var(--slate);background:#fff;cursor:pointer}
+.tg[aria-pressed=true]{background:var(--slate);color:#fff}
+.list .btn{width:100%;text-align:center}
+.hint{font-size:14px;color:var(--text2);margin-top:12px}
+
+/* postup */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:46px}
+.flow div{background:var(--slate);color:#fff;padding:30px;position:relative}
+.flow div:nth-child(2){background:#2B4456}
+.flow div:nth-child(3){background:var(--amber);color:var(--slate)}
+.flow b{font-family:Epilogue;font-size:24px;display:block;margin-bottom:10px}
+.flow p{opacity:.9}
+
+/* galerie jako plechové lamely */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:14px;margin-top:40px}
+.tile{display:flex;align-items:flex-end;padding:18px;font-weight:600;color:var(--slate);background:repeating-linear-gradient(90deg,#DCE2E6 0 22px,#C9D1D7 22px 26px,#E8ECEF 26px 44px)}
+.tile:first-child{grid-row:span 2;background:repeating-linear-gradient(90deg,#2B4456 0 30px,#1F3140 30px 34px,#34505F 34px 60px);color:#fff}
+.tile:nth-child(4){background:repeating-linear-gradient(0deg,#E7D6A8 0 18px,#D9C38A 18px 20px);}
+.tile span{background:rgba(255,255,255,.88);color:var(--slate);padding:6px 10px}
+
+/* kontakt */
+.contact{background:var(--slate);color:#fff}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.bigtel{font-family:Epilogue;font-weight:900;font-size:clamp(34px,5vw,58px);text-decoration:none;display:inline-block;margin:22px 0 10px;border-bottom:5px solid var(--amber)}
+.cinfo p{color:#C9D3DA;margin-top:8px}
+.cinfo a{color:#fff}
+form{display:grid;gap:14px;background:#fff;color:var(--slate);padding:32px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,textarea{font:inherit;font-size:16px;padding:13px 14px;border:2px solid #C5CED5;background:#fff;color:var(--slate);width:100%}
+input:focus,textarea:focus{border-color:var(--slate);outline:none}
+textarea{min-height:140px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg{display:none;background:var(--mist);border-left:5px solid var(--amber);padding:14px;font-weight:500}
+.msg.show{display:block}
+footer{background:#0F1C26;color:#9FB0BC;padding:28px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:920px){
+  .menu{display:none}
+  .hero-row,.house-grid,.cgrid{grid-template-columns:1fr}
+  .layer{grid-template-columns:1fr;gap:8px}
+  .flow{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:160px 160px 160px}
+  .tile:first-child{grid-row:auto;grid-column:span 2}
+  section{padding:68px 0}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .call .t{display:none}
+  .two{grid-template-columns:1fr}
+  form,.list{padding:22px}
+  .gutter{height:90px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Bescont</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Bescont, úvod">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 L20 6 L36 20" fill="none" stroke="#E0B341" stroke-width="4"/><path d="M9 20v15h22V20" fill="none" stroke="#fff" stroke-width="3"/><path d="M33 20v12" stroke="#3FA7D6" stroke-width="3"/></svg>
+      BESCONT
+    </a>
+    <ul class="menu">
+      <li><a href="#prace">Práce</a></li>
+      <li><a href="#dum">Co opravit</a></li>
+      <li><a href="#postup">Postup</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="call" href="tel:+420606168175" aria-label="Zavolat 606 168 175"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="t">606 168 175</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="gutter" aria-hidden="true">
+    <svg viewBox="0 0 1400 120" preserveAspectRatio="xMidYMin slice">
+      <rect x="0" y="0" width="1400" height="18" fill="#2B4456"/>
+      <path d="M0 18 H1400 V46 Q1400 62 1384 62 H16 Q0 62 0 46Z" fill="#8A939B"/>
+      <path d="M0 24 H1400" stroke="#B5BDC3" stroke-width="3"/>
+      <g fill="#C7CDD2"><rect x="180" y="12" width="10" height="20"/><rect x="520" y="12" width="10" height="20"/><rect x="860" y="12" width="10" height="20"/><rect x="1200" y="12" width="10" height="20"/></g>
+      <g fill="#3FA7D6">
+        <ellipse class="drop" cx="300" cy="66" rx="4" ry="6" style="animation-delay:0s"/>
+        <ellipse class="drop" cx="640" cy="66" rx="4" ry="6" style="animation-delay:.8s"/>
+        <ellipse class="drop" cx="980" cy="66" rx="4" ry="6" style="animation-delay:1.5s"/>
+        <ellipse class="drop" cx="1100" cy="66" rx="4" ry="6" style="animation-delay:.4s"/>
+        <ellipse class="drop" cx="90" cy="66" rx="4" ry="6" style="animation-delay:1.9s"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <h1>Od okapu <span class="thin">po zámkovou dlažbu.</span></h1>
+    <div class="hero-row">
+      <div>
+        <p>Klempířské, pokrývačské a zednické práce z Bystřice u Benešova. Opravíme střechu, namontujeme okapy, zateplíme dům, postavíme sádrokartonové příčky a položíme dlažbu před domem.</p>
+        <div class="btns">
+          <a class="btn y" href="#dum">Vybrat, co potřebujete</a>
+          <a class="btn o" href="tel:+420606168175">Zavolat 606 168 175</a>
+        </div>
+      </div>
+      <div class="facts">
+        <div><span>Okapové systémy</span>LINDAB, SATJAM, SAG</div>
+        <div><span>Na přání</span>stavby na klíč</div>
+        <div><span>Sídlo</span>Líštěnecká 101, Bystřice</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="prace">
+  <div class="wrap">
+    <h2>Celý dům, shora dolů</h2>
+    <p class="lead2">Nemusíte shánět zvlášť klempíře, zedníka a sádrokartonáře. Všechno zvládneme jako jedna parta.</p>
+    <div class="layers">
+      <div class="layer">
+        <div class="where"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 19 L13 2 L25 19" fill="none" stroke="#1F3140" stroke-width="3"/></svg>Střecha</div>
+        <h3>Pokrývačské práce</h3>
+        <p>Pokrývačské práce na nových i starších střechách. Rozsah a materiál probereme přímo u vás.</p>
+      </div>
+      <div class="layer">
+        <div class="where"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 4 H25 V9 Q25 13 21 13 H5 Q1 13 1 9Z" fill="#8A939B"/><path d="M20 13 V20" stroke="#1F3140" stroke-width="3"/></svg>Okapy</div>
+        <h3>Klempířské práce a okapové systémy</h3>
+        <div><p>Klempířské prvky a montáž okapových systémů, aby voda ze střechy tekla tam, kam má.</p><div class="brands"><b>LINDAB</b><b>SATJAM</b><b>SAG</b></div></div>
+      </div>
+      <div class="layer">
+        <div class="where"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="2" y="2" width="22" height="16" fill="none" stroke="#1F3140" stroke-width="3"/><path d="M8 2v16" stroke="#E0B341" stroke-width="4"/></svg>Fasáda</div>
+        <h3>Zateplení</h3>
+        <p>Zateplení domu včetně navazujících zednických prací.</p>
+      </div>
+      <div class="layer">
+        <div class="where"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M4 2v16M13 2v16M22 2v16M2 10h22" stroke="#1F3140" stroke-width="2.5"/></svg>Uvnitř</div>
+        <h3>Sádrokarton, bourání a rekonstrukce</h3>
+        <p>Montáže sádrokartonu, bourací práce a rekonstrukce. Dodáme také kuchyně a další vybavení interiéru.</p>
+      </div>
+      <div class="layer">
+        <div class="where"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 6h11v6H1zM14 6h11v6H14zM7 13h11v6H7z" fill="none" stroke="#1F3140" stroke-width="2.5"/></svg>Kolem domu</div>
+        <h3>Zámková dlažba</h3>
+        <p>Pokládka zámkové dlažby na příjezdové cesty, chodníky a terasy.</p>
+      </div>
+      <div class="layer">
+        <div class="where"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><path d="M3 18V8l10-6 10 6v10z" fill="#E0B341"/></svg>Celek</div>
+        <h3>Stavby na klíč</h3>
+        <p>Když chcete mít jednoho dodavatele od základů po střechu, postavíme vám stavbu na klíč.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dum" class="house">
+  <div class="wrap">
+    <h2>Klikněte, co potřebujete opravit</h2>
+    <p class="lead2">Vyberte na domě místa, kde potřebujete pomoct. Sestavíme z nich seznam a pošlete nám ho jako poptávku.</p>
+    <div class="house-grid">
+      <svg viewBox="0 0 600 480" role="group" aria-label="Řez domem, vyberte části">
+        <rect x="0" y="0" width="600" height="480" fill="#EEF2F4"/>
+        <!-- střecha -->
+        <g class="part" tabindex="0" role="button" aria-pressed="false" data-id="strecha" data-label="Střecha (pokrývačské práce)">
+          <path class="fillme" d="M70 200 L300 60 L530 200Z" fill="#2B4456"/>
+          <g stroke="#3B5A6E" stroke-width="2"><path d="M140 158 H460 M190 128 H410 M240 98 H360"/></g>
+          <path class="hit" d="M70 200 L300 60 L530 200Z"/>
+        </g>
+        <!-- okapy -->
+        <g class="part" tabindex="0" role="button" aria-pressed="false" data-id="okapy" data-label="Okapy a klempířské prvky">
+          <path class="fillme" d="M54 200 H546 V214 Q546 222 538 222 H62 Q54 222 54 214Z M512 222 H528 V420 H512Z" fill="#8A939B"/>
+          <path class="hit" d="M50 196 H550 V226 H532 V424 H508 V226 H50Z"/>
+        </g>
+        <!-- fasáda -->
+        <g class="part" tabindex="0" role="button" aria-pressed="false" data-id="fasada" data-label="Zateplení fasády">
+          <path class="fillme" d="M100 222 H122 V420 H100Z M478 222 H500 V420 H478Z" fill="#C9D1D7"/>
+          <path d="M122 222 H478 V420 H122Z" fill="#fff"/>
+          <path class="hit" d="M96 222 H126 V420 H96Z M474 222 H504 V420 H474Z"/>
+        </g>
+        <!-- interiér -->
+        <g class="part" tabindex="0" role="button" aria-pressed="false" data-id="interier" data-label="Sádrokarton a rekonstrukce interiéru">
+          <path class="fillme" d="M290 236 H304 V420 H290Z M136 316 H290 V326 H136Z" fill="#B5BDC3"/>
+          <rect x="166" y="248" width="80" height="54" fill="#DCEEF7" stroke="#1F3140" stroke-width="3"/>
+          <rect x="340" y="248" width="96" height="54" fill="#DCEEF7" stroke="#1F3140" stroke-width="3"/>
+          <rect x="360" y="340" width="56" height="80" fill="#fff" stroke="#1F3140" stroke-width="3"/>
+          <path class="hit" d="M130 230 H470 V418 H130Z"/>
+        </g>
+        <!-- dlažba -->
+        <g class="part" tabindex="0" role="button" aria-pressed="false" data-id="dlazba" data-label="Zámková dlažba">
+          <path class="fillme" d="M0 420 H600 V480 H0Z" fill="#A9B2B9"/>
+          <g stroke="#EEF2F4" stroke-width="3"><path d="M0 440 H600 M0 460 H600"/><path d="M40 420v20M100 420v20M160 420v20M220 420v20M280 420v20M340 420v20M400 420v20M460 420v20M520 420v20M580 420v20M70 440v20M130 440v20M190 440v20M250 440v20M310 440v20M370 440v20M430 440v20M490 440v20M550 440v20"/></g>
+          <path class="hit" d="M0 420 H600 V480 H0Z"/>
+        </g>
+        <path d="M100 420 H500" stroke="#1F3140" stroke-width="4"/>
+      </svg>
+      <div class="list" aria-live="polite">
+        <h3>Váš seznam prací</h3>
+        <ul id="sel"><li class="empty">Zatím nic. Klikněte na část domu.</li></ul>
+        <div class="toggles" role="group" aria-label="Doplňující informace">
+          <button class="tg" type="button" aria-pressed="false" data-v="rodinný dům">Rodinný dům</button>
+          <button class="tg" type="button" aria-pressed="false" data-v="chata nebo chalupa">Chata, chalupa</button>
+          <button class="tg" type="button" aria-pressed="false" data-v="spěchá to">Spěchá to</button>
+          <button class="tg" type="button" aria-pressed="false" data-v="chci i kuchyň nebo vybavení interiéru">Chci i kuchyň</button>
+        </div>
+        <button class="btn y" type="button" id="send">Poslat seznam v poptávce</button>
+        <p class="hint">Části domu lze vybírat i klávesnicí (Tab a Enter).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="postup">
+  <div class="wrap">
+    <h2>Jak spolupráce probíhá</h2>
+    <div class="flow">
+      <div><b>Zavoláte</b><p>Popíšete, co potřebujete, a domluvíme termín, kdy se přijedeme podívat.</p></div>
+      <div><b>Prohlídka a nabídka</b><p>Na místě vše prohlédneme, probereme materiál a připravíme nabídku.</p></div>
+      <div><b>Práce</b><p>Pustíme se do toho v domluveném termínu a hotovou práci spolu projdeme.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Naše práce</h2>
+    <div class="gal">
+      <div class="tile"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="tile"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="tile"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="tile"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="tile"><span>Sem přijdou fotky vašich zakázek</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="contact">
+  <div class="wrap cgrid">
+    <div class="cinfo">
+      <h2>Ozvěte se nám</h2>
+      <a class="bigtel" href="tel:+420606168175">606 168 175</a>
+      <p>E-mail: <a href="mailto:mcikanek@seznam.cz">mcikanek@seznam.cz</a></p>
+      <p>Adresa: Líštěnecká 101, 257 51 Bystřice</p>
+      <p>IČO: 15875741</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label>Jméno<input name="jmeno" autocomplete="name"></label>
+        <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+      <label>Místo stavby<input name="misto" placeholder="obec"></label>
+      <label>Co potřebujete<textarea id="zprava" name="zprava"></textarea></label>
+      <button class="btn y" type="submit">Odeslat poptávku</button>
+      <p class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Bescont</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sel=document.getElementById('sel');
+  var parts=document.querySelectorAll('.part');
+  function render(){
+    var on=[].slice.call(parts).filter(function(p){return p.classList.contains('on')});
+    sel.innerHTML='';
+    if(!on.length){sel.innerHTML='<li class="empty">Zatím nic. Klikněte na část domu.</li>';return}
+    on.forEach(function(p){
+      var li=document.createElement('li');li.textContent=p.dataset.label;
+      var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Odebrat '+p.dataset.label);
+      x.onclick=function(){toggle(p)};li.appendChild(x);sel.appendChild(li);
+    });
+  }
+  function toggle(p){p.classList.toggle('on');p.setAttribute('aria-pressed',p.classList.contains('on'));render()}
+  parts.forEach(function(p){
+    p.addEventListener('click',function(){toggle(p)});
+    p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(p)}});
+  });
+  document.querySelectorAll('.tg').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')}});
+  document.getElementById('send').onclick=function(){
+    var on=[].slice.call(parts).filter(function(p){return p.classList.contains('on')}).map(function(p){return p.dataset.label.toLowerCase()});
+    var t=[].slice.call(document.querySelectorAll('.tg[aria-pressed=true]')).map(function(b){return b.dataset.v});
+    var z=document.getElementById('zprava');
+    z.value='Dobrý den, potřebuji: '+(on.length?on.join(', '):'(doplňte)')+'.'+(t.length?' Upřesnění: '+t.join(', ')+'.':'')+' Prosím o prohlídku a nabídku.';
+    document.getElementById('kontakt').scrollIntoView({behavior:reduce?'auto':'smooth'});
+    setTimeout(function(){z.focus({preventScroll:true})},reduce?0:600);
+  };
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').classList.add('show')});
+})();
+</script>
+</body>
+</html>

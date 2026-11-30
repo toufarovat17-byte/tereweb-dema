@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Popelky v akci – Bystřice (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E2A5A;      /* inkoustová modř */
+  --bubble:#F4F1FF;   /* mýdlová bublina */
+  --peri:#6F7FF5;     /* modrá jako čistič oken */
+  --glove:#FF9F8A;    /* gumová rukavice */
+  --lemon:#FFE45C;    /* citronová vůně */
+  --white:#FFFFFF;
+  --muted:#4A5480;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--peri);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.strip{background:var(--ink);color:#DDE1FF;font-size:13.5px;text-align:center;padding:8px 14px}
+.strip b{color:#fff}
+
+/* navigace */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #E6E3F7}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:21px}
+.logo svg{flex:none}
+.menu{display:flex;gap:26px;list-style:none;font-weight:500}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--peri)}
+.call{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px;white-space:nowrap}
+.call:hover{background:var(--peri)}
+
+/* hero */
+.hero{background:var(--bubble);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.hero h1{font-size:clamp(40px,6vw,74px);font-weight:800}
+.hero p.lead{font-size:20px;margin:22px 0 30px;max-width:30em;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:15px 24px;border-radius:14px;border:2px solid var(--ink);cursor:pointer;font-size:16px;font-family:inherit}
+.btn.main{background:var(--lemon);border-color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.btn.main:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.hero .area{margin-top:26px;font-size:15px;color:var(--muted)}
+.window{position:relative;width:100%;max-width:520px;justify-self:center}
+.window svg{width:100%;height:auto;display:block}
+.window .tag{position:absolute;left:-14px;bottom:28px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px;transform:rotate(-4deg)}
+
+/* služby */
+section{padding:88px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(32px,4.2vw,50px);font-weight:800}
+.sec-head p{margin-top:14px;color:var(--muted);font-size:18px}
+.services{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.svc-big{background:var(--ink);color:#fff;border-radius:28px;padding:38px;position:relative;overflow:hidden}
+.svc-big h3{font-size:32px;margin-bottom:14px}
+.svc-big ul{list-style:none;margin-top:20px;display:grid;gap:10px}
+.svc-big li{display:flex;gap:12px;align-items:flex-start}
+.svc-big li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--lemon)}
+.svc-big .bub{position:absolute;right:-30px;bottom:-30px;opacity:.18}
+.svc-side{display:grid;gap:28px}
+.svc-s{border:2px solid var(--ink);border-radius:28px;padding:30px}
+.svc-s h3{font-size:24px;margin-bottom:8px}
+.svc-s.pink{background:#FFE6E0;border-color:#FFE6E0}
+.price{font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;margin-top:10px}
+.price small{font-family:Figtree;font-weight:500;font-size:14px;color:var(--muted)}
+
+/* kalkulačka */
+.calc{background:var(--ink);color:#fff}
+.calc .sec-head p{color:#C9CEF5}
+.calc-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:start}
+.panel{background:#28356D;border-radius:24px;padding:30px}
+.panel h3{font-size:19px;margin:0 0 14px;font-family:Figtree;font-weight:700;letter-spacing:0}
+.panel .grp+.grp{margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:inherit;font-weight:600;font-size:15px;background:transparent;color:#fff;border:2px solid #5866A8;border-radius:999px;padding:9px 16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--lemon);color:var(--ink);border-color:var(--lemon)}
+.chip:hover{border-color:var(--lemon)}
+.range-row{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--lemon);height:28px}
+.ticket{background:#fff;color:var(--ink);border-radius:24px;padding:30px;position:sticky;top:96px}
+.ticket h3{font-size:24px}
+.ticket .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #C8CBE6;font-size:16px}
+.ticket .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.ticket .total strong{font-family:"Bricolage Grotesque";font-size:38px;font-weight:800}
+.ticket .note{font-size:13.5px;color:var(--muted);margin-top:10px}
+.ticket .btn{width:100%;text-align:center;margin-top:20px;background:var(--lemon)}
+.ticket .picked{font-size:14px;color:var(--muted);margin-top:6px;min-height:1.2em}
+
+/* postup */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:3px solid var(--ink)}
+.step{padding:28px 26px 10px 0;position:relative}
+.step+.step{padding-left:26px;border-left:1px solid #DCD8F2}
+.step .n{font-family:"Bricolage Grotesque";font-weight:800;font-size:56px;color:var(--peri);line-height:1}
+.step h3{font-size:23px;margin:10px 0 8px}
+.trust{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.trust div{display:flex;gap:14px;align-items:flex-start;background:var(--bubble);border-radius:20px;padding:22px}
+.trust svg{flex:none}
+
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ph{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:24px;font-weight:600;font-size:14.5px;position:relative;overflow:hidden}
+.ph:nth-child(1){background:#E4E8FF}
+.ph:nth-child(2){background:#FFE6E0;border-radius:32px}
+.ph:nth-child(3){background:#FFF6C2}
+.ph:nth-child(4){background:#E4E8FF;border-radius:32px}
+.ph span{position:relative;z-index:1}
+.ph::before,.ph::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(30,42,90,.14)}
+.ph::before{width:46%;height:46%;top:8%;left:10%}
+.ph::after{width:24%;height:24%;bottom:12%;right:14%}
+
+/* kontakt */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+.cinfo h2{font-size:clamp(32px,4vw,48px)}
+.cinfo dl{margin-top:26px;display:grid;gap:18px}
+.cinfo dt{font-size:14px;color:var(--muted);font-weight:600}
+.cinfo dd{font-size:19px;font-weight:600}
+.cinfo dd a{text-decoration-color:var(--glove);text-decoration-thickness:3px;text-underline-offset:4px}
+form{background:var(--bubble);border-radius:28px;padding:32px;display:grid;gap:16px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;padding:13px 14px;border:2px solid #CFCBEA;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+input:focus,textarea:focus{border-color:var(--peri);outline:none}
+textarea{min-height:130px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg{display:none;background:#fff;border-left:5px solid var(--peri);padding:14px 16px;border-radius:8px;font-weight:600}
+.msg.show{display:block}
+footer{background:var(--ink);color:#C9CEF5;padding:30px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .menu{display:none}
+  .hero .wrap,.services,.calc-grid,.contact-grid{grid-template-columns:1fr}
+  .steps,.trust{grid-template-columns:1fr}
+  .step+.step{padding-left:0;border-left:0;border-top:1px solid #DCD8F2}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .ticket{position:static}
+  section{padding:64px 0}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .call span{display:none}
+  .two{grid-template-columns:1fr}
+  .svc-big,.svc-s,.panel,.ticket,form{padding:24px}
+  .window .tag{left:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Popelky v akci</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Popelky v akci, úvod">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FFE45C" stroke="#1E2A5A" stroke-width="2"/><path d="M12 27c3-9 7-14 16-16" stroke="#1E2A5A" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="27" cy="13" r="3" fill="#6F7FF5"/><circle cx="13" cy="15" r="2" fill="#fff" stroke="#1E2A5A" stroke-width="1.5"/></svg>
+      Popelky v akci
+    </a>
+    <ul class="menu">
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#cena">Cena úklidu</a></li>
+      <li><a href="#postup">Jak to probíhá</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="call" href="tel:+420736108561" aria-label="Zavolat 736 108 561"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>736 108 561</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Doma uklizeno. A vy máte čas na sebe.</h1>
+      <p class="lead">Pravidelný i jednorázový úklid domácností v Benešově a okolí. Přijedeme z Bystřice v časech, které vám vyhovují, a vše nejdřív probereme na schůzce u vás.</p>
+      <div class="btns">
+        <a class="btn main" href="#cena">Spočítat cenu úklidu</a>
+        <a class="btn ghost" href="tel:+420736108561">Zavolat Martině</a>
+      </div>
+      <p class="area">Bystřice u Benešova, Benešov a okolí</p>
+    </div>
+    <div class="window">
+      <svg id="win" viewBox="0 0 500 520" role="img" aria-label="Okno, ze kterého stěrka setře zamlžené sklo a odkryje výhled do krajiny">
+        <defs>
+          <clipPath id="glass"><rect x="50" y="50" width="400" height="400" rx="6"/></clipPath>
+          <mask id="fogmask">
+            <rect x="0" y="0" width="500" height="520" fill="#fff"/>
+            <path id="wipe" d="M70 90 H430 M430 170 H70 M70 250 H430 M430 330 H70 M70 410 H430" fill="none" stroke="#000" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
+          </mask>
+        </defs>
+        <rect x="30" y="30" width="440" height="440" rx="14" fill="#fff" stroke="#1E2A5A" stroke-width="4"/>
+        <g clip-path="url(#glass)">
+          <rect x="50" y="50" width="400" height="400" fill="#BFD4FF"/>
+          <circle cx="360" cy="130" r="38" fill="#FFE45C"/>
+          <path d="M50 330 C130 270 210 300 270 280 C340 255 400 270 450 250 V450 H50Z" fill="#8FB99A"/>
+          <path d="M50 380 C150 340 250 360 330 345 C390 335 420 340 450 330 V450 H50Z" fill="#5E9A72"/>
+          <g fill="#fff" stroke="#1E2A5A" stroke-width="3">
+            <rect x="120" y="318" width="54" height="40"/>
+            <rect x="200" y="300" width="40" height="52"/>
+          </g>
+          <path d="M114 320 L147 294 L180 320Z M196 302 L220 280 L244 302Z" fill="#FF9F8A" stroke="#1E2A5A" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M290 330 V260 M290 260 L278 278 M290 260 L302 278" stroke="#1E2A5A" stroke-width="3" fill="none"/>
+          <rect x="283" y="276" width="14" height="56" fill="#fff" stroke="#1E2A5A" stroke-width="3"/>
+          <g mask="url(#fogmask)">
+            <rect x="50" y="50" width="400" height="400" fill="#E6E9F2"/>
+            <g fill="#C9CEDE" opacity=".9">
+              <circle cx="90" cy="120" r="5"/><circle cx="170" cy="200" r="4"/><circle cx="260" cy="110" r="6"/><circle cx="380" cy="230" r="5"/><circle cx="120" cy="300" r="4"/><circle cx="330" cy="380" r="6"/><circle cx="220" cy="420" r="4"/><circle cx="410" cy="90" r="4"/>
+            </g>
+            <text x="250" y="260" text-anchor="middle" font-family="Figtree" font-size="22" font-weight="600" fill="#9AA1BE">zamlžené sklo</text>
+          </g>
+        </g>
+        <path d="M250 30 V470 M30 250 H470" stroke="#1E2A5A" stroke-width="4"/>
+        <rect x="16" y="466" width="468" height="22" rx="6" fill="#FFE6E0" stroke="#1E2A5A" stroke-width="4"/>
+        <g id="squeegee" transform="translate(70 90)">
+          <rect x="-48" y="-8" width="96" height="16" rx="5" fill="#6F7FF5" stroke="#1E2A5A" stroke-width="3"/>
+          <rect x="-8" y="6" width="16" height="64" rx="6" fill="#FF9F8A" stroke="#1E2A5A" stroke-width="3"/>
+        </g>
+      </svg>
+      <div class="tag">Od 330 Kč za hodinu</div>
+    </div>
+  </div>
+</header>
+
+<section id="sluzby">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Co pro vás uděláme</h2>
+      <p>Uklízíme byty a rodinné domy. Domluvíme se, co přesně potřebujete, a pak se na nás můžete spolehnout.</p>
+    </div>
+    <div class="services">
+      <article class="svc-big">
+        <h3>Pravidelný úklid domácnosti</h3>
+        <p>Přijedeme v domluvený den a čas, třeba každý týden nebo jednou za čtrnáct dní. Vy se vrátíte domů do čistého.</p>
+        <ul>
+          <li>úklid bytů i rodinných domů</li>
+          <li>časy, které vyhovují vám</li>
+          <li>vše podrobně domluvíme na úvodní schůzce u vás</li>
+        </ul>
+        <p class="price" style="color:#FFE45C">od 330 Kč / hod <small style="color:#C9CEF5">minimálně 2 hodiny</small></p>
+        <svg class="bub" width="220" height="220" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" fill="none" stroke="#fff" stroke-width="6"/><circle cx="60" cy="60" r="24" fill="none" stroke="#fff" stroke-width="5"/></svg>
+      </article>
+      <div class="svc-side">
+        <article class="svc-s pink">
+          <h3>Jednorázový úklid</h3>
+          <p>Mytí oken, nárazový úklid domu nebo předvánoční úklid, když potřebujete pomoc jen jednou.</p>
+          <p class="price">od 350 Kč / hod</p>
+        </article>
+        <article class="svc-s">
+          <h3>Náročnější úklid</h3>
+          <p>Úklid po malování, po výměně oken nebo po rekonstrukci. Cena podle náročnosti.</p>
+          <p class="price">350 až 400 Kč / hod</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cena" class="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Kolik bude stát váš úklid?</h2>
+      <p>Vyberte druh úklidu, odhadněte hodiny a vzdálenost od Bystřice. Hned uvidíte orientační cenu podle současného ceníku.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="grp">
+          <h3 id="t-type">Druh úklidu</h3>
+          <div class="chips" role="group" aria-labelledby="t-type" id="types">
+            <button class="chip" type="button" data-rate="330" data-name="Pravidelný úklid" aria-pressed="true">Pravidelný</button>
+            <button class="chip" type="button" data-rate="350" data-name="Jednorázový úklid" aria-pressed="false">Jednorázový</button>
+            <button class="chip" type="button" data-rate="400" data-min="350" data-name="Úklid po malování nebo rekonstrukci" aria-pressed="false">Po malování / rekonstrukci</button>
+          </div>
+        </div>
+        <div class="grp" id="freqgrp">
+          <h3 id="t-freq">Jak často</h3>
+          <div class="chips" role="group" aria-labelledby="t-freq" id="freq">
+            <button class="chip" type="button" data-v="každý týden" aria-pressed="true">Každý týden</button>
+            <button class="chip" type="button" data-v="jednou za 14 dní" aria-pressed="false">Za 14 dní</button>
+            <button class="chip" type="button" data-v="jednou měsíčně" aria-pressed="false">Jednou měsíčně</button>
+          </div>
+        </div>
+        <div class="grp">
+          <h3 id="t-what">Na co se zaměřit</h3>
+          <div class="chips" role="group" aria-labelledby="t-what" id="what">
+            <button class="chip" type="button" aria-pressed="false">Kuchyň</button>
+            <button class="chip" type="button" aria-pressed="false">Koupelna a WC</button>
+            <button class="chip" type="button" aria-pressed="false">Podlahy</button>
+            <button class="chip" type="button" aria-pressed="false">Okna</button>
+            <button class="chip" type="button" aria-pressed="false">Utírání prachu</button>
+          </div>
+        </div>
+        <div class="grp">
+          <div class="range-row"><label for="hours" style="display:inline">Počet hodin</label><span id="hoursOut">3 h</span></div>
+          <input type="range" id="hours" min="2" max="10" step="1" value="3">
+        </div>
+        <div class="grp">
+          <div class="range-row"><label for="km" style="display:inline">Vzdálenost od Bystřice</label><span id="kmOut">8 km</span></div>
+          <input type="range" id="km" min="0" max="40" step="1" value="8">
+        </div>
+      </div>
+      <aside class="ticket" aria-live="polite">
+        <h3>Váš úklid</h3>
+        <p class="picked" id="picked">Pravidelný úklid, každý týden</p>
+        <div class="row"><span id="rRate">3 h × 330 Kč</span><span id="rWork">990 Kč</span></div>
+        <div class="row"><span id="rKm">Doprava 8 km × 12 Kč</span><span id="rTrans">96 Kč</span></div>
+        <div class="total"><span>Orientačně</span><strong id="total">1 086 Kč</strong></div>
+        <p class="note">Ceny podle ceníku na současném webu. Přesnou cenu a způsob počítání kilometrů domluvíme na úvodní schůzce.</p>
+        <button class="btn" type="button" id="toForm">Chci tento úklid</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="postup">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Jak to u nás probíhá</h2>
+      <p>Samy víme, jaké je zvládat práci, děti a domácnost. Proto vám to chceme co nejvíc usnadnit.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Zavoláte nebo napíšete</h3><p>Řeknete nám, o jaký úklid jde a kde bydlíte.</p></div>
+      <div class="step"><div class="n">2</div><h3>Schůzka u vás doma</h3><p>Projdeme spolu byt nebo dům a domluvíme rozsah, časy a cenu.</p></div>
+      <div class="step"><div class="n">3</div><h3>Uklízíme</h3><p>Přijedeme v domluvený termín. Vy máte čas na rodinu nebo jen na sebe.</p></div>
+    </div>
+    <div class="trust">
+      <div><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#FFE45C"/><path d="M10 17l5 5 9-10" stroke="#1E2A5A" stroke-width="3" fill="none" stroke-linecap="round"/></svg><p><b>Zkušené Popelky.</b> Vybíráme zaměstnance zkušené v úklidu a s čistým trestním rejstříkem.</p></div>
+      <div><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2l13 5v9c0 8-6 13-13 16C10 29 4 24 4 16V7z" fill="#E4E8FF" stroke="#1E2A5A" stroke-width="2"/></svg><p><b>Jsme pojištěné</b> proti případným zaviněným škodám.</p></div>
+      <div><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#FFE6E0" stroke="#1E2A5A" stroke-width="2"/><path d="M17 9v8l5 3" stroke="#1E2A5A" stroke-width="3" fill="none" stroke-linecap="round"/></svg><p><b>Za práci ručíme.</b> Za odvedenou práci neseme plnou zodpovědnost.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><h2>Ukázky naší práce</h2></div>
+    <div class="gal">
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" style="background:#FAF9FF">
+  <div class="wrap contact-grid">
+    <div class="cinfo">
+      <h2>Domluvme se na úklidu</h2>
+      <p style="margin-top:14px;color:var(--muted)">Kontaktní osoba Martina Dohnalová. Zavolejte, nebo nám pošlete zprávu přes formulář.</p>
+      <dl>
+        <div><dt>Telefon</dt><dd><a href="tel:+420736108561">+420 736 108 561</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:popelkyvakci@seznam.cz">popelkyvakci@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>K Líšnu 103, 257 51 Bystřice</dd></div>
+        <div><dt>Kde uklízíme</dt><dd>Benešov a okolí</dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+        <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+      <label>Obec<input name="obec" placeholder="např. Benešov"></label>
+      <label>Zpráva<textarea name="zprava" id="zprava" placeholder="Co potřebujete uklidit?"></textarea></label>
+      <button class="btn main" type="submit">Odeslat poptávku</button>
+      <p class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Popelky v akci</span>
+    <span>Návrh připravila Tereweb.cz</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* stěrka v hero */
+  var wipe=document.getElementById('wipe'),sq=document.getElementById('squeegee');
+  var len=wipe.getTotalLength();
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  wipe.style.strokeDasharray=len;
+  function draw(p){
+    wipe.style.strokeDashoffset=len*(1-p);
+    var pt=wipe.getPointAtLength(len*p);
+    sq.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
+    sq.style.opacity=p>=1?0:1;
+  }
+  if(reduce){draw(1)}else{
+    var start=null,dur=3600;
+    draw(0);
+    setTimeout(function(){requestAnimationFrame(function step(t){
+      if(!start)start=t;var p=Math.min((t-start)/dur,1);
+      p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;draw(p);
+      if((t-start)<dur)requestAnimationFrame(step);else draw(1);
+    })},500);
+  }
+
+  /* kalkulačka */
+  function single(groupId,cb){
+    var g=document.getElementById(groupId);
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('.chip');if(!b)return;
+      g.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+      cb&&cb();calc();
+    });
+  }
+  single('types',function(){
+    var t=document.querySelector('#types [aria-pressed=true]');
+    document.getElementById('freqgrp').style.display=t.dataset.rate==='330'?'':'none';
+  });
+  single('freq');
+  document.getElementById('what').addEventListener('click',function(e){
+    var b=e.target.closest('.chip');if(!b)return;
+    b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');calc();
+  });
+  var hours=document.getElementById('hours'),km=document.getElementById('km');
+  hours.addEventListener('input',calc);km.addEventListener('input',calc);
+  function fmt(n){return n.toLocaleString('cs-CZ').replace(/\s/g,' ')+' Kč'}
+  var summary='';
+  function calc(){
+    var t=document.querySelector('#types [aria-pressed=true]');
+    var rate=+t.dataset.rate,min=t.dataset.min?+t.dataset.min:null;
+    var h=+hours.value,k=+km.value;
+    document.getElementById('hoursOut').textContent=h+' h';
+    document.getElementById('kmOut').textContent=k+' km';
+    var work=h*rate,trans=k*12;
+    document.getElementById('rRate').textContent=h+' h × '+(min?min+' až '+rate:rate)+' Kč';
+    document.getElementById('rWork').textContent=min?fmt(h*min)+' až '+fmt(work):fmt(work);
+    document.getElementById('rKm').textContent='Doprava '+k+' km × 12 Kč';
+    document.getElementById('rTrans').textContent=fmt(trans);
+    document.getElementById('total').textContent=min?('až '+fmt(work+trans)):fmt(work+trans);
+    var name=t.dataset.name;
+    if(rate===330){name+=', '+document.querySelector('#freq [aria-pressed=true]').dataset.v}
+    var w=[].slice.call(document.querySelectorAll('#what [aria-pressed=true]')).map(function(b){return b.textContent.toLowerCase()});
+    document.getElementById('picked').textContent=name+(w.length?' · '+w.join(', '):'');
+    summary='Dobrý den, mám zájem o: '+name+'. Odhad '+h+' h'+(w.length?', hlavně '+w.join(', '):'')+'. Vzdálenost od Bystřice asi '+k+' km.';
+  }
+  calc();
+  document.getElementById('toForm').addEventListener('click',function(){
+    var z=document.getElementById('zprava');z.value=summary;
+    document.getElementById('kontakt').scrollIntoView({behavior:reduce?'auto':'smooth'});
+    setTimeout(function(){z.focus({preventScroll:true})},reduce?0:600);
+  });
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();document.getElementById('msg').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
