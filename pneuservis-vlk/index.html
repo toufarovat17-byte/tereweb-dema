@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pneuservis Vlk – Bystřice (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Karla:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F6F2;
+  --ink:#20252B;
+  --blue:#2F6BFF;
+  --amber:#FFB400;
+  --grey:#9AA3AD;
+  --light:#E6EAEE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.strip{background:var(--blue);color:#fff;font-size:14px;text-align:center;padding:8px 14px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0;border-bottom:1.5px solid var(--light)}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:21px;text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:500}
+nav ul a{text-decoration:none}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:13px 22px;border-radius:8px;font:inherit;font-weight:700;border:0;cursor:pointer;white-space:nowrap}
+.btn.dark{background:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:6fr 6fr;gap:30px;align-items:center;padding:56px 0 70px}
+.hero h1{font-size:clamp(38px,4.8vw,64px)}
+.hero p{font-size:19px;margin:20px 0 28px;max-width:32ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.lift{background:#fff;border-radius:16px;padding:20px;border:1.5px solid var(--light);position:relative}
+.lift svg{width:100%;height:auto;display:block}
+.lift .lbl{position:absolute;top:16px;left:20px;font-family:'Space Grotesk';font-size:13px;color:var(--grey);letter-spacing:.06em;text-transform:uppercase}
+.w{transition:transform .2s}
+.wl{animation:outL 1.2s cubic-bezier(.5,0,.2,1) .5s both}
+.wr{animation:outR 1.2s cubic-bezier(.5,0,.2,1) .5s both}
+@keyframes outL{to{transform:translateX(-46px)}}
+@keyframes outR{to{transform:translateX(46px)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp 1.2s linear .5s 1}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.wl,.wr,.spin{animation:none}}
+/* sluzby */
+section{padding:80px 0}
+h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:14px}
+.lead{max-width:54ch;margin-bottom:36px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.s{background:#fff;border-radius:14px;padding:24px;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;border:1.5px solid var(--light)}
+.s h3{font-size:20px;margin-bottom:4px}
+.s p{font-size:15.5px}
+/* zakazkovy list */
+.job{background:var(--ink);color:#fff}
+.job .lead{color:#c9d0d7}
+.jg{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.top{background:#2A3038;border-radius:16px;padding:20px}
+.top svg{width:100%;height:auto;display:block}
+.hot{cursor:pointer}
+.hot .hl{fill:transparent;stroke:transparent;stroke-width:3}
+.hot:hover .hl,.hot:focus .hl{stroke:var(--amber)}
+.hot.on .hl{fill:rgba(255,180,0,.22);stroke:var(--amber)}
+.hot:focus{outline:none}
+.hint{font-size:14.5px;color:#c9d0d7;margin-top:10px}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;padding:24px;box-shadow:6px 6px 0 var(--blue)}
+.sheet h3{font-size:22px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.sheet h3 small{font-family:'Karla';font-size:14px;font-weight:500;color:#5a636d}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed #c3cad1;font-size:16px}
+.row label{display:flex;gap:10px;align-items:center;cursor:pointer}
+.row input{width:18px;height:18px;accent-color:var(--blue)}
+.season{display:flex;gap:8px;margin:14px 0}
+.season button{flex:1;padding:9px;border-radius:8px;border:1.5px solid var(--ink);background:#fff;font:inherit;font-weight:600;cursor:pointer}
+.season button[aria-pressed=true]{background:var(--ink);color:#fff}
+/* postup */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.flow div{padding:22px 20px 0 0;border-top:4px solid var(--light);position:relative}
+.flow div::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--blue);border:4px solid var(--paper)}
+.flow div:nth-child(4)::before{background:var(--amber)}
+.flow h3{font-size:19px;margin-bottom:4px}
+/* galerie */
+.gal{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px}
+.ph{aspect-ratio:4/3;border-radius:14px;background:radial-gradient(circle at 100% 100%,#E6EAEE 0 18%,#2A3038 18% 34%,transparent 34%),#3a424c;display:flex;align-items:flex-start;padding:16px;font-size:14.5px;font-weight:600;color:#fff;min-width:0}
+.cap{font-size:15px;margin-top:16px}
+/* kontakt */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.tel{font-family:'Space Grotesk';font-weight:700;font-size:clamp(30px,4vw,50px);text-decoration:none;color:var(--blue);display:inline-block;margin:6px 0 18px}
+.contact dl div{display:flex;gap:14px;padding:9px 0;border-bottom:1.5px solid var(--light)}
+.contact dt{font-weight:700;min-width:70px}
+form{background:#fff;border:1.5px solid var(--light);border-radius:14px;padding:26px}
+label.f{display:block;font-weight:700;font-size:15px;margin-bottom:14px}
+.f input,.f textarea{width:100%;margin-top:6px;padding:12px;border:1.5px solid #c9d0d7;border-radius:8px;font:inherit}
+.f textarea{min-height:120px}
+.ok{display:none;margin-top:14px;background:#FFF1CC;padding:12px;border-radius:8px;font-size:15px}
+footer{background:var(--ink);color:#c9d0d7;padding:24px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero,.jg,.contact .wrap{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr 1fr;row-gap:30px}
+  .gal{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.svc{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.btn{padding:11px 16px}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Pneuservis Vlk</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#20252B"/><circle cx="20" cy="20" r="9" fill="#F5F6F2"/><circle cx="20" cy="20" r="3" fill="#2F6BFF"/><g stroke="#20252B" stroke-width="2"><path d="M20 11v4M20 25v4M11 20h4M25 20h4"/></g></svg>Pneuservis Vlk</a>
+    <ul><li><a href="#sluzby">Služby</a></li><li><a href="#zakazka">Zakázkový list</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+    <a class="btn" href="tel:+420702088300">Zavolat</a>
+  </nav>
+  <header class="hero">
+    <div>
+      <h1>Kola, brzdy a náplně v jedné zastávce.</h1>
+      <p>Pneuservis v Bystřici. Přezujeme, vyvážíme, opravíme defekt a zkontrolujeme, co auto potřebuje.</p>
+      <div class="acts"><a class="btn" href="#zakazka">Sestavit zakázku</a><a class="btn ghost" href="tel:+420702088300">702 088 300</a></div>
+    </div>
+    <div class="lift" aria-hidden="true">
+      <span class="lbl">Zvedák 1, pohled shora</span>
+      <svg viewBox="0 0 640 340">
+        <rect x="70" y="40" width="500" height="260" rx="8" fill="none" stroke="#E6EAEE" stroke-width="2" stroke-dasharray="8 8"/>
+        <rect x="120" y="150" width="400" height="12" fill="#E6EAEE"/><rect x="120" y="180" width="400" height="12" fill="#E6EAEE"/>
+        <path d="M170 105 Q170 85 200 82 L460 82 Q510 85 522 120 L522 220 Q510 255 460 258 L200 258 Q170 255 170 235 Z" fill="#2F6BFF"/>
+        <path d="M250 98 L390 98 Q420 100 426 130 L426 210 Q420 240 390 242 L250 242 Q236 240 236 220 L236 120 Q236 100 250 98Z" fill="#20252B" opacity=".85"/>
+        <rect x="262" y="118" width="130" height="104" rx="8" fill="#2F6BFF"/>
+        <g class="w wl"><rect x="190" y="60" width="56" height="26" rx="6" fill="#20252B"/><rect x="190" y="254" width="56" height="26" rx="6" fill="#20252B"/></g>
+        <g class="w wr"><rect x="430" y="60" width="56" height="26" rx="6" fill="#20252B"/><rect x="430" y="254" width="56" height="26" rx="6" fill="#20252B"/></g>
+        <g transform="translate(580 40)"><circle class="spin" cx="0" cy="0" r="0" fill="none"/></g>
+        <g font-family="Space Grotesk" font-size="13" fill="#9AA3AD"><text x="96" y="322">montáž, vyvážení, oprava</text><text x="420" y="322">brzdy, náplně, diagnostika</text></g>
+        <circle cx="545" cy="170" r="22" fill="#FFB400"/><path d="M536 170 l6 6 l12 -13" stroke="#20252B" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </header>
+</div>
+
+<main>
+<section id="sluzby" style="padding-top:30px">
+  <div class="wrap">
+    <h2>Co u nás uděláme</h2>
+    <p class="lead">Všechno kolem kol a k tomu běžná údržba, kterou se vyplatí udělat při jedné návštěvě.</p>
+    <div class="svc">
+      <div class="s"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="#20252B"/><circle cx="26" cy="26" r="10" fill="#E6EAEE"/></svg><div><h3>Montáž a demontáž</h3><p>Přezutí kol i pneumatik na discích.</p></div></div>
+      <div class="s"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="none" stroke="#20252B" stroke-width="5"/><rect x="22" y="2" width="8" height="10" fill="#FFB400"/></svg><div><h3>Vyvážení kol</h3><p>Aby auto nevibrovalo a pneumatiky se sjížděly rovnoměrně.</p></div></div>
+      <div class="s"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22" fill="#20252B"/><path d="M16 26 h20" stroke="#FFB400" stroke-width="5" stroke-linecap="round"/></svg><div><h3>Opravy pneumatik</h3><p>Oprava defektu, pokud to pneumatika dovolí.</p></div></div>
+      <div class="s"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="12" width="36" height="28" rx="4" fill="#2F6BFF"/><path d="M14 32 l7 -8 l6 5 l9 -11" stroke="#fff" stroke-width="3" fill="none"/></svg><div><h3>Diagnostika vozu</h3><p>Načteme chyby a řekneme, co dál.</p></div></div>
+      <div class="s"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 6 Q12 26 14 34 a12 12 0 0 0 24 0 Q40 26 26 6Z" fill="#FFB400"/></svg><div><h3>Provozní náplně</h3><p>Výměna provozních náplní.</p></div></div>
+      <div class="s"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="20" fill="none" stroke="#20252B" stroke-width="6"/><path d="M12 14 a20 20 0 0 1 14 -8 v10z" fill="#2F6BFF"/></svg><div><h3>Brzdové systémy</h3><p>Servis brzd.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="zakazka" class="job">
+  <div class="wrap">
+    <h2>Sestavte si zakázkový list</h2>
+    <p class="lead">Klikněte na kola, brzdy nebo motor auta. Vpravo se doplní zakázkový list, který nám pošlete, a my vás objednáme.</p>
+    <div class="jg">
+      <div>
+        <div class="top">
+          <svg viewBox="0 0 600 320" role="group" aria-label="Auto shora, klikací části">
+            <path d="M120 70 Q120 48 150 45 L440 45 Q495 48 510 90 L510 230 Q495 272 440 275 L150 275 Q120 272 120 250 Z" fill="#3B5CA8"/>
+            <path d="M210 62 L360 62 Q392 64 398 96 L398 224 Q392 256 360 258 L210 258 Q194 256 194 236 L194 84 Q194 64 210 62Z" fill="#20252B" opacity=".8"/>
+            <g class="hot" data-k="motor" tabindex="0" role="button" aria-label="Motor a náplně"><rect class="hl" x="412" y="80" width="90" height="160" rx="10"/><rect x="430" y="110" width="54" height="100" rx="6" fill="#596b80"/><text x="457" y="167" text-anchor="middle" font-family="Space Grotesk" font-size="13" fill="#fff">MOTOR</text></g>
+            <g class="hot" data-k="fl" tabindex="0" role="button" aria-label="Levé přední kolo"><rect class="hl" x="404" y="10" width="84" height="44" rx="8"/><rect x="414" y="18" width="64" height="28" rx="6" fill="#111"/></g>
+            <g class="hot" data-k="fr" tabindex="0" role="button" aria-label="Pravé přední kolo"><rect class="hl" x="404" y="266" width="84" height="44" rx="8"/><rect x="414" y="274" width="64" height="28" rx="6" fill="#111"/></g>
+            <g class="hot" data-k="rl" tabindex="0" role="button" aria-label="Levé zadní kolo"><rect class="hl" x="140" y="10" width="84" height="44" rx="8"/><rect x="150" y="18" width="64" height="28" rx="6" fill="#111"/></g>
+            <g class="hot" data-k="rr" tabindex="0" role="button" aria-label="Pravé zadní kolo"><rect class="hl" x="140" y="266" width="84" height="44" rx="8"/><rect x="150" y="274" width="64" height="28" rx="6" fill="#111"/></g>
+            <g class="hot" data-k="brzdy" tabindex="0" role="button" aria-label="Brzdy"><rect class="hl" x="250" y="135" width="110" height="50" rx="10"/><circle cx="280" cy="160" r="15" fill="none" stroke="#FFB400" stroke-width="5"/><text x="302" y="165" font-family="Space Grotesk" font-size="13" fill="#fff">BRZDY</text></g>
+          </svg>
+        </div>
+        <p class="hint">Tip: kola, brzdy i motor se dají vybrat i klávesnicí (Tab a Enter).</p>
+      </div>
+      <div class="sheet" aria-live="polite">
+        <h3>Zakázkový list <small id="cnt">0 položek</small></h3>
+        <div class="season" role="group" aria-label="Sezóna">
+          <button type="button" data-s="zimní" aria-pressed="true">Na zimní</button>
+          <button type="button" data-s="letní" aria-pressed="false">Na letní</button>
+        </div>
+        <div id="rows"></div>
+        <div style="margin-top:18px"><a class="btn dark" href="#kontakt" id="send">Poslat zakázku</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Jak to probíhá</h2>
+    <div class="flow" style="margin-top:34px">
+      <div><h3>Zavoláte</h3><p>Domluvíme termín, který vám sedí.</p></div>
+      <div><h3>Přijedete</h3><p>Auto jde rovnou na zvedák.</p></div>
+      <div><h3>Kontrola</h3><p>Když něco uvidíme, nejdřív vám to řekneme.</p></div>
+      <div><h3>Hotovo</h3><p>Zaplatíte a jedete dál.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <h2>Z dílny</h2>
+    <div class="gal">
+      <div class="ph">Sem přijdou fotky vašich zakázek</div>
+      <div class="ph">Dílna</div>
+      <div class="ph">Vyvažování</div>
+      <div class="ph">Sklad kol</div>
+    </div>
+    <p class="cap">Sem přijdou fotky vašich zakázek a dílny.</p>
+  </div>
+</section>
+
+<section id="kontakt" class="contact" style="background:#fff">
+  <div class="wrap">
+    <div>
+      <h2>Objednejte se</h2>
+      <a class="tel" href="tel:+420702088300">702 088 300</a>
+      <dl>
+        <div><dt>E-mail</dt><dd><a href="mailto:davidvlk92@gmail.com">davidvlk92@gmail.com</a></dd></div>
+        <div><dt>Adresa</dt><dd>Bystřice 11, 507 23</dd></div>
+        <div><dt>Termín</dt><dd>po telefonické domluvě</dd></div>
+      </dl>
+    </div>
+    <form id="form">
+      <label class="f">Jméno<input type="text" required></label>
+      <label class="f">Telefon<input type="tel" required></label>
+      <label class="f">Auto a rozměr pneu<input type="text" placeholder="např. Octavia, 205/55 R16"></label>
+      <label class="f">Zpráva<textarea id="msg"></textarea></label>
+      <button class="btn" type="submit">Odeslat</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Pneuservis Vlk</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+const items={
+  kola:["Přezutí kol","Vyvážení kol","Oprava defektu"],
+  brzdy:["Kontrola a servis brzd"],
+  motor:["Výměna provozních náplní","Diagnostika vozu"]
+};
+const wheels=["fl","fr","rl","rr"];
+const on=new Set(["fl","fr","rl","rr"]);const checked=new Set(["Přezutí kol","Vyvážení kol"]);let season="zimní";
+function toggle(k){on.has(k)?on.delete(k):on.add(k);render()}
+document.querySelectorAll('.hot').forEach(g=>{g.addEventListener('click',()=>toggle(g.dataset.k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(g.dataset.k)}})});
+document.querySelectorAll('.season button').forEach(b=>b.onclick=()=>{season=b.dataset.s;document.querySelectorAll('.season button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+function render(){
+  document.querySelectorAll('.hot').forEach(g=>{g.classList.toggle('on',on.has(g.dataset.k));g.setAttribute('aria-pressed',on.has(g.dataset.k))});
+  const list=[];const nW=wheels.filter(w=>on.has(w)).length;
+  if(nW)items.kola.forEach(i=>list.push([i,i==="Přezutí kol"?`${nW} ${nW===1?'kolo':'kola'}, na ${season}`:`${nW} ${nW===1?'kolo':'kola'}`]));
+  if(on.has('brzdy'))items.brzdy.forEach(i=>list.push([i,""]));
+  if(on.has('motor'))items.motor.forEach(i=>list.push([i,""]));
+  const rows=document.getElementById('rows');
+  rows.innerHTML=list.length?list.map(([n,d])=>`<div class="row"><label><input type="checkbox" ${checked.has(n)?'checked':''} data-n="${n}">${n}</label><small>${d}</small></div>`).join(''):'<p style="padding:10px 0">Klikněte na část auta vlevo.</p>';
+  rows.querySelectorAll('input').forEach(i=>i.onchange=()=>{i.checked?checked.add(i.dataset.n):checked.delete(i.dataset.n);count()});
+  count();
+}
+function count(){const n=[...document.querySelectorAll('#rows input:checked')].length;document.getElementById('cnt').textContent=n+(n===1?' položka':n>=2&&n<=4?' položky':' položek')}
+render();
+document.getElementById('send').onclick=()=>{const sel=[...document.querySelectorAll('#rows input:checked')].map(i=>i.dataset.n);document.getElementById('msg').value=sel.length?`Dobrý den, chtěl/a bych objednat: ${sel.join(', ').toLowerCase()}. Přezutí na ${season}.`:''};
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+</script>
+</body>
+</html>

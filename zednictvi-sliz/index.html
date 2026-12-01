@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zednictví Sliž – Bystřice (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --concrete:#E3E5E6;
+  --graphite:#2B2F33;
+  --brick:#B5432C;
+  --level:#F4D21F;   /* žlutá z loga s vodováhou */
+  --mortar:#8E979C;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--concrete);color:var(--graphite);font-size:17px;line-height:1.6}
+h1,h2,h3.big{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.strip{background:var(--graphite);color:#e8eaeb;font-size:14px;text-align:center;padding:8px 14px}
+.strip b{color:var(--level)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+nav img{height:40px;width:auto;display:block}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:500}
+nav ul a{text-decoration:none}
+.btn{display:inline-block;background:var(--graphite);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border:0;border-radius:4px;font:inherit;font-weight:600;cursor:pointer}
+.btn.y{background:var(--level);color:var(--graphite)}
+/* hero */
+.hero{position:relative;padding:40px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(52px,9vw,132px)}
+.hero h1 span{display:block;color:var(--graphite)}
+.hero .sub{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;margin-top:26px}
+.hero .sub p{font-size:20px;max-width:40ch}
+.wall{display:block;width:100%;height:clamp(80px,10vw,130px);margin-top:42px}
+.wall rect.b{opacity:0;animation:lay .25s ease forwards}
+@keyframes lay{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wall rect.b{animation:none;opacity:1}}
+.levelbar{background:var(--graphite);color:#fff}
+.levelbar .wrap{display:flex;gap:40px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px;font-size:15.5px}
+.levelbar b{color:var(--level);display:block;font-size:17px}
+/* sluzby */
+section{padding:84px 0}
+h2{font-size:clamp(40px,5.4vw,72px);margin-bottom:18px}
+.lead{max-width:58ch;margin-bottom:40px}
+.courses{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.c{background:var(--white);padding:24px 22px;border-bottom:6px solid var(--mortar);grid-column:span 2}
+.c:nth-child(4),.c:nth-child(5){grid-column:span 3}
+.c:nth-child(6),.c:nth-child(7),.c:nth-child(8){grid-column:span 2}
+.c h3{font-size:20px;margin-bottom:6px}
+.c p{font-size:15.5px}
+.c.r{border-color:var(--brick)}
+/* planovac */
+.plan{background:var(--graphite);color:#fff}
+.plan .lead{color:#cfd4d7}
+.pg{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.q{margin-bottom:26px}
+.q h3{font-size:18px;margin-bottom:12px;color:var(--level)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{background:transparent;color:#fff;border:2px solid #59626a;padding:10px 15px;border-radius:4px;font:inherit;font-size:15.5px;font-weight:500;cursor:pointer}
+.opt[aria-pressed=true]{background:var(--level);color:var(--graphite);border-color:var(--level)}
+.board{background:var(--concrete);color:var(--graphite);padding:26px;border-radius:4px;position:relative}
+.board h3{font-family:'Anton';font-weight:400;font-size:28px;text-transform:uppercase;margin-bottom:14px}
+.stage{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:12px 0;border-top:2px solid #c9cdd0}
+.stage i{width:34px;height:18px;background:var(--brick);margin-top:4px;box-shadow:0 6px 0 -2px var(--mortar)}
+.stage.p i{background:var(--level)}
+.stage b{display:block}
+.stage small{color:#4d555b;font-size:14.5px}
+.trades{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.trades span{background:#fff;border:1.5px solid var(--mortar);border-radius:3px;padding:3px 9px;font-size:14px}
+/* proc */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:3px solid var(--graphite)}
+.why div{padding:26px 26px 26px 0;border-bottom:1.5px solid var(--mortar)}
+.why div:nth-child(odd){border-right:1.5px solid var(--mortar)}
+.why div:nth-child(even){padding-left:26px}
+.why h3{font-size:21px;margin-bottom:6px}
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph{height:230px;background-color:#cfd3d5;background-image:linear-gradient(#e3e5e6 2px,transparent 2px),linear-gradient(90deg,#e3e5e6 2px,transparent 2px);background-size:64px 28px,64px 56px;display:flex;align-items:flex-end;padding:14px}
+.ph:nth-child(2){background-color:#c6a397}
+.ph:nth-child(4){background-color:#b8bfc3}
+.ph span{background:var(--graphite);color:#fff;padding:6px 10px;font-size:14.5px;font-weight:500}
+/* kontakt */
+.contact{background:var(--level)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.tel{font-family:'Anton';font-size:clamp(40px,5vw,66px);text-decoration:none;display:block;margin:4px 0 18px;letter-spacing:.02em}
+.contact dl div{display:flex;gap:12px;padding:8px 0;border-bottom:1.5px solid rgba(43,47,51,.25)}
+.contact dt{font-weight:700;min-width:80px}
+form{background:#fff;padding:26px;border-radius:4px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:14px}
+input,textarea{width:100%;margin-top:6px;padding:12px;border:2px solid #c9cdd0;border-radius:3px;font:inherit}
+textarea{min-height:120px}
+.ok{display:none;margin-top:14px;background:#FFF6C4;padding:12px;font-size:15px}
+footer{background:var(--graphite);color:#cfd4d7;padding:24px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero .sub,.pg,.contact .wrap{grid-template-columns:1fr}
+  .courses{grid-template-columns:1fr 1fr}
+  .c,.c:nth-child(n){grid-column:span 1}
+  .gal{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .courses,.why{grid-template-columns:1fr}
+  .why div,.why div:nth-child(n){padding:20px 0;border-right:0}
+  .gal{grid-template-columns:1fr}
+  nav img{height:32px}
+  .btn{padding:11px 16px}
+}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Zednictví Sliž</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a href="#"><img src="https://e7cfc16531.clvaw-cdnwnd.com/17cdc01e3f9921cd57bd1103027a1754/200000527-6ca606ca62/logo%20sliuzvahabarevne-3.png?ph=e7cfc16531" alt="Zednictví Sliž"></a>
+      <ul><li><a href="#prace">Práce</a></li><li><a href="#planovac">Plánovač</a></li><li><a href="#realizace">Realizace</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+      <a class="btn" href="tel:+420604349673">Zavolat</a>
+    </nav>
+    <h1><span>Postavíme.</span><span>Opravíme.</span><span>Uklidíme po sobě.</span></h1>
+    <div class="sub">
+      <p>Rekonstrukce bytů, rodinné domy, fasády a zámková dlažba v Třinci, Bystřici a okolí. Stavbu předáme hotovou a uklizenou.</p>
+      <a class="btn y" href="#planovac">Naplánovat rekonstrukci</a>
+    </div>
+  </div>
+  <svg class="wall" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="wall"></svg>
+</header>
+<div class="levelbar"><div class="wrap">
+  <div><b>Schůzka na stavbě zdarma</b>osobně se podíváme a naceníme</div>
+  <div><b>Přes 24 let v oboru</b>zednické, malířské práce, okna a dveře</div>
+  <div><b>Třinec, Bystřice a okolí</b>Bystřice 1398</div>
+</div></div>
+
+<main>
+<section id="prace">
+  <div class="wrap">
+    <h2>Co postavíme</h2>
+    <p class="lead">Od výměny jádra v paneláku po rodinný dům na klíč. Další profese zajistíme, takže máte jednoho člověka, který se o stavbu stará.</p>
+    <div class="courses">
+      <div class="c r"><h3>Rekonstrukce bytů</h3><p>Úpravy jádra, obklady, dlažby, sádrokartony, krby, podlahy a dveře.</p></div>
+      <div class="c"><h3>Rodinné domy</h3><p>Novostavby na klíč i přestavby podle projektové dokumentace.</p></div>
+      <div class="c r"><h3>Zateplení a fasády</h3><p>Zateplení fasád i půd polystyrenem nebo minerální vatou, opravy omítek.</p></div>
+      <div class="c"><h3>Zámková dlažba a ploty</h3><p>Chodníky, příjezdy, ploty a bazény podle vašeho přání.</p></div>
+      <div class="c r"><h3>Podlahy a dveře</h3><p>Plovoucí podlahy a vinyl, montáž obložkových dveří.</p></div>
+      <div class="c"><h3>Sádrokartony</h3><p>Příčky, podhledy a půdní prostory.</p></div>
+      <div class="c r"><h3>Malířské práce</h3><p>Výmalby po rekonstrukci i samostatně.</p></div>
+      <div class="c"><h3>Krby</h3><p>Stavba krbů jako součást rekonstrukce.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="planovac" class="plan">
+  <div class="wrap">
+    <h2>Plánovač rekonstrukce</h2>
+    <p class="lead">Vyberte, co stavíte a co chcete udělat. Uvidíte, jak práce půjdou po sobě a které profese na stavbu zajistíme.</p>
+    <div class="pg">
+      <div>
+        <div class="q"><h3>Co stavíme</h3><div class="opts" id="obj"></div></div>
+        <div class="q"><h3>Jaké práce</h3><div class="opts" id="works"></div></div>
+        <div class="q"><h3>Chcete i nové rozvody?</h3><div class="opts" id="inst"></div></div>
+      </div>
+      <div class="board" aria-live="polite">
+        <h3 id="bt">Rekonstrukce bytu</h3>
+        <div id="stages"></div>
+        <p style="font-weight:600;margin-top:12px">Profese, které zajistíme</p>
+        <div class="trades" id="trades"></div>
+        <a class="btn" href="#kontakt" id="send">Poslat plán k nacenění</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Proč Sliž</h2>
+    <div class="why">
+      <div><h3>Stavby a rekonstrukce na klíč</h3><p>Postaráme se o všechno a stavbu předáme hotovou podle dohody.</p></div>
+      <div><h3>Schůzka na stavbě zdarma</h3><p>Přijedeme, prohlédneme si místo a naceníme požadované práce.</p></div>
+      <div><h3>Dokončíme včas</h3><p>Stavbu dokončíme v termínu, na kterém se domluvíme.</p></div>
+      <div><h3>Úklid a odvoz suti</h3><p>Před předáním stavbu kompletně uklidíme a odvezeme suť.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="realizace" style="padding-top:0">
+  <div class="wrap">
+    <h2>Realizace</h2>
+    <p class="lead">Sem přijdou fotky vašich zakázek, ideálně před a po.</p>
+    <div class="gal">
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Rekonstrukce koupelny</span></div>
+      <div class="ph"><span>Zateplená fasáda</span></div>
+      <div class="ph"><span>Rodinný dům</span></div>
+      <div class="ph"><span>Zámková dlažba</span></div>
+      <div class="ph"><span>Krb</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <div>
+      <h2>Domluvme schůzku</h2>
+      <a class="tel" href="tel:+420604349673">604 349 673</a>
+      <dl>
+        <div><dt>Kontakt</dt><dd>Marek Sliž</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:marko.s@seznam.cz">marko.s@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Bystřice 1398, 739 95</dd></div>
+        <div><dt>Působíme</dt><dd>Třinec, Bystřice a okolí</dd></div>
+      </dl>
+    </div>
+    <form id="form">
+      <label>Jméno<input type="text" required></label>
+      <label>Telefon<input type="tel" required></label>
+      <label>Kde stavíte<input type="text" placeholder="obec"></label>
+      <label>Popis práce<textarea id="msg"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Zednictví Sliž</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+/* zeď se staví cihlu po cihle */
+(function(){const svg=document.getElementById('wall');const W=80,H=24,g=4;let html='',n=0;
+for(let r=0;r<5;r++){const y=120-(r+1)*H;const off=r%2?-W/2:0;
+ for(let x=off;x<1200;x+=W){const col=(r*7+Math.round(x/W)*3)%5;const fill=['#B5432C','#A63C27','#C04E35','#9E3A26','#B9482F'][col];
+  html+=`<rect class="b" x="${x+g/2}" y="${y+g/2}" width="${W-g}" height="${H-g}" fill="${fill}" style="animation-delay:${(n++)*0.018}s"/>`;}}
+svg.innerHTML=`<rect x="0" y="0" width="1200" height="120" fill="#8E979C" opacity=".35"/>`+html;})();
+
+const objs={byt:"Byt",dum:"Rodinný dům",nov:"Novostavba"};
+const works=[["jadro","Bytové jádro, koupelna"],["podl","Podlahy a dveře"],["sdk","Sádrokarton"],["krb","Krb"],["zat","Zateplení a fasáda"],["dlaz","Dlažba, plot, bazén"],["mal","Výmalba"]];
+const inst=[["ne","Ne"],["voda","Voda a odpady"],["elek","Elektro"],["top","Topení a plyn"]];
+const st={obj:"byt",w:new Set(["jadro","mal"]),i:new Set()};
+function mk(id,list,on){const b=document.getElementById(id);list.forEach(([k,t])=>{const e=document.createElement('button');e.type='button';e.className='opt';e.dataset.k=k;e.textContent=t;e.onclick=()=>{on(k);draw()};b.appendChild(e)})}
+mk('obj',Object.entries(objs),k=>st.obj=k);
+mk('works',works,k=>st.w.has(k)?st.w.delete(k):st.w.add(k));
+mk('inst',inst,k=>{if(k==='ne'){st.i.clear()}else{st.i.has(k)?st.i.delete(k):st.i.add(k)}});
+function draw(){
+  document.querySelectorAll('#obj .opt').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===st.obj));
+  document.querySelectorAll('#works .opt').forEach(e=>e.setAttribute('aria-pressed',st.w.has(e.dataset.k)));
+  document.querySelectorAll('#inst .opt').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k==='ne'?st.i.size===0:st.i.has(e.dataset.k)));
+  const S=[];
+  if(st.obj==='nov')S.push(["Hrubá stavba","základy, zdivo, střechu zajistíme s tesaři",0]);
+  else S.push(["Bourací práce","vybourání starých konstrukcí a příprava",0]);
+  if(st.i.size)S.push(["Nové rozvody","připraví naši spolupracující řemeslníci",1]);
+  if(st.w.has('jadro'))S.push(["Jádro a koupelna","zdění, obklady, dlažby",0]);
+  if(st.w.has('sdk'))S.push(["Sádrokarton","příčky a podhledy",0]);
+  if(st.w.has('zat'))S.push(["Zateplení a fasáda","polystyren nebo minerální vata, omítky",0]);
+  if(st.w.has('krb'))S.push(["Krb","stavba krbu, napojení s kamnářem",1]);
+  if(st.w.has('podl'))S.push(["Podlahy a dveře","plovoucí podlahy, vinyl, obložkové dveře",0]);
+  if(st.w.has('mal'))S.push(["Výmalba","malířské práce na závěr",0]);
+  if(st.w.has('dlaz'))S.push(["Venku","zámková dlažba, plot nebo bazén",0]);
+  S.push(["Úklid a předání","odvoz suti, stavbu předáme uklizenou",0]);
+  document.getElementById('bt').textContent=objs[st.obj]+": "+(S.length)+" kroků";
+  document.getElementById('stages').innerHTML=S.map(s=>`<div class="stage ${s[2]?'p':''}"><i></i><div><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('');
+  const T=[];if(st.i.has('elek'))T.push('elektrikář');if(st.i.has('voda'))T.push('instalatér');if(st.i.has('top'))T.push('topenář a plynař');if(st.w.has('krb'))T.push('kamnář');if(st.obj!=='byt')T.push('tesař');if(st.w.has('podl')||st.w.has('jadro'))T.push('stolař');
+  document.getElementById('trades').innerHTML=T.length?T.map(t=>`<span>${t}</span>`).join(''):'<span>vše zvládneme sami</span>';
+  window._plan=S.map(s=>s[0]).join(', ');
+}
+draw();
+document.getElementById('send').addEventListener('click',()=>{document.getElementById('msg').value=`Dobrý den, plánuji: ${objs[st.obj].toLowerCase()}. Práce: ${window._plan}. Prosím o schůzku a nacenění.`});
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+</script>
+</body>
+</html>
