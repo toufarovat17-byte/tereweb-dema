@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Malířství Pavel Sedláček – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Rethink+Sans:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --zed:#F6F7FB;     /* čistě vymalovaná zeď */
+  --inkoust:#1D1B2F;
+  --ultra:#3D4EDB;   /* ultramarín */
+  --slunce:#F7C531;
+  --mata:#7CCFB4;
+  --losos:#F2775B;
+  --round:'Baloo 2',system-ui,sans-serif;
+  --sans:'Rethink Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);background:var(--zed);color:var(--inkoust);font-size:17px;line-height:1.6}
+:focus-visible{outline:3px solid var(--ultra);outline-offset:3px}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 22px}
+.ribbon{background:var(--slunce);text-align:center;font-size:14px;padding:8px 12px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font-family:var(--round);font-weight:800;font-size:24px;line-height:1}
+.logo small{display:block;font-size:13px;color:#545266}
+.nav-l{display:flex;gap:24px;font-weight:500}
+.nav-l a{text-decoration:none}
+.nav-l a:hover{color:var(--ultra)}
+.tel{background:var(--inkoust);color:#fff;text-decoration:none;padding:11px 18px;border-radius:14px;font-weight:700;white-space:nowrap}
+.tel:hover{background:var(--ultra)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;padding:30px 0 70px}
+.hero h1{font-family:var(--round);font-weight:800;font-size:clamp(46px,6.6vw,90px);line-height:.95;margin:0 0 22px;letter-spacing:-.01em}
+.hero p{font-size:19px;max-width:29em;margin:0 0 28px}
+.btn{display:inline-block;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid var(--inkoust);font-family:var(--sans);font-size:17px;background:none;color:var(--inkoust);cursor:pointer}
+.btn.a{background:var(--ultra);color:#fff;border-color:var(--ultra)}
+.btn:hover{background:var(--inkoust);border-color:var(--inkoust);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.vejir{width:100%;max-width:520px;height:auto;justify-self:center;overflow:visible}
+.vejir .p{transform-origin:260px 400px;animation:roz 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes roz{from{transform:rotate(0deg)}}
+/* zkušebna */
+.zk{background:#fff;padding:86px 0}
+h2{font-family:var(--round);font-weight:800;font-size:clamp(34px,4.4vw,56px);line-height:1.05;margin:0 0 14px}
+.txt{max-width:38em;font-size:18px;margin:0 0 36px}
+.zk-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:start}
+.pokoj{background:var(--zed);border-radius:24px;padding:16px}
+.pokoj svg{width:100%;height:auto;display:block}
+.ovl h3{font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 10px;color:#545266}
+.odstiny{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:22px}
+.odstiny button{aspect-ratio:1;border-radius:12px;border:3px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.odstiny button[aria-pressed="true"]{border-color:var(--inkoust)}
+.prep{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.prep button{font:700 15px var(--sans);padding:9px 14px;border-radius:12px;border:2px solid #D6D7E3;background:#fff;cursor:pointer;color:var(--inkoust)}
+.prep button[aria-pressed="true"]{background:var(--inkoust);color:#fff;border-color:var(--inkoust)}
+.rozm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.rozm label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.rozm input{font:inherit;padding:10px;border:2px solid #D6D7E3;border-radius:10px;width:100%}
+.vysl{background:var(--inkoust);color:#fff;border-radius:18px;padding:20px}
+.vysl .m2{font-family:var(--round);font-weight:800;font-size:40px;line-height:1}
+.vysl p{margin:6px 0 14px;color:#CFCFE0;font-size:15px}
+.vysl .btn{background:var(--slunce);border-color:var(--slunce);color:var(--inkoust)}
+/* služby */
+.sluzby{padding:86px 0}
+.karty{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.k{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #E3E4EE}
+.k .pruh{height:90px;display:grid;grid-template-columns:repeat(4,1fr)}
+.k .obs{padding:22px 24px 10px}
+.k h3{font-family:var(--round);font-weight:800;font-size:28px;margin:0 0 10px}
+.k ul{margin:0;padding:0 0 0 20px}
+.k li{padding:4px 0}
+/* proč */
+.proc{background:var(--ultra);color:#fff;padding:80px 0}
+.proc h2{color:#fff}
+.body3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.body3 div{border-top:3px solid var(--slunce);padding-top:16px}
+.body3 h3{font-size:21px;margin:0 0 6px}
+.body3 p{margin:0;color:#DDE1FF}
+/* galerie */
+.gal{padding:86px 0}
+.mrizka{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:150px;gap:12px}
+.mrizka div{border-radius:18px;display:flex;align-items:flex-end;padding:12px}
+.mrizka span{background:#fff;border-radius:10px;padding:3px 10px;font-weight:700;font-size:14px}
+.mrizka .x{grid-column:span 2;grid-row:span 2}
+.gp{font-family:var(--round);font-weight:700;font-size:24px;margin-top:18px}
+/* kontakt */
+.kontakt{background:#fff;padding:86px 0}
+.kg{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+.kg dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;font-size:18px}
+.kg dt{font-weight:700;color:#545266}
+.kg dd{margin:0}
+form{display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+form input,form textarea{font:inherit;padding:12px;border:2px solid #D6D7E3;border-radius:12px;background:var(--zed)}
+form input:focus,form textarea:focus{outline:none;border-color:var(--ultra)}
+.dik{display:none;background:var(--mata);padding:14px;border-radius:12px;font-weight:500}
+footer{padding:26px 0;font-size:15px;color:#545266}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:900px){
+  .nav-l{display:none}
+  .hero,.zk-grid,.kg{grid-template-columns:1fr}
+  .karty,.body3{grid-template-columns:1fr}
+  .mrizka{grid-template-columns:1fr 1fr;grid-auto-rows:120px}
+  .mrizka .x{grid-column:span 2;grid-row:span 1}
+}
+@media (max-width:520px){
+  .logo small{display:none}
+  .tel{padding:9px 12px;font-size:15px}
+  .odstiny{grid-template-columns:repeat(5,1fr);gap:6px}
+}
+@media (prefers-reduced-motion:reduce){.vejir .p{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ribbon">Návrh nového webu pro <b>Malířství Pavel Sedláček</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="w">
+  <nav aria-label="Hlavní navigace">
+    <a class="logo" href="#">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="12" fill="#1D1B2F"/><rect x="9" y="10" width="24" height="10" rx="4" fill="#F7C531"/><path d="M33 15h4v9H23v6" fill="none" stroke="#fff" stroke-width="3"/><rect x="20" y="29" width="6" height="10" rx="2" fill="#3D4EDB"/></svg>
+      <span><b>Pavel Sedláček</b><small>Malíř, natěrač a sklenář</small></span>
+    </a>
+    <div class="nav-l"><a href="#zkusit">Vyzkoušet barvu</a><a href="#sluzby">Služby</a><a href="#prace">Práce</a><a href="#kontakt">Kontakt</a></div>
+    <a class="tel" href="tel:+420566553431">566 553 431</a>
+  </nav>
+  <header class="hero">
+    <div>
+      <h1>Vymalujeme, natřeme i zasklíme</h1>
+      <p>Malířské, natěračské a sklenářské práce v Bystřici nad Pernštejnem a okolí. Jeden řemeslník na stěny, okna i dveře, takže nemusíte shánět tři.</p>
+      <div class="btns"><a class="btn a" href="#zkusit">Vyzkoušet barvu stěny</a><a class="btn" href="#kontakt">Napsat poptávku</a></div>
+    </div>
+    <svg class="vejir" viewBox="0 0 520 440" role="img" aria-label="Ilustrace: rozevřený vzorník barev">
+      <g>
+        <g class="p" style="transform:rotate(-56deg)"><rect x="232" y="40" width="56" height="370" rx="14" fill="#3D4EDB"/><rect x="240" y="60" width="40" height="40" rx="6" fill="#6B78E6"/><rect x="240" y="110" width="40" height="40" rx="6" fill="#98A1EE"/></g>
+        <g class="p" style="transform:rotate(-34deg)"><rect x="232" y="40" width="56" height="370" rx="14" fill="#7CCFB4"/><rect x="240" y="60" width="40" height="40" rx="6" fill="#A6DFCB"/><rect x="240" y="110" width="40" height="40" rx="6" fill="#CDEEE2"/></g>
+        <g class="p" style="transform:rotate(-12deg)"><rect x="232" y="40" width="56" height="370" rx="14" fill="#F7C531"/><rect x="240" y="60" width="40" height="40" rx="6" fill="#F9D76B"/><rect x="240" y="110" width="40" height="40" rx="6" fill="#FBE7A4"/></g>
+        <g class="p" style="transform:rotate(10deg)"><rect x="232" y="40" width="56" height="370" rx="14" fill="#F2775B"/><rect x="240" y="60" width="40" height="40" rx="6" fill="#F59C87"/><rect x="240" y="110" width="40" height="40" rx="6" fill="#F9C1B3"/></g>
+        <g class="p" style="transform:rotate(32deg)"><rect x="232" y="40" width="56" height="370" rx="14" fill="#1D1B2F"/><rect x="240" y="60" width="40" height="40" rx="6" fill="#4A4860"/><rect x="240" y="110" width="40" height="40" rx="6" fill="#79778E"/></g>
+        <g class="p" style="transform:rotate(54deg)"><rect x="232" y="40" width="56" height="370" rx="14" fill="#fff" stroke="#E3E4EE" stroke-width="2"/><rect x="240" y="60" width="40" height="40" rx="6" fill="#DDE8F7" opacity=".9"/><path d="M246 68l12 -6M246 82l22 -12" stroke="#fff" stroke-width="3"/><rect x="240" y="110" width="40" height="40" rx="6" fill="#F0F1F6"/></g>
+        <circle cx="260" cy="388" r="11" fill="#fff" stroke="#1D1B2F" stroke-width="4"/>
+      </g>
+    </svg>
+  </header>
+</div>
+
+<main>
+<section class="zk" id="zkusit">
+  <div class="w">
+    <h2>Vyzkoušejte si barvu stěny</h2>
+    <p class="txt">Vyberte odstín, jestli chcete vymalovat celý pokoj, nebo jen jednu stěnu, a zadejte rozměry. Spočítáme přibližnou plochu stěn, ať víte, o čem se bavíme.</p>
+    <div class="zk-grid">
+      <div class="pokoj"><svg id="pokoj" viewBox="0 0 600 400" role="img" aria-label="Pokoj se zvolenou barvou stěn">
+        <polygon id="stL" points="0,0 120,70 120,320 0,400" fill="#F6F7FB"/>
+        <polygon id="stZ" points="120,70 480,70 480,320 120,320" fill="#F6F7FB"/>
+        <polygon id="stP" points="480,70 600,0 600,400 480,320" fill="#F6F7FB"/>
+        <polygon points="0,0 600,0 480,70 120,70" fill="#FFFFFF"/>
+        <polygon points="0,400 120,320 480,320 600,400" fill="#D9C7A8"/>
+        <g stroke="#C9B590" stroke-width="2"><line x1="40" y1="400" x2="150" y2="320"/><line x1="200" y1="400" x2="240" y2="320"/><line x1="400" y1="400" x2="360" y2="320"/><line x1="560" y1="400" x2="450" y2="320"/></g>
+        <rect x="320" y="110" width="120" height="130" fill="#fff" stroke="#1D1B2F" stroke-width="5"/>
+        <rect x="327" y="117" width="106" height="116" fill="#CFE3F5"/>
+        <path d="M335 140l30 -18M335 165l55 -35" stroke="#fff" stroke-width="5" opacity=".8"/>
+        <line x1="380" y1="110" x2="380" y2="240" stroke="#1D1B2F" stroke-width="5"/>
+        <rect x="150" y="235" width="120" height="70" rx="12" fill="#1D1B2F"/><rect x="160" y="220" width="100" height="30" rx="10" fill="#4A4860"/>
+        <rect x="175" y="130" width="70" height="50" fill="#fff" stroke="#1D1B2F" stroke-width="3"/>
+        <path d="M182 172l18 -20 14 12 10 -8 14 16z" fill="#7CCFB4"/>
+      </svg></div>
+      <div class="ovl">
+        <h3>Odstín</h3>
+        <div class="odstiny" id="odstiny"></div>
+        <h3>Co malujeme</h3>
+        <div class="prep" id="rozsah">
+          <button type="button" data-r="vse" aria-pressed="true">Celý pokoj</button>
+          <button type="button" data-r="jedna" aria-pressed="false">Jen jednu stěnu</button>
+        </div>
+        <h3>Rozměry pokoje</h3>
+        <div class="rozm">
+          <label>Délka (m)<input type="number" id="d" min="1" max="20" step="0.1" value="5"></label>
+          <label>Šířka (m)<input type="number" id="s" min="1" max="20" step="0.1" value="4"></label>
+          <label>Výška stropu (m)<input type="number" id="v" min="2" max="5" step="0.1" value="2.6"></label>
+          <label>Strop také?<select id="strop" style="font:inherit;padding:10px;border:2px solid #D6D7E3;border-radius:10px"><option value="ano">Ano</option><option value="ne">Ne</option></select></label>
+        </div>
+        <div class="vysl" aria-live="polite">
+          <div class="m2" id="plocha">47 m²</div>
+          <p id="popis">Celý pokoj, odstín Ledová modrá, se stropem.</p>
+          <button class="btn" type="button" id="poptat">Poslat jako poptávku</button>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:14px;color:#545266;margin-top:14px">Plocha je orientační, bez odečtu oken a dveří. Odstíny na obrazovce se od skutečné barvy liší, vzorník vám ukážeme na místě.</p>
+  </div>
+</section>
+
+<section class="sluzby" id="sluzby">
+  <div class="w">
+    <h2>Tři řemesla, jeden člověk</h2>
+    <p class="txt">Když se maluje, často se natírají i okna a dveře nebo je potřeba vyměnit prasklé sklo. To všechno zvládneme naráz.</p>
+    <div class="karty">
+      <article class="k"><div class="pruh"><i style="background:#3D4EDB"></i><i style="background:#6B78E6"></i><i style="background:#98A1EE"></i><i style="background:#C9CEF6"></i></div><div class="obs"><h3>Malování</h3><ul><li>byty a rodinné domy</li><li>kanceláře a provozovny</li><li>barevné i bílé malby</li><li>zakrytí a úklid po malování</li></ul></div></article>
+      <article class="k"><div class="pruh"><i style="background:#F2775B"></i><i style="background:#F59C87"></i><i style="background:#F9C1B3"></i><i style="background:#FCE0D8"></i></div><div class="obs"><h3>Natírání</h3><ul><li>okna a dveře</li><li>zárubně a radiátory</li><li>ploty a zábradlí</li><li>dřevo i kov</li></ul></div></article>
+      <article class="k"><div class="pruh"><i style="background:#CFE3F5"></i><i style="background:#DDE8F7"></i><i style="background:#EAF1FA"></i><i style="background:#F6F9FD"></i></div><div class="obs"><h3>Sklenářství</h3><ul><li>výměna rozbitého skla</li><li>zasklení oken a dveří</li><li>sklo na míru</li><li>drobné sklenářské opravy</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="proc">
+  <div class="w">
+    <h2>Proč právě my</h2>
+    <div class="body3">
+      <div><h3>Místní řemeslník</h3><p>Sídlíme přímo v Bystřici nad Pernštejnem, po okolí to máme kousek.</p></div>
+      <div><h3>Všechno naráz</h3><p>Malíř, natěrač i sklenář v jednom. Jedna domluva, jeden termín.</p></div>
+      <div><h3>Čistá práce</h3><p>Nábytek a podlahy zakryjeme a po sobě uklidíme.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="prace">
+  <div class="w">
+    <h2>Naše práce</h2>
+    <div class="mrizka">
+      <div class="x" style="background:#98A1EE"><span>Obývací pokoj</span></div>
+      <div style="background:#F9D76B"><span>Kuchyně</span></div>
+      <div style="background:#A6DFCB"><span>Dětský pokoj</span></div>
+      <div style="background:#F59C87"><span>Dveře</span></div>
+      <div style="background:#CFE3F5"><span>Zasklení</span></div>
+      <div style="background:#E3E4EE"><span>Kancelář</span></div>
+      <div style="background:#79778E"><span style="background:#fff">Zábradlí</span></div>
+    </div>
+    <p class="gp">Sem přijdou fotky vašich zakázek.</p>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="w kg">
+    <div>
+      <h2>Kontakt</h2>
+      <p class="txt" style="margin-bottom:26px">Zavolejte nebo napište, co je potřeba vymalovat, natřít nebo zasklít.</p>
+      <dl>
+        <dt>Telefon</dt><dd><a href="tel:+420566553431">+420 566 553 431</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:sedlacek.pavel@seznam.cz">sedlacek.pavel@seznam.cz</a></dd>
+        <dt>Adresa</dt><dd>Voldán 987<br>593 01 Bystřice nad Pernštejnem</dd>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input name="kontakt"></label>
+      <label>Co je potřeba<textarea id="zprava" name="zprava" rows="6"></textarea></label>
+      <button class="btn a" type="submit">Odeslat poptávku</button>
+      <div class="dik" id="dik" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="w"><span>© 2026 Malířství Pavel Sedláček</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  const O=[['Čistá bílá','#FBFBF9'],['Ledová modrá','#DCE6F4'],['Ultramarín','#6B78E6'],['Šalvěj','#B9CDB8'],['Máta','#A6DFCB'],['Slunečnice','#F9D76B'],['Meruňka','#F9C1B3'],['Korál','#F2775B'],['Holubí šedá','#C4C6D3'],['Noční','#4A4860']];
+  const st={o:1,r:'vse'};
+  const el=document.getElementById('odstiny');
+  O.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.style.background=o[1];b.setAttribute('aria-label',o[0]);b.title=o[0];b.setAttribute('aria-pressed',i===st.o);
+    b.onclick=()=>{st.o=i;el.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));kresli()};el.append(b)});
+  document.querySelectorAll('#rozsah button').forEach(b=>b.onclick=()=>{st.r=b.dataset.r;document.querySelectorAll('#rozsah button').forEach(x=>x.setAttribute('aria-pressed',x===b));kresli()});
+  ['d','s','v','strop'].forEach(id=>document.getElementById(id).addEventListener('input',kresli));
+  function stin(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);return 'rgb('+r+','+g+','+b+')'}
+  function kresli(){
+    const c=O[st.o][1];
+    document.getElementById('stZ').setAttribute('fill',c);
+    document.getElementById('stL').setAttribute('fill',st.r==='vse'?stin(c,.9):'#ECEDF2');
+    document.getElementById('stP').setAttribute('fill',st.r==='vse'?stin(c,.94):'#F1F2F6');
+    const d=+document.getElementById('d').value||0,s=+document.getElementById('s').value||0,v=+document.getElementById('v').value||0;
+    const strop=document.getElementById('strop').value==='ano';
+    let a=st.r==='vse'?2*(d+s)*v:Math.max(d,s)*v;
+    if(strop)a+=d*s;
+    document.getElementById('plocha').textContent='cca '+Math.round(a)+' m²';
+    document.getElementById('popis').textContent=(st.r==='vse'?'Celý pokoj':'Jedna stěna')+', odstín '+O[st.o][0]+(strop?', se stropem.':', bez stropu.');
+  }
+  kresli();
+  document.getElementById('poptat').onclick=()=>{
+    const z=document.getElementById('zprava');
+    z.value='Dobrý den, chtěl(a) bych vymalovat: '+document.getElementById('popis').textContent+' Pokoj '+document.getElementById('d').value+' × '+document.getElementById('s').value+' m, plocha '+document.getElementById('plocha').textContent+'.';
+    document.getElementById('kontakt').scrollIntoView();z.focus();
+  };
+  document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('dik').style.display='block'};
+})();
+</script>
+</body>
+</html>

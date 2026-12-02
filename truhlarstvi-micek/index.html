@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Truhlářství Míček – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --lak:#123F3A;     /* lakovaná dvířka, hluboká zelená */
+  --lak2:#1C5A52;
+  --bila:#FAFAF7;    /* bílé lamino */
+  --grafit:#26292B;  /* antracit mat */
+  --dub:#C49A6C;     /* dekor dub */
+  --zluta:#F2C14E;   /* kování a akcent */
+  --sediva:#E6E8E4;
+  --serif:'Gloock',Georgia,serif;
+  --sans:'Hanken Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--grafit);background:var(--bila);font-size:17px;line-height:1.6}
+:focus-visible{outline:3px solid var(--zluta);outline-offset:3px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.top{background:var(--grafit);color:#E6E8E4;font-size:14px;text-align:center;padding:8px 14px}
+.top b{color:var(--zluta)}
+header.hlava{background:var(--lak);color:var(--bila)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .m{width:46px;height:46px;border:2px solid var(--zluta);display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:var(--zluta)}
+.logo span{font-family:var(--serif);font-size:23px;letter-spacing:.01em}
+.menu{display:flex;gap:28px;font-weight:500}
+.menu a{text-decoration:none;opacity:.85}
+.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.volat{background:var(--zluta);color:var(--grafit);font-weight:700;padding:11px 18px;text-decoration:none;white-space:nowrap}
+.volat:hover{background:#fff}
+.hero{padding:50px 0 0}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,98px);line-height:1;margin:0;max-width:11em;letter-spacing:-.01em}
+.hero-spod{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-top:30px;padding-bottom:44px}
+.hero p{margin:0;font-size:19px;color:#D3E2DE;max-width:31em}
+.hero .akce{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.b{display:inline-block;padding:14px 22px;font-weight:700;text-decoration:none;border:2px solid currentColor;cursor:pointer;font-family:var(--sans);font-size:17px;background:none;color:inherit}
+.b.z{background:var(--zluta);border-color:var(--zluta);color:var(--grafit)}
+.b:hover{background:var(--bila);color:var(--grafit);border-color:var(--bila)}
+/* pás dekorů */
+.pas{display:grid;grid-template-columns:repeat(7,1fr);height:150px}
+.pas div{position:relative;transform-origin:top;animation:spust .7s cubic-bezier(.2,.8,.2,1) both}
+.pas span{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:600;padding:2px 7px;background:rgba(250,250,247,.88);color:var(--grafit)}
+@keyframes spust{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.d-dub{background:repeating-linear-gradient(92deg,#C49A6C 0 6px,#B98D5E 6px 9px,#CCA678 9px 17px)}
+.d-orech{background:repeating-linear-gradient(88deg,#6B4A33 0 5px,#5C3F2B 5px 8px,#7A5740 8px 15px)}
+.d-bila{background:linear-gradient(135deg,#fff,#ECEDEA)}
+.d-beton{background:radial-gradient(circle at 30% 40%,#A9ABA6 0 2px,transparent 3px) 0 0/18px 18px,#9C9F9A}
+.d-antr{background:#2E3236}
+.d-lesk{background:linear-gradient(160deg,#1E6A60 0%,#123F3A 55%,#0D302C 100%)}
+.d-jasan{background:repeating-linear-gradient(90deg,#E3D2B4 0 7px,#D7C3A0 7px 9px,#EADCC2 9px 16px)}
+/* sekce */
+section{padding:90px 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.05;margin:0 0 16px}
+.lead{max-width:38em;font-size:18px;margin:0 0 40px;color:#4A5053}
+/* plánovač */
+.plan{background:var(--sediva)}
+.pl{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:start}
+.panel{background:#fff;padding:24px}
+.panel h3{font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 10px;font-weight:700;color:var(--lak)}
+.panel .skupina{margin-bottom:22px}
+.tvary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tvary button,.dekory button{cursor:pointer;border:2px solid var(--sediva);background:#fff;padding:8px 4px;font:600 14px var(--sans);color:var(--grafit)}
+.tvary button svg{display:block;margin:0 auto 4px}
+.tvary button[aria-pressed="true"],.dekory button[aria-pressed="true"]{border-color:var(--lak);box-shadow:inset 0 0 0 2px var(--lak)}
+.dekory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dekory button{height:54px;position:relative;padding:0}
+.dekory button i{position:absolute;inset:4px;display:block}
+.dekory small{display:block;font-size:12px;margin-top:4px;text-align:center}
+.dek-wrap{display:flex;flex-direction:column}
+.delka{display:flex;align-items:center;gap:12px}
+.delka input{flex:1;accent-color:var(--lak)}
+.delka output{font-weight:700;min-width:60px}
+.nahled{display:grid;gap:16px}
+.okno{background:#fff;padding:18px}
+.okno h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#6B7174}
+.okno svg{width:100%;height:auto;display:block}
+.vysledek{background:var(--lak);color:var(--bila);padding:18px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.vysledek p{margin:0;font-size:17px}
+.vysledek strong{font-family:var(--serif);font-weight:400;font-size:22px;display:block}
+/* nabídka */
+.nab{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--grafit)}
+.nab>div{padding:30px 30px 10px 0}
+.nab>div+div{padding-left:30px;border-left:1px solid #D0D3CF}
+.nab h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 14px}
+.nab ul{margin:0;padding:0;list-style:none}
+.nab li{padding:11px 0;border-bottom:1px solid #E1E3DF;display:flex;gap:12px}
+.nab li::before{content:"";flex:none;width:12px;height:12px;margin-top:7px;background:var(--dub)}
+/* proč */
+.proc{background:var(--grafit);color:#E6E8E4}
+.proc-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.proc h2{color:#fff}
+.velke{font-family:var(--serif);font-size:clamp(80px,12vw,170px);line-height:.9;color:var(--zluta)}
+.velke small{display:block;font-family:var(--sans);font-size:18px;color:#C9CDCB;margin-top:12px;line-height:1.4}
+.fakta{display:grid;gap:18px;margin-top:22px}
+.fakta div{border-left:3px solid var(--zluta);padding-left:16px}
+.fakta b{color:#fff}
+/* galerie */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:14px}
+.gal div{display:flex;align-items:flex-end;padding:16px;position:relative}
+.gal div:first-child{grid-row:span 2}
+.gal span{background:var(--bila);font-weight:600;padding:4px 10px;font-size:15px}
+.gal-pozn{margin-top:18px;font-family:var(--serif);font-size:22px}
+/* kontakt */
+.kon{display:grid;grid-template-columns:1fr 1.15fr;gap:50px}
+.adr{font-size:18px}
+.adr p{margin:0 0 14px}
+.adr a{font-weight:700}
+.adr .velky{font-family:var(--serif);font-size:32px;text-decoration:none;display:inline-block;margin-bottom:6px}
+form{background:#fff;padding:26px;display:grid;gap:14px;border:1px solid #DDE0DC}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=text],input[type=email],textarea{font:inherit;padding:11px 12px;border:1px solid #B9BEBB;background:var(--bila)}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--lak);border-color:var(--lak)}
+.ok{display:none;background:var(--lak);color:#fff;padding:14px}
+footer{border-top:1px solid #DDE0DC;padding:24px 0;font-size:15px;color:#5A6063}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:920px){
+  .menu{display:none}
+  .hero-spod,.pl,.proc-grid,.kon{grid-template-columns:1fr}
+  .hero .akce{justify-content:flex-start}
+  .pas{grid-template-columns:repeat(4,1fr);height:auto}
+  .pas div{height:80px}
+  .nab{grid-template-columns:1fr}
+  .nab>div+div{padding-left:0;border-left:0}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px 140px}
+  .gal div:first-child{grid-column:span 2;grid-row:span 1}
+}
+@media (max-width:520px){
+  .logo span{font-size:19px}
+  .volat{padding:9px 12px;font-size:15px}
+  section{padding:64px 0}
+  .pas div:nth-child(n+5){display:none}
+  .pas{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.pas div{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top">Návrh nového webu pro <b>Truhlářství Míček</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hlava">
+  <div class="wrap">
+    <nav aria-label="Hlavní navigace">
+      <a class="logo" href="#"><span class="m" aria-hidden="true">M</span><span>Truhlářství Míček</span></a>
+      <div class="menu"><a href="#planovac">Plánovač kuchyně</a><a href="#nabidka">Co vyrábíme</a><a href="#realizace">Realizace</a><a href="#kontakt">Kontakt</a></div>
+      <a class="volat" href="tel:+420604616425">604 616 425</a>
+    </nav>
+    <div class="hero">
+      <h1>Kuchyně a nábytek na míru z Domanínku</h1>
+      <div class="hero-spod">
+        <p>Rodinné truhlářství z Bystřice nad Pernštejnem. Nábytek z lamina vyrábíme sami ve vlastní dílně, od zaměření a návrhu až po montáž u vás doma.</p>
+        <div class="akce"><a class="b z" href="#planovac">Naplánovat kuchyň</a><a class="b" href="#kontakt">Kontakt</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="pas" aria-label="Ukázka dekorů lamina">
+    <div class="d-dub" style="animation-delay:.05s"><span>Dub</span></div>
+    <div class="d-bila" style="animation-delay:.12s"><span>Bílá</span></div>
+    <div class="d-orech" style="animation-delay:.19s"><span>Ořech</span></div>
+    <div class="d-beton" style="animation-delay:.26s"><span>Beton</span></div>
+    <div class="d-lesk" style="animation-delay:.33s"><span>Lak lesk</span></div>
+    <div class="d-antr" style="animation-delay:.4s"><span>Antracit mat</span></div>
+    <div class="d-jasan" style="animation-delay:.47s"><span>Jasan</span></div>
+  </div>
+</header>
+
+<main>
+<section class="plan" id="planovac">
+  <div class="wrap">
+    <h2>Naplánujte si kuchyň</h2>
+    <p class="lead">Zvolte tvar, délku a dekory. Půdorys i pohled na linku se překreslí hned. Hotový nápad nám pošlete a my přijedeme zaměřit.</p>
+    <div class="pl">
+      <div class="panel">
+        <div class="skupina"><h3>Tvar linky</h3>
+          <div class="tvary" id="tvary">
+            <button type="button" data-t="I" aria-pressed="true"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect x="2" y="2" width="30" height="7" fill="#123F3A"/></svg>Rovná</button>
+            <button type="button" data-t="L" aria-pressed="false"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M2 2h30v7H9v13H2z" fill="#123F3A"/></svg>L</button>
+            <button type="button" data-t="U" aria-pressed="false"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M2 2h30v20h-7V9H9v13H2z" fill="#123F3A"/></svg>U</button>
+            <button type="button" data-t="O" aria-pressed="false"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><rect x="2" y="2" width="30" height="7" fill="#123F3A"/><rect x="9" y="15" width="16" height="7" fill="#123F3A"/></svg>Ostrůvek</button>
+          </div>
+        </div>
+        <div class="skupina"><h3>Délka hlavní stěny</h3>
+          <div class="delka"><input type="range" id="delka" min="180" max="480" step="20" value="320" aria-label="Délka hlavní stěny v centimetrech"><output id="oDelka">320 cm</output></div>
+        </div>
+        <div class="skupina"><h3>Dvířka</h3><div class="dekory" id="dvirka"></div></div>
+        <div class="skupina" style="margin-bottom:0"><h3>Pracovní deska</h3><div class="dekory" id="deska"></div></div>
+      </div>
+      <div class="nahled">
+        <div class="okno"><h4>Pohled na linku</h4><svg id="pohled" viewBox="0 0 640 300" role="img" aria-label="Pohled na kuchyňskou linku ve zvolených dekorech"></svg></div>
+        <div class="okno"><h4>Půdorys</h4><svg id="pudorys" viewBox="0 0 640 260" role="img" aria-label="Půdorys kuchyně"></svg></div>
+        <div class="vysledek"><p><strong id="shrnuti">Rovná linka 320 cm</strong><span id="shrnuti2">dvířka bílá, deska dub</span></p><button class="b z" type="button" id="doPoptavky">Poslat jako poptávku</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nabidka">
+  <div class="wrap">
+    <h2>Co pro vás vyrobíme</h2>
+    <p class="lead">Specializujeme se na nábytek z laminovaných desek (LTD) od předních výrobců Kronospan, Egger a Kaindl. Nově i s lakovanými dvířky v lesku nebo matu.</p>
+    <div class="nab">
+      <div>
+        <h3>Nábytek</h3>
+        <ul>
+          <li>Kuchyně na míru</li>
+          <li>Dětské pokoje</li>
+          <li>Vestavěný nábytek a skříně</li>
+          <li>Kanceláře</li>
+          <li>Ordinace a čekárny</li>
+          <li>Obchody, recepce a bary</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Služby kolem</h3>
+        <ul>
+          <li>Konzultace a odborné poradenství</li>
+          <li>Zaměření a zhotovení návrhu</li>
+          <li>Cenová kalkulace</li>
+          <li>Naformátování materiálu podle vašich rozměrů a olepení ABS hranou</li>
+          <li>Demontáž stávajícího nábytku</li>
+          <li>Autodoprava, dodávka s vlekem</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proc">
+  <div class="wrap proc-grid">
+    <div class="velke">1991<small>Rok, kdy jsme jako rodinná firma začínali. Od té doby vyrábíme nábytek pro domácnosti i firmy, doma i v zahraničí.</small></div>
+    <div>
+      <h2>Proč lamino od nás</h2>
+      <div class="fakta">
+        <div><b>Vlastní výroba.</b> Nábytek děláme sami v naší dílně, takže ho přizpůsobíme vašemu vkusu i prostoru.</div>
+        <div><b>Široký výběr dekorů.</b> Dřevo, kámen, beton i jednobarevné plochy. Kvalitní lamino na první pohled nerozeznáte od originálu.</div>
+        <div><b>Snadná údržba.</b> Povrch je odolný vůči vodě, teplu i běžné chemii. Stačí setřít vlhkým hadrem.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="realizace">
+  <div class="wrap">
+    <h2>Realizace</h2>
+    <p class="lead">Kuchyně, kanceláře i nábytek do pokojů. Ukázky z naší dílny.</p>
+    <div class="gal">
+      <div class="d-bila" style="border:1px solid #DDE0DC"><span>Kuchyně</span></div>
+      <div class="d-dub"><span>Vestavěné skříně</span></div>
+      <div class="d-lesk"><span>Lakovaná dvířka</span></div>
+      <div class="d-beton"><span>Kanceláře</span></div>
+      <div class="d-jasan"><span>Dětské pokoje</span></div>
+    </div>
+    <p class="gal-pozn">Sem přijdou fotky vašich zakázek.</p>
+  </div>
+</section>
+
+<section id="kontakt" style="background:var(--sediva)">
+  <div class="wrap kon">
+    <div class="adr">
+      <h2>Kontakt</h2>
+      <p><a class="velky" href="tel:+420604616425">+420 604 616 425</a></p>
+      <p><a href="mailto:Lmicek@seznam.cz">Lmicek@seznam.cz</a></p>
+      <p>Truhlářství Míček<br>K Hájům 1226, Domanínek<br>593 01 Bystřice nad Pernštejnem</p>
+      <p>Zavolejte a domluvíme se na zaměření. Rádi poradíme s výběrem dekorů i kování.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input type="text" name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input type="text" name="kontakt"></label>
+      <label>Zpráva<textarea id="zprava" name="zprava" rows="6" placeholder="Co byste chtěli vyrobit?"></textarea></label>
+      <button class="b z" type="submit">Odeslat poptávku</button>
+      <div class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Truhlářství Míček</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  const D={
+    bila:{n:'bílá',f:'#F4F4F1',s:'#D9DAD6'},
+    dub:{n:'dub',f:'#C49A6C',s:'#A97F52'},
+    orech:{n:'ořech',f:'#6B4A33',s:'#4F3524'},
+    beton:{n:'beton',f:'#9C9F9A',s:'#7F827D'},
+    antr:{n:'antracit mat',f:'#2E3236',s:'#1C1F21'},
+    lesk:{n:'zelený lak lesk',f:'#1C5A52',s:'#123F3A'},
+    jasan:{n:'jasan',f:'#E3D2B4',s:'#C8B48F'},
+    cerna:{n:'černý kámen',f:'#3A3A3C',s:'#202022'}
+  };
+  const st={t:'I',l:320,dv:'bila',de:'dub'};
+  const tvarNazev={I:'Rovná linka',L:'Linka do L',U:'Linka do U',O:'Linka s ostrůvkem'};
+  function dekory(id,keys,klic){
+    const el=document.getElementById(id);
+    keys.forEach(k=>{
+      const w=document.createElement('div');w.className='dek-wrap';
+      const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',D[k].n);b.setAttribute('aria-pressed',st[klic]===k);
+      b.innerHTML='<i class="d-'+k+'" style="background-color:'+D[k].f+'"></i>';
+      b.onclick=()=>{st[klic]=k;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));kresli()};
+      const s=document.createElement('small');s.textContent=D[k].n;
+      w.append(b,s);el.append(w);
+    });
+  }
+  dekory('dvirka',['bila','dub','lesk','antr'],'dv');
+  dekory('deska',['dub','orech','beton','cerna'],'de');
+  document.querySelectorAll('#tvary button').forEach(b=>b.onclick=()=>{st.t=b.dataset.t;document.querySelectorAll('#tvary button').forEach(x=>x.setAttribute('aria-pressed',x===b));kresli()});
+  const r=document.getElementById('delka');
+  r.oninput=()=>{st.l=+r.value;kresli()};
+  function kresli(){
+    document.getElementById('oDelka').textContent=st.l+' cm';
+    const dv=D[st.dv], de=D[st.de];
+    // pohled
+    const W=Math.min(600,st.l*1.25), x0=(640-W)/2, n=Math.max(3,Math.round(st.l/60));
+    const sw=W/n;
+    let s='<rect x="0" y="0" width="640" height="300" fill="#FAFAF7"/>';
+    s+=`<rect x="0" y="262" width="640" height="38" fill="#E6E8E4"/>`;
+    // horní skříňky
+    for(let i=0;i<n;i++){ if(i===Math.floor(n/2))continue; s+=`<rect x="${x0+i*sw+2}" y="30" width="${sw-4}" height="78" fill="${dv.f}" stroke="${dv.s}" stroke-width="2"/><rect x="${x0+i*sw+sw/2-10}" y="98" width="20" height="3" fill="#B8A47E"/>`; }
+    const h=Math.floor(n/2); s+=`<rect x="${x0+h*sw+8}" y="30" width="${sw-16}" height="50" fill="#D0D3CF"/><rect x="${x0+h*sw+4}" y="80" width="${sw-8}" height="14" fill="#9EA3A0"/>`;
+    // obklad
+    s+=`<rect x="${x0}" y="120" width="${W}" height="54" fill="#EEF0EC"/>`;
+    // deska
+    s+=`<rect x="${x0-6}" y="174" width="${W+12}" height="14" fill="${de.f}" stroke="${de.s}"/>`;
+    // spodní skříňky
+    for(let i=0;i<n;i++){ s+=`<rect x="${x0+i*sw+2}" y="190" width="${sw-4}" height="68" fill="${dv.f}" stroke="${dv.s}" stroke-width="2"/><rect x="${x0+i*sw+sw/2-12}" y="198" width="24" height="3" fill="#B8A47E"/>`; }
+    // dřez a varná
+    s+=`<rect x="${x0+sw*0.6}" y="170" width="${sw*0.8}" height="6" rx="2" fill="#8A8F8C"/>`;
+    s+=`<g fill="#26292B"><circle cx="${x0+h*sw+sw*.35}" cy="171" r="5"/><circle cx="${x0+h*sw+sw*.65}" cy="171" r="5"/></g>`;
+    s+=`<rect x="${x0}" y="258" width="${W}" height="4" fill="#26292B"/>`;
+    document.getElementById('pohled').innerHTML=s;
+    // půdorys
+    const k=Math.min(1.25,560/st.l), L=st.l*k, d=60*k*1.2, px=(640-L)/2, py=30;
+    let p='<rect x="0" y="0" width="640" height="260" fill="#FAFAF7"/>';
+    p+=`<rect x="${px-8}" y="${py-8}" width="${L+16}" height="216" fill="none" stroke="#26292B" stroke-width="8"/>`;
+    const f=`fill="${de.f}" stroke="${de.s}" stroke-width="2"`;
+    p+=`<rect x="${px}" y="${py}" width="${L}" height="${d}" ${f}/>`;
+    if(st.t==='L'||st.t==='U') p+=`<rect x="${px}" y="${py+d}" width="${d}" height="${200-d-30}" ${f}/>`;
+    if(st.t==='U') p+=`<rect x="${px+L-d}" y="${py+d}" width="${d}" height="${200-d-30}" ${f}/>`;
+    if(st.t==='O') p+=`<rect x="${px+L*.28}" y="${py+d+60}" width="${L*.44}" height="${d*.9}" ${f}/>`;
+    p+=`<g stroke="#F2C14E" stroke-width="2"><line x1="${px}" y1="${py+214}" x2="${px+L}" y2="${py+214}"/><line x1="${px}" y1="${py+206}" x2="${px}" y2="${py+222}"/><line x1="${px+L}" y1="${py+206}" x2="${px+L}" y2="${py+222}"/></g>`;
+    p+=`<text x="320" y="${py+212}" text-anchor="middle" font-family="Hanken Grotesk" font-weight="700" font-size="15" fill="#26292B" paint-order="stroke" stroke="#FAFAF7" stroke-width="6">${st.l} cm</text>`;
+    document.getElementById('pudorys').innerHTML=p;
+    document.getElementById('shrnuti').textContent=tvarNazev[st.t]+', '+st.l+' cm';
+    document.getElementById('shrnuti2').textContent='dvířka '+dv.n+', pracovní deska '+de.n;
+  }
+  kresli();
+  document.getElementById('doPoptavky').onclick=()=>{
+    const z=document.getElementById('zprava');
+    z.value='Dobrý den, mám zájem o kuchyň: '+document.getElementById('shrnuti').textContent+', '+document.getElementById('shrnuti2').textContent+'. Prosím o zaměření a nabídku.';
+    document.getElementById('kontakt').scrollIntoView();z.focus();
+  };
+  document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
+})();
+</script>
+</body>
+</html>

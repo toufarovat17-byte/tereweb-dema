@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radek Cacka – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Golos+Text:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --modra:#1F4E79;   /* studená voda */
+  --namor:#0E2235;   /* hluboká tma potrubí */
+  --cervena:#C8402F; /* teplá větev topení */
+  --chrom:#AEB7BF;
+  --svetla:#F4F7FA;
+  --led:#D7E6F2;
+  --head:'Bitter',Georgia,serif;
+  --body:'Golos Text',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--namor);background:var(--svetla);font-size:17px;line-height:1.6}
+:focus-visible{outline:3px solid var(--cervena);outline-offset:3px}
+a{color:inherit}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+.lista{background:var(--namor);color:#CFDCE7;font-size:14px;text-align:center;padding:8px 12px}
+.lista b{color:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #D3DCE4}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:800;font-size:22px}
+.logo small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:#4C6378;letter-spacing:.02em}
+.odkazy{display:flex;gap:24px;font-weight:500}
+.odkazy a{text-decoration:none}
+.odkazy a:hover{color:var(--cervena)}
+.tel{display:flex;align-items:center;gap:8px;background:var(--cervena);color:#fff;font-weight:600;text-decoration:none;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.tel:hover{background:var(--namor)}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;padding:46px 0 60px}
+.hero h1{font-family:var(--head);font-weight:800;font-size:clamp(38px,4.5vw,60px);line-height:1.03;margin:0 0 20px}
+.hero h1 .v{display:block;color:var(--modra)}
+.hero h1 .t{display:block;color:var(--cervena)}
+.hero p{font-size:19px;margin:0 0 26px;max-width:28em}
+.tl{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--namor);cursor:pointer;font-family:var(--body);font-size:17px;background:none;color:var(--namor)}
+.tl.pl{background:var(--modra);border-color:var(--modra);color:#fff}
+.tl:hover{background:var(--namor);border-color:var(--namor);color:#fff}
+.tls{display:flex;gap:12px;flex-wrap:wrap}
+.trubky{width:100%;height:auto}
+.trubky .tok{stroke-dasharray:14 22;animation:tec 1.6s linear infinite}
+.trubky .tok.zpet{animation-direction:reverse}
+@keyframes tec{to{stroke-dashoffset:-36}}
+/* seznam */
+.sez{background:var(--namor);color:#E6EEF5;padding:84px 0}
+.sez h2{color:#fff}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(32px,4vw,50px);line-height:1.08;margin:0 0 14px}
+.pod{max-width:38em;margin:0 0 36px;font-size:18px}
+.sez .pod{color:#B9CBDA}
+.mistnosti{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.mistnosti button{font:600 16px var(--body);padding:10px 18px;border-radius:999px;border:2px solid #36536D;background:transparent;color:#E6EEF5;cursor:pointer}
+.mistnosti button[aria-selected="true"]{background:#fff;color:var(--namor);border-color:#fff}
+.sez-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+.ukoly{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ukol{display:flex;gap:12px;align-items:center;background:#16314B;padding:14px 16px;border-radius:12px;cursor:pointer;border:2px solid transparent}
+.ukol:hover{border-color:#36536D}
+.ukol input{width:20px;height:20px;accent-color:var(--cervena);flex:none}
+.ukol .zn{width:10px;height:10px;border-radius:50%;flex:none}
+.listek{background:#fff;color:var(--namor);border-radius:14px;padding:22px 22px 18px;position:sticky;top:16px}
+.listek h3{font-family:var(--head);margin:0 0 4px;font-size:22px}
+.listek .prazdne{color:#62788C;font-size:15px}
+.listek ol{margin:10px 0 16px;padding-left:20px}
+.listek li{padding:4px 0;border-bottom:1px dashed #D3DCE4}
+.listek li small{color:#62788C}
+.listek .tl{width:100%;justify-content:center}
+/* služby */
+section.blok{padding:84px 0}
+.dve{display:grid;grid-template-columns:1fr 70px 1fr;gap:0}
+.dve .roura{position:relative}
+.dve .roura::before,.dve .roura::after{content:"";position:absolute;top:0;bottom:0;width:10px;border-radius:5px}
+.dve .roura::before{left:20px;background:var(--modra)}
+.dve .roura::after{right:20px;background:var(--cervena)}
+.sl h3{font-family:var(--head);font-size:30px;margin:0 0 12px}
+.sl.voda h3{color:var(--modra)}
+.sl.top h3{color:var(--cervena)}
+.sl ul{list-style:none;margin:0;padding:0}
+.sl li{padding:13px 0;border-bottom:1px solid #D3DCE4;font-size:18px}
+.dve-pozn{margin-top:22px;font-size:15px;color:#4C6378}
+/* postup */
+.postup{background:var(--led)}
+.cesta{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:k}
+.cesta div{background:#fff;border-radius:16px;padding:24px;border-top:8px solid var(--modra)}
+.cesta div:nth-child(2){border-top-color:var(--chrom)}
+.cesta div:nth-child(3){border-top-color:var(--cervena)}
+.cesta h3{font-family:var(--head);margin:0 0 8px;font-size:22px}
+.cesta p{margin:0}
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gal div{aspect-ratio:4/5;border-radius:16px;display:flex;align-items:flex-end;padding:14px;overflow:hidden;position:relative;background:var(--led)}
+.gal div:nth-child(even){background:#F6DCD7}
+.gal svg{position:absolute;inset:0;width:100%;height:100%}
+.gal span{position:relative;background:#fff;font-weight:600;padding:4px 10px;border-radius:999px;font-size:15px}
+.gal-p{font-family:var(--head);font-size:22px;margin-top:18px}
+/* kontakt */
+.kont{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+.karta{background:var(--namor);color:#E6EEF5;border-radius:18px;padding:30px}
+.karta h2{color:#fff}
+.karta a.big{display:block;font-family:var(--head);font-weight:800;font-size:34px;color:#fff;text-decoration:none;margin:6px 0 16px}
+.karta p{margin:0 0 10px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:inherit;padding:12px 14px;border:2px solid #C5D1DC;border-radius:10px;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--modra)}
+.hotovo{display:none;background:var(--modra);color:#fff;padding:14px 16px;border-radius:10px}
+footer{padding:26px 0;font-size:15px;color:#4C6378;border-top:1px solid #D3DCE4}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:900px){
+  .odkazy{display:none}
+  .hero,.sez-grid,.kont{grid-template-columns:1fr}
+  .dve{grid-template-columns:1fr}
+  .dve .roura{height:40px}
+  .dve .roura::before,.dve .roura::after{top:15px;bottom:auto;left:0;right:0;height:10px;width:auto}
+  .dve .roura::after{top:auto;bottom:0}
+  .cesta{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .listek{position:static}
+}
+@media (max-width:520px){
+  .ukoly{grid-template-columns:1fr}
+  .logo small{display:none}
+  .tel{padding:9px 12px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.trubky .tok{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="lista">Návrh nového webu pro <b>Radek Cacka</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="w">
+  <nav aria-label="Hlavní navigace">
+    <a class="logo" href="#">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#0E2235"/><path d="M10 26h10a4 4 0 0 0 4-4V12" fill="none" stroke="#5EA0D6" stroke-width="4" stroke-linecap="round"/><path d="M34 18H24a4 4 0 0 0-4 4v10" fill="none" stroke="#E0624F" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>Radek Cacka<small>Instalatér a topenář</small></span>
+    </a>
+    <div class="odkazy"><a href="#seznam">Co opravit</a><a href="#sluzby">Služby</a><a href="#prace">Práce</a><a href="#kontakt">Kontakt</a></div>
+    <a class="tel" href="tel:+420607127053"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>607 127 053</a>
+  </nav>
+  <header class="hero">
+    <div>
+      <h1><span class="v">Voda teče, kam má.</span><span class="t">Topení hřeje, jak má.</span></h1>
+      <p>Instalatérské a topenářské práce v Bystřici nad Pernštejnem a okolí. Opravy, výměny i nové rozvody od řemeslníka, který za svou prací stojí.</p>
+      <div class="tls"><a class="tl pl" href="#seznam">Sepsat, co potřebuji</a><a class="tl" href="tel:+420607127053">Zavolat</a></div>
+    </div>
+    <svg class="trubky" viewBox="0 0 560 420" role="img" aria-label="Ilustrace: rozvody studené vody a topení vedoucí k radiátoru a umyvadlu">
+      <rect x="20" y="20" width="520" height="380" rx="26" fill="#E7EEF4"/>
+      <!-- radiátor -->
+      <g transform="translate(300 220)">
+        <rect width="200" height="120" rx="10" fill="#fff" stroke="#AEB7BF" stroke-width="3"/>
+        <g fill="#E9EDF1" stroke="#C8D0D7" stroke-width="2"><rect x="14" y="12" width="20" height="96" rx="8"/><rect x="44" y="12" width="20" height="96" rx="8"/><rect x="74" y="12" width="20" height="96" rx="8"/><rect x="104" y="12" width="20" height="96" rx="8"/><rect x="134" y="12" width="20" height="96" rx="8"/><rect x="164" y="12" width="20" height="96" rx="8"/></g>
+      </g>
+      <!-- umyvadlo -->
+      <g transform="translate(70 150)">
+        <path d="M0 40h150l-12 46a20 20 0 0 1-19 14H31a20 20 0 0 1-19-14z" fill="#fff" stroke="#AEB7BF" stroke-width="3"/>
+        <path d="M70 40V12a8 8 0 0 1 8-8h22" fill="none" stroke="#AEB7BF" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="105" cy="4" r="7" fill="#1F4E79"/>
+      </g>
+      <!-- trubky -->
+      <path d="M145 250 V330 H520" fill="none" stroke="#1F4E79" stroke-width="14" stroke-linecap="round"/>
+      <path class="tok zpet" d="M145 250 V330 H520" fill="none" stroke="#9CC5E8" stroke-width="4"/>
+      <path d="M300 250 H260 V60 H520" fill="none" stroke="#C8402F" stroke-width="14" stroke-linecap="round"/>
+      <path class="tok" d="M520 60 H260 V250 H300" fill="none" stroke="#F3B1A6" stroke-width="4"/>
+      <path d="M500 280 H530 V380" fill="none" stroke="#7F3226" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="260" cy="60" r="12" fill="#0E2235"/><circle cx="145" cy="330" r="12" fill="#0E2235"/>
+      <g font-family="Golos Text" font-size="15" font-weight="600"><text x="380" y="46" fill="#C8402F">topení</text><text x="400" y="320" fill="#1F4E79">voda</text></g>
+    </svg>
+  </header>
+</div>
+
+<main>
+<section class="sez" id="seznam">
+  <div class="w">
+    <h2>Co je potřeba udělat?</h2>
+    <p class="pod">Vyberte místnost a zaškrtněte, co vás trápí. Vznikne seznam, který nám rovnou pošlete. Podle něj se ozveme a domluvíme termín.</p>
+    <div class="mistnosti" role="tablist" aria-label="Místnosti">
+      <button role="tab" aria-selected="true" data-m="koupelna">Koupelna</button>
+      <button role="tab" aria-selected="false" data-m="kuchyne">Kuchyně</button>
+      <button role="tab" aria-selected="false" data-m="wc">WC</button>
+      <button role="tab" aria-selected="false" data-m="topeni">Topení</button>
+      <button role="tab" aria-selected="false" data-m="dum">Celý dům</button>
+    </div>
+    <div class="sez-grid">
+      <div class="ukoly" id="ukoly" role="tabpanel"></div>
+      <aside class="listek" aria-live="polite">
+        <h3>Váš seznam</h3>
+        <p class="prazdne" id="prazdne">Zatím nic. Zaškrtněte, co je potřeba.</p>
+        <ol id="vybrane"></ol>
+        <button class="tl pl" type="button" id="poslat">Poslat seznam</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="sluzby">
+  <div class="w">
+    <h2>Instalatérské a topenářské práce</h2>
+    <p class="pod">Od kapajícího kohoutku po nové rozvody v celém domě.</p>
+    <div class="dve">
+      <div class="sl voda"><h3>Voda a odpady</h3><ul>
+        <li>Rozvody vody a kanalizace</li>
+        <li>Výměna baterií, umyvadel a dřezů</li>
+        <li>Montáž WC, vany a sprchového koutu</li>
+        <li>Připojení pračky a myčky</li>
+        <li>Opravy úniků a ucpaných odpadů</li>
+      </ul></div>
+      <div class="roura" aria-hidden="true"></div>
+      <div class="sl top"><h3>Topení</h3><ul>
+        <li>Rozvody ústředního topení</li>
+        <li>Výměna a montáž radiátorů</li>
+        <li>Termostatické hlavice a ventily</li>
+        <li>Odvzdušnění a napuštění soustavy</li>
+        <li>Opravy a úpravy stávajícího topení</li>
+      </ul></div>
+    </div>
+    <p class="dve-pozn">Nevidíte tu, co potřebujete? Zavolejte, instalatérské a topenářské práce děláme všechny.</p>
+  </div>
+</section>
+
+<section class="blok postup">
+  <div class="w">
+    <h2>Jak to probíhá</h2>
+    <p class="pod">Jednoduše a bez čekání na odpověď od call centra. Mluvíte rovnou s tím, kdo přijede.</p>
+    <div class="cesta">
+      <div><h3>Zavoláte nebo pošlete seznam</h3><p>Řeknete, co je potřeba, ideálně i s fotkou z mobilu.</p></div>
+      <div><h3>Domluvíme termín</h3><p>Přijedeme se podívat, poradíme řešení a řekneme, s čím počítat.</p></div>
+      <div><h3>Hotovo</h3><p>Práci uděláme pořádně a po sobě uklidíme.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blok" id="prace">
+  <div class="w">
+    <h2>Ukázky práce</h2>
+    <div class="gal">
+      <div><svg viewBox="0 0 200 250" aria-hidden="true"><path d="M40 200V80h40v40h80" fill="none" stroke="#1F4E79" stroke-width="10" opacity=".35"/></svg><span>Koupelny</span></div>
+      <div><svg viewBox="0 0 200 250" aria-hidden="true"><g fill="none" stroke="#C8402F" stroke-width="8" opacity=".35"><rect x="40" y="90" width="120" height="80" rx="8"/><path d="M70 90v80M100 90v80M130 90v80"/></g></svg><span>Radiátory</span></div>
+      <div><svg viewBox="0 0 200 250" aria-hidden="true"><path d="M30 60h140M30 100h140M60 60v150M140 100v110" fill="none" stroke="#1F4E79" stroke-width="10" opacity=".35"/></svg><span>Rozvody</span></div>
+      <div><svg viewBox="0 0 200 250" aria-hidden="true"><path d="M50 200V60h100v140" fill="none" stroke="#C8402F" stroke-width="10" opacity=".35"/></svg><span>Kotelny</span></div>
+    </div>
+    <p class="gal-p">Sem přijdou fotky vašich zakázek.</p>
+  </div>
+</section>
+
+<section class="blok" id="kontakt" style="padding-top:20px">
+  <div class="w kont">
+    <div class="karta">
+      <h2>Kontakt</h2>
+      <a class="big" href="tel:+420607127053">+420 607 127 053</a>
+      <p><a href="mailto:cackar@seznam.cz">cackar@seznam.cz</a></p>
+      <p>Radek Cacka<br>Okružní 956<br>593 01 Bystřice nad Pernštejnem</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+      <label>Co je potřeba<textarea id="zprava" name="zprava" rows="6" placeholder="Např. kape baterie v koupelně a netopí jeden radiátor"></textarea></label>
+      <button class="tl pl" type="submit">Odeslat</button>
+      <div class="hotovo" id="hotovo" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="w"><span>© 2026 Radek Cacka</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  const U={
+    koupelna:{n:'Koupelna',c:'#1F4E79',u:['Kape baterie','Výměna baterie','Nové umyvadlo','Sprchový kout nebo vana','Ucpaný odpad','Celá nová koupelna']},
+    kuchyne:{n:'Kuchyně',c:'#1F4E79',u:['Výměna dřezové baterie','Připojení myčky','Nový dřez','Zapáchá nebo teče odpad']},
+    wc:{n:'WC',c:'#1F4E79',u:['Protéká splachovač','Výměna WC','Závěsné WC','Ucpané WC']},
+    topeni:{n:'Topení',c:'#C8402F',u:['Radiátor nehřeje','Výměna radiátoru','Termostatické hlavice','Kape ventil','Odvzdušnění soustavy','Nové rozvody topení']},
+    dum:{n:'Celý dům',c:'#0E2235',u:['Nové rozvody vody','Nová kanalizace','Rekonstrukce topení','Únik vody, nevím odkud']}
+  };
+  const vybrano=new Set();
+  const box=document.getElementById('ukoly');
+  function ukaz(m){
+    box.innerHTML='';
+    U[m].u.forEach(t=>{
+      const k=U[m].n+': '+t;
+      const l=document.createElement('label');l.className='ukol';
+      l.innerHTML='<input type="checkbox"><span class="zn" style="background:'+U[m].c+'"></span><span></span>';
+      l.lastChild.textContent=t;
+      const i=l.querySelector('input');i.checked=vybrano.has(k);
+      i.onchange=()=>{i.checked?vybrano.add(k):vybrano.delete(k);seznam()};
+      box.append(l);
+    });
+  }
+  function seznam(){
+    const ol=document.getElementById('vybrane');ol.innerHTML='';
+    vybrano.forEach(k=>{const [m,t]=k.split(': ');const li=document.createElement('li');li.innerHTML='<small></small> <span></span>';li.firstChild.textContent=m;li.lastChild.textContent=t;ol.append(li)});
+    document.getElementById('prazdne').style.display=vybrano.size?'none':'block';
+  }
+  document.querySelectorAll('.mistnosti button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.mistnosti button').forEach(x=>x.setAttribute('aria-selected',x===b));ukaz(b.dataset.m)});
+  ukaz('koupelna');seznam();
+  document.getElementById('poslat').onclick=()=>{
+    const z=document.getElementById('zprava');
+    z.value=vybrano.size?'Dobrý den, potřeboval(a) bych:\n'+[...vybrano].map(x=>'- '+x).join('\n'):'';
+    document.getElementById('kontakt').scrollIntoView();z.focus();
+  };
+  document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('hotovo').style.display='block'};
+})();
+</script>
+</body>
+</html>

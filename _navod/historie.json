@@ -687,5 +687,101 @@
   "hero": "split na světlé ploše, vpravo bílá karta Zvedák 1 s SVG autem shora, ze kterého se při načtení vysunou kola do stran",
   "interakce": "zakázkový list: klikací auto shora (4 kola, brzdy, motor) ovladatelné i klávesnicí, sezóna zimní/letní, list s checkboxy a počtem položek, přenos do formuláře",
   "layout": "služby 3x2 bílé karty s ikonami, grafitová sekce s autem a papírovým listem s modrým stínem, postup jako časová osa s tečkami, galerie tmavých dlaždic s výsečí pneu, bílý kontakt"
+ },
+ {
+  "slug": "tesarstvi-suchy",
+  "datum": "2026-12-02",
+  "obor": "tesařství, pokrývačství a klempířství",
+  "pisma": [
+   "Sofia Sans Condensed",
+   "Literata"
+  ],
+  "paleta": [
+   "#1E3328",
+   "#E2C48F",
+   "#D9822B",
+   "#39424A",
+   "#EEF2F0"
+  ],
+  "hero": "split na světlé obloze, vlevo obří kondenzovaný verzálkový nadpis, vpravo SVG scéna krovu, jehož trámy se při načtení postupně vykreslí, pod tím tmavě zelený pás oborů",
+  "interakce": "náčrt stavby: typ (pergola, altán, přístřešek na auto, vyvýšená terasa), střecha (pultová, sedlová, plochá), šířka a hloubka posuvníky, živý SVG pohled s kótou a souhrn do poptávky",
+  "layout": "služby jako 3 dřevěné trámy s letokruhy na čele, tmavě zelený postup na čáře s kosočtverci, galerie s prkennou texturou v asymetrické mřížce"
+ },
+ {
+  "slug": "truhlarstvi-micek",
+  "datum": "2026-12-02",
+  "obor": "truhlářství, kuchyně a nábytek z lamina",
+  "pisma": [
+   "Gloock",
+   "Hanken Grotesk"
+  ],
+  "paleta": [
+   "#123F3A",
+   "#F2C14E",
+   "#C49A6C",
+   "#26292B",
+   "#FAFAF7"
+  ],
+  "hero": "plná lakově zelená plocha s velkým patkovým nadpisem a pod ní celošířkový pás 7 dekorů lamina, které se při načtení spustí shora",
+  "interakce": "plánovač kuchyně: tvar (rovná, L, U, ostrůvek), délka stěny, dekor dvířek a pracovní desky, živý SVG pohled na linku i půdorys",
+  "layout": "nabídka ve 2 sloupcích jako seznam s linkami, grafitová sekce s obřím letopočtem 1991, galerie z dekorů v mřížce 2+4"
+ },
+ {
+  "slug": "radek-cacka",
+  "datum": "2026-12-02",
+  "obor": "instalatérství a topenářství",
+  "pisma": [
+   "Bitter",
+   "Golos Text"
+  ],
+  "paleta": [
+   "#1F4E79",
+   "#C8402F",
+   "#0E2235",
+   "#AEB7BF",
+   "#F4F7FA"
+  ],
+  "hero": "split na světlé ploše, vlevo dvoubarevný slabový nadpis (voda modře, topení červeně), vpravo zaoblená SVG scéna s umyvadlem, radiátorem a trubkami, ve kterých proudí voda",
+  "interakce": "seznam závad po místnostech: záložky koupelna, kuchyně, WC, topení, celý dům, zaškrtávací úkoly a živý lístek, který se pošle jako poptávka",
+  "layout": "služby ve 2 sloupcích oddělených dvojicí trubek (modrá a červená), 3 karty postupu s barevným horním okrajem, galerie 4 svislých zaoblených dlaždic"
+ },
+ {
+  "slug": "malirstvi-pavel-sedlacek",
+  "datum": "2026-12-02",
+  "obor": "malířské, natěračské a sklenářské práce",
+  "pisma": [
+   "Baloo 2",
+   "Rethink Sans"
+  ],
+  "paleta": [
+   "#3D4EDB",
+   "#F7C531",
+   "#7CCFB4",
+   "#F2775B",
+   "#1D1B2F",
+   "#F6F7FB"
+  ],
+  "hero": "split na bílé zdi, vlevo kulatý tučný nadpis, vpravo SVG vzorník barev, který se při načtení rozevře do vějíře",
+  "interakce": "vyzkoušejte barvu stěny: 10 odstínů, celý pokoj nebo jedna stěna, rozměry pokoje a strop, SVG pokoj se přebarví a spočítá se plocha stěn",
+  "layout": "3 karty řemesel s pruhem odstínů nahoře, ultramarínová sekce proč my se 3 sloupci pod žlutou linkou, barevná mozaika galerie 5 sloupců"
+ },
+ {
+  "slug": "milos-elckner",
+  "datum": "2026-12-02",
+  "obor": "elektroinstalace a revize",
+  "pisma": [
+   "Albert Sans",
+   "Azeret Mono"
+  ],
+  "paleta": [
+   "#18222F",
+   "#1E9E5A",
+   "#EEF1F4",
+   "#E8462A",
+   "#C7D0DA"
+  ],
+  "hero": "bílá plocha, vlevo velký bezpatkový nadpis, vpravo pootočený SVG kontrolní štítek Revize provedena, který se při načtení přirazí jako razítko, pod tím tmavý pás 4 oborů",
+  "interakce": "soupis k revizi: počítadla +/− pro nářadí, prodlužovačky, spotřebiče a stroje, zaškrtnutí revize elektroinstalace, tmavý protokol s tabulkou a odesláním",
+  "layout": "služby jako tabulka protokolu s mono kódy MONTÁŽ, OPRAVY, REVIZE, 3 bílé karty se zelenou levou linkou, kontakt jako orámovaná vizitka"
  }
 ]

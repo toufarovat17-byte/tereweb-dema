@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Miloš Elčkner – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;700;800&family=Azeret+Mono:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --noc:#18222F;     /* grafitově modrá rozvaděče */
+  --ok:#1E9E5A;      /* revize v pořádku */
+  --okt:#157A44;
+  --mlha:#EEF1F4;
+  --pozor:#E8462A;   /* výstraha */
+  --sed:#C7D0DA;
+  --sans:'Albert Sans',system-ui,sans-serif;
+  --mono:'Azeret Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--noc);background:#fff;font-size:17px;line-height:1.6}
+:focus-visible{outline:3px solid var(--pozor);outline-offset:3px}
+a{color:inherit}
+.c{max-width:1180px;margin:0 auto;padding:0 22px}
+.tag{background:var(--mlha);font-size:14px;text-align:center;padding:8px 12px;border-bottom:1px solid var(--sed)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-weight:800;font-size:21px;letter-spacing:-.01em;display:block;line-height:1.1}
+.brand small{font-family:var(--mono);font-size:12px;color:#5A6878}
+.nl{display:flex;gap:24px;font-weight:500}
+.nl a{text-decoration:none}
+.nl a:hover{color:var(--ok)}
+.call{background:var(--noc);color:#fff;font-weight:700;text-decoration:none;padding:11px 18px;white-space:nowrap}
+.call:hover{background:var(--ok)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:center;padding:40px 0 80px}
+.hero h1{font-size:clamp(42px,6vw,82px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:0 0 22px}
+.hero p{font-size:19px;max-width:30em;margin:0 0 28px;color:#3A4757}
+.akce{display:flex;gap:12px;flex-wrap:wrap}
+.bt{display:inline-block;padding:14px 22px;font-weight:700;text-decoration:none;border:2px solid var(--noc);font-family:var(--sans);font-size:17px;cursor:pointer;background:none;color:var(--noc)}
+.bt.g{background:var(--ok);border-color:var(--ok);color:#fff}
+.bt:hover{background:var(--noc);color:#fff;border-color:var(--noc)}
+.stitek{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 18px 30px rgba(24,34,47,.18));animation:raz .8s cubic-bezier(.2,1.4,.4,1) .2s both}
+@keyframes raz{from{transform:scale(1.4) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-6deg);opacity:1}}
+/* pás oborů */
+.pas{background:var(--noc);color:#fff}
+.pas .c{display:grid;grid-template-columns:repeat(4,1fr)}
+.pas div{padding:24px 18px 24px 0;border-right:1px solid #2F3D4F}
+.pas div:last-child{border-right:0}
+.pas div+div{padding-left:18px}
+.pas b{display:block;font-size:19px}
+.pas span{font-family:var(--mono);font-size:13px;color:#A9B6C4}
+/* soupis */
+section{padding:86px 0}
+h2{font-size:clamp(32px,4.2vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 14px}
+.p{max-width:38em;font-size:18px;color:#3A4757;margin:0 0 36px}
+.soupis{background:var(--mlha)}
+.sg{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
+.polozky{background:#fff;border:1px solid var(--sed)}
+.radek{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--mlha)}
+.radek:last-child{border-bottom:0}
+.radek .ik{width:44px;height:44px;background:var(--mlha);display:grid;place-items:center}
+.radek b{display:block;font-size:17px}
+.radek small{color:#5A6878;font-size:14px}
+.pocet{display:flex;align-items:center;border:2px solid var(--noc)}
+.pocet button{width:38px;height:38px;border:0;background:#fff;font:700 20px var(--sans);cursor:pointer;color:var(--noc)}
+.pocet button:hover{background:var(--mlha)}
+.pocet output{width:44px;text-align:center;font-family:var(--mono);font-weight:600}
+.ob{padding:16px 18px;border-top:2px solid var(--noc);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ob span{font-weight:700;margin-right:6px}
+.ob label{display:flex;gap:6px;align-items:center;padding:6px 12px;border:1px solid var(--sed);cursor:pointer}
+.ob input{accent-color:var(--ok)}
+.protokol{background:var(--noc);color:#E6ECF2;padding:24px;font-family:var(--mono);font-size:14px;position:sticky;top:16px}
+.protokol h3{font-family:var(--sans);font-size:20px;margin:0 0 4px;color:#fff}
+.protokol .hl{color:#A9B6C4;margin:0 0 14px}
+.protokol table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.protokol td{padding:7px 0;border-bottom:1px dashed #3A4A5E}
+.protokol td:last-child{text-align:right;color:#7FD6A5}
+.protokol .nic{color:#A9B6C4}
+.protokol .sum{display:flex;justify-content:space-between;font-weight:600;color:#fff;margin-bottom:16px}
+.protokol .bt{width:100%;font-family:var(--sans);text-align:center}
+/* služby */
+.tab{border-top:3px solid var(--noc)}
+.tr{display:grid;grid-template-columns:160px 1fr 1.3fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--sed);align-items:baseline}
+.tr .kod{font-family:var(--mono);font-size:14px;color:var(--okt);font-weight:600}
+.tr h3{margin:0;font-size:24px;letter-spacing:-.01em}
+.tr p{margin:0;color:#3A4757}
+/* proč */
+.proc{background:var(--mlha)}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pg div{background:#fff;padding:26px;border-left:5px solid var(--ok)}
+.pg h3{margin:0 0 6px;font-size:21px}
+.pg p{margin:0;color:#3A4757}
+/* galerie */
+.gr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gr div{height:200px;background:var(--mlha) repeating-linear-gradient(0deg,transparent 0 23px,#DCE2E8 23px 24px),var(--mlha);background-size:auto;display:flex;align-items:flex-end;padding:14px;border:1px solid var(--sed);position:relative}
+.gr div::before{content:"";position:absolute;right:16px;top:16px;width:34px;height:34px;border:3px solid var(--ok);border-radius:50%}
+.gr span{background:#fff;font-weight:700;padding:4px 10px;border:1px solid var(--sed)}
+.gp{font-family:var(--mono);font-size:15px;margin-top:16px}
+/* kontakt */
+.kk{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+.vizitka{border:2px solid var(--noc);padding:28px}
+.vizitka .jm{font-size:28px;font-weight:800}
+.vizitka .mono{font-family:var(--mono);font-size:13px;color:#5A6878;margin-bottom:18px}
+.vizitka p{margin:0 0 10px;font-size:18px}
+.vizitka a.t{font-size:30px;font-weight:800;text-decoration:none;display:block;margin-bottom:6px}
+form{display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+form input,form textarea{font:inherit;padding:12px;border:2px solid var(--sed);background:#fff}
+form input:focus,form textarea:focus{outline:none;border-color:var(--ok)}
+.potv{display:none;background:var(--ok);color:#fff;padding:14px}
+footer{background:var(--noc);color:#A9B6C4;padding:24px 0;font-size:15px}
+footer .c{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:920px){
+  .nl{display:none}
+  .hero,.sg,.kk{grid-template-columns:1fr}
+  .stitek{max-width:320px}
+  .pas .c{grid-template-columns:1fr 1fr}
+  .pas div{border-right:0;padding-left:0!important}
+  .tr{grid-template-columns:1fr;gap:6px}
+  .pg,.gr{grid-template-columns:1fr}
+  .protokol{position:static}
+}
+@media (max-width:520px){
+  .brand small{display:none}
+  .call{padding:9px 12px;font-size:15px}
+  .radek{grid-template-columns:1fr auto}
+  .radek .ik{display:none}
+}
+@media (prefers-reduced-motion:reduce){.stitek{animation:none;transform:rotate(-6deg)}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="tag">Návrh nového webu pro <b>Miloš Elčkner</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="c">
+  <nav aria-label="Hlavní navigace">
+    <a class="brand" href="#">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#18222F"/><path d="M25 6 12 25h9l-3 13 14-20h-9z" fill="#1E9E5A"/></svg>
+      <span><b>Miloš Elčkner</b><small>elektro · revize</small></span>
+    </a>
+    <div class="nl"><a href="#soupis">Soupis k revizi</a><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a></div>
+    <a class="call" href="tel:+420736600915">736 600 915</a>
+  </nav>
+  <header class="hero">
+    <div>
+      <h1>Elektro, které projde revizí</h1>
+      <p>Montáž a opravy elektroinstalace v domech i v provozech. Revize elektroinstalace, strojů, spotřebičů, nářadí a prodlužovaček. Bystřice nad Pernštejnem a okolí.</p>
+      <div class="akce"><a class="bt g" href="#soupis">Sepsat, co revidovat</a><a class="bt" href="tel:+420736600915">Zavolat</a></div>
+    </div>
+    <svg class="stitek" viewBox="0 0 400 300" role="img" aria-label="Ilustrace: kontrolní štítek o provedené revizi">
+      <rect x="10" y="10" width="380" height="280" rx="18" fill="#fff" stroke="#18222F" stroke-width="4"/>
+      <rect x="10" y="10" width="380" height="70" rx="18" fill="#1E9E5A"/>
+      <rect x="10" y="60" width="380" height="20" fill="#1E9E5A"/>
+      <text x="200" y="56" text-anchor="middle" font-family="Albert Sans" font-weight="800" font-size="30" fill="#fff">REVIZE PROVEDENA</text>
+      <g font-family="Azeret Mono" font-size="13" fill="#5A6878">
+        <text x="36" y="122">zařízení</text><text x="36" y="172">provedl</text><text x="36" y="222">příští revize</text>
+      </g>
+      <g stroke="#C7D0DA" stroke-width="2"><line x1="178" y1="126" x2="364" y2="126"/><line x1="178" y1="176" x2="364" y2="176"/><line x1="178" y1="226" x2="364" y2="226"/></g>
+      <g font-family="Albert Sans" font-weight="700" font-size="19" fill="#18222F">
+        <text x="180" y="120">vaše zařízení</text><text x="180" y="170">M. Elčkner</text><text x="180" y="220">dle revizní zprávy</text>
+      </g>
+      <circle cx="340" cy="258" r="20" fill="none" stroke="#1E9E5A" stroke-width="4"/><path d="M330 258l7 7 13-14" fill="none" stroke="#1E9E5A" stroke-width="4"/>
+    </svg>
+  </header>
+</div>
+<div class="pas"><div class="c">
+  <div><b>Domovní elektro</b><span>montáž · opravy</span></div>
+  <div><b>Průmyslové elektro</b><span>montáž · opravy</span></div>
+  <div><b>Revize instalací</b><span>domy · provozy</span></div>
+  <div><b>Revize zařízení</b><span>stroje · nářadí</span></div>
+</div></div>
+
+<main>
+<section class="soupis" id="soupis">
+  <div class="c">
+    <h2>Soupis k revizi</h2>
+    <p class="p">Spočítejte, kolik máte nářadí, prodlužovaček a spotřebičů, a zaškrtněte, jestli potřebujete i revizi elektroinstalace. Soupis nám pošlete a my se ozveme s termínem.</p>
+    <div class="sg">
+      <div class="polozky" id="polozky"></div>
+      <aside class="protokol" aria-live="polite">
+        <h3>Váš soupis</h3>
+        <p class="hl">podklad pro nabídku</p>
+        <table><tbody id="tab"></tbody></table>
+        <div class="sum"><span>kusů celkem</span><span id="celkem">0</span></div>
+        <button class="bt g" type="button" id="odeslat">Poslat soupis</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby">
+  <div class="c">
+    <h2>Co děláme</h2>
+    <p class="p">Elektroinstalace od montáže přes opravy až po revizi. Pro domácnosti, dílny i firmy.</p>
+    <div class="tab">
+      <div class="tr"><span class="kod">MONTÁŽ</span><h3>Domovní elektroinstalace</h3><p>Nové rozvody, zásuvky, světla, rozvaděče a úpravy při rekonstrukci bytu nebo domu.</p></div>
+      <div class="tr"><span class="kod">MONTÁŽ</span><h3>Průmyslová elektroinstalace</h3><p>Rozvody v dílnách, halách a provozech, připojení strojů.</p></div>
+      <div class="tr"><span class="kod">OPRAVY</span><h3>Opravy a poruchy</h3><p>Hledání a odstranění závad na domovní i průmyslové elektroinstalaci.</p></div>
+      <div class="tr"><span class="kod">REVIZE</span><h3>Revize elektroinstalace</h3><p>Domovní i průmyslové instalace, s revizní zprávou.</p></div>
+      <div class="tr"><span class="kod">REVIZE</span><h3>Revize a kontrola strojů</h3><p>Revize a kontrola elektrického strojního zařízení.</p></div>
+      <div class="tr"><span class="kod">REVIZE</span><h3>Spotřebiče, nářadí a prodlužovačky</h3><p>Revize elektrických spotřebičů, ručního nářadí a prodlužovacích přívodů.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proc">
+  <div class="c">
+    <h2>Proč s námi</h2>
+    <div class="pg">
+      <div><h3>Montáž i revize</h3><p>Kdo instalaci udělá, ten ví, jak má vypadat. A revizi zařídíme taky.</p></div>
+      <div><h3>Domy i provozy</h3><p>Zásuvka v kuchyni i rozvody v dílně. Domovní i průmyslová elektroinstalace.</p></div>
+      <div><h3>Místní</h3><p>Sídlíme v Bystřici nad Pernštejnem, v okolí jsme rychle na místě.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="c">
+    <h2>Zakázky</h2>
+    <div class="gr">
+      <div><span>Rozvaděče</span></div>
+      <div><span>Elektroinstalace v domě</span></div>
+      <div><span>Provozy a dílny</span></div>
+    </div>
+    <p class="gp">Sem přijdou fotky vašich zakázek.</p>
+  </div>
+</section>
+
+<section id="kontakt" style="padding-top:20px">
+  <div class="c kk">
+    <div class="vizitka">
+      <div class="jm">Miloš Elčkner</div>
+      <div class="mono">elektromontáže a revize</div>
+      <a class="t" href="tel:+420736600915">+420 736 600 915</a>
+      <p><a href="mailto:milos.elckner@email.cz">milos.elckner@email.cz</a></p>
+      <p>Hornická 980<br>593 01 Bystřice nad Pernštejnem</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno nebo firma<input name="jmeno" autocomplete="organization"></label>
+      <label>Telefon nebo e-mail<input name="kontakt"></label>
+      <label>Zpráva<textarea id="zprava" name="zprava" rows="7"></textarea></label>
+      <button class="bt g" type="submit">Odeslat</button>
+      <div class="potv" id="potv" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="c"><span>© 2026 Miloš Elčkner</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  const P=[
+    ['Ruční elektrické nářadí','vrtačky, brusky, pily','<path d="M6 14h18v8H6zM24 16h8v4h-8zM12 22v8h6v-8" fill="none" stroke="#18222F" stroke-width="2.5"/>'],
+    ['Prodlužovací přívody','prodlužovačky, bubny','<circle cx="18" cy="18" r="10" fill="none" stroke="#18222F" stroke-width="2.5"/><circle cx="18" cy="18" r="3" fill="#18222F"/><path d="M28 18h6" stroke="#18222F" stroke-width="2.5"/>'],
+    ['Spotřebiče','konvice, mikrovlnky, počítače','<rect x="8" y="8" width="20" height="16" fill="none" stroke="#18222F" stroke-width="2.5"/><path d="M14 30h8M18 24v6" stroke="#18222F" stroke-width="2.5"/>'],
+    ['Stroje','soustruhy, kompresory, svářečky','<circle cx="12" cy="20" r="6" fill="none" stroke="#18222F" stroke-width="2.5"/><circle cx="26" cy="14" r="4" fill="none" stroke="#18222F" stroke-width="2.5"/><path d="M4 30h28" stroke="#18222F" stroke-width="2.5"/>']
+  ];
+  const n=P.map(()=>0);
+  const box=document.getElementById('polozky');
+  P.forEach((p,i)=>{
+    const r=document.createElement('div');r.className='radek';
+    r.innerHTML=`<div class="ik"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">${p[2]}</svg></div><div><b>${p[0]}</b><small>${p[1]}</small></div><div class="pocet"><button type="button" aria-label="Ubrat: ${p[0]}">−</button><output aria-label="Počet: ${p[0]}">0</output><button type="button" aria-label="Přidat: ${p[0]}">+</button></div>`;
+    const [m,pl]=r.querySelectorAll('button');const o=r.querySelector('output');
+    m.onclick=()=>{n[i]=Math.max(0,n[i]-1);o.textContent=n[i];vypis()};
+    pl.onclick=()=>{n[i]++;o.textContent=n[i];vypis()};
+    box.append(r);
+  });
+  const ob=document.createElement('div');ob.className='ob';
+  ob.innerHTML='<span>Revize elektroinstalace:</span><label><input type="checkbox" value="byt">byt</label><label><input type="checkbox" value="rodinný dům">rodinný dům</label><label><input type="checkbox" value="provozovna nebo dílna">provozovna, dílna</label>';
+  box.append(ob);
+  ob.querySelectorAll('input').forEach(i=>i.onchange=vypis);
+  function radky(){
+    const r=[];P.forEach((p,i)=>{if(n[i])r.push([p[0],n[i]+' ks'])});
+    ob.querySelectorAll('input:checked').forEach(i=>r.push(['Revize elektroinstalace, '+i.value,'ano']));
+    return r;
+  }
+  function vypis(){
+    const t=document.getElementById('tab');t.innerHTML='';
+    const r=radky();
+    if(!r.length){t.innerHTML='<tr><td class="nic">zatím prázdné, přidejte položky</td><td></td></tr>'}
+    r.forEach(x=>{const tr=document.createElement('tr');tr.innerHTML='<td></td><td></td>';tr.cells[0].textContent=x[0];tr.cells[1].textContent=x[1];t.append(tr)});
+    document.getElementById('celkem').textContent=n.reduce((a,b)=>a+b,0);
+  }
+  vypis();
+  document.getElementById('odeslat').onclick=()=>{
+    const r=radky();const z=document.getElementById('zprava');
+    z.value=r.length?'Dobrý den, prosím o nabídku na revizi:\n'+r.map(x=>'- '+x[0]+': '+x[1]).join('\n'):'';
+    document.getElementById('kontakt').scrollIntoView();z.focus();
+  };
+  document.getElementById('form').onsubmit=e=>{e.preventDefault();document.getElementById('potv').style.display='block'};
+})();
+</script>
+</body>
+</html>
