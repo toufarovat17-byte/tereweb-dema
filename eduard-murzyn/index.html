@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eduard Murzyn – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700;800&family=Funnel+Sans:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --graphite:#22272C;
+  --facade:#F3F1EA;
+  --render:#E9B949;
+  --eps:#FFFFFF;
+  --mesh:#2F6F8F;
+  --mortar:#9AA0A3;
+  --ink:#16191C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Funnel Sans",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Funnel Display",sans-serif;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mesh);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.strip{background:var(--graphite);color:#E4E6E7;font-size:14px;text-align:center;padding:8px 16px}
+.strip b{color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid #E3E1DA}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{flex:none}
+.brand strong{font-family:"Funnel Display";font-size:20px;display:block;line-height:1.1}
+.brand span{font-size:13px;color:#5B6166}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{text-decoration:none;font-weight:500;font-size:15px}
+.nav ul a:hover{color:var(--mesh)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--graphite);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border:0;cursor:pointer;font:inherit;font-weight:600}
+.btn:hover{background:#000}
+.btn.yellow{background:var(--render);color:var(--ink)}
+.btn.yellow:hover{background:#F2C75E}
+@media(max-width:860px){.nav ul{display:none}}
+@media(max-width:560px){.hide-m,.brand span{display:none}.brand strong{font-size:18px}.nav{height:64px}.btn{padding:12px 16px}}
+
+/* HERO */
+.hero{background:var(--facade);padding:56px 0 0;overflow:hidden}
+.hero-top{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:36px}
+.hero h1{font-size:clamp(40px,6.4vw,84px);font-weight:800}
+.hero h1 em{font-style:normal;display:block;font-weight:500;color:#5B6166;font-size:.5em;margin-top:14px;letter-spacing:0}
+.hero-side p{font-size:18px;margin-bottom:20px;max-width:420px}
+.hero-side .btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.compare{position:relative;user-select:none;touch-action:pan-y;border-top:6px solid var(--graphite)}
+.compare svg{display:block;width:100%;height:auto}
+.compare .after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:0;pointer-events:none}
+.handle::before{content:"";position:absolute;top:0;bottom:0;left:-2px;width:4px;background:var(--render)}
+.knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--render);border:4px solid var(--graphite);display:grid;place-items:center;pointer-events:auto;cursor:ew-resize}
+.knob:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tag{position:absolute;top:18px;font-family:"Funnel Display";font-weight:700;font-size:14px;padding:6px 12px;background:var(--graphite);color:#fff}
+.tag.l{left:18px}.tag.r{right:18px;background:var(--render);color:var(--ink)}
+.compare-note{background:var(--graphite);color:#D6D9DB;font-size:14px;padding:10px 0}
+.compare-note .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.hero-top{grid-template-columns:1fr;gap:20px}.compare svg{height:300px;width:100%}.compare .after svg{height:300px}}
+
+/* SERVICES as layers */
+section{padding:88px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(32px,4.4vw,52px);max-width:640px}
+.sec-head p{max-width:380px;color:#4A5055}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.layer{padding:28px 26px 32px 0;border-bottom:1px solid #D8D6CF}
+.layer:not(:nth-child(3n+1)){padding-left:26px;border-left:1px solid #D8D6CF}
+.layer svg{margin-bottom:16px}
+.layer h3{font-size:24px;margin-bottom:8px}
+.layer p{color:#4A5055;font-size:16px}
+@media(max-width:900px){.layers{grid-template-columns:1fr 1fr}.layer:not(:nth-child(3n+1)){padding-left:0;border-left:0}.layer:nth-child(2n){padding-left:22px;border-left:1px solid #D8D6CF}}
+@media(max-width:560px){.layers{grid-template-columns:1fr}.layer:nth-child(2n){padding-left:0;border-left:0}}
+
+/* PLANNER */
+.planner{background:var(--graphite);color:#fff}
+.planner .sec-head p{color:#C3C8CB}
+.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:transparent;color:#fff;border:2px solid #4A5157;padding:16px;text-align:left;font:inherit;cursor:pointer;display:flex;gap:12px;align-items:center}
+.opt:hover{border-color:var(--render)}
+.opt[aria-pressed="true"]{background:var(--render);color:var(--ink);border-color:var(--render)}
+.opt b{font-family:"Funnel Display";font-size:17px;display:block}
+.opt small{opacity:.8;font-size:13px}
+.plan{background:var(--facade);color:var(--ink);padding:30px;min-height:100%}
+.plan h3{font-size:28px;margin-bottom:6px}
+.plan .lead{color:#4A5055;margin-bottom:18px}
+.plan ol{list-style:none;counter-reset:s;margin-bottom:24px}
+.plan li{counter-increment:s;padding:10px 0 10px 44px;position:relative;border-top:1px solid #DAD7CE}
+.plan li::before{content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;background:var(--graphite);color:#fff;font-family:"Funnel Display";font-weight:700;display:grid;place-items:center;font-size:14px}
+.plan .empty{color:#5B6166}
+@media(max-width:860px){.pl-grid{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
+
+/* WHY */
+.why{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.why ul{list-style:none;display:grid;gap:22px}
+.why li{display:grid;grid-template-columns:48px 1fr;gap:16px}
+.why li h3{font-size:20px;margin-bottom:4px}
+.why li p{color:#4A5055}
+@media(max-width:860px){.why{grid-template-columns:1fr}}
+
+/* GALLERY */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:12px}
+.ph{position:relative;background:var(--facade);overflow:hidden;display:flex;align-items:end;padding:16px}
+.ph:first-child{grid-row:span 2}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph span{position:relative;background:#fff;font-size:14px;font-weight:600;padding:6px 10px}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:auto}.ph{height:160px}.ph:first-child{grid-column:span 2;grid-row:auto;height:220px}}
+
+/* CONTACT */
+.contact{background:var(--facade)}
+.ct{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.ct dl{display:grid;gap:18px;margin-top:24px}
+.ct dt{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#5B6166}
+.ct dd{font-family:"Funnel Display";font-size:22px;font-weight:700}
+.ct dd a{text-decoration:none}
+.ct dd a:hover{color:var(--mesh)}
+form{background:#fff;padding:30px;display:grid;gap:16px;border-top:6px solid var(--render)}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:inherit;padding:12px 14px;border:2px solid #CFCDC6;background:#fff;width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--mesh);outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;background:#E7F1F5;border-left:4px solid var(--mesh);padding:12px 14px;font-size:15px}
+.ok.show{display:block}
+@media(max-width:860px){.ct{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#B9BEC1;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Eduard Murzyn</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Eduard Murzyn, úvod">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#22272C"/><rect x="6" y="6" width="9" height="32" fill="#9AA0A3"/><rect x="15" y="6" width="8" height="32" fill="#fff"/><rect x="23" y="6" width="3" height="32" fill="#2F6F8F"/><rect x="26" y="6" width="12" height="32" fill="#E9B949"/></svg>
+      <div><strong>Eduard Murzyn</strong><span>stavební firma, Bystřice n. P.</span></div>
+    </a>
+    <ul>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#planovac">Co chystáte</a></li>
+      <li><a href="#prace">Ukázky</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420605290444">Zavolat<span class="hide-m"> 605 290 444</span></a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-top">
+    <h1 id="h1">Zateplíme, vestavíme, obložíme.<em>Stavební a zednické práce v Bystřici nad Pernštejnem a okolí</em></h1>
+    <div class="hero-side">
+      <p>Od zateplení fasády přes půdní vestavbu a sádrokartony až po novou koupelnu a dlažbu. Posuňte jezdcem a podívejte se, co s domem udělá nová fasáda.</p>
+      <div class="btns"><a class="btn yellow" href="#kontakt">Poptat práci</a><a class="btn ghost" href="#planovac">Co chystáte?</a></div>
+    </div>
+  </div>
+  <div class="compare" id="compare">
+    <svg viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dům před zateplením: šedá oprýskaná fasáda">
+      <rect width="1400" height="520" fill="#DCE3E6"/>
+      <path d="M0 470 L1400 470 L1400 520 L0 520Z" fill="#8E9488"/>
+      <g transform="translate(380 70)">
+        <path d="M-40 150 L320 0 L680 150Z" fill="#6E5A4E"/>
+        <rect x="0" y="150" width="640" height="250" fill="#A9ADAA"/>
+        <g stroke="#8A8E8B" stroke-width="2" fill="none">
+          <path d="M60 190 l30 40 l-12 30"/><path d="M520 300 l-20 30 l18 40"/><path d="M300 170 l10 30"/><path d="M180 350 l40 -20"/>
+        </g>
+        <g fill="#7E8481"><rect x="40" y="300" width="90" height="12"/><rect x="420" y="215" width="60" height="10"/></g>
+        <g fill="#5A6B78" stroke="#8C8F8C" stroke-width="8"><rect x="70" y="200" width="110" height="90"/><rect x="460" y="200" width="110" height="90"/><rect x="265" y="250" width="110" height="150" fill="#6E5A4E"/></g>
+        <rect x="280" y="40" width="80" height="80" fill="#5A6B78" stroke="#8C8F8C" stroke-width="8"/>
+      </g>
+    </svg>
+    <div class="after" id="after" aria-hidden="true">
+      <svg viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice">
+        <rect width="1400" height="520" fill="#CFE6F1"/>
+        <circle cx="1210" cy="96" r="44" fill="#FFE38A"/>
+        <path d="M0 470 L1400 470 L1400 520 L0 520Z" fill="#7FA06A"/>
+        <g transform="translate(380 70)">
+          <path d="M-52 156 L320 0 L692 156Z" fill="#3B3F44"/>
+          <rect x="-12" y="150" width="664" height="252" fill="#F2D37A"/>
+          <rect x="-12" y="380" width="664" height="22" fill="#8A8F93"/>
+          <rect x="-12" y="150" width="664" height="10" fill="#E6C25F"/>
+          <g fill="#2D4E62" stroke="#FFFFFF" stroke-width="10"><rect x="70" y="200" width="110" height="90"/><rect x="460" y="200" width="110" height="90"/></g>
+          <rect x="265" y="250" width="110" height="150" fill="#22272C" stroke="#FFFFFF" stroke-width="10"/>
+          <circle cx="355" cy="330" r="5" fill="#E9B949"/>
+          <rect x="280" y="40" width="80" height="80" fill="#2D4E62" stroke="#FFFFFF" stroke-width="10"/>
+          <g fill="#5E8B4D"><circle cx="-30" cy="420" r="30"/><circle cx="690" cy="425" r="26"/></g>
+        </g>
+      </svg>
+    </div>
+    <span class="tag l">Před</span><span class="tag r">Po zateplení</span>
+    <div class="handle" id="handle"><div class="knob" id="knob" tabindex="0" role="slider" aria-label="Porovnání před a po zateplení" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true"><path d="M8 1 L1 8 L8 15 M18 1 L25 8 L18 15" stroke="#22272C" stroke-width="3" fill="none"/></svg>
+    </div></div>
+  </div>
+  <div class="compare-note"><div class="wrap"><span>Ilustrace. Táhněte jezdcem nebo použijte šipky na klávesnici.</span><span>Pivonice 28, Bystřice nad Pernštejnem</span></div></div>
+</section>
+
+<section id="sluzby" aria-labelledby="h-sl">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-sl">Co pro vás postavíme a opravíme</h2>
+      <p>Děláme hrubou stavbu i práci, která je vidět každý den: fasádu, podkroví, koupelnu a podlahy.</p>
+    </div>
+    <div class="layers">
+      <article class="layer">
+        <svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><rect x="0" y="0" width="16" height="40" fill="#9AA0A3"/><rect x="16" y="0" width="14" height="40" fill="#F3F1EA" stroke="#22272C"/><rect x="30" y="0" width="4" height="40" fill="#2F6F8F"/><rect x="34" y="0" width="22" height="40" fill="#E9B949"/></svg>
+        <h3>Zateplovací systémy</h3>
+        <p>Montáž kontaktního zateplení fasády včetně lepení izolantu, armovací vrstvy se síťkou a finální omítky.</p>
+      </article>
+      <article class="layer">
+        <svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><path d="M2 38 L28 4 L54 38Z" fill="none" stroke="#22272C" stroke-width="3"/><rect x="18" y="22" width="20" height="16" fill="#E9B949"/></svg>
+        <h3>Půdní vestavby</h3>
+        <p>Komplexní řešení podkroví: z nevyužité půdy uděláme obytný pokoj nebo celé patro.</p>
+      </article>
+      <article class="layer">
+        <svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><rect x="2" y="2" width="52" height="36" fill="none" stroke="#22272C" stroke-width="3"/><path d="M20 2 V38 M38 2 V38" stroke="#9AA0A3" stroke-width="3"/></svg>
+        <h3>Sádrokartony</h3>
+        <p>Příčky, podhledy a obklady stěn ze sádrokartonu v bytech, domech i podkrovích.</p>
+      </article>
+      <article class="layer">
+        <svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><g fill="#22272C"><rect x="0" y="0" width="26" height="11"/><rect x="30" y="0" width="26" height="11"/><rect x="14" y="14" width="26" height="11"/><rect x="0" y="28" width="26" height="11"/><rect x="30" y="28" width="26" height="11"/></g></svg>
+        <h3>Zděné domy</h3>
+        <p>Stavba rodinných domů ze zdiva, od základů po hrubou stavbu.</p>
+      </article>
+      <article class="layer">
+        <svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><g stroke="#2F6F8F" stroke-width="3" fill="none"><path d="M4 38 V14 L28 2 L52 14 V38Z"/><path d="M4 22 H52 M4 30 H52"/></g></svg>
+        <h3>Nízkoenergetické dřevodomy</h3>
+        <p>Stavíme i dřevostavby s nízkou spotřebou energie.</p>
+      </article>
+      <article class="layer">
+        <svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><g fill="none" stroke="#22272C" stroke-width="2"><rect x="1" y="1" width="54" height="38"/><path d="M19 1 V39 M37 1 V39 M1 14 H55 M1 27 H55"/></g><rect x="20" y="15" width="16" height="11" fill="#E9B949"/></svg>
+        <h3>Koupelny, obklady a dlažby</h3>
+        <p>Rekonstrukce bytových jader, obklady WC a koupelen, vnitřní i venkovní dlažby.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="planner" id="planovac" aria-labelledby="h-pl">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-pl">Co u vás chystáte?</h2>
+      <p>Vyberte, o jakou práci jde. Ukážeme vám, jak bude postup vypadat, a poptávku rovnou připravíme do formuláře.</p>
+    </div>
+    <div class="pl-grid">
+      <div class="opts" role="group" aria-label="Typ práce">
+        <button class="opt" type="button" aria-pressed="false" data-k="zatepleni"><span><b>Zateplení domu</b><small>fasáda, omítka</small></span></button>
+        <button class="opt" type="button" aria-pressed="false" data-k="puda"><span><b>Půdní vestavba</b><small>podkroví, pokoj</small></span></button>
+        <button class="opt" type="button" aria-pressed="false" data-k="koupelna"><span><b>Nová koupelna nebo WC</b><small>bytové jádro, obklady</small></span></button>
+        <button class="opt" type="button" aria-pressed="false" data-k="dum"><span><b>Nový dům</b><small>zděný nebo dřevodům</small></span></button>
+        <button class="opt" type="button" aria-pressed="false" data-k="sdk"><span><b>Sádrokarton</b><small>příčky, podhledy</small></span></button>
+        <button class="opt" type="button" aria-pressed="false" data-k="dlazba"><span><b>Dlažba</b><small>vnitřní i venkovní</small></span></button>
+      </div>
+      <div class="plan" aria-live="polite">
+        <h3 id="pl-t">Vyberte práci vlevo</h3>
+        <p class="lead" id="pl-l">Po výběru tu uvidíte, jak bude spolupráce probíhat krok za krokem.</p>
+        <ol id="pl-s"><li class="empty">Nejdřív se domluvíme po telefonu nebo e-mailem.</li></ol>
+        <a class="btn" href="#kontakt" id="pl-b">Poslat poptávku</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-why">
+  <div class="wrap why">
+    <div>
+      <h2 id="h-why" style="font-size:clamp(32px,4.4vw,52px);margin-bottom:18px">Jedna firma od hrubé stavby po dlažbu</h2>
+      <p style="color:#4A5055">Když chystáte zateplení, rekonstrukci starého domu nebo stavbu nového, nemusíte shánět zvlášť zedníka, sádrokartonáře a obkladače. Vodoinstalaci a topení zajistíme také.</p>
+    </div>
+    <ul>
+      <li><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#E9B949"/><path d="M12 25 l8 8 l16 -18" stroke="#22272C" stroke-width="4" fill="none"/></svg><div><h3>Místní firma</h3><p>Sídlíme v Pivonicích u Bystřice nad Pernštejnem a pracujeme v okolí.</p></div></li>
+      <li><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#22272C"/><path d="M10 34 H38 M14 34 V20 L24 12 L34 20 V34" stroke="#fff" stroke-width="3" fill="none"/></svg><div><h3>Celá stavba pod jednou střechou</h3><p>Zateplení, vestavby, zdění, obklady, dlažby i voda a topení.</p></div></li>
+      <li><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#2F6F8F"/><path d="M14 16 H34 M14 24 H34 M14 32 H26" stroke="#fff" stroke-width="3"/></svg><div><h3>Jasná domluva</h3><p>Před začátkem si projdeme rozsah prací a termín, ať víte, co vás čeká.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="prace" style="padding-top:0" aria-labelledby="h-g">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-g">Naše zakázky</h2><p>Zateplení, sádrokartony, dřevodomy, zděné domy, dlažby a koupelny.</p></div>
+    <div class="gal">
+      <div class="ph"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="400" fill="#F2D37A"/><g fill="#E6C25F"><rect x="0" y="80" width="400" height="6"/><rect x="0" y="200" width="400" height="6"/><rect x="0" y="320" width="400" height="6"/></g></svg><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="200" fill="#E4E2DB"/><path d="M0 60 H200 M0 120 H200 M60 0 V200 M140 0 V200" stroke="#fff" stroke-width="6"/></svg><span>Koupelny</span></div>
+      <div class="ph"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="200" fill="#2F6F8F"/><path d="M0 200 L100 60 L200 200" fill="#3E86A8"/></svg><span>Podkroví</span></div>
+      <div class="ph"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="200" fill="#9AA0A3"/><g fill="#AEB3B5"><rect x="0" y="0" width="90" height="40"/><rect x="100" y="0" width="100" height="40"/><rect x="40" y="50" width="100" height="40"/><rect x="0" y="100" width="90" height="40"/><rect x="100" y="100" width="100" height="40"/><rect x="40" y="150" width="100" height="40"/></g></svg><span>Zděné domy</span></div>
+      <div class="ph"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="200" fill="#22272C"/><g stroke="#4A5157" stroke-width="4"><path d="M0 50 L50 0 M0 120 L120 0 M0 190 L190 0 M60 200 L200 60 M130 200 L200 130"/></g></svg><span>Dlažby</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-c">
+  <div class="wrap ct">
+    <div>
+      <h2 id="h-c" style="font-size:clamp(32px,4.4vw,52px)">Domluvme se na prohlídce</h2>
+      <p style="color:#4A5055;margin-top:12px">Zavolejte nebo napište, co chystáte. Ozveme se a domluvíme se na dalším postupu.</p>
+      <dl>
+        <div><dt>Telefon</dt><dd><a href="tel:+420605290444">+420 605 290 444</a><br><a href="tel:+420733227144">+420 733 227 144</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:murzyneduard@seznam.cz">murzyneduard@seznam.cz</a></dd></div>
+        <div><dt>Adresa</dt><dd>Pivonice 28<br>593 01 Bystřice nad Pernštejnem</dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+      <div class="row2">
+        <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+      </div>
+      <label>O jakou práci jde
+        <select name="typ" id="f-typ">
+          <option value="">Vyberte</option><option>Zateplení domu</option><option>Půdní vestavba</option><option>Nová koupelna nebo WC</option><option>Nový dům</option><option>Sádrokarton</option><option>Dlažba</option><option>Něco jiného</option>
+        </select></label>
+      <label>Zpráva<textarea name="zprava" id="f-msg" rows="4" placeholder="Kde stavba je, co je potřeba udělat a kdy byste chtěli začít"></textarea></label>
+      <button class="btn yellow" type="submit">Odeslat poptávku</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Eduard Murzyn</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  var cmp=document.getElementById('compare'),after=document.getElementById('after'),handle=document.getElementById('handle'),knob=document.getElementById('knob');
+  var pos=50,drag=false;
+  function set(p){pos=Math.max(0,Math.min(100,p));after.style.clipPath='inset(0 0 0 '+pos+'%)';handle.style.left=pos+'%';knob.setAttribute('aria-valuenow',Math.round(pos));}
+  function fromEvent(e){var r=cmp.getBoundingClientRect();var x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;set(x/r.width*100);}
+  cmp.addEventListener('pointerdown',function(e){drag=true;fromEvent(e);try{cmp.setPointerCapture(e.pointerId)}catch(_){}});
+  cmp.addEventListener('pointermove',function(e){if(drag)fromEvent(e)});
+  window.addEventListener('pointerup',function(){drag=false});
+  knob.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){set(pos-5);e.preventDefault()}if(e.key==='ArrowRight'){set(pos+5);e.preventDefault()}if(e.key==='Home'){set(0);e.preventDefault()}if(e.key==='End'){set(100);e.preventDefault()}});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){var t0=null;function anim(t){if(!t0)t0=t;var k=(t-t0)/1600;if(k>1){set(50);return}set(50+Math.sin(k*Math.PI*2)*-28*(1-k));requestAnimationFrame(anim)}setTimeout(function(){requestAnimationFrame(anim)},500);}
+
+  var data={
+    zatepleni:['Zateplení domu','Nová fasáda ušetří za topení a dům bude zase vypadat jako nový.',['Prohlédneme dům a domluvíme rozsah zateplení','Připravíme podklad a nalepíme izolant','Armovací vrstva se síťkou','Finální omítka v barvě, kterou si vyberete']],
+    puda:['Půdní vestavba','Z půdy se dá udělat pokoj, pracovna nebo celé podkrovní bydlení.',['Prohlídka půdy a domluva, co v podkroví chcete mít','Zateplení a konstrukce ze sádrokartonu','Rozvody vody a topení, pokud jsou potřeba','Podlahy, obklady a dokončovací práce']],
+    koupelna:['Nová koupelna nebo WC','Rekonstrukce bytového jádra nebo koupelny v domě.',['Prohlídka a domluva rozvržení koupelny','Bourací práce a nové rozvody vody','Obklady a dlažba','Osazení zařizovacích předmětů a úklid']],
+    dum:['Nový dům','Zděný rodinný dům nebo nízkoenergetický dřevodům.',['Společně projdeme projekt a rozpočet','Základy a hrubá stavba','Zateplení a fasáda','Vnitřní práce: sádrokartony, obklady, dlažby']],
+    sdk:['Sádrokarton','Příčky, podhledy nebo předstěny, rychle a bez mokrého procesu.',['Domluva rozsahu a zaměření','Montáž konstrukce a desek','Tmelení a příprava pod malbu']],
+    dlazba:['Dlažba','Vnitřní dlažba v domě i venkovní dlažba kolem domu.',['Prohlídka místa a výběr dlažby','Příprava podkladu','Pokládka a spárování']]
+  };
+  var opts=document.querySelectorAll('.opt'),T=document.getElementById('pl-t'),L=document.getElementById('pl-l'),S=document.getElementById('pl-s'),B=document.getElementById('pl-b');
+  opts.forEach(function(b){b.addEventListener('click',function(){
+    opts.forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+    var d=data[b.dataset.k];T.textContent=d[0];L.textContent=d[1];
+    S.innerHTML='';d[2].forEach(function(s){var li=document.createElement('li');li.textContent=s;S.appendChild(li)});
+    B.textContent='Poptat: '+d[0].toLowerCase();B.dataset.typ=d[0];
+  })});
+  B.addEventListener('click',function(){if(B.dataset.typ){document.getElementById('f-typ').value=B.dataset.typ;var m=document.getElementById('f-msg');if(!m.value)m.value='Dobrý den, chystáme: '+B.dataset.typ.toLowerCase()+'. ';}});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('show')});
+})();
+</script>
+</body>
+</html>

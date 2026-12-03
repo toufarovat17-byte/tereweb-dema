@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Masáže Jana Lucie Kubíková – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --teal:#173F3C;
+  --teal2:#24605A;
+  --honey:#E2A93B;
+  --mist:#ECE8F4;
+  --paper:#FAFAF8;
+  --ink:#1D2422;
+  --sage:#B9CFC6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Jost",system-ui,sans-serif;font-size:18px;line-height:1.65;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:"Petrona",Georgia,serif;font-weight:500;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.strip{background:var(--mist);font-size:14px;text-align:center;padding:8px 16px;color:#3C3F4A}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font-family:"Petrona";font-weight:600;font-size:21px;display:block;line-height:1.1}
+.logo small{font-size:13px;color:#5E6863;letter-spacing:.04em}
+.nav ul{list-style:none;display:flex;gap:28px}
+.nav ul a{text-decoration:none;font-weight:500;font-size:16px}
+.nav ul a:hover{color:var(--teal2)}
+.call{background:var(--teal);color:#fff;text-decoration:none;padding:11px 20px;border-radius:40px;font-weight:500;font-size:16px;white-space:nowrap}
+.call:hover{background:var(--teal2)}
+@media(max-width:880px){.nav ul{display:none}}
+@media(max-width:480px){.logo small{display:none}.logo b{font-size:18px}}
+
+/* hero: centred type with breathing rings */
+.hero{position:relative;background:var(--teal);color:#fff;text-align:center;padding:110px 0 120px;overflow:hidden}
+.rings{position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);pointer-events:none}
+.rings circle{fill:none;stroke:#fff;transform-origin:450px 450px;animation:breathe 8s ease-in-out infinite}
+.rings circle:nth-child(2){animation-delay:-1.5s}.rings circle:nth-child(3){animation-delay:-3s}.rings circle:nth-child(4){animation-delay:-4.5s}
+@keyframes breathe{0%,100%{transform:scale(.88);opacity:.08}50%{transform:scale(1.04);opacity:.22}}
+.hero .wrap{position:relative}
+.hero p.kicker{font-size:17px;color:var(--sage);margin-bottom:18px}
+.hero h1{font-size:clamp(44px,7.2vw,96px);max-width:900px;margin:0 auto}
+.hero h1 i{font-weight:400}
+.hero p.sub{max-width:600px;margin:26px auto 34px;font-size:19px;color:#DCE7E3}
+.hero .acts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.b{display:inline-block;border-radius:40px;padding:14px 26px;font-weight:500;text-decoration:none;border:0;font:inherit;font-weight:500;cursor:pointer}
+.b.honey{background:var(--honey);color:var(--ink)}
+.b.honey:hover{background:#EDBB58}
+.b.line{box-shadow:inset 0 0 0 1.5px #fff;color:#fff}
+.b.line:hover{background:#fff;color:var(--teal)}
+.places{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:44px;font-size:15px}
+.places span{background:rgba(255,255,255,.1);padding:8px 16px;border-radius:30px}
+
+/* body map */
+.map{padding:96px 0;background:var(--paper)}
+.map-grid{display:grid;grid-template-columns:1fr 360px 1fr;gap:36px;align-items:center}
+.map h2{font-size:clamp(34px,4.6vw,54px);margin-bottom:14px}
+.map .intro p{color:#4C5753}
+.zones{display:grid;gap:8px;margin-top:22px}
+.zone{font:inherit;text-align:left;background:#fff;border:1.5px solid #D6DCD9;border-radius:40px;padding:10px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.zone:hover{border-color:var(--teal2)}
+.zone[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.zone[aria-pressed="true"]::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--honey)}
+.body-svg{width:100%;max-width:360px;margin:0 auto;display:block}
+.body-svg .z{fill:var(--sage);cursor:pointer;transition:fill .25s}
+.body-svg .z:hover{fill:#9DBDB1}
+.body-svg .z.on{fill:var(--honey)}
+.rec{background:var(--mist);border-radius:28px;padding:30px}
+.rec h3{font-size:28px;margin-bottom:6px}
+.rec .muted{color:#555A66;font-size:16px;margin-bottom:16px}
+.rec ul{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+.rec li{background:#fff;border-radius:16px;padding:12px 16px}
+.rec li b{display:block;font-family:"Petrona";font-size:19px;font-weight:600}
+.rec li span{font-size:15px;color:#555A66}
+.b.teal{background:var(--teal);color:#fff}
+.b.teal:hover{background:var(--teal2)}
+@media(max-width:980px){.map-grid{grid-template-columns:1fr 1fr}.map .intro{grid-column:1/-1}}
+@media(max-width:640px){.map-grid{grid-template-columns:1fr}.body-svg{max-width:240px}}
+
+/* list of massages as menu */
+.menu{background:#fff;padding:96px 0}
+.menu-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:40px;align-items:end}
+.menu-head h2{font-size:clamp(34px,4.6vw,54px)}
+.menu-head p{color:#4C5753}
+.mlist{columns:2;column-gap:56px}
+.mi{break-inside:avoid;padding:18px 0;border-bottom:1px dotted #B8C2BE;display:grid;grid-template-columns:40px 1fr;gap:12px}
+.mi h3{font-size:22px;font-weight:600}
+.mi p{font-size:16px;color:#555A66}
+@media(max-width:760px){.mlist{columns:1}.menu-head{grid-template-columns:1fr}}
+
+/* about + places */
+.about{padding:96px 0;background:var(--mist)}
+.ab-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.ab-grid h2{font-size:clamp(32px,4.2vw,48px);margin-bottom:16px}
+.ab-grid p{color:#3F4650;margin-bottom:14px}
+.pl{background:#fff;border-radius:28px;padding:26px 28px;margin-bottom:16px}
+.pl h3{font-size:24px}
+.pl .days{display:flex;gap:6px;margin:12px 0}
+.pl .days span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:500;background:#EEF0EF;color:#8A918E}
+.pl .days span.on{background:var(--teal);color:#fff}
+.pl p{font-size:16px;color:#555A66;margin:0}
+@media(max-width:860px){.ab-grid{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{padding:96px 0;background:var(--paper)}
+.gal h2{font-size:clamp(32px,4.2vw,48px);margin-bottom:30px;text-align:center}
+.gg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gp{aspect-ratio:3/4;border-radius:200px 200px 24px 24px;overflow:hidden;position:relative;display:flex;align-items:end;justify-content:center;padding:18px}
+.gp:nth-child(1){background:var(--sage)}.gp:nth-child(2){background:var(--teal);color:#fff}.gp:nth-child(3){background:var(--honey)}.gp:nth-child(4){background:var(--mist)}
+.gp svg{position:absolute;inset:0;width:100%;height:100%}
+.gp span{position:relative;font-size:14px;text-align:center}
+@media(max-width:760px){.gg{grid-template-columns:1fr 1fr}}
+
+/* contact */
+.contact{background:var(--teal);color:#fff;padding:96px 0}
+.c-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.contact h2{font-size:clamp(34px,4.6vw,54px);margin-bottom:16px}
+.contact .info p{color:#DCE7E3;margin-bottom:24px}
+.contact .info a.big{display:block;font-family:"Petrona";font-size:30px;text-decoration:none;margin-bottom:6px}
+.contact .info a.big:hover{color:var(--honey)}
+.contact address{font-style:normal;color:#DCE7E3;margin-top:20px;font-size:16px}
+form{background:var(--paper);color:var(--ink);border-radius:28px;padding:32px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+input,textarea,select{font:inherit;font-size:16px;border:1.5px solid #CDD5D1;border-radius:14px;padding:12px 14px;background:#fff;width:100%}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{display:none;background:var(--mist);border-radius:14px;padding:12px 16px;font-size:15px}
+.ok.show{display:block}
+@media(max-width:860px){.c-grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+footer{background:#0F2A28;color:#A9BDB7;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){.rings circle{animation:none;opacity:.14}html{scroll-behavior:auto}.body-svg .z{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Masáže Jana Lucie Kubíková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="wrap nav">
+  <a class="logo" href="#top" aria-label="Masáže Jana Lucie Kubíková, úvod">
+    <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#173F3C"/><path d="M12 25c4-6 8-6 11 0s7 6 11 0" stroke="#E2A93B" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M12 18c4-6 8-6 11 0s7 6 11 0" stroke="#B9CFC6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <span><b>Jana Lucie Kubíková</b><small>masáže a reflexní terapie</small></span>
+  </a>
+  <nav aria-label="Hlavní"><ul><li><a href="#mapa">Co vás trápí</a></li><li><a href="#masaze">Masáže</a></li><li><a href="#kde">Kde mě najdete</a></li><li><a href="#kontakt">Objednání</a></li></ul></nav>
+  <a class="call" href="tel:+420731585799">731 585 799</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <svg class="rings" viewBox="0 0 900 900" aria-hidden="true"><circle cx="450" cy="450" r="180" stroke-width="1.5"/><circle cx="450" cy="450" r="260" stroke-width="1.2"/><circle cx="450" cy="450" r="340" stroke-width="1"/><circle cx="450" cy="450" r="420" stroke-width=".8"/></svg>
+  <div class="wrap">
+    <p class="kicker">Masáže v Bystřici nad Pernštejnem a v Jimramově</p>
+    <h1 id="h1">Uvolněte záda, šíji <i>i hlavu.</i></h1>
+    <p class="sub">Klasické, reflexní, lymfatické i havajské masáže, lávové kameny a baňkování. Řekněte, co vás bolí, a vybereme masáž, která vám uleví.</p>
+    <div class="acts"><a class="b honey" href="#mapa">Ukažte, co vás trápí</a><a class="b line" href="tel:+420731585799">Objednat se telefonem</a></div>
+    <div class="places"><span>Bystřice n. P., Studio Kamilla</span><span>Jimramov, nám. Jana Karafiáta</span></div>
+  </div>
+</section>
+
+<section class="map" id="mapa" aria-labelledby="h-map">
+  <div class="wrap map-grid">
+    <div class="intro">
+      <h2 id="h-map">Kde to bolí?</h2>
+      <p>Klikněte na místo na postavě nebo vyberte ze seznamu. Doporučím vám masáže, které na tyto potíže pomáhají.</p>
+      <div class="zones" role="group" aria-label="Oblasti těla">
+        <button class="zone" type="button" aria-pressed="false" data-z="hlava">Hlava a napětí</button>
+        <button class="zone" type="button" aria-pressed="false" data-z="sije">Šíje a ramena</button>
+        <button class="zone" type="button" aria-pressed="false" data-z="zada">Záda</button>
+        <button class="zone" type="button" aria-pressed="false" data-z="nohy">Těžké nohy a otoky</button>
+        <button class="zone" type="button" aria-pressed="false" data-z="chodidla">Chodidla</button>
+        <button class="zone" type="button" aria-pressed="false" data-z="stres">Stres a únava</button>
+      </div>
+    </div>
+    <svg class="body-svg" viewBox="0 0 200 440" role="img" aria-label="Postava, klikací oblasti těla">
+      <circle class="z" data-z="hlava" cx="100" cy="42" r="28"/>
+      <path class="z" data-z="sije" d="M84 70 h32 l4 14 c18 2 34 8 40 18 l-120 0 c6 -10 22 -16 40 -18z"/>
+      <path class="z" data-z="zada" d="M40 106 h120 l-6 120 h-108z"/>
+      <path class="z" data-z="stres" d="M40 106 l-14 110 l14 4 l14 -96z M160 106 l14 110 l-14 4 l-14 -96z" opacity=".9"/>
+      <path class="z" data-z="nohy" d="M48 230 h50 l-4 160 h-30z M102 230 h50 l-16 160 h-30z"/>
+      <path class="z" data-z="chodidla" d="M62 394 h32 l4 22 h-40z M106 394 h32 l6 22 h-40z"/>
+      <path d="M100 120 v96" stroke="#FAFAF8" stroke-width="2" stroke-dasharray="3 5"/>
+    </svg>
+    <div class="rec" aria-live="polite">
+      <h3 id="r-t">Vyberte oblast</h3>
+      <p class="muted" id="r-m">Můžete vybrat i víc míst najednou.</p>
+      <ul id="r-l"><li><b>Klasická masáž</b><span>Univerzální volba, když nevíte, kde začít.</span></li></ul>
+      <a class="b teal" href="#kontakt" id="r-b">Objednat masáž</a>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="masaze" aria-labelledby="h-m">
+  <div class="wrap">
+    <div class="menu-head"><h2 id="h-m">Nabídka masáží</h2><p>Masáže pomáhají při bolestech hlavy a zad, potížích se šíjí, svalových křečích, únavě, stresu a nervovém vypětí.</p></div>
+    <div class="mlist">
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#B9CFC6"/></svg><div><h3>Klasická masáž</h3><p>Uvolní ztuhlé svaly zad, šíje a končetin.</p></div></div>
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M3 22c5-8 9-8 14 0s9 8 14 0" stroke="#24605A" stroke-width="3" fill="none"/></svg><div><h3>Havajská masáž Lomi Lomi</h3><p>Plynulé dlouhé tahy předloktím, hluboké uvolnění celého těla.</p></div></div>
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3 L29 17 L17 31 L5 17Z" fill="#E2A93B"/></svg><div><h3>Reflexní terapie</h3><p>Působení na reflexní body chodidel.</p></div></div>
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="5" y="5" width="24" height="24" rx="4" fill="#173F3C"/></svg><div><h3>Reflexní segmentová masáž</h3><p>Cílená na svaly a tkáně v souvislosti s konkrétními potížemi.</p></div></div>
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="17" r="7" fill="#24605A"/><circle cx="23" cy="17" r="7" fill="#E2A93B"/></svg><div><h3>Čínská masáž Tuina</h3><p>Tradiční čínská technika tlaků a hnětení.</p></div></div>
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4 v26 M8 10 v18 M26 10 v18" stroke="#B9CFC6" stroke-width="4" stroke-linecap="round"/></svg><div><h3>Ruční lymfatická masáž</h3><p>Jemná masáž, která podporuje odtok lymfy.</p></div></div>
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="20" rx="13" ry="8" fill="#1D2422"/><ellipse cx="17" cy="13" rx="9" ry="5" fill="#4A5552"/></svg><div><h3>Masáž lávovými kameny</h3><p>Prohřáté kameny prohloubí uvolnění svalů.</p></div></div>
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M9 6 h16 v8 a8 8 0 0 1 -16 0z" fill="none" stroke="#24605A" stroke-width="3"/><path d="M5 30 h24" stroke="#24605A" stroke-width="3"/></svg><div><h3>Baňkování</h3><p>Podtlak baněk uvolní napětí ve svalech.</p></div></div>
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 4 l11 6 v14 l-11 6 l-11 -6 v-14z" fill="#E2A93B"/></svg><div><h3>Medová masáž</h3><p>Masáž zad s medem.</p></div></div>
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="8" width="22" height="18" rx="3" fill="#5A3A2A"/><path d="M13 8 v18 M21 8 v18 M6 17 h22" stroke="#7A5240" stroke-width="2"/></svg><div><h3>Čokoládová masáž</h3><p>Relaxační masáž s čokoládou.</p></div></div>
+      <div class="mi"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="4" fill="#173F3C"/><circle cx="17" cy="17" r="11" fill="none" stroke="#173F3C" stroke-width="2"/></svg><div><h3>Point masáž</h3><p>Tlak na vybrané body těla.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="kde" aria-labelledby="h-a">
+  <div class="wrap ab-grid">
+    <div>
+      <h2 id="h-a">Masáž, po které se vám uleví</h2>
+      <p>Jmenuji se Jana Lucie Kubíková a masíruji na dvou místech: v Bystřici nad Pernštejnem a v Jimramově.</p>
+      <p>Na první návštěvě se zeptám, co vás trápí, a podle toho vybereme vhodnou masáž. Masáže pomáhají nejen při bolestech, ale i když si potřebujete jen odpočinout od shonu.</p>
+      <p><a class="b teal" href="#kontakt">Domluvit termín</a></p>
+    </div>
+    <div>
+      <div class="pl">
+        <h3>Bystřice nad Pernštejnem</h3>
+        <div class="days" aria-label="pondělí, středa, pátek"><span class="on">Po</span><span>Út</span><span class="on">St</span><span>Čt</span><span class="on">Pá</span></div>
+        <p>Studio Kamilla, Masarykovo nám. 59, 593 01</p>
+      </div>
+      <div class="pl">
+        <h3>Jimramov</h3>
+        <div class="days" aria-label="úterý, čtvrtek"><span>Po</span><span class="on">Út</span><span>St</span><span class="on">Čt</span><span>Pá</span></div>
+        <p>Náměstí Jana Karafiáta 27, 592 42</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" aria-labelledby="h-g">
+  <div class="wrap">
+    <h2 id="h-g">Jak to u nás vypadá</h2>
+    <div class="gg">
+      <div class="gp"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="170" r="70" fill="#9DBDB1"/></svg><span>Sem přijdou fotky masérny</span></div>
+      <div class="gp"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><ellipse cx="150" cy="200" rx="80" ry="40" fill="#24605A"/><ellipse cx="150" cy="160" rx="55" ry="26" fill="#2E726B"/></svg><span>Lávové kameny</span></div>
+      <div class="gp"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M60 220c30-40 60-40 90 0s60 40 90 0" stroke="#fff" stroke-width="6" fill="none" opacity=".6"/></svg><span>Studio Kamilla</span></div>
+      <div class="gp"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="180" r="40" fill="none" stroke="#B9CFC6" stroke-width="6"/><circle cx="150" cy="180" r="80" fill="none" stroke="#B9CFC6" stroke-width="3"/></svg><span>Jimramov</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-c">
+  <div class="wrap c-grid">
+    <div class="info">
+      <h2 id="h-c">Objednejte se</h2>
+      <p>Nejrychlejší je zavolat. Termín můžete poptat i přes formulář a já se vám ozvu.</p>
+      <a class="big" href="tel:+420731585799">731 585 799</a>
+      <a class="big" href="mailto:janakubikova@seznam.cz" style="font-size:22px">janakubikova@seznam.cz</a>
+      <address>Masarykovo náměstí 59, 593 01 Bystřice nad Pernštejnem<br>Náměstí Jana Karafiáta 27, 592 42 Jimramov</address>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <div class="two"><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label><label>Místo
+        <select name="misto"><option>Bystřice nad Pernštejnem</option><option>Jimramov</option></select></label></div>
+      <label>Masáž<input name="masaz" id="f-mas" placeholder="Např. klasická masáž zad"></label>
+      <label>Zpráva<textarea name="zprava" rows="4" placeholder="Kdy by se vám termín hodil"></textarea></label>
+      <button class="b honey" type="submit">Poslat poptávku termínu</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Masáže Jana Lucie Kubíková</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+<script>
+(function(){
+  var M={
+    klas:['Klasická masáž','Uvolní ztuhlé svaly zad, šíje a končetin.'],
+    seg:['Reflexní segmentová masáž','Cílí na svaly a tkáně spojené s potížemi.'],
+    tuina:['Čínská masáž Tuina','Tlaky a hnětení podle tradiční čínské techniky.'],
+    lymf:['Ruční lymfatická masáž','Jemně podporuje odtok lymfy, uleví od otoků.'],
+    kam:['Masáž lávovými kameny','Teplo kamenů prohloubí uvolnění.'],
+    bank:['Baňkování','Podtlak uvolní napětí ve svalech.'],
+    refl:['Reflexní terapie','Působení na reflexní body chodidel.'],
+    hav:['Havajská masáž Lomi Lomi','Plynulé tahy pro uvolnění celého těla.'],
+    point:['Point masáž','Tlak na vybrané body.'],
+    med:['Medová masáž','Masáž zad s medem.'],
+    cok:['Čokoládová masáž','Relaxace a příjemná vůně.']
+  };
+  var Z={hlava:['Hlava a napětí',['klas','point','refl']],sije:['Šíje a ramena',['klas','seg','bank']],zada:['Záda',['klas','seg','tuina','kam','med']],nohy:['Těžké nohy a otoky',['lymf','klas']],chodidla:['Chodidla',['refl','point']],stres:['Stres a únava',['hav','kam','cok']]};
+  var sel=[];
+  var btns=document.querySelectorAll('.zone'),shapes=document.querySelectorAll('.body-svg .z');
+  function render(){
+    btns.forEach(function(b){b.setAttribute('aria-pressed',sel.indexOf(b.dataset.z)>-1?'true':'false')});
+    shapes.forEach(function(s){s.classList.toggle('on',sel.indexOf(s.dataset.z)>-1)});
+    var T=document.getElementById('r-t'),Mu=document.getElementById('r-m'),L=document.getElementById('r-l');
+    if(!sel.length){T.textContent='Vyberte oblast';Mu.textContent='Můžete vybrat i víc míst najednou.';L.innerHTML='<li><b>Klasická masáž</b><span>Univerzální volba, když nevíte, kde začít.</span></li>';return}
+    T.textContent='Doporučuji vyzkoušet';Mu.textContent='Pro: '+sel.map(function(z){return Z[z][0].toLowerCase()}).join(', ');
+    var keys=[];sel.forEach(function(z){Z[z][1].forEach(function(k){if(keys.indexOf(k)<0)keys.push(k)})});
+    L.innerHTML='';keys.slice(0,4).forEach(function(k){var li=document.createElement('li');li.innerHTML='<b></b><span></span>';li.firstChild.textContent=M[k][0];li.lastChild.textContent=M[k][1];L.appendChild(li)});
+    document.getElementById('r-b').dataset.m=M[keys[0]][0]+' ('+sel.map(function(z){return Z[z][0].toLowerCase()}).join(', ')+')';
+  }
+  function toggle(z){var i=sel.indexOf(z);if(i>-1)sel.splice(i,1);else sel.push(z);render()}
+  btns.forEach(function(b){b.addEventListener('click',function(){toggle(b.dataset.z)})});
+  shapes.forEach(function(s){s.addEventListener('click',function(){toggle(s.dataset.z)})});
+  document.getElementById('r-b').addEventListener('click',function(){var m=this.dataset.m;if(m)document.getElementById('f-mas').value=m});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('show')});
+})();
+</script>
+</body>
+</html>

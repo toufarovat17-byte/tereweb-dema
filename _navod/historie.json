@@ -783,5 +783,101 @@
   "hero": "bílá plocha, vlevo velký bezpatkový nadpis, vpravo pootočený SVG kontrolní štítek Revize provedena, který se při načtení přirazí jako razítko, pod tím tmavý pás 4 oborů",
   "interakce": "soupis k revizi: počítadla +/− pro nářadí, prodlužovačky, spotřebiče a stroje, zaškrtnutí revize elektroinstalace, tmavý protokol s tabulkou a odesláním",
   "layout": "služby jako tabulka protokolu s mono kódy MONTÁŽ, OPRAVY, REVIZE, 3 bílé karty se zelenou levou linkou, kontakt jako orámovaná vizitka"
+ },
+ {
+  "slug": "eduard-murzyn",
+  "datum": "2026-12-03",
+  "obor": "stavební a zednické práce, zateplení, půdní vestavby, sádrokartony",
+  "pisma": [
+   "Funnel Display",
+   "Funnel Sans"
+  ],
+  "paleta": [
+   "#22272C",
+   "#F3F1EA",
+   "#E9B949",
+   "#2F6F8F",
+   "#9AA0A3"
+  ],
+  "hero": "nahoře nadpis a text ve 2 sloupcích, pod tím celošířková SVG scéna domu s posuvným jezdcem před a po zateplení (šedá oprýskaná vs. žlutá zateplená fasáda), jezdec se při načtení zhoupne",
+  "interakce": "porovnávací jezdec v hero + výběr typu práce (6 dlaždic) s postupem krok za krokem v kartě a předvyplněním formuláře",
+  "layout": "služby jako mřížka 3x2 s linkami a ikonami vrstev, tmavá sekce plánovače, galerie mozaika 1 velká + 4 malé, kontakt dl + formulář se žlutou horní linkou"
+ },
+ {
+  "slug": "masaze-jana-lucie-kubikova",
+  "datum": "2026-12-03",
+  "obor": "masáže a reflexní terapie",
+  "pisma": [
+   "Petrona",
+   "Jost"
+  ],
+  "paleta": [
+   "#173F3C",
+   "#E2A93B",
+   "#ECE8F4",
+   "#FAFAF8",
+   "#B9CFC6"
+  ],
+  "hero": "centrovaná typografie na tmavě petrolejové ploše s dýchajícími soustřednými kruhy (pomalá animace) a štítky dvou míst",
+  "interakce": "mapa těla: klikací SVG postava a seznam oblastí (hlava, šíje, záda, nohy, chodidla, stres), doporučení masáží a předvyplnění formuláře",
+  "layout": "3sloupcová sekce mapy (seznam, postava, doporučení), nabídka ve 2 sloupcích jako jídelní lístek s tečkovanými linkami, karty míst s kolečky dnů, galerie oblouková okna"
+ },
+ {
+  "slug": "zamecnictvi-milan-tomasek",
+  "datum": "2026-12-03",
+  "obor": "zámečnictví",
+  "pisma": [
+   "Oswald",
+   "Public Sans"
+  ],
+  "paleta": [
+   "#EBECE8",
+   "#2E3840",
+   "#9E3B2C",
+   "#A7B0B6",
+   "#F5B700"
+  ],
+  "hero": "obří verzálková typografie Ohneme. Svaříme. Osadíme. na betonové ploše, pod ní se vykreslí svarová housenka se žhavou tečkou, pod tím 3sloupcový řádek s textem, adresou a tlačítky",
+  "interakce": "konfigurátor brány: výrobek (brána, branka, plot, zábradlí), výplň (svislé, lamely, kosočtverec, oblouk), šířka posuvníkem, barva, živý SVG nákres s kótou a předvyplnění poptávky",
+  "layout": "tmavý pás 4 výrobků s 1px mřížkou, panel s červenou levou linkou vedle nákresu, seznam proč s barevnými čtverečky, galerie 2 velké + 3 malé"
+ },
+ {
+  "slug": "petr-zavadil",
+  "datum": "2026-12-03",
+  "obor": "klempířství a pokrývačství, prodej krytin",
+  "pisma": [
+   "Gabarito",
+   "Commissioner"
+  ],
+  "paleta": [
+   "#DCEAF3",
+   "#B4442E",
+   "#2F4C3A",
+   "#8D979E",
+   "#E8C872",
+   "#1A2229"
+  ],
+  "hero": "bílá karta s nadpisem přes celoplošnou SVG krajinu Vysočiny s kopci, domy a plujícími mraky, navigace jako plovoucí bílé pilulky",
+  "interakce": "Co je se střechou: SVG dům s 6 číslovanými body (hřeben, krytina, okno, komín, okap, fasáda), panel s popisem práce a štítky, předvyplnění formuláře",
+  "layout": "služby 3x2 světlé karty se střechou jako horním tvarem, zelená sekce s domem a bílým panelem, 2 velké barevné karty krytin, čtvercová galerie, kontakt jako bílé řádkové dlaždice"
+ },
+ {
+  "slug": "nadezda-spackova",
+  "datum": "2026-12-03",
+  "obor": "kosmetika, manikúra a pedikúra u klientů doma",
+  "pisma": [
+   "Cormorant Garamond",
+   "Mulish"
+  ],
+  "paleta": [
+   "#4B2142",
+   "#FBF1F3",
+   "#C94A6E",
+   "#A8D5C2",
+   "#E7D9E6"
+  ],
+  "hero": "split na růžovobílé ploše, vlevo patkový nadpis s kurzívou, vpravo SVG kosmetický kufřík, jehož víko se při načtení otevře a vyskočí z něj kosmetika",
+  "interakce": "sestavte si návštěvu: 8 zaškrtávacích dlaždic ošetření, výběr části dne, souhrn Moje návštěva a předvyplnění formuláře",
+  "layout": "švestkový pás 3 kroků, dlaždice 2x4 vedle lepivého souhrnu, nabídka jako dl ve 2 sloupcích s mátovou horní linkou, galerie kruhy, kontakt na lila ploše"
  }
 ]

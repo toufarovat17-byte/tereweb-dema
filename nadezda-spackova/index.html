@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Naděžda Špačková – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --plum:#4B2142;
+  --rose:#FBF1F3;
+  --peony:#C94A6E;
+  --mint:#A8D5C2;
+  --ink:#231A22;
+  --lilac:#E7D9E6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Mulish",system-ui,sans-serif;font-size:17px;line-height:1.65;color:var(--ink);background:var(--rose)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--peony);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.strip{background:var(--plum);color:#EBD9E6;font-size:14px;text-align:center;padding:8px 16px}
+.strip b{color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.sig{display:flex;align-items:center;gap:12px;text-decoration:none}
+.sig b{font-family:"Cormorant Garamond";font-size:26px;font-weight:600;line-height:1}
+.sig small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7A5F73;margin-top:4px}
+.nav ul{list-style:none;display:flex;gap:30px}
+.nav ul a{text-decoration:none;font-weight:600;font-size:15px}
+.nav ul a:hover{color:var(--peony)}
+.ph{border:1.5px solid var(--plum);border-radius:40px;padding:10px 18px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.ph:hover{background:var(--plum);color:#fff}
+@media(max-width:900px){.nav ul{display:none}}
+@media(max-width:440px){.sig small{display:none}.sig b{font-size:22px}}
+
+/* hero split with opening beauty case */
+.hero{padding:30px 0 80px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero .eyebrow{font-weight:700;color:var(--peony);font-size:15px;margin-bottom:14px}
+.hero h1{font-size:clamp(48px,6.6vw,88px);color:var(--plum);line-height:1.14}
+.hero h1 i{font-weight:500}
+.hero p.sub{font-size:19px;margin:22px 0 30px;max-width:480px;color:#4D3B49}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-block;text-decoration:none;font:inherit;font-weight:700;padding:14px 24px;border-radius:40px;border:0;cursor:pointer}
+.b.plum{background:var(--plum);color:#fff}.b.plum:hover{background:#61305A}
+.b.line{box-shadow:inset 0 0 0 1.5px var(--plum);color:var(--plum)}.b.line:hover{background:var(--plum);color:#fff}
+.case{width:100%;max-width:520px;margin:0 auto;display:block}
+.case .lid{transform-origin:260px 210px;animation:open 1.6s cubic-bezier(.3,.7,.3,1) .4s both}
+@keyframes open{from{transform:scaleY(.45)}to{transform:none}}
+.case .item{opacity:0;animation:pop .6s ease-out forwards}
+.case .item:nth-of-type(1){animation-delay:1.3s}.case .item:nth-of-type(2){animation-delay:1.45s}.case .item:nth-of-type(3){animation-delay:1.6s}.case .item:nth-of-type(4){animation-delay:1.75s}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.case{max-width:380px}}
+
+/* how it works band */
+.how{background:var(--plum);color:#fff;padding:56px 0}
+.how ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;counter-reset:h}
+.how li{counter-increment:h;display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:start}
+.how li::before{content:counter(h);font-family:"Cormorant Garamond";font-size:44px;line-height:1;color:var(--mint)}
+.how h3{font-size:26px;margin-bottom:4px}
+.how p{color:#E1CFDC;font-size:16px}
+@media(max-width:820px){.how ol{grid-template-columns:1fr}}
+
+/* builder */
+.build{padding:90px 0}
+.build h2{font-size:clamp(38px,5vw,62px);color:var(--plum);max-width:700px}
+.build .lead{max-width:600px;margin:14px 0 36px;color:#4D3B49}
+.bgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{position:relative;display:block;cursor:pointer}
+.tile input{position:absolute;opacity:0;pointer-events:none}
+.tile .in{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--lilac);border-radius:20px;padding:16px;height:100%;transition:border-color .2s,background .2s}
+.tile:hover .in{border-color:var(--peony)}
+.tile input:checked + .in{background:var(--plum);color:#fff;border-color:var(--plum)}
+.tile input:checked + .in small{color:#E1CFDC}
+.tile input:focus-visible + .in{outline:3px solid var(--peony);outline-offset:3px}
+.tile b{font-family:"Cormorant Garamond";font-size:22px;display:block;line-height:1.1}
+.tile small{color:#7A5F73;font-size:14px}
+.tile svg{width:52px;height:52px}
+.bag{background:#fff;border-radius:28px;padding:28px;position:sticky;top:20px;border:1.5px solid var(--lilac)}
+.bag h3{font-size:30px;color:var(--plum)}
+.bag .muted{font-size:15px;color:#7A5F73;margin-bottom:14px}
+.bag ul{list-style:none;margin-bottom:18px;min-height:40px}
+.bag li{padding:8px 0;border-bottom:1px dashed var(--lilac);display:flex;justify-content:space-between;gap:10px}
+.bag li.empty{color:#9C8697}
+.when{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.when button{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--lilac);background:var(--rose);border-radius:30px;padding:7px 14px;cursor:pointer}
+.when button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint)}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}.bag{position:static}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+
+/* care list */
+.care{background:#fff;padding:90px 0}
+.cgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.care h2{font-size:clamp(38px,5vw,60px);color:var(--plum)}
+.care dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 36px}
+.care dt{font-family:"Cormorant Garamond";font-size:26px;font-weight:600;color:var(--plum);border-top:2px solid var(--mint);padding-top:10px}
+.care dd{color:#4D3B49;font-size:16px;margin-top:4px}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr;gap:24px}.care dl{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{padding:90px 0}
+.gal h2{font-size:clamp(36px,4.6vw,56px);color:var(--plum);margin-bottom:28px}
+.ggrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.gi{position:relative;border-radius:200px;aspect-ratio:1;overflow:hidden;display:grid;place-items:center;text-align:center;padding:30px}
+.gi:nth-child(1){background:var(--lilac)}.gi:nth-child(2){background:var(--mint)}.gi:nth-child(3){background:#F4D6DE}
+.gi svg{position:absolute;inset:0;width:100%;height:100%}
+.gi span{position:relative;font-weight:700;font-size:15px;color:var(--plum);max-width:180px}
+@media(max-width:700px){.ggrid{grid-template-columns:1fr 1fr}.gi:first-child{grid-column:span 2;aspect-ratio:2/1;border-radius:200px}}
+
+/* contact */
+.contact{background:var(--lilac);padding:90px 0}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact h2{font-size:clamp(38px,5vw,62px);color:var(--plum)}
+.contact .big{display:block;font-family:"Cormorant Garamond";font-size:36px;font-weight:600;text-decoration:none;color:var(--plum);margin-top:20px}
+.contact .big:hover{color:var(--peony)}
+.contact .mail{font-weight:700;text-decoration:none;font-size:18px}
+.contact p.addr{margin-top:18px;color:#4D3B49}
+form{background:#fff;border-radius:28px;padding:30px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,textarea{font:inherit;border:1.5px solid var(--lilac);border-radius:14px;padding:12px 14px;background:var(--rose);width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--plum)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{display:none;background:var(--rose);border-radius:14px;padding:12px 14px;font-size:15px}
+.ok.show{display:block}
+@media(max-width:820px){.kgrid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+footer{background:var(--plum);color:#D8C4D3;padding:24px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){.case .lid{animation:none}.case .item{animation:none;opacity:1}html{scroll-behavior:auto}.tile .in{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Naděžda Špačková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="wrap nav">
+  <a class="sig" href="#top" aria-label="Naděžda Špačková, úvod">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#4B2142"/><text x="22" y="29" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" font-style="italic" fill="#fff">NŠ</text></svg>
+    <span><b>Naděžda Špačková</b><small>kosmetika u vás doma</small></span>
+  </a>
+  <nav aria-label="Hlavní"><ul><li><a href="#navsteva">Sestavit návštěvu</a></li><li><a href="#pece">Péče</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
+  <a class="ph" href="tel:+420603810890">603 810 890</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hgrid">
+    <div>
+      <p class="eyebrow">Bystřice nad Pernštejnem</p>
+      <h1 id="h1">Kosmetika, která <i>přijede k vám domů</i></h1>
+      <p class="sub">Ošetření pleti, manikúra, pedikúra, prodlužování řas i masáže obličeje a hlavy. V klidu u vás doma, bez cestování a čekání.</p>
+      <div class="acts"><a class="b plum" href="#navsteva">Sestavit si návštěvu</a><a class="b line" href="tel:+420603810890">Zavolat</a></div>
+    </div>
+    <svg class="case" viewBox="0 0 520 420" role="img" aria-label="Otevřený kosmetický kufřík">
+      <ellipse cx="260" cy="392" rx="210" ry="16" fill="#E7D9E6"/>
+      <g class="lid"><rect x="60" y="80" width="400" height="130" rx="22" fill="#61305A"/><rect x="80" y="100" width="360" height="90" rx="14" fill="#7A4170"/><rect x="230" y="196" width="60" height="14" rx="5" fill="#A8D5C2"/></g>
+      <rect x="60" y="210" width="400" height="170" rx="22" fill="#4B2142"/>
+      <rect x="60" y="210" width="400" height="26" fill="#61305A"/>
+      <rect x="230" y="232" width="60" height="18" rx="6" fill="#A8D5C2"/>
+      <g class="item"><rect x="100" y="150" width="34" height="70" rx="8" fill="#C94A6E"/><rect x="106" y="136" width="22" height="18" rx="4" fill="#231A22"/></g>
+      <g class="item"><rect x="160" y="166" width="60" height="54" rx="26" fill="#A8D5C2"/><rect x="170" y="156" width="40" height="14" rx="4" fill="#4B2142"/></g>
+      <g class="item"><ellipse cx="300" cy="200" rx="40" ry="20" fill="#3A3438"/><ellipse cx="300" cy="190" rx="28" ry="12" fill="#57505A"/></g>
+      <g class="item"><path d="M370 220 L378 120 L392 120 L400 220Z" fill="#F4D6DE"/><rect x="376" y="104" width="18" height="18" rx="3" fill="#C94A6E"/><circle cx="430" cy="200" r="16" fill="#F4D6DE" stroke="#C94A6E" stroke-width="3"/></g>
+          </svg>
+  </div>
+</section>
+
+<section class="how" aria-label="Jak to funguje">
+  <div class="wrap">
+    <ol>
+      <li><div><h3>Domluvíme termín</h3><p>Zavoláte nebo napíšete, co byste si přáli.</p></div></li>
+      <li><div><h3>Přijedu s kufříkem</h3><p>Vše potřebné si přivezu s sebou až k vám.</p></div></li>
+      <li><div><h3>Vy jen odpočíváte</h3><p>Ošetření proběhne v pohodlí vašeho domova.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="build" id="navsteva" aria-labelledby="h-b">
+  <div class="wrap">
+    <h2 id="h-b">Sestavte si návštěvu</h2>
+    <p class="lead">Zaškrtněte, o co máte zájem, a vyberte, kdy se vám to hodí. Souhrn mi pak pošlete jedním klikem.</p>
+    <div class="bgrid">
+      <div class="tiles">
+        <label class="tile"><input type="checkbox" value="Ošetření ultrazvukovou špachtlí"><span class="in"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#F4D6DE"/><path d="M14 36 L34 16 l4 4 L18 40z" fill="#4B2142"/><path d="M36 30 q4 4 0 8 M40 28 q6 6 0 12" stroke="#C94A6E" stroke-width="2" fill="none"/></svg><span><b>Ultrazvuková špachtle</b><small>hloubkové čištění pleti</small></span></span></label>
+        <label class="tile"><input type="checkbox" value="Masáž obličeje lávovými kameny"><span class="in"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#E7D9E6"/><ellipse cx="26" cy="32" rx="13" ry="7" fill="#3A3438"/><ellipse cx="26" cy="23" rx="9" ry="5" fill="#57505A"/></svg><span><b>Lávové kameny</b><small>masáž obličeje</small></span></span></label>
+        <label class="tile"><input type="checkbox" value="Manuální lifting"><span class="in"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#A8D5C2"/><path d="M16 34 q10 -18 20 0" stroke="#4B2142" stroke-width="3" fill="none"/><path d="M26 14 v10 M22 18 l4 -4 l4 4" stroke="#4B2142" stroke-width="3" fill="none"/></svg><span><b>Manuální lifting</b><small>ruční liftingová masáž</small></span></span></label>
+        <label class="tile"><input type="checkbox" value="Prodlužování řas"><span class="in"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#F4D6DE"/><path d="M12 28 q14 -10 28 0" stroke="#231A22" stroke-width="3" fill="none"/><path d="M16 25 l-3 -7 M21 22 l-1 -8 M26 21 v-8 M31 22 l1 -8 M36 25 l3 -7" stroke="#231A22" stroke-width="2"/></svg><span><b>Prodlužování řas</b><small>výraznější pohled</small></span></span></label>
+        <label class="tile"><input type="checkbox" value="Indická masáž hlavy"><span class="in"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#E7D9E6"/><circle cx="26" cy="28" r="11" fill="#4B2142"/><path d="M14 18 q12 -10 24 0" stroke="#C94A6E" stroke-width="3" fill="none"/></svg><span><b>Indická masáž hlavy</b><small>uvolnění a klid</small></span></span></label>
+        <label class="tile"><input type="checkbox" value="Kosmetické ošetření pleti"><span class="in"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#A8D5C2"/><rect x="18" y="16" width="16" height="22" rx="7" fill="#fff"/><rect x="21" y="11" width="10" height="7" rx="2" fill="#4B2142"/></svg><span><b>Kosmetika</b><small>péče o pleť</small></span></span></label>
+        <label class="tile"><input type="checkbox" value="Manikúra"><span class="in"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#F4D6DE"/><rect x="20" y="12" width="12" height="18" rx="6" fill="#C94A6E"/><rect x="18" y="28" width="16" height="12" rx="4" fill="#E9C6B3"/></svg><span><b>Manikúra</b><small>péče o ruce a nehty</small></span></span></label>
+        <label class="tile"><input type="checkbox" value="Pedikúra"><span class="in"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#E7D9E6"/><path d="M18 38 q-4 -16 6 -24 q10 -4 10 10 q0 10 -4 14z" fill="#E9C6B3"/><circle cx="34" cy="16" r="3" fill="#C94A6E"/></svg><span><b>Pedikúra</b><small>péče o nohy</small></span></span></label>
+      </div>
+      <aside class="bag" aria-live="polite">
+        <h3>Moje návštěva</h3>
+        <p class="muted">U vás doma, Bystřice nad Pernštejnem</p>
+        <ul id="list"><li class="empty">Zatím nic nevybráno</li></ul>
+        <p style="font-weight:700;font-size:15px;margin-bottom:8px">Kdy se vám to hodí</p>
+        <div class="when" role="group" aria-label="Kdy se vám to hodí">
+          <button type="button" aria-pressed="false">Ráno</button><button type="button" aria-pressed="false">Dopoledne</button><button type="button" aria-pressed="false">Odpoledne</button><button type="button" aria-pressed="false">Podvečer</button>
+        </div>
+        <a class="b plum" href="#kontakt" id="send" style="width:100%;text-align:center">Poslat poptávku termínu</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="care" id="pece" aria-labelledby="h-c">
+  <div class="wrap cgrid">
+    <div><h2 id="h-c">Co vám mohu nabídnout</h2><p style="margin-top:14px;color:#4D3B49">Kosmetické služby, manikúru a pedikúru poskytuji u klientů doma.</p></div>
+    <dl>
+      <div><dt>Ultrazvuková špachtle</dt><dd>Ošetření pleti ultrazvukovou špachtlí.</dd></div>
+      <div><dt>Lávové kameny</dt><dd>Masáž obličeje prohřátými lávovými kameny.</dd></div>
+      <div><dt>Manuální lifting</dt><dd>Ruční liftingová masáž obličeje.</dd></div>
+      <div><dt>Prodlužování řas</dt><dd>Pro výraznější pohled bez každodenního líčení.</dd></div>
+      <div><dt>Indická masáž hlavy</dt><dd>Uvolňující masáž hlavy.</dd></div>
+      <div><dt>Manikúra a pedikúra</dt><dd>Péče o ruce, nohy a nehty.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="gal" aria-labelledby="h-g">
+  <div class="wrap">
+    <h2 id="h-g">Ukázky práce</h2>
+    <div class="ggrid">
+      <div class="gi"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="150" r="90" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Sem přijdou fotky vašich ošetření</span></div>
+      <div class="gi"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M90 160 q60 -50 120 0" stroke="#4B2142" stroke-width="4" fill="none" opacity=".4"/></svg><span>Řasy</span></div>
+      <div class="gi"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="125" y="90" width="50" height="80" rx="25" fill="#C94A6E" opacity=".35"/></svg><span>Manikúra</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-k">
+  <div class="wrap kgrid">
+    <div>
+      <h2 id="h-k">Domluvme se na termínu</h2>
+      <a class="big" href="tel:+420603810890">+420 603 810 890</a>
+      <a class="mail" href="mailto:kosmetickadodomu@seznam.cz">kosmetickadodomu@seznam.cz</a>
+      <p class="addr">Naděžda Špačková<br>Větrná 719, 593 01 Bystřice nad Pernštejnem</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="two"><label>Jméno<input name="jmeno" autocomplete="name"></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label></div>
+      <label>Adresa návštěvy<input name="adresa" autocomplete="street-address" placeholder="Kam mám přijet"></label>
+      <label>Zpráva<textarea id="f-msg" name="zprava" rows="4" placeholder="O jaké ošetření máte zájem"></textarea></label>
+      <button class="b plum" type="submit">Odeslat</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Naděžda Špačková</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+<script>
+(function(){
+  var boxes=document.querySelectorAll('.tile input'),list=document.getElementById('list'),whens=document.querySelectorAll('.when button');
+  function sel(){return [].filter.call(boxes,function(b){return b.checked}).map(function(b){return b.value})}
+  function when(){return [].filter.call(whens,function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.textContent.toLowerCase()})}
+  function render(){var s=sel();list.innerHTML='';if(!s.length){list.innerHTML='<li class="empty">Zatím nic nevybráno</li>';return}
+    s.forEach(function(v){var li=document.createElement('li');li.textContent=v;list.appendChild(li)})}
+  boxes.forEach(function(b){b.addEventListener('change',render)});
+  whens.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')})});
+  document.getElementById('send').addEventListener('click',function(){var s=sel(),w=when();var m='Dobrý den, mám zájem o návštěvu u mě doma'+(s.length?': '+s.join(', ').toLowerCase():'')+'.'+(w.length?' Hodí se mi '+w.join(' nebo ')+'.':'');document.getElementById('f-msg').value=m});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('show')});
+})();
+</script>
+</body>
+</html>

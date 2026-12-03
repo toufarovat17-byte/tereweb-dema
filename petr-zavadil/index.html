@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Petr Zavadil – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=Commissioner:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --sky:#DCEAF3;
+  --clay:#B4442E;
+  --forest:#2F4C3A;
+  --zinc:#8D979E;
+  --wheat:#E8C872;
+  --ink:#1A2229;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Commissioner",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Gabarito",sans-serif;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.strip{background:var(--forest);color:#E3ECE6;font-size:14px;text-align:center;padding:8px 16px}
+.strip b{color:#fff}
+header{position:absolute;left:0;right:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;background:#fff;padding:8px 14px 8px 8px;border-radius:14px}
+.logo b{font-family:"Gabarito";font-size:19px;font-weight:800}
+.nav ul{list-style:none;display:flex;gap:6px;background:#fff;padding:6px;border-radius:14px}
+.nav ul a{display:block;text-decoration:none;font-weight:500;font-size:15px;padding:8px 14px;border-radius:10px}
+.nav ul a:hover{background:var(--sky)}
+.call{background:var(--clay);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:14px;white-space:nowrap}
+.call:hover{background:#9E3A27}
+@media(max-width:900px){.nav ul{display:none}}
+@media(max-width:420px){.call span{display:none}}
+
+/* hero: card over landscape */
+.hero{position:relative;background:var(--sky);min-height:640px;overflow:hidden}
+.land{position:absolute;inset:0;width:100%;height:100%}
+.land .cloud{animation:drift 40s linear infinite}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(1500px)}}
+.card{position:relative;z-index:2;max-width:520px;background:#fff;border-radius:22px;padding:34px 34px 30px;margin:150px 0 80px;box-shadow:0 18px 40px rgba(26,34,41,.12)}
+.card p.loc{font-weight:600;color:var(--forest);font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card h1{font-size:clamp(36px,4.8vw,58px);font-weight:800;margin-bottom:14px}
+.card p{color:#3C4750}
+.card .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.b{display:inline-block;text-decoration:none;font:inherit;font-weight:600;padding:13px 20px;border-radius:12px;border:0;cursor:pointer}
+.b.clay{background:var(--clay);color:#fff}.b.clay:hover{background:#9E3A27}
+.b.soft{background:var(--sky);color:var(--ink)}.b.soft:hover{background:#C9DEEC}
+.b.forest{background:var(--forest);color:#fff}.b.forest:hover{background:#243C2E}
+@media(max-width:700px){.hero{min-height:0}.card{margin:96px 0 250px;padding:26px 22px}.land{inset:auto;bottom:0;left:-450px;width:975px;height:446px}}
+
+/* services as roof-shaped tabs */
+.svc{padding:90px 0}
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:40px;align-items:end}
+.svc h2{font-size:clamp(32px,4.4vw,50px)}
+.svc-head p{color:#4A5560}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.s{background:#F4F7F9;border-radius:18px;padding:0 24px 26px;overflow:hidden}
+.s .roof{display:block;width:calc(100% + 48px);margin:0 -24px 18px;height:70px}
+.s h3{font-size:22px;margin-bottom:6px}
+.s p{color:#4A5560;font-size:16px}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr 1fr}.svc-head{grid-template-columns:1fr}}
+@media(max-width:560px){.sgrid{grid-template-columns:1fr}}
+
+/* diagnosis */
+.diag{background:var(--forest);color:#fff;padding:90px 0}
+.diag h2{font-size:clamp(32px,4.4vw,50px)}
+.diag .lead{color:#CFDDD4;max-width:600px;margin:12px 0 36px}
+.dgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:stretch}
+.house{background:var(--sky);border-radius:22px;overflow:hidden;position:relative}
+.house svg{display:block;width:100%;height:auto}
+.hot{cursor:pointer}
+.hot circle.p{fill:var(--wheat);stroke:var(--ink);stroke-width:3;transition:r .2s}
+.hot text{font-family:"Gabarito";font-weight:800;font-size:18px;fill:var(--ink);pointer-events:none}
+.hot:hover circle.p,.hot:focus circle.p{r:22}
+.hot.on circle.p{fill:var(--clay)}
+.hot.on text{fill:#fff}
+.hot:focus{outline:none}
+.hot:focus-visible circle.p{stroke:#fff;stroke-width:4}
+.info{background:#fff;color:var(--ink);border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.info .num{font-family:"Gabarito";font-weight:800;color:var(--clay);font-size:15px;margin-bottom:6px}
+.info h3{font-size:28px;margin-bottom:10px}
+.info p{color:#4A5560}
+.info .acts{margin-top:auto;padding-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{background:var(--sky);border-radius:20px;padding:5px 12px;font-size:14px}
+@media(max-width:860px){.dgrid{grid-template-columns:1fr}}
+
+/* krytiny */
+.kr{padding:90px 0;background:#fff}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+.kcard{border-radius:22px;padding:28px;color:#fff;position:relative;overflow:hidden;min-height:250px}
+.kcard.palena{background:var(--clay)}
+.kcard.plech{background:#4F5A62}
+.kcard svg{position:absolute;right:-10px;bottom:-10px;width:62%;opacity:.35}
+.kcard h3{font-size:30px;margin-bottom:8px;position:relative}
+.kcard p{position:relative;max-width:300px;color:#F3E9E6}
+.kcard.plech p{color:#E4E8EA}
+.kr h2{font-size:clamp(32px,4.4vw,50px)}
+@media(max-width:760px){.kgrid{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{padding:0 0 90px}
+.gal h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:26px}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gi{border-radius:18px;aspect-ratio:1;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;background:var(--sky)}
+.gi:nth-child(2){background:#F1E1C2}.gi:nth-child(3){background:#D5DEE3}.gi:nth-child(4){background:#DCE7DF}
+.gi svg{position:absolute;inset:0;width:100%;height:100%}
+.gi span{position:relative;background:#fff;border-radius:10px;font-size:14px;font-weight:600;padding:6px 10px}
+@media(max-width:760px){.ggrid{grid-template-columns:1fr 1fr}}
+
+/* contact */
+.contact{background:var(--sky);padding:90px 0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:12px}
+.ci{display:grid;gap:12px;margin-top:24px}
+.ci a,.ci div{background:#fff;border-radius:16px;padding:16px 20px;text-decoration:none;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ci small{color:#5D6872;font-size:14px}
+.ci b{font-family:"Gabarito";font-size:20px}
+.ci a:hover b{color:var(--clay)}
+form{background:#fff;border-radius:22px;padding:28px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea,select{font:inherit;border:2px solid #D6E0E6;border-radius:12px;padding:11px 14px;background:#fff;width:100%}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--forest)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{display:none;background:var(--sky);border-radius:12px;padding:12px 14px;font-size:15px}
+.ok.show{display:block}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#A9B3BA;padding:24px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){.land .cloud{animation:none}html{scroll-behavior:auto}.hot circle.p{transition:none}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Petr Zavadil</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <header>
+    <div class="nav">
+      <a class="logo" href="#top" aria-label="Petr Zavadil, úvod">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#B4442E"/><path d="M6 24 L20 10 L34 24" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="25" y="9" width="5" height="9" fill="#fff"/><path d="M11 30 H29" stroke="#E8C872" stroke-width="4" stroke-linecap="round"/></svg>
+        <b>Petr Zavadil</b>
+      </a>
+      <nav aria-label="Hlavní"><ul><li><a href="#sluzby">Služby</a></li><li><a href="#strecha">Co je se střechou</a></li><li><a href="#krytiny">Krytiny</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
+      <a class="call" href="tel:+420775225116">Zavolat<span> 775 225 116</span></a>
+    </div>
+  </header>
+  <svg class="land" viewBox="0 0 1400 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="1400" height="640" fill="#DCEAF3"/>
+    <g class="cloud" fill="#fff" opacity=".9"><ellipse cx="200" cy="120" rx="70" ry="22"/><ellipse cx="240" cy="108" rx="40" ry="20"/></g>
+    <g class="cloud" fill="#fff" opacity=".7" style="animation-delay:-20s"><ellipse cx="300" cy="190" rx="60" ry="18"/></g>
+    <path d="M0 470 C 200 400, 380 420, 560 450 S 960 380, 1160 410 S 1340 440, 1400 430 V640 H0Z" fill="#9DB9A3"/>
+    <path d="M0 520 C 260 470, 420 500, 700 520 S 1100 470, 1400 500 V640 H0Z" fill="#6F9378"/>
+    <g transform="translate(760 330)">
+      <rect x="20" y="110" width="220" height="120" fill="#F4F1EA"/>
+      <path d="M0 116 L130 20 L260 116Z" fill="#B4442E"/>
+      <g stroke="#9E3A27" stroke-width="3"><path d="M30 94 H230 M55 74 H205 M82 54 H178 M108 36 H152"/></g>
+      <rect x="180" y="30" width="24" height="50" fill="#6B5B52"/><rect x="176" y="26" width="32" height="8" fill="#4A3F39"/>
+      <path d="M104 70 l22 -16 v20 l-22 16z" fill="#7DA7C4" stroke="#fff" stroke-width="3"/>
+      <rect x="50" y="150" width="40" height="40" fill="#7DA7C4"/><rect x="170" y="150" width="40" height="40" fill="#7DA7C4"/><rect x="112" y="160" width="36" height="70" fill="#2F4C3A"/>
+      <path d="M-4 116 H264" stroke="#8D979E" stroke-width="6"/>
+    </g>
+    <g transform="translate(1110 380)">
+      <rect x="10" y="70" width="140" height="90" fill="#EFEAE0"/>
+      <path d="M0 76 L80 10 L160 76Z" fill="#4F5A62"/>
+      <g stroke="#3E474E" stroke-width="2"><path d="M22 76 L80 18 M44 76 L80 34 M138 76 L80 18 M116 76 L80 34"/></g>
+      <rect x="64" y="104" width="30" height="56" fill="#B4442E"/>
+    </g>
+    <g fill="#2F4C3A"><path d="M690 560 l18 -60 l18 60z"/><path d="M1060 560 l14 -48 l14 48z"/><path d="M1290 560 l16 -54 l16 54z"/></g>
+    <path d="M0 600 C 300 570, 600 590, 900 600 S 1300 580, 1400 590 V640 H0Z" fill="#2F4C3A"/>
+  </svg>
+  <div class="wrap">
+    <div class="card">
+      <p class="loc"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M8 19 C3 12 1 9 1 7 a7 7 0 0 1 14 0 c0 2 -2 5 -7 12z" fill="#2F4C3A"/><circle cx="8" cy="7" r="2.5" fill="#fff"/></svg>Vítochov u Bystřice nad Pernštejnem</p>
+      <h1 id="h1">Střechy, které vydrží vysočinské zimy</h1>
+      <p>Klempířské a pokrývačské práce, střešní okna, komíny a prodej pálených i plechových krytin. Od výměny krytiny až po drobnou opravu.</p>
+      <div class="acts"><a class="b clay" href="#strecha">Co je se střechou?</a><a class="b soft" href="#kontakt">Nezávazná poptávka</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="sluzby" aria-labelledby="h-s">
+  <div class="wrap">
+    <div class="svc-head"><h2 id="h-s">S čím vám pomůžeme</h2><p>Postaráme se o střechu od hřebene po okap a pomůžeme i s fasádou a podlahami.</p></div>
+    <div class="sgrid">
+      <article class="s"><svg class="roof" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L150 8 L300 70Z" fill="#B4442E"/></svg><h3>Pokrývačské práce</h3><p>Nové střechy i výměna staré krytiny za pálenou nebo plechovou.</p></article>
+      <article class="s"><svg class="roof" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L150 8 L300 70Z" fill="#8D979E"/><path d="M0 64 H300" stroke="#5E676E" stroke-width="6"/></svg><h3>Klempířské práce</h3><p>Okapy, svody, oplechování a další klempířské prvky.</p></article>
+      <article class="s"><svg class="roof" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L150 8 L300 70Z" fill="#2F4C3A"/><path d="M130 40 l28 -14 v24 l-28 14z" fill="#DCEAF3"/></svg><h3>Střešní okna</h3><p>Montáž střešních oken, aby podkroví mělo světlo a nezatékalo.</p></article>
+      <article class="s"><svg class="roof" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L150 8 L300 70Z" fill="#B4442E"/><rect x="190" y="0" width="30" height="60" fill="#6B5B52"/></svg><h3>Komíny</h3><p>Stavba komínů a potřebné úpravy.</p></article>
+      <article class="s"><svg class="roof" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L150 8 L300 70Z" fill="#E8C872"/></svg><h3>Izolace fasád</h3><p>Zateplení a izolace fasády domu.</p></article>
+      <article class="s"><svg class="roof" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L150 8 L300 70Z" fill="#8D979E"/><path d="M40 70 V52 H260 V70" fill="#C8B08A"/></svg><h3>Pokládka podlah</h3><p>Podlahy pokládáme i uvnitř domu.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="diag" id="strecha" aria-labelledby="h-d">
+  <div class="wrap">
+    <h2 id="h-d">Co je se střechou?</h2>
+    <p class="lead">Klikněte na místo, které vás trápí. Řekneme vám, co s tím uděláme, a poptávku připravíme do formuláře.</p>
+    <div class="dgrid">
+      <div class="house">
+        <svg viewBox="0 0 700 440" role="group" aria-label="Dům s klikacími místy střechy">
+          <rect width="700" height="440" fill="#DCEAF3"/>
+          <rect x="0" y="390" width="700" height="50" fill="#6F9378"/>
+          <rect x="130" y="240" width="440" height="150" fill="#F4F1EA"/>
+          <path d="M100 248 L350 80 L600 248Z" fill="#B4442E"/>
+          <g stroke="#9E3A27" stroke-width="3"><path d="M150 214 H550 M200 180 H500 M250 146 H450 M300 112 H400"/></g>
+          <rect x="440" y="96" width="44" height="88" fill="#6B5B52"/><rect x="434" y="90" width="56" height="12" fill="#4A3F39"/>
+          <path d="M240 190 l50 -30 v40 l-50 30z" fill="#7DA7C4" stroke="#fff" stroke-width="4"/>
+          <path d="M92 250 H608" stroke="#8D979E" stroke-width="10"/>
+          <path d="M600 250 V390" stroke="#8D979E" stroke-width="8"/>
+          <rect x="190" y="290" width="60" height="56" fill="#7DA7C4"/><rect x="450" y="290" width="60" height="56" fill="#7DA7C4"/><rect x="320" y="300" width="60" height="90" fill="#2F4C3A"/>
+          <g class="hot" tabindex="0" role="button" aria-label="Hřeben" data-k="hreben"><circle class="p" cx="350" cy="80" r="18"/><text x="350" y="86" text-anchor="middle">1</text></g>
+          <g class="hot" tabindex="0" role="button" aria-label="Krytina" data-k="krytina"><circle class="p" cx="180" cy="210" r="18"/><text x="180" y="216" text-anchor="middle">2</text></g>
+          <g class="hot" tabindex="0" role="button" aria-label="Střešní okno" data-k="okno"><circle class="p" cx="265" cy="180" r="18"/><text x="265" y="186" text-anchor="middle">3</text></g>
+          <g class="hot" tabindex="0" role="button" aria-label="Komín" data-k="komin"><circle class="p" cx="462" cy="70" r="18"/><text x="462" y="76" text-anchor="middle">4</text></g>
+          <g class="hot" tabindex="0" role="button" aria-label="Okap a svod" data-k="okap"><circle class="p" cx="600" cy="300" r="18"/><text x="600" y="306" text-anchor="middle">5</text></g>
+          <g class="hot" tabindex="0" role="button" aria-label="Fasáda" data-k="fasada"><circle class="p" cx="160" cy="330" r="18"/><text x="160" y="336" text-anchor="middle">6</text></g>
+        </svg>
+      </div>
+      <div class="info" aria-live="polite">
+        <p class="num" id="i-n">Klikněte na číslo</p>
+        <h3 id="i-t">Vyberte místo na domě</h3>
+        <p id="i-p">Hřeben, krytina, střešní okno, komín, okap nebo fasáda. Ke každému místu vám řekneme, co obvykle děláme.</p>
+        <div class="chips" id="i-c"></div>
+        <div class="acts"><a class="b clay" href="#kontakt" id="i-b">Poptat opravu</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kr" id="krytiny" aria-labelledby="h-k">
+  <div class="wrap">
+    <h2 id="h-k">Krytiny prodáme i položíme</h2>
+    <p style="color:#4A5560;max-width:620px;margin-top:12px">Nemusíte shánět materiál jinde. Pálené i plechové krytiny vám prodáme a rovnou je položíme.</p>
+    <div class="kgrid">
+      <div class="kcard palena"><svg viewBox="0 0 200 120" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="5"><path d="M0 30 q25 -20 50 0 t50 0 t50 0 t50 0"/><path d="M0 60 q25 -20 50 0 t50 0 t50 0 t50 0"/><path d="M0 90 q25 -20 50 0 t50 0 t50 0 t50 0"/></g></svg><h3>Pálená krytina</h3><p>Klasická taška, která na domy na Vysočině sedí.</p></div>
+      <div class="kcard plech"><svg viewBox="0 0 200 120" aria-hidden="true"><g stroke="#fff" stroke-width="5"><path d="M20 0 V120 M60 0 V120 M100 0 V120 M140 0 V120 M180 0 V120"/></g></svg><h3>Plechová krytina</h3><p>Lehká krytina vhodná i pro garáže, přístavky a rekonstrukce.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gal" aria-labelledby="h-g">
+  <div class="wrap">
+    <h2 id="h-g">Naše střechy</h2>
+    <div class="ggrid">
+      <div class="gi"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M20 130 L100 60 L180 130Z" fill="#B4442E" opacity=".55"/></svg><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="gi"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M30 120 L100 70 L170 120Z" fill="#8D979E" opacity=".6"/></svg><span>Plechové střechy</span></div>
+      <div class="gi"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="110" y="40" width="30" height="80" fill="#6B5B52" opacity=".5"/></svg><span>Komíny</span></div>
+      <div class="gi"><svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M70 110 l50 -30 v40 l-50 30z" fill="#7DA7C4" opacity=".7"/></svg><span>Střešní okna</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-c">
+  <div class="wrap cgrid">
+    <div>
+      <h2 id="h-c">Domluvme se</h2>
+      <p style="color:#3C4750">Termín si domluvíme po telefonu. Můžete také poslat poptávku a my se vám ozveme.</p>
+      <div class="ci">
+        <a href="tel:+420775225116"><small>Telefon</small><b>+420 775 225 116</b></a>
+        <a href="mailto:strechy.zavadil@centrum.cz"><small>E-mail</small><b>strechy.zavadil@centrum.cz</b></a>
+        <div><small>Adresa</small><b>Vítochov 40, 593 01 Bystřice nad Pernštejnem</b></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div class="two"><label>Jméno<input name="jmeno" autocomplete="name"></label><label>Telefon<input name="tel" type="tel" autocomplete="tel"></label></div>
+      <div class="two"><label>Obec<input name="obec" placeholder="Kde je dům"></label><label>Krytina
+        <select name="krytina"><option>Nevím, poradíte</option><option>Pálená</option><option>Plechová</option></select></label></div>
+      <label>Co potřebujete<textarea id="f-msg" name="zprava" rows="4" placeholder="Popište, co je se střechou"></textarea></label>
+      <button class="b forest" type="submit">Odeslat poptávku</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Petr Zavadil</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+<script>
+(function(){
+  var D={
+    hreben:['1','Hřeben','Uvolněné nebo popraskané hřebenáče jsou častá cesta, kudy do střechy zatéká. Hřeben opravíme nebo přeložíme.',['oprava hřebene','přeložení hřebenáčů']],
+    krytina:['2','Krytina','Prasklé, posunuté nebo dosloužilé tašky vyměníme. Když je krytina na konci životnosti, položíme novou, pálenou nebo plechovou.',['výměna krytiny','pálená krytina','plechová krytina']],
+    okno:['3','Střešní okno','Namontujeme nové střešní okno a správně ho oplechujeme, aby kolem něj nezatékalo.',['montáž střešního okna','oplechování']],
+    komin:['4','Komín','Postavíme nový komín nebo provedeme potřebné úpravy stávajícího, včetně oplechování u střechy.',['stavba komínu','úpravy komínu']],
+    okap:['5','Okap a svod','Ucpané, prohnuté nebo děravé okapy a svody vyměníme. To je práce pro klempíře.',['klempířské práce','okapy a svody']],
+    fasada:['6','Fasáda','Kromě střechy umíme i izolaci fasády, aby dům méně prochládal.',['izolace fasády']]
+  };
+  var cur=null,hots=document.querySelectorAll('.hot');
+  function pick(k){cur=k;var d=D[k];
+    hots.forEach(function(h){h.classList.toggle('on',h.dataset.k===k)});
+    document.getElementById('i-n').textContent='Místo '+d[0];document.getElementById('i-t').textContent=d[1];document.getElementById('i-p').textContent=d[2];
+    var c=document.getElementById('i-c');c.innerHTML='';d[3].forEach(function(t){var s=document.createElement('span');s.textContent=t;c.appendChild(s)});
+    document.getElementById('i-b').textContent='Poptat: '+d[1].toLowerCase();}
+  hots.forEach(function(h){h.addEventListener('click',function(){pick(h.dataset.k)});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(h.dataset.k)}})});
+  document.getElementById('i-b').addEventListener('click',function(){if(cur)document.getElementById('f-msg').value='Dobrý den, potřebuji pomoct se střechou: '+D[cur][1].toLowerCase()+'. '});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('show')});
+})();
+</script>
+</body>
+</html>
