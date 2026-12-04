@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Elektro Mikše – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Manrope:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --plech:#F2F3F5;
+  --cerna:#1B1D21;
+  --oranz:#FF5A1F;
+  --modra:#1565C0;
+  --seda:#9AA3AD;
+  --text2:#4D535B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:#fff;color:var(--cerna);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Big Shoulders Display",sans-serif;line-height:.95;text-transform:uppercase;font-weight:800}
+:focus-visible{outline:3px solid var(--modra);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.demo{background:var(--cerna);color:#d9dde2;font-size:14px;text-align:center;padding:8px 16px}
+.demo b{color:#fff}
+header{background:#fff;border-bottom:3px solid var(--cerna)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cerna);font-family:"Big Shoulders Display";font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.02em}
+.nav ul{display:flex;gap:28px;list-style:none;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--cerna)}
+.nav ul a:hover{color:var(--modra)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--oranz);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border:0;font-family:inherit;font-size:16px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--cerna)}
+.btn.ghost{background:none;color:var(--cerna);box-shadow:inset 0 0 0 2px var(--cerna)}
+.btn.ghost:hover{background:var(--cerna);color:#fff}
+
+.hero{background:var(--plech);padding:56px 0 0;overflow:hidden}
+.hero-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.hero h1{font-size:clamp(54px,8.5vw,124px);line-height:1.04}
+.hero h1 span{color:var(--oranz)}
+.hero p{color:var(--text2);font-size:18px;margin-bottom:22px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.panel-strip{margin-top:46px;background:#E3E6EA;border-top:3px solid var(--cerna);padding:26px 0 0}
+.panel-strip svg{display:block;width:100%;height:auto}
+.brk{transition:transform .25s}
+.brk .lever{transition:transform .3s ease, fill .3s}
+.brk.on .lever{transform:translateY(-16px);fill:var(--oranz)}
+.brk .led{transition:fill .3s}
+.brk.on .led{fill:#36D06F}
+
+section{padding:90px 0}
+.title{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.title h2{font-size:clamp(44px,6vw,80px)}
+.title p{max-width:440px;color:var(--text2)}
+
+/* sestavení zakázky */
+.builder{display:grid;grid-template-columns:1.3fr .7fr;border:3px solid var(--cerna)}
+.board{background:var(--cerna);padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sw{background:#2A2D33;border:0;color:#fff;font:600 15px Manrope,sans-serif;text-align:left;padding:16px;cursor:pointer;display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:center;min-height:96px}
+.sw .tog{width:28px;height:52px;background:#14161A;border-radius:4px;position:relative}
+.sw .tog:after{content:"";position:absolute;left:4px;right:4px;height:22px;bottom:4px;background:var(--seda);border-radius:2px;transition:all .25s}
+.sw[aria-pressed=true]{background:#33373F;box-shadow:inset 0 -4px 0 var(--oranz)}
+.sw[aria-pressed=true] .tog:after{bottom:26px;background:var(--oranz)}
+.sw small{display:block;color:#AEB5BD;font-weight:400;font-size:13px}
+.side{padding:28px;display:flex;flex-direction:column;gap:18px;background:#fff}
+.side h3{font-size:34px}
+.place{display:grid;gap:8px}
+.place input{position:absolute;opacity:0;pointer-events:none}
+.place label{border:2px solid #D5D9DE;padding:10px 14px;cursor:pointer;font-weight:500;display:flex;justify-content:space-between}
+.place input:checked+label{border-color:var(--modra);background:#EAF2FC}
+.place input:focus-visible+label{outline:3px solid var(--modra);outline-offset:2px}
+.out{background:var(--plech);padding:16px;font-size:15px;min-height:90px}
+.out b{display:block;font-family:"Big Shoulders Display";font-size:22px;text-transform:uppercase}
+
+/* služby jako kabely */
+.cables{display:grid;gap:0}
+.cable{display:grid;grid-template-columns:120px 1fr 1.2fr;gap:30px;align-items:center;padding:26px 0;border-bottom:1px solid #D5D9DE}
+.wire{height:14px;border-radius:7px}
+.cable h3{font-size:34px}
+.cable p{color:var(--text2)}
+
+.process{background:var(--modra);color:#fff}
+.process .title p{color:#D6E4F5}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid #fff}
+.flow div{padding:24px 22px 0 0}
+.flow h3{font-size:30px;margin-bottom:8px}
+.flow p{color:#D6E4F5}
+.flow svg{margin-bottom:14px}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{aspect-ratio:1;background:var(--plech);position:relative;display:flex;align-items:flex-end;padding:14px;font-size:14px;font-weight:700}
+.tile svg{position:absolute;inset:0;width:100%;height:100%}
+.tile span{position:relative;background:#fff;padding:3px 8px}
+
+.contact{background:var(--plech)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.big-tel{font-family:"Big Shoulders Display";font-size:clamp(46px,6vw,76px);font-weight:800;color:var(--cerna);text-decoration:none;display:block;margin:10px 0 18px}
+.big-tel:hover{color:var(--oranz)}
+.c-list{list-style:none;display:grid;gap:10px;font-size:17px}
+.c-list span{color:var(--text2);display:inline-block;min-width:90px}
+form{background:#fff;border:3px solid var(--cerna);padding:28px;display:grid;gap:14px}
+label.f{display:grid;gap:6px;font-weight:700;font-size:14px}
+.t,textarea{font:16px Manrope,sans-serif;border:2px solid #D5D9DE;padding:12px;width:100%}
+textarea{min-height:130px;resize:vertical}
+.msg{display:none;background:var(--modra);color:#fff;padding:12px 14px}
+.msg.show{display:block}
+footer{background:var(--cerna);color:#AEB5BD;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+
+@media (max-width:960px){
+  .hero-head,.builder,.c-grid{grid-template-columns:1fr}
+  .board{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .cable{grid-template-columns:70px 1fr}
+  .cable p{grid-column:2}
+  .nav ul{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  section{padding:64px 0}
+  .board{padding:16px;gap:10px}
+  .sw{font-size:14px;padding:12px;min-height:84px;grid-template-columns:22px 1fr;gap:10px}
+  .sw .tog{width:22px;height:44px}
+  .sw .tog:after{height:18px}
+  .sw[aria-pressed=true] .tog:after{bottom:22px}
+  .flow{grid-template-columns:1fr}
+  .side,form{padding:20px}
+  .logo{font-size:22px}
+  .nav .btn{padding:10px 12px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Návrh nového webu pro <b>Elektro Mikše</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Elektro Mikše, úvod">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#1B1D21"/><path d="M20 4 9 20h8l-2 12 12-17h-8z" fill="#FF5A1F"/></svg>
+      Elektro Mikše
+    </a>
+    <ul>
+      <li><a href="#zakazka">Poptávka</a></li>
+      <li><a href="#prace">Co děláme</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420604461179">Zavolat 604 461 179</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:0" aria-labelledby="h1">
+  <div class="wrap hero-head">
+    <h1 id="h1">Elektřina v domě <span>v pořádku.</span></h1>
+    <div>
+      <p>Elektroinstalační práce v rodinných domech i průmyslové rozvody. Najdete nás v Bystřici nad Pernštejnem, Nádražní 429.</p>
+      <div class="cta"><a class="btn" href="#zakazka">Sestavit poptávku</a><a class="btn ghost" href="tel:+420604461179">Zavolat</a></div>
+    </div>
+  </div>
+  <div class="panel-strip">
+    <div class="wrap">
+      <svg id="strip" viewBox="0 0 1150 150" aria-hidden="true">
+        <rect x="0" y="0" width="1150" height="150" fill="#fff" stroke="#1B1D21" stroke-width="3"/>
+        <rect x="0" y="54" width="1150" height="10" fill="#C5CBD2"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="zakazka" aria-labelledby="h-z">
+  <div class="wrap">
+    <div class="title"><h2 id="h-z">Co je potřeba zapojit?</h2><p>Zapněte jističe u prací, které potřebujete, a vyberte, o jaký objekt jde. Z toho vznikne poptávka, kterou nám pošlete.</p></div>
+    <div class="builder">
+      <div class="board" id="board" aria-label="Vyberte práce"></div>
+      <div class="side">
+        <h3>Vaše poptávka</h3>
+        <fieldset style="border:0" class="place">
+          <legend style="font-weight:700;font-size:14px;margin-bottom:4px">Kde to bude</legend>
+          <input type="radio" name="obj" id="o1" value="rodinný dům" checked><label for="o1">Rodinný dům</label>
+          <input type="radio" name="obj" id="o2" value="byt"><label for="o2">Byt</label>
+          <input type="radio" name="obj" id="o3" value="dílna, hala nebo provoz"><label for="o3">Dílna, hala nebo provoz</label>
+        </fieldset>
+        <div class="out" aria-live="polite" id="out"></div>
+        <a class="btn" href="#kontakt" id="send">Poslat poptávku</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prace" style="padding-top:0" aria-labelledby="h-p">
+  <div class="wrap">
+    <div class="title"><h2 id="h-p">Co děláme</h2><p>Elektroinstalace od rodinných domů až po průmyslové rozvody.</p></div>
+    <div class="cables">
+      <div class="cable"><div class="wire" style="background:#8B5A2B"></div><h3>Rodinné domy</h3><p>Elektroinstalace v novostavbách i při rekonstrukcích rodinných domů.</p></div>
+      <div class="cable"><div class="wire" style="background:var(--modra)"></div><h3>Rozvody a úpravy</h3><p>Nové zásuvky, vypínače, osvětlení a úpravy stávajících rozvodů.</p></div>
+      <div class="cable"><div class="wire" style="background:repeating-linear-gradient(90deg,#2E9E4F 0 18px,#F2C511 18px 36px)"></div><h3>Průmyslové rozvody</h3><p>Rozvody v dílnách, halách a provozech.</p></div>
+      <div class="cable"><div class="wire" style="background:var(--cerna)"></div><h3>Rozvaděče</h3><p>Zapojení a úpravy rozvaděčů a jištění.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" aria-labelledby="h-j">
+  <div class="wrap">
+    <div class="title"><h2 id="h-j">Jak postupujeme</h2><p>Bez zbytečných okolků, s jasnou domluvou předem.</p></div>
+    <div class="flow">
+      <div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><h3>Domluva</h3><p>Zavoláte a popíšete, co potřebujete.</p></div>
+      <div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-5-5"/></svg><h3>Prohlídka</h3><p>Podíváme se na místo a navrhneme řešení.</p></div>
+      <div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>Montáž</h3><p>Provedeme elektroinstalační práce.</p></div>
+      <div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><h3>Předání</h3><p>Vše vám ukážeme a předáme.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-g">
+  <div class="wrap">
+    <div class="title"><h2 id="h-g">Naše práce</h2><p>Sem přijdou fotky vašich zakázek.</p></div>
+    <div class="gal">
+      <div class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 20h80M10 20v60M50 20v40M90 20v60" stroke="#9AA3AD" stroke-width="2" fill="none"/><circle cx="50" cy="66" r="6" fill="none" stroke="#FF5A1F" stroke-width="2"/></svg><span>Sem přijdou fotky</span></div>
+      <div class="tile" style="background:#1B1D21;color:#fff"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#2A2D33"><rect x="15" y="25" width="12" height="40"/><rect x="31" y="25" width="12" height="40"/><rect x="47" y="25" width="12" height="40"/><rect x="63" y="25" width="12" height="40"/></g><rect x="31" y="30" width="12" height="10" fill="#FF5A1F"/></svg><span style="color:#1B1D21">Rozvaděče</span></div>
+      <div class="tile" style="background:#EAF2FC"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="35" y="30" width="30" height="40" rx="4" fill="none" stroke="#1565C0" stroke-width="2"/><circle cx="45" cy="50" r="3" fill="#1565C0"/><circle cx="55" cy="50" r="3" fill="#1565C0"/></svg><span>Zásuvky a světla</span></div>
+      <div class="tile"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 30h100M0 45h100M0 60h100" stroke-width="5" stroke="#9AA3AD"/><path d="M0 75h100" stroke-width="5" stroke="#FF5A1F"/></svg><span>Průmyslové rozvody</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-k">
+  <div class="wrap c-grid">
+    <div>
+      <h2 id="h-k" style="font-size:clamp(40px,5vw,64px)">Zavolejte nám</h2>
+      <a class="big-tel" href="tel:+420604461179">604 461 179</a>
+      <ul class="c-list">
+        <li><span>E-mail</span><a href="mailto:oldrichmikse@seznam.cz">oldrichmikse@seznam.cz</a></li>
+        <li><span>Adresa</span>Nádražní 429, 593 01 Bystřice nad Pernštejnem</li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <label class="f">Jméno<input class="t" autocomplete="name"></label>
+      <label class="f">Telefon<input class="t" type="tel" autocomplete="tel"></label>
+      <label class="f">Co potřebujete<textarea id="zprava" placeholder="Např. nové zásuvky v kuchyni v rodinném domě"></textarea></label>
+      <button class="btn" type="submit" style="justify-self:start">Odeslat poptávku</button>
+      <p class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Elektro Mikše</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  // pás jističů v hero
+  const s=document.getElementById('strip'),NS='http://www.w3.org/2000/svg';
+  const n=Math.floor(1110/46);const brks=[];
+  for(let i=0;i<n;i++){
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','brk');g.setAttribute('transform',`translate(${22+i*46} 22)`);
+    g.innerHTML='<rect width="40" height="106" fill="#F2F3F5" stroke="#1B1D21" stroke-width="2"/><rect x="12" y="44" width="16" height="30" fill="#1B1D21"/><rect class="lever" x="14" y="56" width="12" height="16" fill="#9AA3AD"/><circle class="led" cx="20" cy="18" r="4" fill="#C5CBD2"/><rect x="8" y="86" width="24" height="8" fill="#fff" stroke="#9AA3AD"/>';
+    s.appendChild(g);brks.push(g);
+  }
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  brks.forEach((b,i)=>{ if(i%5===3) return; rm?b.classList.add('on'):setTimeout(()=>b.classList.add('on'),300+i*70)});
+
+  const jobs=[['Nová elektroinstalace','novostavba nebo celý dům'],['Rekonstrukce rozvodů','výměna starých rozvodů'],['Zásuvky a vypínače','přidání nebo přesun'],['Osvětlení','světla uvnitř i venku'],['Rozvaděč a jištění','zapojení a úpravy'],['Průmyslové rozvody','dílny, haly, provozy']];
+  const board=document.getElementById('board');
+  jobs.forEach((j,i)=>board.insertAdjacentHTML('beforeend',`<button type="button" class="sw" aria-pressed="${i===2}" data-j="${j[0]}"><span class="tog" aria-hidden="true"></span><span>${j[0]}<small>${j[1]}</small></span></button>`));
+  function upd(){
+    const sel=[...board.querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.j);
+    const obj=document.querySelector('[name=obj]:checked').value;
+    document.getElementById('out').innerHTML=sel.length?`<b>${obj}</b>${sel.join(', ')}`:'<b>Zatím nic</b>Zapněte jistič u práce, kterou potřebujete.';
+    return {sel,obj};
+  }
+  board.addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');upd();});
+  document.querySelectorAll('[name=obj]').forEach(r=>r.addEventListener('change',upd));
+  upd();
+  document.getElementById('send').addEventListener('click',()=>{const r=upd();document.getElementById('zprava').value='Dobrý den, potřebuji elektrikáře. Objekt: '+r.obj+'. Práce: '+(r.sel.join(', ').toLowerCase()||'upřesním')+'. Prosím o zavolání.'});
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').classList.add('show')});
+})();
+</script>
+</body>
+</html>

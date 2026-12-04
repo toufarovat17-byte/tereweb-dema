@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kadeřnictví Martina – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --uhel:#16161A;
+  --bila:#FAFAFA;
+  --lila:#B9A2F0;
+  --blond:#E7C59A;
+  --kastan:#7A3E2B;
+  --seda:#8A8792;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bila);color:var(--uhel);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:600;line-height:1.05}
+:focus-visible{outline:3px solid var(--lila);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.demo{background:var(--lila);color:var(--uhel);font-size:14px;text-align:center;padding:8px 16px}
+.dark{background:var(--uhel);color:var(--bila)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
+.logo{color:var(--bila);text-decoration:none;display:flex;align-items:center;gap:12px;font-family:Fraunces;font-size:24px}
+.logo i{font-style:italic;color:var(--lila)}
+.nav ul{list-style:none;display:flex;gap:28px;font-size:15px}
+.nav ul a{color:#d8d6de;text-decoration:none}
+.nav ul a:hover{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--bila);color:var(--bila);text-decoration:none;padding:10px 20px;border-radius:40px;font-weight:500;white-space:nowrap}
+.pill:hover{background:var(--bila);color:var(--uhel)}
+.pill.solid{background:var(--lila);border-color:var(--lila);color:var(--uhel)}
+.pill.solid:hover{background:#fff;border-color:#fff}
+
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:24px;padding:40px 0 0;min-height:560px}
+.hero-txt{padding:40px 0 70px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(46px,7vw,104px);font-weight:400;letter-spacing:-.02em}
+.hero h1 em{font-style:italic}
+.hero p{max-width:470px;color:#C9C6D1;margin:26px 0 32px;font-size:18px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.strands{position:relative;align-self:end}
+.strands svg{width:100%;height:auto;display:block}
+.strand{transform-origin:top center;transform-box:fill-box;animation:sway 5s ease-in-out infinite alternate}
+.strand:nth-child(2n){animation-duration:6.2s}
+.strand:nth-child(3n){animation-duration:4.4s}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.brand{display:flex;align-items:center;gap:16px;padding:18px 0;border-top:1px solid #2c2c33;color:#a9a6b2;font-size:15px}
+.brand b{color:#fff;letter-spacing:.08em;font-weight:700}
+
+section{padding:96px 0}
+h2{font-size:clamp(34px,4.4vw,58px);font-weight:400;margin-bottom:16px}
+h2 em{font-style:italic}
+.intro{color:#55525C;max-width:560px}
+
+/* odstín */
+.shade{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:46px}
+.panel{display:grid;gap:30px}
+.lvl-label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:10px}
+.levels{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.levels input{position:absolute;opacity:0;pointer-events:none}
+.levels label{height:54px;border-radius:6px;cursor:pointer;position:relative}
+.levels input:checked+label{outline:3px solid var(--uhel);outline-offset:2px}
+.levels input:focus-visible+label{outline:3px solid var(--lila);outline-offset:3px}
+.goals{display:flex;flex-wrap:wrap;gap:8px}
+.goals input{position:absolute;opacity:0;pointer-events:none}
+.goals label{border:1.5px solid var(--uhel);border-radius:40px;padding:9px 16px;cursor:pointer;font-weight:500;font-size:15px}
+.goals input:checked+label{background:var(--uhel);color:#fff}
+.goals input:focus-visible+label{outline:3px solid var(--lila);outline-offset:2px}
+.result{background:#fff;border-radius:28px;padding:30px;display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;box-shadow:0 1px 0 #e6e4ea}
+.result svg{width:150px;height:300px}
+.result h3{font-size:30px;font-weight:400;margin-bottom:8px}
+.result p{color:#55525C;margin-bottom:20px}
+.result .pill{border-color:var(--uhel);color:var(--uhel)}
+.result .pill:hover{background:var(--uhel);color:#fff}
+.hint{font-size:13px;color:var(--seda);margin-top:10px}
+
+/* služby jako vzorník */
+.swatch-list{margin-top:46px;border-top:1px solid #d9d6de}
+.sw{display:grid;grid-template-columns:90px 1fr 1.3fr;gap:30px;align-items:center;padding:24px 0;border-bottom:1px solid #d9d6de}
+.sw .chip{height:50px;border-radius:25px}
+.sw h3{font-size:28px;font-weight:400}
+.sw p{color:#55525C}
+
+.why{background:var(--lila)}
+.why-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+.why ul{list-style:none;display:grid;gap:18px}
+.why li{background:var(--bila);border-radius:20px;padding:22px 24px}
+.why li b{font-family:Fraunces;font-size:22px;font-weight:600;display:block;margin-bottom:4px}
+.quote{font-family:Fraunces;font-style:italic;font-size:clamp(28px,3.4vw,44px);line-height:1.15}
+
+.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.g{height:300px;border-radius:999px;display:flex;align-items:flex-end;justify-content:center;padding:20px 10px;text-align:center;font-size:13px;font-weight:500}
+.g:nth-child(odd){height:360px}
+.g span{background:rgba(250,250,250,.92);padding:4px 10px;border-radius:20px}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.c-info{display:grid;gap:22px;margin-top:30px}
+.c-info div{border-left:3px solid var(--lila);padding-left:18px}
+.c-info small{display:block;color:#a9a6b2;font-size:13px;text-transform:none}
+.c-info a{color:#fff;font-size:20px;font-weight:500}
+form{background:#222228;border-radius:28px;padding:32px;display:grid;gap:16px}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:500;color:#d8d6de}
+.t,textarea{font:16px "Plus Jakarta Sans",sans-serif;background:#16161A;color:#fff;border:1px solid #3a3a42;border-radius:12px;padding:12px 14px;width:100%}
+textarea{min-height:130px;resize:vertical}
+form button{justify-self:start;font:inherit;cursor:pointer}
+.msg{display:none;background:var(--lila);color:var(--uhel);padding:12px 16px;border-radius:12px}
+.msg.show{display:block}
+footer{border-top:1px solid #2c2c33;padding:26px 0;color:#a9a6b2;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+
+@media (max-width:960px){
+  .hero,.shade,.why-grid,.contact-grid{grid-template-columns:1fr}
+  .hero{min-height:0}
+  .hero-txt{padding:20px 0 10px}
+  .strands{max-width:420px}
+  .nav ul{display:none}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .sw{grid-template-columns:70px 1fr}
+  .sw p{grid-column:2}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  section{padding:66px 0}
+  .result{grid-template-columns:1fr;justify-items:start}
+  .result svg{width:110px;height:220px}
+  .levels label{height:44px}
+  .gal{grid-template-columns:1fr 1fr}
+  .g,.g:nth-child(odd){height:220px}
+  .logo{font-size:20px}
+  .nav .pill{padding:9px 14px;font-size:14px}
+  form{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){.strand{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Návrh nového webu pro <b>Kadeřnictví Martina</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<div class="dark">
+  <div class="wrap">
+    <div class="nav">
+      <a class="logo" href="#" aria-label="Kadeřnictví Martina, úvod">
+        <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="none" stroke="#B9A2F0" stroke-width="1.5"/><path d="M12 28c2-9 4-16 7-18 3 2 5 9 7 18" fill="none" stroke="#FAFAFA" stroke-width="1.8"/><path d="M14.5 21h9" stroke="#B9A2F0" stroke-width="1.8"/></svg>
+        <span>Kadeřnictví <i>Martina</i></span>
+      </a>
+      <ul>
+        <li><a href="#odstin">Najděte odstín</a></li>
+        <li><a href="#sluzby">Služby</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <a class="pill" href="tel:+420736608433">Objednat se</a>
+    </div>
+
+    <div class="hero">
+      <div class="hero-txt">
+        <h1>Barva, která vám <em>opravdu</em> sedí.</h1>
+        <p>Kadeřnický salon v Bystřici nad Pernštejnem. Poradím s výběrem odstínu, střihu i stylingu a pracuji se špičkovou vlasovou kosmetikou Matrix.</p>
+        <div class="cta">
+          <a class="pill solid" href="tel:+420736608433">Zavolat 736 608 433</a>
+          <a class="pill" href="#odstin">Vyzkoušet odstíny</a>
+        </div>
+      </div>
+      <div class="strands" aria-hidden="true">
+        <svg viewBox="0 0 420 470">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B1D17"/><stop offset="1" stop-color="#4A2E22"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3424"/><stop offset="1" stop-color="#7A3E2B"/></linearGradient>
+            <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E5A3B"/><stop offset="1" stop-color="#B07A4F"/></linearGradient>
+            <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C79A6A"/><stop offset="1" stop-color="#E7C59A"/></linearGradient>
+            <linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7C59A"/><stop offset="1" stop-color="#F6E6C8"/></linearGradient>
+            <linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D84B5"/><stop offset="1" stop-color="#B9A2F0"/></linearGradient>
+          </defs>
+          <rect x="20" y="0" width="380" height="18" rx="9" fill="#2c2c33"/>
+          <g>
+            <path class="strand" d="M50 10c-10 120 20 200 0 330 -6 40 10 80 20 110 6-30 18-70 14-110C76 220 70 120 72 10z" fill="url(#g1)"/>
+            <path class="strand" d="M110 10c-14 140 18 220 2 340 -4 40 8 70 18 100 8-30 16-60 14-100C140 230 132 120 134 10z" fill="url(#g2)"/>
+            <path class="strand" d="M170 10c-12 120 22 210 4 320 -6 40 6 80 18 110 8-34 18-70 14-110C200 220 192 120 194 10z" fill="url(#g3)"/>
+            <path class="strand" d="M230 10c-10 130 20 210 0 330 -6 40 8 70 20 100 6-30 16-60 14-100C262 220 252 120 254 10z" fill="url(#g4)"/>
+            <path class="strand" d="M290 10c-12 120 20 200 2 320 -6 44 8 80 20 110 8-32 18-70 14-110C322 210 312 120 314 10z" fill="url(#g5)"/>
+            <path class="strand" d="M350 10c-10 130 18 210 0 330 -4 40 8 70 18 100 8-30 16-60 14-100C380 220 372 120 374 10z" fill="url(#g6)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="brand">Pracuji s vlasovou kosmetikou <b>MATRIX</b></div>
+  </div>
+</div>
+
+<main>
+<section id="odstin" aria-labelledby="h-o">
+  <div class="wrap">
+    <h2 id="h-o">Najděte svůj <em>odstín</em></h2>
+    <p class="intro">Vyberte, jak vypadají vaše vlasy dnes a co byste s nimi chtěla udělat. Ukážu vám směr a v salonu vše doladíme podle vašich vlasů a pleti.</p>
+    <div class="shade">
+      <div class="panel">
+        <fieldset style="border:0">
+          <legend class="lvl-label" style="width:100%"><span>Vaše vlasy dnes</span><span id="lvlName">Středně hnědá</span></legend>
+          <div class="levels" id="levels"></div>
+        </fieldset>
+        <fieldset style="border:0">
+          <legend class="lvl-label">Co chcete udělat</legend>
+          <div class="goals" id="goals">
+            <input type="radio" name="goal" id="g-a" value="osvezit" checked><label for="g-a">Osvěžit barvu</label>
+            <input type="radio" name="goal" id="g-b" value="zesvetlit"><label for="g-b">Zesvětlit</label>
+            <input type="radio" name="goal" id="g-c" value="ztmavit"><label for="g-c">Ztmavit</label>
+            <input type="radio" name="goal" id="g-d" value="melir"><label for="g-d">Melír</label>
+            <input type="radio" name="goal" id="g-e" value="sediny"><label for="g-e">Zakrýt šediny</label>
+            <input type="radio" name="goal" id="g-f" value="strih"><label for="g-f">Jen střih</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="result" aria-live="polite">
+        <svg viewBox="0 0 150 300" aria-hidden="true">
+          <defs><linearGradient id="res" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#5A3424"/><stop id="s2" offset=".45" stop-color="#5A3424"/><stop id="s3" offset="1" stop-color="#7A3E2B"/></linearGradient>
+          <pattern id="mel" width="18" height="300" patternUnits="userSpaceOnUse"><rect width="18" height="300" fill="url(#res)"/><rect x="11" width="4" height="300" fill="#F1DDB8" opacity="0"/></pattern></defs>
+          <path id="lock" d="M40 0h70c4 80-6 150 4 220 4 30-10 60-30 80-6-20-30-40-40-80C34 160 44 80 40 0z" fill="url(#res)"/>
+          <g id="streaks" fill="#F1DDB8" opacity="0"><path d="M58 0h5c2 90-4 170 2 260h-5C55 170 60 90 58 0z"/><path d="M80 0h5c2 90-4 170 4 250h-5C78 170 82 90 80 0z"/><path d="M98 0h4c2 90-2 160 4 230h-4C96 160 100 90 98 0z"/></g>
+        </svg>
+        <div>
+          <h3 id="resTitle">Osvěžení barvy</h3>
+          <p id="resText">Sjednotíme odrosty a délky, barva bude zase živá a lesklá.</p>
+          <a class="pill" href="#kontakt" id="toForm">Chci se objednat</a>
+          <p class="hint">Barvy jsou jen orientační, na obrazovce vypadají jinak než ve skutečnosti.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" style="background:#fff" aria-labelledby="h-s">
+  <div class="wrap">
+    <h2 id="h-s">Co pro vás udělám</h2>
+    <p class="intro">Profesionální kadeřnické služby s poradenstvím, abyste z křesla odcházela spokojená.</p>
+    <div class="swatch-list">
+      <div class="sw"><div class="chip" style="background:linear-gradient(90deg,#5A3424,#B07A4F)"></div><h3>Barvení</h3><p>Výběr odstínu, který ladí s vaší pletí, a barva Matrix.</p></div>
+      <div class="sw"><div class="chip" style="background:repeating-linear-gradient(90deg,#7A3E2B 0 8px,#E7C59A 8px 12px)"></div><h3>Střih</h3><p>Poradím, jaký střih se hodí k vašim vlasům i k tomu, kolik času jim ráno chcete věnovat.</p></div>
+      <div class="sw"><div class="chip" style="background:linear-gradient(90deg,#E7C59A,#F6E6C8)"></div><h3>Styling</h3><p>Konečná úprava, foukání a rada, jak si účes udržet doma.</p></div>
+      <div class="sw"><div class="chip" style="background:linear-gradient(90deg,#8D84B5,#B9A2F0)"></div><h3>Poradenství</h3><p>Nevíte si rady? Společně vybereme odstín, střih i péči.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="h-w">
+  <div class="wrap why-grid">
+    <div>
+      <h2 id="h-w" class="quote">Nejdřív si popovídáme, pak teprve vezmu nůžky do ruky.</h2>
+    </div>
+    <ul>
+      <li><b>Kosmetika Matrix</b>Pracuji se špičkovou profesionální vlasovou kosmetikou.</li>
+      <li><b>Rada k odstínu</b>Pomohu vybrat barvu, která vám bude slušet.</li>
+      <li><b>Kde mě najdete</b>Salon najdete na ulici K Ochozi 663.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="h-g">
+  <div class="wrap">
+    <h2 id="h-g">Z mého <em>křesla</em></h2>
+    <p class="intro">Sem přijdou fotky vašich zakázek.</p>
+    <div class="gal">
+      <div class="g" style="background:linear-gradient(#4A2E22,#7A3E2B)"><span>Sem přijdou fotky</span></div>
+      <div class="g" style="background:linear-gradient(#C79A6A,#E7C59A)"><span>Barvení</span></div>
+      <div class="g" style="background:linear-gradient(#8D84B5,#B9A2F0)"><span>Střih</span></div>
+      <div class="g" style="background:linear-gradient(#E7C59A,#F6E6C8)"><span>Melír</span></div>
+      <div class="g" style="background:linear-gradient(#2B1D17,#5A3424)"><span>Styling</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="kontakt" aria-labelledby="h-k">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="h-k">Objednejte se</h2>
+      <p style="color:#C9C6D1;max-width:440px">Nejrychleji po telefonu. Můžete mi také napsat nebo poslat zprávu přes formulář.</p>
+      <div class="c-info">
+        <div><small>Telefon</small><a href="tel:+420736608433">+420 736 608 433</a></div>
+        <div><small>E-mail</small><a href="mailto:kadernictvibystrice@seznam.cz">kadernictvibystrice@seznam.cz</a></div>
+        <div><small>Adresa salonu</small><span style="font-size:20px">K Ochozi 663, 593 01 Bystřice nad Pernštejnem</span></div>
+        <div><small>Facebook</small><a href="https://www.facebook.com/martinakadernictvi">facebook.com/martinakadernictvi</a></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label class="f">Jméno<input class="t" autocomplete="name"></label>
+      <label class="f">Telefon<input class="t" type="tel" autocomplete="tel"></label>
+      <label class="f">O co máte zájem<textarea id="zprava" placeholder="Např. barvení a střih, nejlépe v úterý dopoledne"></textarea></label>
+      <button class="pill solid" type="submit">Odeslat</button>
+      <p class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+  <footer><div class="wrap"><span>© 2026 Kadeřnictví Martina</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+</section>
+</main>
+
+<script>
+(function(){
+  const L=[['Černá','#1C1512'],['Nejtmavší hnědá','#2B1D17'],['Tmavě hnědá','#3E271D'],['Středně hnědá','#5A3424'],['Světle hnědá','#7A4E33'],['Tmavá blond','#9A6C48'],['Středně blond','#B88B5E'],['Světlá blond','#D2AC7C'],['Velmi světlá blond','#E5C99D'],['Nejsvětlejší blond','#F3E3C3']];
+  const box=document.getElementById('levels');
+  L.forEach((l,i)=>{box.insertAdjacentHTML('beforeend',`<input type="radio" name="lvl" id="l${i}" value="${i}" ${i===3?'checked':''}><label for="l${i}" style="background:${l[1]}" title="${l[0]}"><span hidden>${l[0]}</span></label>`)});
+  const T={
+    osvezit:['Osvěžení barvy','Sjednotíme odrosty a délky, barva bude zase živá a lesklá.',0],
+    zesvetlit:['Zesvětlení','Posuneme vlasy o pár tónů světleji tak, aby zůstaly zdravé.',3],
+    ztmavit:['Ztmavení','Hlubší a sytější tón, který vlasům dodá lesk.',-2],
+    melir:['Melír','Světlé prameny, které rozjasní obličej a krásně dorůstají.',0],
+    sediny:['Krytí šedin','Odstín blízký vaší přirozené barvě, aby šediny zmizely nenápadně.',0],
+    strih:['Střih a styling','Barvu necháme, jak je. Vybereme střih, který vám bude slušet.',0]};
+  function upd(){
+    const i=+document.querySelector('[name=lvl]:checked').value;
+    const g=document.querySelector('[name=goal]:checked').value;
+    const t=T[g]; const j=Math.max(0,Math.min(9,i+t[2]));
+    document.getElementById('lvlName').textContent=L[i][0];
+    const top=g==='zesvetlit'||g==='ztmavit'?L[i][1]:L[i][1];
+    document.getElementById('s1').setAttribute('stop-color',g==='osvezit'||g==='sediny'?L[j][1]:(g==='strih'?L[i][1]:L[i][1]));
+    document.getElementById('s2').setAttribute('stop-color',L[g==='strih'?i:j][1]);
+    document.getElementById('s3').setAttribute('stop-color',L[Math.min(9,(g==='strih'?i:j)+1)][1]);
+    document.getElementById('streaks').setAttribute('opacity',g==='melir'?'.9':'0');
+    document.getElementById('resTitle').textContent=t[0];
+    document.getElementById('resText').textContent=t[1];
+    return {from:L[i][0],to:t[0]};
+  }
+  document.getElementById('odstin').addEventListener('change',upd);upd();
+  document.getElementById('toForm').addEventListener('click',()=>{const r=upd();document.getElementById('zprava').value='Dobrý den, moje vlasy teď: '+r.from.toLowerCase()+'. Mám zájem o: '+r.to.toLowerCase()+'. Kdy byste měla volný termín?'});
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').classList.add('show')});
+})();
+</script>
+</body>
+</html>

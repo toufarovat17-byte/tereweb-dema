@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Truhlářství Fišer – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --papir:#FFFFFF;
+  --grafit:#2A2622;
+  --briza:#D9B77E;
+  --briza-svetla:#F3E7D2;
+  --laminat:#4C6A88;
+  --sedy:#E7E5E1;
+  --text-2:#5B554E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--grafit);background:var(--papir);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.08;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--laminat);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.demo{background:var(--grafit);color:#F3E7D2;font-size:14px;text-align:center;padding:8px 16px}
+.demo b{color:#fff}
+header{border-bottom:1px solid var(--sedy);background:#fff;position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Bricolage Grotesque";font-weight:800;font-size:20px}
+.logo svg{flex:none}
+.nav ul{display:flex;gap:26px;list-style:none;font-weight:500}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--laminat)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--grafit);color:#fff;text-decoration:none;border:0;border-radius:4px;padding:12px 20px;font:600 16px Figtree,sans-serif;cursor:pointer}
+.btn:hover{background:var(--laminat)}
+.btn.light{background:var(--briza);color:var(--grafit)}
+.btn.light:hover{background:#fff}
+
+/* HERO s plánovačem */
+.hero{padding:56px 0 64px;background:linear-gradient(180deg,#fff 0,#fff 60%,var(--briza-svetla) 60%)}
+.hero-top{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:36px}
+.hero h1{font-size:clamp(38px,5.4vw,68px);font-weight:800}
+.hero-top p{color:var(--text-2);font-size:18px;max-width:470px}
+.planner{display:grid;grid-template-columns:330px 1fr;background:#fff;border:1px solid var(--sedy);box-shadow:0 30px 60px -30px rgba(42,38,34,.35)}
+.controls{padding:28px;border-right:1px solid var(--sedy);display:flex;flex-direction:column;gap:22px}
+.controls h2{font-size:22px}
+fieldset{border:0}
+legend{font-weight:600;font-size:14px;margin-bottom:8px;color:var(--text-2)}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{border:1px solid var(--sedy);border-radius:4px;padding:8px 4px;text-align:center;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:500}
+.seg input:checked+label{border-color:var(--grafit);background:var(--grafit);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--laminat);outline-offset:2px}
+.seg svg{width:30px;height:24px}
+.range-row{display:flex;justify-content:space-between;font-size:14px;color:var(--text-2)}
+input[type=range]{width:100%;accent-color:var(--laminat)}
+.dekory{display:flex;gap:8px;flex-wrap:wrap}
+.dekory input{position:absolute;opacity:0}
+.dekory label{width:36px;height:36px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 1px var(--sedy)}
+.dekory input:checked+label{box-shadow:0 0 0 2px var(--grafit)}
+.dekory input:focus-visible+label{outline:3px solid var(--laminat);outline-offset:3px}
+.canvas{position:relative;padding:20px;display:flex;flex-direction:column;background:
+  linear-gradient(var(--sedy) 1px,transparent 1px) 0 0/24px 24px,
+  linear-gradient(90deg,var(--sedy) 1px,transparent 1px) 0 0/24px 24px,#FBFAF8}
+.canvas svg{width:100%;height:auto;flex:1}
+.summary{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px dashed #cfc9c1;font-size:15px}
+.summary strong{font-family:"Bricolage Grotesque";font-size:18px}
+.note{font-size:13px;color:var(--text-2)}
+#plan .front{transition:fill .35s}
+#plan .mod{transition:all .4s}
+
+section{padding:88px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(30px,3.6vw,46px);max-width:620px}
+.sec-head p{max-width:420px;color:var(--text-2)}
+
+/* služby jako průřez deskou */
+.boards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--grafit)}
+.board{padding:30px 28px 34px;border-right:1px solid var(--sedy)}
+.board:last-child{border-right:0}
+.board .edge{height:18px;margin-bottom:22px;border-radius:2px}
+.board h3{font-size:24px;margin-bottom:10px}
+.board p{color:var(--text-2)}
+.materials{margin-top:46px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.materials span{border:1px solid var(--grafit);padding:6px 14px;border-radius:40px;font-weight:500;font-size:15px}
+.materials em{font-style:normal;color:var(--text-2);margin-right:6px}
+
+/* postup */
+.process{background:var(--grafit);color:#F3E7D2}
+.process .sec-head p{color:#cbbfae}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.steps:before{content:"";position:absolute;left:0;right:0;top:27px;border-top:2px dashed #6d655c}
+.step{position:relative}
+.step .dot{width:56px;height:56px;border-radius:50%;background:var(--briza);color:var(--grafit);display:grid;place-items:center;margin-bottom:18px}
+.step h3{font-size:21px;color:#fff;margin-bottom:6px}
+.step p{color:#cbbfae;font-size:16px}
+
+/* galerie */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:14px}
+.ph{position:relative;display:flex;align-items:flex-end;padding:16px;font-size:14px;font-weight:500;color:var(--grafit);overflow:hidden;background:var(--briza-svetla)}
+.ph:first-child{grid-row:span 2}
+.ph svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.ph span{position:relative;background:#fff;padding:4px 10px;border-radius:3px}
+.gal-note{margin-top:14px;color:var(--text-2);font-size:15px}
+
+/* kontakt */
+.contact{background:var(--briza-svetla)}
+.c-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.card{background:#fff;padding:32px;border-top:6px solid var(--briza)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;margin-top:20px}
+.card dt{color:var(--text-2);font-size:15px}
+.card dd{font-weight:600}
+.card dd a{text-decoration:none;border-bottom:2px solid var(--briza)}
+form{display:grid;gap:14px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:600}
+input.t,textarea{font:16px Figtree,sans-serif;padding:12px 14px;border:1px solid #cfc9c1;border-radius:4px;background:#fff;width:100%}
+textarea{min-height:130px;resize:vertical}
+.msg{display:none;background:var(--laminat);color:#fff;padding:14px 16px;border-radius:4px}
+.msg.show{display:block}
+footer{padding:28px 0;font-size:14px;color:var(--text-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .planner{grid-template-columns:1fr}
+  .controls{border-right:0;border-bottom:1px solid var(--sedy)}
+  .hero-top,.c-grid{grid-template-columns:1fr}
+  .boards{grid-template-columns:1fr}
+  .board{border-right:0;border-bottom:1px solid var(--sedy)}
+  .steps{grid-template-columns:1fr 1fr}
+  .steps:before{display:none}
+  .nav ul{display:none}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  section{padding:64px 0}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .steps{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px 140px}
+  .ph:first-child{grid-column:span 2;grid-row:auto}
+  form .row{grid-template-columns:1fr}
+  .nav .btn span{display:none}
+  .controls{padding:20px}
+  .canvas{padding:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Návrh nového webu pro <b>Truhlářství Fišer</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Truhlářství Fišer, úvod">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#2A2622"/><path d="M11 30V10h15M11 20h11" stroke="#D9B77E" stroke-width="4" fill="none"/><path d="M26 10v8h4" stroke="#fff" stroke-width="2" fill="none"/></svg>
+      Truhlářství Fišer
+    </a>
+    <ul>
+      <li><a href="#sluzby">Co vyrábíme</a></li>
+      <li><a href="#postup">Jak to probíhá</a></li>
+      <li><a href="#galerie">Ukázky</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420732118282" aria-label="Zavolat +420 732 118 282"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>732 118 282</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1 id="h1">Kuchyně a skříně na míru vaší místnosti.</h1>
+      <p>Jsme truhlářská dílna z Pivonic u Bystřice nad Pernštejnem. Vyrábíme kuchyňské linky, vestavěné skříně a nábytek z lamina, dýhy, MDF desek i z masivu. Zkuste si rovnou načrtnout, jakou kuchyni chcete.</p>
+    </div>
+
+    <div class="planner" id="planovac">
+      <div class="controls">
+        <h2>Načrtněte si kuchyň</h2>
+        <fieldset>
+          <legend>Tvar linky</legend>
+          <div class="seg" role="radiogroup">
+            <input type="radio" name="tvar" id="t-i" value="I" checked><label for="t-i"><svg viewBox="0 0 30 24" aria-hidden="true"><rect x="2" y="3" width="26" height="6" fill="currentColor"/></svg>Rovná</label>
+            <input type="radio" name="tvar" id="t-l" value="L"><label for="t-l"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 3h26v6H8v13H2z" fill="currentColor"/></svg>Do L</label>
+            <input type="radio" name="tvar" id="t-u" value="U"><label for="t-u"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 3h26v19h-6V9H8v13H2z" fill="currentColor"/></svg>Do U</label>
+            <input type="radio" name="tvar" id="t-o" value="O"><label for="t-o"><svg viewBox="0 0 30 24" aria-hidden="true"><rect x="2" y="3" width="26" height="6" fill="currentColor"/><rect x="8" y="15" width="14" height="6" fill="currentColor"/></svg>Ostrůvek</label>
+          </div>
+        </fieldset>
+        <div>
+          <div class="range-row"><label for="delka"><b>Délka hlavní stěny</b></label><output id="delkaOut" for="delka">300 cm</output></div>
+          <input type="range" id="delka" min="180" max="480" step="30" value="300">
+        </div>
+        <fieldset>
+          <legend>Materiál dvířek</legend>
+          <div class="seg two">
+            <input type="radio" name="mat" id="m-1" value="lamino" checked><label for="m-1">Lamino</label>
+            <input type="radio" name="mat" id="m-2" value="MDF deska" ><label for="m-2">MDF deska</label>
+            <input type="radio" name="mat" id="m-3" value="dýha"><label for="m-3">Dýha</label>
+            <input type="radio" name="mat" id="m-4" value="masiv"><label for="m-4">Masiv</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Odstín (jen pro představu)</legend>
+          <div class="dekory">
+            <input type="radio" name="dekor" id="d1" value="bílá" checked><label for="d1" style="background:#F6F4EF" title="bílá"><span class="sr" hidden>bílá</span></label>
+            <input type="radio" name="dekor" id="d2" value="světlé dřevo"><label for="d2" style="background:#D9B77E" title="světlé dřevo"></label>
+            <input type="radio" name="dekor" id="d3" value="tmavé dřevo"><label for="d3" style="background:#7A5233" title="tmavé dřevo"></label>
+            <input type="radio" name="dekor" id="d4" value="šedomodrá"><label for="d4" style="background:#4C6A88" title="šedomodrá"></label>
+            <input type="radio" name="dekor" id="d5" value="grafit"><label for="d5" style="background:#3A3633" title="grafit"></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="canvas">
+        <svg id="plan" viewBox="0 0 560 380" role="img" aria-label="Půdorys kuchyně podle vašeho výběru"></svg>
+        <div class="summary">
+          <div><strong id="sumTitle">Rovná linka, 300 cm</strong><div class="note" id="sumText">5 spodních skříněk po 60 cm, dvířka lamino, bílá</div></div>
+          <a class="btn" href="#kontakt" id="poslat">Poslat náčrt truhláři</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" aria-labelledby="h-sl">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-sl">Nábytek, který sedí na centimetr</h2>
+      <p>Každou zakázku děláme podle toho, co potřebujete. U vás doma zaměříme, navrhneme, vyrobíme a namontujeme.</p>
+    </div>
+    <div class="boards">
+      <article class="board">
+        <div class="edge" style="background:repeating-linear-gradient(180deg,#D9B77E 0 3px,#C9A56A 3px 6px)"></div>
+        <h3>Kuchyňské linky</h3>
+        <p>Rovné, rohové i s ostrůvkem. Rozvrhneme skříňky tak, aby se v kuchyni dobře vařilo i uklízelo.</p>
+      </article>
+      <article class="board">
+        <div class="edge" style="background:#4C6A88"></div>
+        <h3>Vestavěné skříně</h3>
+        <p>Do předsíně, ložnice i pod šikmý strop. Využijeme každý kout od podlahy až ke stropu.</p>
+      </article>
+      <article class="board">
+        <div class="edge" style="background:repeating-linear-gradient(90deg,#7A5233 0 12px,#8B6140 12px 20px)"></div>
+        <h3>Další nábytek na míru</h3>
+        <p>Komody, police, stoly a další kusy podle vašich rozměrů a představ.</p>
+      </article>
+    </div>
+    <div class="materials" aria-label="Materiály">
+      <em>Pracujeme s materiály:</em><span>lamino</span><span>dýha</span><span>MDF desky</span><span>masivní dřevo</span>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="postup" aria-labelledby="h-po">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-po">Jak to u nás probíhá</h2>
+      <p>Odborně a ochotně poradíme a doporučíme nejvhodnější řešení. Truhlářskou firmu vedeme od roku 2012.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="dot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 18h16M4 18V6l3 3 3-3 3 3 3-3 3 3v9"/></svg></div><h3>Domluva</h3><p>Zavoláte nebo napíšete, co si představujete.</p></div>
+      <div class="step"><div class="dot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21H3z"/><path d="m14 6 4 4"/></svg></div><h3>Zaměření a návrh</h3><p>Přijedeme k vám, vše přesně změříme a připravíme návrh.</p></div>
+      <div class="step"><div class="dot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="10"/><path d="M7 7v10M17 7v10"/></svg></div><h3>Výroba</h3><p>Nábytek vyrobíme v naší dílně v Pivonicích.</p></div>
+      <div class="step"><div class="dot"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></div><h3>Montáž</h3><p>Hotový nábytek u vás namontujeme a předáme.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie" aria-labelledby="h-ga">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-ga">Z naší dílny</h2><p>Kuchyně, vestavěné skříně a další nábytek, který jsme vyrobili.</p></div>
+    <div class="gal">
+      <div class="ph"><svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#C9A56A" stroke-width="2"><ellipse cx="200" cy="150" rx="40" ry="20"/><ellipse cx="200" cy="150" rx="90" ry="45"/><ellipse cx="200" cy="150" rx="150" ry="75"/><ellipse cx="200" cy="150" rx="220" ry="110"/><ellipse cx="200" cy="150" rx="300" ry="150"/></g></svg><span>Sem přijdou fotky vašich zakázek: kuchyně</span></div>
+      <div class="ph" style="background:#DCE3EA"><svg viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><g stroke="#4C6A88" stroke-width="2" fill="none"><rect x="20" y="20" width="160" height="160"/><path d="M100 20v160M20 100h160"/></g></svg><span>Vestavěné skříně</span></div>
+      <div class="ph"><svg viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><g stroke="#C9A56A" stroke-width="2"><path d="M0 40h200M0 80h200M0 120h200M0 160h200"/></g></svg><span>Police a komody</span></div>
+      <div class="ph" style="background:#EDE9E4"><svg viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><g stroke="#7A5233" stroke-width="2" fill="none"><path d="M20 160 100 40l80 120z"/></g></svg><span>Pod šikminu</span></div>
+      <div class="ph" style="background:#F3E7D2"><svg viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><g stroke="#C9A56A" stroke-width="2" fill="none"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="60"/><circle cx="100" cy="100" r="90"/></g></svg><span>Masiv</span></div>
+    </div>
+    <p class="gal-note">Sem přijdou fotky vašich zakázek.</p>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-ko">
+  <div class="wrap c-grid">
+    <div class="card">
+      <h2 id="h-ko" style="font-size:36px">Ozvěte se nám</h2>
+      <p style="color:var(--text-2);margin-top:8px">Nejrychleji se domluvíme po telefonu. Rádi přijedeme zaměřit.</p>
+      <dl>
+        <dt>Telefon</dt><dd><a href="tel:+420732118282">+420 732 118 282</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:vojta.fiser@seznam.cz">vojta.fiser@seznam.cz</a></dd>
+        <dt>Dílna</dt><dd>Pivonice, 593 01 Bystřice nad Pernštejnem</dd>
+        <dt>Majitel</dt><dd>Vojtěch Fišer</dd>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <div class="row">
+        <label class="f">Jméno<input class="t" name="jmeno" autocomplete="name" required></label>
+        <label class="f">Telefon nebo e-mail<input class="t" name="kontakt" required></label>
+      </div>
+      <label class="f">Co potřebujete vyrobit<textarea name="zprava" id="zprava" placeholder="Např. kuchyňská linka do L, 300 cm, bílé lamino"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Truhlářství Fišer</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  const svg=document.getElementById('plan');
+  const NS='http://www.w3.org/2000/svg';
+  const fills={'bílá':'#F6F4EF','světlé dřevo':'#D9B77E','tmavé dřevo':'#7A5233','šedomodrá':'#4C6A88','grafit':'#3A3633'};
+  const names={I:'Rovná linka',L:'Linka do L',U:'Linka do U',O:'Linka s ostrůvkem'};
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  function state(){
+    return {tvar:document.querySelector('[name=tvar]:checked').value,
+      delka:+document.getElementById('delka').value,
+      mat:document.querySelector('[name=mat]:checked').value,
+      dekor:document.querySelector('[name=dekor]:checked').value};
+  }
+  function run(x,y,len,vertical,fill,g){ // len in cm, scale 1cm = 1px
+    const n=Math.max(1,Math.round(len/60)); const w=len/n; let c=0;
+    for(let i=0;i<n;i++){
+      const r=vertical?el('rect',{x:x,y:y+i*w,width:60,height:w}):el('rect',{x:x+i*w,y:y,width:w,height:60});
+      r.setAttribute('class','front mod');r.setAttribute('fill',fill);r.setAttribute('stroke','#2A2622');r.setAttribute('stroke-width','1.5');
+      g.appendChild(r);c++;
+    }
+    return c;
+  }
+  function draw(){
+    const s=state(); const f=fills[s.dekor];
+    svg.innerHTML='';
+    const sc=Math.min(1, 480/s.delka); // fit
+    const g=el('g',{transform:`translate(${(560-s.delka*sc)/2} 64) scale(${sc})`});
+    // walls
+    const W=s.delka, D=s.tvar==='O'?300:260;
+    g.appendChild(el('path',{d:`M-12 ${D} V-12 H${W+12} V${D}`,fill:'none',stroke:'#2A2622','stroke-width':12/sc>12?12:10}));
+    let count=run(0,0,W,false,f,g);
+    if(s.tvar==='L'||s.tvar==='U') count+=run(0,60,180,true,f,g);
+    if(s.tvar==='U') count+=run(W-60,60,180,true,f,g);
+    if(s.tvar==='O'){const iw=Math.min(240,W-60);count+=run((W-iw)/2,170,iw,false,f,g);}
+    // sink + hob
+    g.appendChild(el('rect',{x:W*0.25-25,y:12,width:50,height:36,rx:8,fill:'none',stroke:'#2A2622','stroke-width':2}));
+    const hx=W*0.7; [0,1].forEach(i=>[0,1].forEach(j=>g.appendChild(el('circle',{cx:hx-12+i*24,cy:18+j*24,r:8,fill:'none',stroke:'#2A2622','stroke-width':2}))));
+    // dimension line
+    const dy=-30;
+    g.appendChild(el('path',{d:`M0 ${dy} H${W} M0 ${dy-8} v16 M${W} ${dy-8} v16`,stroke:'#4C6A88','stroke-width':2/sc,fill:'none'}));
+    const t=el('text',{x:W/2,y:dy-10,'text-anchor':'middle','font-family':'Bricolage Grotesque, sans-serif','font-size':18/sc,'font-weight':600,fill:'#4C6A88'});
+    t.textContent=W+' cm'; g.appendChild(t);
+    svg.appendChild(g);
+    document.getElementById('delkaOut').textContent=W+' cm';
+    const title=names[s.tvar]+', '+W+' cm';
+    document.getElementById('sumTitle').textContent=title;
+    document.getElementById('sumText').textContent=count+' spodních skříněk (orientačně), dvířka '+s.mat+', '+s.dekor;
+    return {title,count,s};
+  }
+  document.getElementById('planovac').addEventListener('input',draw);
+  draw();
+  document.getElementById('poslat').addEventListener('click',()=>{
+    const r=draw();
+    document.getElementById('zprava').value='Dobrý den, mám zájem o kuchyň: '+r.title.charAt(0).toLowerCase()+r.title.slice(1)+', dvířka '+r.s.mat+', odstín '+r.s.dekor+'. Prosím o zaměření a návrh.';
+  });
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').classList.add('show');});
+})();
+</script>
+</body>
+</html>

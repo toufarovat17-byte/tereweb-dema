@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jiří Dynybyl – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500;75..150,800&family=Red+Hat+Text:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --noc:#0B2545;
+  --teplo:#F25C54;
+  --zar:#F7B267;
+  --chlad:#8ECAE6;
+  --bila:#FFFFFF;
+  --mlha:#EEF5F9;
+  --text2:#45566B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Red Hat Text",system-ui,sans-serif;color:var(--noc);background:var(--bila);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:Anybody,sans-serif;font-weight:800;line-height:1.02;font-stretch:120%}
+:focus-visible{outline:3px solid var(--teplo);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.demo{background:var(--mlha);font-size:14px;text-align:center;padding:8px 16px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;color:var(--noc);text-decoration:none;font-family:Anybody;font-weight:800;font-size:22px;font-stretch:110%}
+.logo small{display:block;font:500 13px "Red Hat Text",sans-serif;color:var(--text2)}
+.nav ul{display:flex;list-style:none;gap:26px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--noc)}
+.nav ul a:hover{color:var(--teplo)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--teplo);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px;border:0;font-family:inherit;font-size:16px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--noc)}
+.btn.line{background:none;color:var(--noc);box-shadow:inset 0 0 0 2px var(--noc)}
+.btn.line:hover{background:var(--noc);color:#fff}
+
+.hero{text-align:center;padding:60px 0 0;background:linear-gradient(180deg,#fff 0,var(--mlha) 100%);overflow:hidden}
+.hero h1{font-size:clamp(40px,6.4vw,86px);max-width:980px;margin:0 auto}
+.hero h1 .w{background:linear-gradient(90deg,var(--zar),var(--teplo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:22px auto 30px;color:var(--text2);font-size:19px}
+.hero .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.floor{display:block;width:100%;height:auto;margin-top:40px}
+.heatwave{animation:rise 4s ease-in-out infinite;opacity:0}
+@keyframes rise{0%{transform:translateY(20px);opacity:0}40%{opacity:.8}100%{transform:translateY(-50px);opacity:0}}
+
+section{padding:90px 0}
+.head{max-width:680px;margin-bottom:42px}
+.head h2{font-size:clamp(32px,4vw,52px);margin-bottom:14px}
+.head p{color:var(--text2)}
+
+/* plánovač podlahovky */
+.plan{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:stretch}
+.ctrl{background:var(--noc);color:#fff;border-radius:20px;padding:28px;display:grid;gap:22px;align-content:start}
+.ctrl legend,.ctrl .lbl{font-weight:700;font-size:14px;color:var(--chlad);margin-bottom:8px;display:block}
+fieldset{border:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{background:#163660;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:500;font-size:15px}
+.opts input:checked+label{background:var(--zar);color:var(--noc)}
+.opts input:focus-visible+label{outline:3px solid #fff;outline-offset:2px}
+.area-row{display:flex;justify-content:space-between;align-items:baseline}
+.area-row output{font-family:Anybody;font-weight:800;font-size:30px;color:var(--zar)}
+input[type=range]{width:100%;accent-color:var(--zar)}
+.view{background:var(--mlha);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.view svg{width:100%;height:auto;background:#fff;border-radius:12px}
+.legend{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.legend p{font-size:15px;color:var(--text2)}
+.legend b{color:var(--noc)}
+#loop{transition:d .4s}
+
+/* služby */
+.services{background:var(--noc);color:#fff}
+.services .head p{color:#B9CBE0}
+.srv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.srv article{border-radius:20px;padding:30px;position:relative;overflow:hidden;min-height:270px;display:flex;flex-direction:column;justify-content:flex-end}
+.srv article svg{position:absolute;top:22px;left:26px}
+.srv h3{font-size:28px;margin-bottom:8px}
+.srv p{font-size:16px}
+.s1{background:linear-gradient(160deg,#F7B267,#F25C54);color:var(--noc)}
+.s2{background:linear-gradient(160deg,#FFD9A0,#F7B267);color:var(--noc)}
+.s3{background:linear-gradient(160deg,#BFE3F2,#8ECAE6);color:var(--noc)}
+
+.why-row{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.why-row div{border-top:4px solid var(--teplo);padding-top:18px}
+.why-row div:nth-child(2){border-color:var(--zar)}
+.why-row div:nth-child(3){border-color:var(--chlad)}
+.why-row h3{font-size:24px;margin-bottom:6px}
+.why-row p{color:var(--text2)}
+
+.gal{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.gal div{flex:0 0 300px;height:220px;border-radius:16px;scroll-snap-align:start;display:flex;align-items:flex-end;padding:16px;font-weight:500;font-size:14px;position:relative;overflow:hidden}
+.gal svg{position:absolute;inset:0;width:100%;height:100%}
+.gal span{position:relative;background:#fff;border-radius:20px;padding:4px 12px}
+
+.contact{background:var(--mlha)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.c-card{background:#fff;border-radius:20px;padding:30px;display:grid;gap:18px}
+.c-card div small{display:block;color:var(--text2);font-size:13px}
+.c-card a,.c-card strong{font-size:20px;font-weight:700;color:var(--noc)}
+form{display:grid;gap:14px}
+label.f{display:grid;gap:6px;font-weight:700;font-size:14px}
+.t,textarea{font:16px "Red Hat Text",sans-serif;padding:12px 14px;border:2px solid #CFDCE6;border-radius:10px;width:100%;background:#fff}
+textarea{min-height:140px;resize:vertical}
+.msg{display:none;background:var(--noc);color:#fff;padding:12px 16px;border-radius:10px}
+.msg.show{display:block}
+footer{background:var(--noc);color:#B9CBE0;padding:24px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+
+@media (max-width:940px){
+  .plan,.c-grid{grid-template-columns:1fr}
+  .srv,.why-row{grid-template-columns:1fr}
+  .srv article{min-height:0;justify-content:flex-start}
+  .srv article svg{position:static;margin-bottom:18px}
+  .nav ul{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  section{padding:64px 0}
+  .hero{padding-top:40px}
+  .hero p{font-size:17px}
+  .ctrl,.view,.c-card{padding:18px}
+  .logo{font-size:19px}
+  .logo small{display:none}
+  .nav .btn{padding:10px 14px;font-size:15px}
+  .gal div{flex-basis:240px}
+}
+@media (prefers-reduced-motion:reduce){.heatwave{animation:none;opacity:.6}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Návrh nového webu pro <b>Jiří Dynybyl</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Jiří Dynybyl, úvod">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="10" fill="#0B2545"/><path d="M10 12h22v6H10v6h22v6H10" fill="none" stroke="#F7B267" stroke-width="3" stroke-linejoin="round"/></svg>
+      <span>Jiří Dynybyl<small>topení, plyn, voda</small></span>
+    </a>
+    <ul>
+      <li><a href="#podlahovka">Podlahové topení</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420603911838">603 911 838</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding-bottom:0" aria-labelledby="h1">
+  <div class="wrap">
+    <h1 id="h1">Teplo, které jde <span class="w">od podlahy</span></h1>
+    <p>Montáž topení včetně podlahového, plynové a vodovodní rozvody. Instalatér a topenář z Bystřice nad Pernštejnem.</p>
+    <div class="cta"><a class="btn" href="#podlahovka">Navrhnout podlahovku</a><a class="btn line" href="tel:+420603911838">Zavolat</a></div>
+  </div>
+  <svg class="floor" viewBox="0 0 1440 230" style="background:linear-gradient(90deg,rgba(142,202,230,.18),rgba(247,178,103,.18),rgba(242,92,84,.2))" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="heat" x1="0" x2="1"><stop offset="0" stop-color="#8ECAE6"/><stop offset=".45" stop-color="#F7B267"/><stop offset="1" stop-color="#F25C54"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#heat)" stroke-width="4" stroke-linecap="round"><path class="heatwave" style="animation-delay:0.00s" d="M90 125c12-16-12-30 0-46s-12-30 0-46"/><path class="heatwave" style="animation-delay:0.55s" d="M240 125c12-16-12-30 0-46s-12-30 0-46"/><path class="heatwave" style="animation-delay:1.10s" d="M390 125c12-16-12-30 0-46s-12-30 0-46"/><path class="heatwave" style="animation-delay:1.65s" d="M540 125c12-16-12-30 0-46s-12-30 0-46"/><path class="heatwave" style="animation-delay:2.20s" d="M690 125c12-16-12-30 0-46s-12-30 0-46"/><path class="heatwave" style="animation-delay:2.75s" d="M840 125c12-16-12-30 0-46s-12-30 0-46"/><path class="heatwave" style="animation-delay:3.30s" d="M990 125c12-16-12-30 0-46s-12-30 0-46"/><path class="heatwave" style="animation-delay:3.85s" d="M1140 125c12-16-12-30 0-46s-12-30 0-46"/><path class="heatwave" style="animation-delay:0.40s" d="M1290 125c12-16-12-30 0-46s-12-30 0-46"/></g>
+    <rect x="0" y="130" width="1440" height="16" fill="#C9D6E0"/>
+    <rect x="0" y="146" width="1440" height="44" fill="#E2E9EF"/>
+    <g id="pipes"></g>
+    <rect x="0" y="190" width="1440" height="14" fill="#9FB2C3"/>
+    <rect x="0" y="204" width="1440" height="26" fill="#7D93A8"/>
+  </svg>
+</section>
+
+<section id="podlahovka" aria-labelledby="h-p">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-p">Navrhněte si podlahové topení</h2>
+      <p>Vyberte místnost, velikost a podlahu. Ukážeme vám, jak by mohly vést trubky, a s návrhem se nám rovnou ozvete. Přesné řešení vždy připravíme až na místě.</p>
+    </div>
+    <div class="plan">
+      <div class="ctrl">
+        <fieldset><legend>Místnost</legend>
+          <div class="opts">
+            <input type="radio" name="room" id="r1" value="obývací pokoj" checked><label for="r1">Obývák</label>
+            <input type="radio" name="room" id="r2" value="koupelna"><label for="r2">Koupelna</label>
+            <input type="radio" name="room" id="r3" value="kuchyně"><label for="r3">Kuchyně</label>
+            <input type="radio" name="room" id="r4" value="chodba"><label for="r4">Chodba</label>
+            <input type="radio" name="room" id="r5" value="celý dům"><label for="r5">Celý dům</label>
+          </div>
+        </fieldset>
+        <div>
+          <div class="area-row"><label class="lbl" for="area">Plocha</label><output id="areaOut" for="area">24 m²</output></div>
+          <input type="range" id="area" min="4" max="120" step="2" value="24">
+        </div>
+        <fieldset><legend>Podlaha</legend>
+          <div class="opts">
+            <input type="radio" name="fl" id="f1" value="dlažba" checked><label for="f1">Dlažba</label>
+            <input type="radio" name="fl" id="f2" value="vinyl"><label for="f2">Vinyl</label>
+            <input type="radio" name="fl" id="f3" value="laminát"><label for="f3">Laminát</label>
+            <input type="radio" name="fl" id="f4" value="dřevo"><label for="f4">Dřevo</label>
+          </div>
+        </fieldset>
+        <fieldset><legend>K tomu ještě</legend>
+          <div class="opts">
+            <input type="checkbox" name="extra" id="e1" value="rozvody vody"><label for="e1">Rozvody vody</label>
+            <input type="checkbox" name="extra" id="e2" value="plynové rozvody"><label for="e2">Plyn</label>
+            <input type="checkbox" name="extra" id="e3" value="radiátory"><label for="e3">Radiátory</label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="view">
+        <svg viewBox="0 0 520 340" role="img" aria-label="Náčrt smyčky podlahového topení v místnosti">
+          <defs><linearGradient id="pipeg" x1="0" x2="1"><stop offset="0" stop-color="#F25C54"/><stop offset="1" stop-color="#8ECAE6"/></linearGradient></defs>
+          <rect id="roomR" x="20" y="20" width="480" height="300" fill="#FFF7EC" stroke="#0B2545" stroke-width="6"/>
+          <path id="loop" fill="none" stroke="url(#pipeg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect id="manifold" width="40" height="18" fill="#0B2545"/>
+          <text id="roomLbl" font-family="Anybody, sans-serif" font-weight="800" font-size="18" fill="#0B2545"></text>
+        </svg>
+        <div class="legend">
+          <p id="sum"><b>Obývací pokoj, 24 m²</b>, dlažba</p>
+          <a class="btn" href="#kontakt" id="send">Poslat návrh</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="sluzby" aria-labelledby="h-s">
+  <div class="wrap">
+    <div class="head"><h2 id="h-s">Co pro vás uděláme</h2><p>Všechno, co v domě vede teplo, vodu a plyn.</p></div>
+    <div class="srv">
+      <article class="s1"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2" aria-hidden="true"><path d="M4 6h16v4H4v4h16v4H4"/></svg><h3>Podlahové topení</h3><p>Montáž podlahového topení v novostavbách i při rekonstrukci.</p></article>
+      <article class="s2"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v12M11 6v12M15 6v12"/><path d="M12 3c1 1 1 2 0 3"/></svg><h3>Montáž topení</h3><p>Topné systémy včetně radiátorů a napojení na zdroj tepla.</p></article>
+      <article class="s3"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><h3>Plyn a voda</h3><p>Plynové a vodovodní rozvody pro domy a byty.</p></article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-w">
+  <div class="wrap">
+    <div class="head"><h2 id="h-w">Proč se obrátit na nás</h2></div>
+    <div class="why-row">
+      <div><h3>Vše z jedné ruky</h3><p>Topení, plyn i voda. Nemusíte shánět víc řemeslníků.</p></div>
+      <div><h3>Jsme z Bystřice</h3><p>Sídlíme na Spojovací ulici, k vám to máme blízko.</p></div>
+      <div><h3>Domluva předem</h3><p>Nejdřív se podíváme na místo a řekneme, co a jak uděláme.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-labelledby="h-g">
+  <div class="wrap">
+    <div class="head"><h2 id="h-g">Naše realizace</h2><p>Sem přijdou fotky vašich zakázek.</p></div>
+    <div class="gal" tabindex="0" aria-label="Galerie, posouvejte do strany">
+      <div style="background:#FFE2C2"><svg viewBox="0 0 300 220" aria-hidden="true"><path d="M20 30h260v30H20v30h260v30H20v30h260v30H20" fill="none" stroke="#F25C54" stroke-width="4"/></svg><span>Sem přijdou fotky</span></div>
+      <div style="background:#DCEEF6"><svg viewBox="0 0 300 220" aria-hidden="true"><path d="M30 40h240M30 40v140M150 40v140M270 40v140" fill="none" stroke="#0B2545" stroke-width="4"/></svg><span>Rozvody vody</span></div>
+      <div style="background:#FFF0D9"><svg viewBox="0 0 300 220" aria-hidden="true"><g fill="none" stroke="#F7B267" stroke-width="4"><rect x="60" y="60" width="180" height="100" rx="8"/><path d="M100 60v100M140 60v100M180 60v100M220 60v100"/></g></svg><span>Radiátory</span></div>
+      <div style="background:#E6EDF3"><svg viewBox="0 0 300 220" aria-hidden="true"><path d="M0 110h300" stroke="#F2C511" stroke-width="8"/><circle cx="150" cy="110" r="16" fill="#0B2545"/></svg><span>Plynové rozvody</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-k">
+  <div class="wrap c-grid">
+    <div>
+      <div class="head" style="margin-bottom:24px"><h2 id="h-k">Ozvěte se nám</h2><p>Zavolejte nebo napište, domluvíme se na prohlídce.</p></div>
+      <div class="c-card">
+        <div><small>Telefon</small><a href="tel:+420603911838">+420 603 911 838</a></div>
+        <div><small>E-mail</small><a href="mailto:dyny@email.cz">dyny@email.cz</a></div>
+        <div><small>Adresa</small><strong>Spojovací 928, 593 01 Bystřice nad Pernštejnem</strong></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label class="f">Jméno<input class="t" autocomplete="name"></label>
+      <label class="f">Telefon<input class="t" type="tel" autocomplete="tel"></label>
+      <label class="f">Co potřebujete<textarea id="zprava" placeholder="Např. podlahové topení v koupelně, asi 8 m²"></textarea></label>
+      <button class="btn" type="submit" style="justify-self:start">Odeslat</button>
+      <p class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Jiří Dynybyl</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  // trubky v řezu podlahou
+  const p=document.getElementById('pipes');let h='';
+  for(let x=20;x<1440;x+=60){const c=x<480?'#8ECAE6':(x<960?'#F7B267':'#F25C54');h+=`<circle cx="${x}" cy="168" r="9" fill="${c}" stroke="#0B2545" stroke-width="2"/>`;}
+  p.innerHTML=h;
+
+  const area=document.getElementById('area');
+  function st(){return{room:document.querySelector('[name=room]:checked').value,a:+area.value,fl:document.querySelector('[name=fl]:checked').value,ex:[...document.querySelectorAll('[name=extra]:checked')].map(e=>e.value)}}
+  function draw(){
+    const s=st();
+    // poměr stran místnosti podle plochy
+    const ratio=s.room==='chodba'?2.6:1.5;
+    const W=Math.sqrt(s.a*ratio),H=s.a/W; // metry
+    const sc=Math.min(460/W,280/H);
+    const w=W*sc,hh=H*sc,x0=(520-w)/2,y0=(340-hh)/2;
+    const R=document.getElementById('roomR');R.setAttribute('x',x0);R.setAttribute('y',y0);R.setAttribute('width',w);R.setAttribute('height',hh);
+    const gap=Math.max(12,0.15*sc); // rozteč cca 15 cm
+    let d=`M${x0+22} ${y0+hh}`;let y=y0+hh-14,dir=1,cnt=0;
+    d+=` V${y}`;
+    while(y>y0+14&&cnt<60){const xs=dir>0?x0+w-22:x0+22;d+=` H${xs}`;const ny=Math.max(y0+14,y-gap);d+=` V${ny}`;y=ny;dir*=-1;cnt++;if(y<=y0+14)break;}
+    document.getElementById('loop').setAttribute('d',d);
+    const m=document.getElementById('manifold');m.setAttribute('x',x0-4);m.setAttribute('y',y0+hh-6);
+    const lbl=document.getElementById('roomLbl');lbl.setAttribute('x',x0+w/2);lbl.setAttribute('y',y0-6>16?y0-6:y0+28);lbl.setAttribute('text-anchor','middle');
+    lbl.textContent=`cca ${W.toFixed(1).replace('.',',')} x ${H.toFixed(1).replace('.',',')} m`;
+    document.getElementById('areaOut').textContent=s.a+' m²';
+    const R0=s.room.charAt(0).toUpperCase()+s.room.slice(1);
+    document.getElementById('sum').innerHTML=`<b>${R0}, ${s.a} m²</b>, ${s.fl}${s.ex.length?', k tomu '+s.ex.join(', '):''}`;
+    return s;
+  }
+  document.getElementById('podlahovka').addEventListener('input',draw);draw();
+  document.getElementById('send').addEventListener('click',()=>{const s=draw();document.getElementById('zprava').value=`Dobrý den, mám zájem o podlahové topení: ${s.room}, asi ${s.a} m², podlaha ${s.fl}.${s.ex.length?' K tomu ještě '+s.ex.join(', ')+'.':''} Prosím o prohlídku.`});
+  document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('msg').classList.add('show')});
+})();
+</script>
+</body>
+</html>
