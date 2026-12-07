@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R&amp;P PODLAHY – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,500;0,700;1,500&family=Wix+Madefor+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F7F4;
+  --bottle:#1F4D3F;
+  --oak:#C89B63;
+  --walnut:#6B4A2F;
+  --sage:#DDE6E0;
+  --char:#262626;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Wix Madefor Text",system-ui,sans-serif;background:var(--paper);color:var(--char);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:"Brygada 1918",Georgia,serif;font-weight:700;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.top{background:var(--bottle);color:#fff;font-size:14px;text-align:center;padding:8px 14px}
+header{background:#fff;border-bottom:1px solid #e3e3dd}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .mark{width:46px;height:46px;border:2px solid var(--char);display:grid;place-items:center;font-family:"Brygada 1918",serif;font-weight:700;font-style:italic;font-size:17px}
+.logo b{font-size:18px;letter-spacing:.06em}
+.logo small{display:block;font-size:12.5px;color:#666}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15.5px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--bottle);text-decoration:underline}
+.tel{background:var(--bottle);color:#fff;text-decoration:none;padding:11px 18px;border-radius:30px;font-weight:600;font-size:15px;white-space:nowrap}
+.tel:hover{background:#163a2f}
+
+.hero{padding:70px 0 0;background:#fff}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(42px,6.4vw,82px);letter-spacing:-.01em}
+.hero h1 em{font-weight:500;color:var(--walnut)}
+.hero p{font-size:19px;color:#444;max-width:46ch}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.b{display:inline-block;padding:14px 24px;border-radius:30px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--bottle);cursor:pointer;font-family:inherit}
+.b.f{background:var(--bottle);color:#fff}
+.b.f:hover{background:#163a2f}
+.b.l{color:var(--bottle);background:transparent}
+.b.l:hover{background:var(--sage)}
+.since{font-family:"Brygada 1918",serif;font-style:italic;font-size:20px;color:var(--walnut);margin-bottom:10px}
+.planks{display:flex;height:220px;margin-top:56px;overflow:hidden}
+.pl{flex:1;position:relative;transform:translateY(100%);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.pl span{position:absolute;left:12px;bottom:12px;background:#ffffffe6;color:var(--char);font-size:13px;font-weight:600;padding:4px 10px;border-radius:20px}
+@keyframes up{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.pl{animation:none;transform:none}}
+
+.studio{padding:90px 0;background:var(--paper)}
+.studio h2,.sec h2{font-size:clamp(32px,4.2vw,52px);max-width:18ch}
+.sub{color:#555;max-width:58ch;margin-top:12px}
+.sgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;margin-top:38px;align-items:start}
+.room{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 0 #e3e3dd}
+.room svg{width:100%;height:auto;display:block;border-radius:10px}
+.cap{display:flex;justify-content:space-between;gap:12px;padding:14px 6px 2px;font-size:15px;flex-wrap:wrap}
+.cap b{font-family:"Brygada 1918",serif;font-size:21px}
+.ctrl h3{font-family:"Wix Madefor Text",sans-serif;font-size:15px;font-weight:700;margin:0 0 10px;text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{border:1.5px solid #cfd2ca;background:#fff;border-radius:30px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--char);color:#fff;border-color:var(--char)}
+.mats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:22px}
+.mat{display:flex;align-items:center;gap:10px;border:1.5px solid #cfd2ca;background:#fff;border-radius:12px;padding:8px;font:inherit;font-size:14.5px;cursor:pointer;text-align:left}
+.mat i{width:34px;height:34px;border-radius:8px;flex:none}
+.mat[aria-pressed=true]{border-color:var(--bottle);box-shadow:inset 0 0 0 1.5px var(--bottle)}
+.tip{background:var(--sage);border-radius:12px;padding:14px 16px;font-size:15px;margin-bottom:18px}
+
+.sec{padding:90px 0}
+.idx{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;margin-top:36px}
+.idx li{list-style:none;display:flex;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid #d8d9d2}
+.idx li i{width:26px;height:14px;border-radius:3px;flex:none;transform:translateY(-2px)}
+.idx b{font-weight:700}
+.idx span{display:block;color:#555;font-size:15.5px}
+.why{background:var(--bottle);color:#fff;padding:90px 0}
+.why h2{color:#fff;font-size:clamp(32px,4.2vw,52px)}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:40px}
+.wgrid div{border-left:3px solid var(--oak);padding-left:18px}
+.wgrid h3{font-size:25px;margin-bottom:8px}
+.wgrid p{color:#d6e2dc}
+.strip{display:flex;gap:14px;overflow-x:auto;padding:8px 0 16px;margin-top:34px;scroll-snap-type:x mandatory}
+.ph{flex:0 0 300px;height:220px;border-radius:14px;scroll-snap-align:start;display:flex;align-items:flex-end;padding:14px;color:var(--char);font-weight:600;font-size:14.5px}
+.ph span{background:#ffffffe6;padding:6px 12px;border-radius:20px}
+.contact{background:#fff;padding:90px 0}
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;margin-top:34px}
+.card{background:var(--sage);border-radius:18px;padding:28px}
+.card p{margin-bottom:14px}
+.card a.big{font-family:"Brygada 1918",serif;font-size:32px;font-weight:700;text-decoration:none;color:var(--bottle)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{display:grid;gap:6px;font-size:14px;font-weight:600}
+form .full{grid-column:1/-1}
+input,textarea{font:inherit;font-size:16px;border:1.5px solid #cfd2ca;border-radius:10px;padding:12px;background:#fff;width:100%}
+textarea{min-height:130px;resize:vertical}
+.ok{display:none;grid-column:1/-1;background:var(--sage);border-radius:10px;padding:12px 14px;font-size:15px}
+.ok.on{display:block}
+footer{background:var(--char);color:#bbb;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:920px){
+  nav ul{display:none}
+  .hgrid,.sgrid,.cgrid{grid-template-columns:1fr}
+  .idx{grid-template-columns:1fr}
+  .wgrid{grid-template-columns:1fr}
+  .planks{height:150px}
+  .pl:nth-child(n+5){display:none}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .logo small{display:none}
+  .tel{padding:9px 13px;font-size:14px}
+  form{grid-template-columns:1fr}
+  .mats{grid-template-columns:1fr 1fr}
+  .ph{flex-basis:240px;height:180px}
+}
+</style>
+</head>
+<body>
+<div class="top">Návrh nového webu pro <b>R&amp;P PODLAHY</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="R&amp;P PODLAHY, úvod"><span class="mark">R&amp;P</span><span><b>PODLAHY</b><small>Bystřice nad Pernštejnem</small></span></a>
+    <nav aria-label="Hlavní"><ul><li><a href="#studio">Vyzkoušejte podlahu</a></li><li><a href="#nabidka">Nabídka</a></li><li><a href="#proc">Proč my</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
+    <a class="tel" href="tel:+420737825891">737 825 891</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <p class="since">Podlahářství od roku 2007</p>
+      <h1>Podlaha, po které se <em>chodí dobře</em> roky.</h1>
+    </div>
+    <div>
+      <p>Pokládáme dřevěné, laminátové, vinylové i PVC podlahy, koberce a marmoleum. Obkládáme schody vinylem, děláme lité podlahy a montujeme dveře. V Bystřici nad Pernštejnem a okolí.</p>
+      <div class="hbtns"><a class="b f" href="#studio">Vyzkoušet podlahu v pokoji</a><a class="b l" href="#kontakt">Poptávka</a></div>
+    </div>
+  </div>
+  <div class="planks" aria-hidden="true" id="planks"></div>
+</section>
+
+<section class="studio" id="studio">
+  <div class="wrap">
+    <h2>Vyberte místnost a podívejte se, jak by podlaha seděla</h2>
+    <p class="sub">Orientační náhled, který vám pomůže si podlahu představit. Vzorky materiálů a přesné dekory vám rádi ukážeme osobně.</p>
+    <div class="sgrid">
+      <div class="room">
+        <svg id="roomSvg" viewBox="0 0 640 420" role="img" aria-label="Náhled místnosti s vybranou podlahou">
+          <defs>
+            <clipPath id="floorClip"><polygon points="0,420 640,420 520,250 120,250"/></clipPath>
+          </defs>
+          <rect width="640" height="420" fill="#ECEAE3"/>
+          <polygon points="0,0 120,0 120,250 0,420" fill="#E2DFD6"/>
+          <polygon points="640,0 520,0 520,250 640,420" fill="#E6E3DA"/>
+          <rect x="120" y="0" width="400" height="250" id="wall" fill="#F1EFE8"/>
+          <g id="floorG" clip-path="url(#floorClip)"></g>
+          <g id="props"></g>
+        </svg>
+        <div class="cap" aria-live="polite"><b id="capMat">Dřevěná podlaha</b><span id="capRoom">Obývací pokoj</span></div>
+      </div>
+      <div class="ctrl">
+        <h3>Místnost</h3>
+        <div class="chips" id="rooms">
+          <button class="chip" aria-pressed="true" data-r="obyvak">Obývací pokoj</button>
+          <button class="chip" aria-pressed="false" data-r="kuchyn">Kuchyň</button>
+          <button class="chip" aria-pressed="false" data-r="loznice">Ložnice</button>
+          <button class="chip" aria-pressed="false" data-r="garaz">Garáž, sklep</button>
+        </div>
+        <h3>Materiál</h3>
+        <div class="mats" id="mats"></div>
+        <p class="tip" id="tip"></p>
+        <a class="b f" href="#kontakt" id="go">Chci tuto podlahu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nabidka">
+  <div class="wrap">
+    <h2>Co pro vás uděláme</h2>
+    <ul class="idx">
+      <li><i style="background:#B98552"></i><div><b>Dřevěné podlahy</b><span>Prodej a pokládka masivních i dřevěných podlah.</span></div></li>
+      <li><i style="background:#C7A982"></i><div><b>Laminátové podlahy</b><span>Plovoucí podlahy rychle a čistě.</span></div></li>
+      <li><i style="background:#9C8F7E"></i><div><b>Vinylové podlahy</b><span>Dodáme i položíme, vhodné i do kuchyně.</span></div></li>
+      <li><i style="background:#7B6A58"></i><div><b>Obklad schodů vinylem</b><span>Vinylové obklady schodů na míru.</span></div></li>
+      <li><i style="background:#8FA39A"></i><div><b>PVC a koberce</b><span>Pokládka PVC, koberců a linolea.</span></div></li>
+      <li><i style="background:#C46E5A"></i><div><b>Přírodní linoleum marmoleum</b><span>Přírodní materiál s dlouhou životností.</span></div></li>
+      <li><i style="background:#B9BCBC"></i><div><b>Lité podlahy</b><span>Lité anhydritové potěry a lité podlahy do garáží, sklepů a provozů.</span></div></li>
+      <li><i style="background:#D9CDB8"></i><div><b>Příprava podkladu</b><span>Stěrkování, montáž OSB desek, vše pro rovný a pevný podklad.</span></div></li>
+      <li><i style="background:#4B5B54"></i><div><b>Montáž dveří</b><span>Interiérové dveře k nové podlaze.</span></div></li>
+      <li><i style="background:#E6E8E3"></i><div><b>Čisticí prostředky</b><span>Prodej přípravků na péči o podlahy.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="why" id="proc">
+  <div class="wrap">
+    <h2>Proč se na nás obrátit</h2>
+    <div class="wgrid">
+      <div><h3>Na trhu od roku 2007</h3><p>Roky praxe v podlahářství nám dovolují nabídnout komplexní služby od podkladu po poslední lištu.</p></div>
+      <div><h3>Ověření výrobci</h3><p>Spolupracujeme s předními výrobci podlah, takže vybíráte z široké nabídky kvalitních materiálů.</p></div>
+      <div><h3>Poradíme</h3><p>Nevíte, co se hodí do kuchyně nebo na schody? Vysvětlíme rozdíly a pomůžeme najít nejlepší řešení.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Naše práce</h2>
+    <div class="strip" tabindex="0" aria-label="Galerie, posouvejte do strany">
+      <div class="ph" style="background:repeating-linear-gradient(90deg,#c89b63 0 46px,#b98552 46px 48px,#d0a771 48px 94px,#b98552 94px 96px)"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph" style="background:repeating-linear-gradient(90deg,#9c8f7e 0 60px,#8a7d6d 60px 62px)"><span>Vinyl</span></div>
+      <div class="ph" style="background:repeating-linear-gradient(0deg,#7b6a58 0 36px,#5e4f40 36px 40px)"><span>Schody</span></div>
+      <div class="ph" style="background:radial-gradient(#8fa39a 1px,#9fb3aa 2px) 0 0/6px 6px"><span>Koberec</span></div>
+      <div class="ph" style="background:linear-gradient(135deg,#c7c9c9,#a9adad)"><span>Litá podlaha</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <h2 style="font-size:clamp(32px,4.2vw,52px)">Domluvme si zaměření</h2>
+    <div class="cgrid">
+      <div class="card">
+        <p><a class="big" href="tel:+420737825891">737 825 891</a></p>
+        <p><a href="mailto:rppodlahy@email.cz">rppodlahy@email.cz</a></p>
+        <p>R&amp;P PODLAHY<br>Lipová 902<br>593 01 Bystřice nad Pernštejnem</p>
+        <p style="font-size:14px;color:#555;margin:0">IČO 03366502</p>
+      </div>
+      <form id="f" novalidate>
+        <label>Jméno<input name="j" autocomplete="name"></label>
+        <label>Telefon<input name="t" type="tel" autocomplete="tel"></label>
+        <label class="full">E-mail<input name="e" type="email" autocomplete="email"></label>
+        <label class="full">Co plánujete<textarea id="msg" name="m"></textarea></label>
+        <div class="full"><button class="b f" type="submit">Odeslat poptávku</button></div>
+        <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 R&amp;P PODLAHY</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+const M={
+  drevo:{n:"Dřevěná podlaha",c:["#C89B63","#B98552","#D3A874"],type:"planks",w:70,tip:"Dřevo je teplé na dotek a dá se renovovat. Skvělé do obýváku a ložnice."},
+  laminat:{n:"Laminátová podlaha",c:["#CDB08A","#C2A47C","#D8BE98"],type:"planks",w:90,tip:"Laminát je odolný a cenově dostupný, pokládka je rychlá."},
+  vinyl:{n:"Vinylová podlaha",c:["#A39684","#958876","#AFA290"],type:"planks",w:80,tip:"Vinyl je tichý a snese vlhko, proto se hodí i do kuchyně."},
+  pvc:{n:"PVC",c:["#B7BDB4","#AEB4AB"],type:"tiles",w:80,tip:"PVC je praktické a snadno se myje. Ideální do frekventovaných míst."},
+  koberec:{n:"Koberec",c:["#8FA39A"],type:"carpet",tip:"Koberec dodá místnosti teplo a ticho, oblíbený je hlavně v ložnici."},
+  marmoleum:{n:"Marmoleum",c:["#C46E5A","#B8634F"],type:"marble",tip:"Přírodní linoleum z obnovitelných surovin s dlouhou životností."},
+  lita:{n:"Litá podlaha",c:["#BFC2C2"],type:"cast",tip:"Litá podlaha je bez spár a pevná. Do garáží, sklepů a provozů."}
+};
+const R={obyvak:"Obývací pokoj",kuchyn:"Kuchyň",loznice:"Ložnice",garaz:"Garáž, sklep"};
+let room="obyvak",mat="drevo";
+const ns="http://www.w3.org/2000/svg";
+const matsEl=document.getElementById('mats');
+Object.entries(M).forEach(([k,v])=>{const b=document.createElement('button');b.className='mat';b.dataset.m=k;b.setAttribute('aria-pressed',k===mat);
+  b.innerHTML=`<i style="background:${v.c.length>1?`linear-gradient(90deg,${v.c[0]} 50%,${v.c[1]} 50%)`:v.c[0]}"></i>${v.n}`;b.onclick=()=>{mat=k;sel(matsEl,b);draw()};matsEl.appendChild(b)});
+function sel(box,b){box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+document.querySelectorAll('#rooms .chip').forEach(b=>b.onclick=()=>{room=b.dataset.r;sel(document.getElementById('rooms'),b);draw()});
+// perspective helper: floor from y=250 (far, x 120..520) to y=420 (near, x 0..640)
+function P(u,v){const y=250+170*v,l=120-120*v,r=520+120*v;return [l+(r-l)*u,y]}
+function quad(u0,v0,u1,v1,fill){const a=P(u0,v0),b=P(u1,v0),c=P(u1,v1),d=P(u0,v1);const p=document.createElementNS(ns,'polygon');p.setAttribute('points',[a,b,c,d].map(q=>q.join(',')).join(' '));p.setAttribute('fill',fill);return p}
+function draw(){
+  const g=document.getElementById('floorG');g.innerHTML='';const m=M[mat];
+  if(m.type==='planks'){const cols=Math.round(640/m.w);for(let i=0;i<cols;i++){let v=0,j=0;while(v<1){const len=.28+((i*7+j*3)%5)*.08;const v1=Math.min(1,v+(j===0?len*((i%3)+1)/3:len));g.appendChild(quad(i/cols,v,(i+1)/cols-.002,v1-.004,m.c[(i+j)%m.c.length]));v=v1;j++}}}
+  else if(m.type==='tiles'){for(let i=0;i<8;i++)for(let j=0;j<6;j++)g.appendChild(quad(i/8,j/6,(i+1)/8-.003,(j+1)/6-.006,m.c[(i+j)%2]))}
+  else if(m.type==='marble'){g.appendChild(quad(0,0,1,1,m.c[0]));for(let k=0;k<14;k++){const a=P(Math.random(),Math.random()),b=P(Math.random(),Math.random());const l=document.createElementNS(ns,'path');l.setAttribute('d',`M${a} Q${(a[0]+b[0])/2+30},${(a[1]+b[1])/2} ${b}`);l.setAttribute('stroke','#E2A08E');l.setAttribute('stroke-width','1.2');l.setAttribute('fill','none');l.setAttribute('opacity','.6');g.appendChild(l)}}
+  else if(m.type==='carpet'){g.appendChild(quad(0,0,1,1,m.c[0]));for(let j=0;j<20;j++)g.appendChild(quad(0,j/20,1,j/20+.012,'#9CB0A7'))}
+  else{g.appendChild(quad(0,0,1,1,m.c[0]));const s=quad(.3,0,.55,1,'#ffffff');s.setAttribute('opacity','.22');g.appendChild(s)}
+  const pr=document.getElementById('props');
+  const pieces={
+    obyvak:'<rect x="180" y="190" width="220" height="90" rx="14" fill="#3E5C52"/><rect x="170" y="170" width="240" height="40" rx="14" fill="#4B6B60"/><rect x="430" y="80" width="60" height="90" fill="#fff" stroke="#ccc"/><circle cx="460" cy="70" r="0"/>',
+    kuchyn:'<rect x="140" y="150" width="360" height="120" fill="#fff" stroke="#d2d2cc"/><rect x="140" y="140" width="360" height="14" fill="#6B4A2F"/><rect x="160" y="60" width="320" height="56" fill="#fff" stroke="#d2d2cc"/><g stroke="#cfcfc8"><line x1="230" y1="154" x2="230" y2="270"/><line x1="320" y1="154" x2="320" y2="270"/><line x1="410" y1="154" x2="410" y2="270"/></g>',
+    loznice:'<rect x="200" y="150" width="240" height="40" rx="6" fill="#6B4A2F"/><rect x="190" y="185" width="260" height="95" rx="8" fill="#fff" stroke="#d5d5cf"/><rect x="215" y="192" width="90" height="34" rx="10" fill="#DDE6E0"/><rect x="335" y="192" width="90" height="34" rx="10" fill="#DDE6E0"/>',
+    garaz:'<rect x="170" y="40" width="300" height="210" fill="#d6d6d0"/><g stroke="#bcbcb5" stroke-width="3"><line x1="170" y1="82" x2="470" y2="82"/><line x1="170" y1="124" x2="470" y2="124"/><line x1="170" y1="166" x2="470" y2="166"/><line x1="170" y1="208" x2="470" y2="208"/></g>'
+  };
+  pr.innerHTML=pieces[room];
+  document.getElementById('capMat').textContent=m.n;
+  document.getElementById('capRoom').textContent=R[room];
+  document.getElementById('tip').textContent=m.tip;
+  document.getElementById('msg').value=`Dobrý den, zajímá mě ${m.n.toLowerCase()} do místnosti ${R[room].toLowerCase()}. Prosím o zaměření a nabídku.`;
+}
+draw();
+// hero planks
+const pk=document.getElementById('planks');
+[["#C89B63","dřevo"],["#CDB08A","laminát"],["#A39684","vinyl"],["#8FA39A","koberec"],["#C46E5A","marmoleum"],["#B7BDB4","PVC"],["#BFC2C2","litá podlaha"]].forEach((x,i)=>{const d=document.createElement('div');d.className='pl';d.style.backgroundColor=x[0];d.style.backgroundImage='repeating-linear-gradient(90deg,transparent 0 58px,rgba(40,25,10,.18) 58px 60px)';d.style.animationDelay=(i*.09)+'s';d.innerHTML=`<span>${x[1]}</span>`;pk.appendChild(d)});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').classList.add('on')});
+</script>
+</body>
+</html>

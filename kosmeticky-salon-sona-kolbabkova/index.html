@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kosmetický salón Soňa Kolbábková – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Kumbh+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --porcelain:#F4F6F3;
+  --ink:#2F4A45;
+  --sage:#9DB5A8;
+  --mist:#E3ECE6;
+  --gold:#C9A46C;
+  --white:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Kumbh Sans",system-ui,sans-serif;color:#233532;background:var(--porcelain);font-size:17px;line-height:1.65}
+h1,h2,h3,.serif{font-family:"Marcellus",Georgia,serif;font-weight:400;line-height:1.15;color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.strip{background:var(--ink);color:#e9f0ec;font-size:14px;text-align:center;padding:8px 14px}
+header{position:absolute;left:0;right:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:20px;padding-bottom:20px}
+.mono{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mono span.m{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:"Marcellus",serif;font-size:19px;color:var(--ink);background:#ffffffb0}
+.mono b{font-family:"Marcellus",serif;font-weight:400;font-size:19px;color:var(--ink)}
+.mono small{display:block;font-size:12.5px;color:#4d6662}
+.nav ul{display:flex;list-style:none;gap:26px;font-size:15px}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.ring{border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;padding:10px 18px;border-radius:40px;font-weight:500;font-size:15px;white-space:nowrap;background:#ffffffb0}
+.ring:hover{background:var(--ink);color:#fff}
+
+.hero{position:relative;min-height:760px;display:grid;place-items:center;overflow:hidden;background:var(--mist)}
+.hero svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.mirror{position:relative;z-index:2;width:min(520px,88vw);aspect-ratio:4/5;border-radius:50%/42%;background:radial-gradient(ellipse at 35% 25%,#ffffff 0%,#f7faf8 55%,#eaf1ed 100%);
+  box-shadow:0 0 0 10px #ffffffa0,0 0 0 11px var(--gold),0 30px 60px -30px #2f4a4560;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 54px;margin-top:70px}
+.mirror .kicker{font-size:14px;letter-spacing:.08em;color:#5e7a74}
+.mirror h1{font-size:clamp(34px,4.6vw,54px);margin:12px 0 14px}
+.mirror p{font-size:16.5px;color:#3e5753;max-width:30ch}
+.mirror .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.btn{display:inline-block;padding:13px 22px;border-radius:40px;text-decoration:none;font-weight:600;font-size:15.5px;border:1.5px solid var(--ink);cursor:pointer;font-family:inherit}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#21352f}
+.btn.light{background:transparent;color:var(--ink)}
+.btn.light:hover{background:var(--mist)}
+.leaf{transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
+.leaf.b{animation-duration:9s}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
+@media (prefers-reduced-motion:reduce){.leaf{animation:none}}
+
+.diary{padding:96px 0;background:var(--white)}
+.diary h2,.sec h2{font-size:clamp(32px,4vw,48px);max-width:22ch}
+.lede{color:#4b625e;max-width:60ch;margin-top:12px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:start}
+.q{margin-bottom:28px}
+.q p.l{font-weight:700;font-size:15px;margin-bottom:10px;color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font:inherit;font-size:15px;padding:9px 16px;border-radius:40px;border:1.5px solid #c9d6cf;background:var(--porcelain);cursor:pointer;color:#233532}
+.pill:hover{border-color:var(--sage)}
+.pill[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.page{background:var(--porcelain);border-radius:6px;padding:34px 32px;position:relative;border:1px solid #dfe7e2;
+  background-image:repeating-linear-gradient(180deg,transparent 0 33px,#dbe5df 33px 34px);background-position:0 92px}
+.page::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:1px;background:#e2c9a5}
+.page h3{font-size:26px;margin-bottom:14px;padding-left:14px}
+.page .row{padding-left:14px;line-height:34px;font-size:16px}
+.page .row b{color:var(--ink)}
+.page .adv{margin-top:8px;padding-left:14px;line-height:34px;color:#3e5753;font-size:16px}
+.page .btn{margin:22px 0 0 14px}
+
+.sec{padding:96px 0}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:42px}
+.svc article{background:var(--white);padding:30px 26px;border-radius:200px 200px 10px 10px;text-align:center;border:1px solid #dfe7e2}
+.svc svg{margin:0 auto 14px;display:block}
+.svc h3{font-size:23px;margin-bottom:8px}
+.svc p{font-size:15.5px;color:#4b625e}
+.disc{margin-top:22px;font-size:14.5px;color:#5e7a74}
+.visit{background:var(--ink);color:#e9f0ec;padding:96px 0}
+.visit h2{color:#fff;font-size:clamp(32px,4vw,48px)}
+.tl{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--gold)}
+.tl div{padding-right:22px;position:relative}
+.tl div::before{content:"";display:block;width:31px;height:31px;border-radius:50%;background:var(--ink);border:1.5px solid var(--gold);margin-bottom:18px;position:relative}
+.tl h3{color:#fff;font-size:22px;margin-bottom:6px}
+.tl p{font-size:15.5px;color:#c9d8d1}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.ph{border-radius:10px;min-height:220px;display:flex;align-items:flex-end;justify-content:center;padding:16px;font-size:14px;color:var(--ink);
+  background:linear-gradient(160deg,#e3ece6,#c9d8cf)}
+.ph:nth-child(2){min-height:300px;background:linear-gradient(160deg,#f1e6d6,#e3cfb1)}
+.ph:nth-child(4){background:linear-gradient(160deg,#dfe7e2,#b7cbbf)}
+.ph span{background:#ffffffd0;padding:6px 14px;border-radius:30px}
+.contact{background:var(--white);padding:96px 0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:36px;align-items:start}
+.ci .big{font-family:"Marcellus",serif;font-size:36px;color:var(--ink);text-decoration:none;display:block;margin-bottom:8px}
+.ci p{margin-bottom:12px}
+.ci .small{font-size:14.5px;color:#5e7a74}
+form{display:grid;gap:14px;background:var(--porcelain);padding:28px;border-radius:10px;border:1px solid #dfe7e2}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:8px;border:1.5px solid #c9d6cf;background:#fff;width:100%}
+textarea{min-height:130px;resize:vertical}
+.thanks{display:none;font-size:15px;background:var(--mist);padding:12px 14px;border-radius:8px}
+.thanks.on{display:block}
+footer{background:var(--porcelain);border-top:1px solid #dfe7e2;padding:26px 0;font-size:14px;color:#5e7a74}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){
+  .nav ul{display:none}
+  .dgrid,.cgrid{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr 1fr;gap:30px 0}
+  .tl::before{display:none}
+  .gal{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .mono small{display:none}
+  .mono b{font-size:16px}
+  .ring{padding:8px 13px;font-size:14px}
+  .hero{min-height:680px}
+  .mirror{padding:30px 28px;border-radius:46%/36%;aspect-ratio:auto;min-height:520px}
+  .tl{grid-template-columns:1fr}
+  .page{padding:28px 18px}
+}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Kosmetický salón Soňa Kolbábková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div style="position:relative">
+<header>
+  <div class="wrap nav">
+    <a class="mono" href="#" aria-label="Kosmetický salón Soňa Kolbábková, úvod"><span class="m">SK</span><span><b>Soňa Kolbábková</b><small>kosmetický salón</small></span></a>
+    <ul><li><a href="#denik">Pleťový deník</a></li><li><a href="#pece">Péče</a></li><li><a href="#navsteva">Návštěva</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+    <a class="ring" href="tel:+420737665111">737 665 111</a>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="bg" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1400" height="800" fill="#E3ECE6"/>
+    <circle cx="1180" cy="160" r="220" fill="#d7e4dc"/>
+    <circle cx="180" cy="680" r="260" fill="#dbe7e0"/>
+    <g class="leaf" style="transform-origin:150px 800px"><path d="M150 800 C120 600 60 480 140 300 C210 470 190 610 150 800Z" fill="#9DB5A8"/><path d="M150 800 C150 620 145 470 140 300" stroke="#7f9c8e" stroke-width="2" fill="none"/></g>
+    <g class="leaf b" style="transform-origin:260px 800px"><path d="M260 800 C300 640 380 560 420 420 C450 560 360 680 260 800Z" fill="#b6c9bd"/></g>
+    <g class="leaf" style="transform-origin:1250px 800px"><path d="M1250 800 C1220 640 1140 540 1170 360 C1260 500 1290 640 1250 800Z" fill="#9DB5A8"/><path d="M1250 800 C1220 650 1190 500 1170 360" stroke="#7f9c8e" stroke-width="2" fill="none"/></g>
+    <g class="leaf b" style="transform-origin:1120px 800px"><path d="M1120 800 C1080 680 1000 620 960 500 C1060 560 1110 660 1120 800Z" fill="#c4d4ca"/></g>
+    <g fill="#C9A46C" opacity=".75"><circle cx="330" cy="250" r="5"/><circle cx="1040" cy="300" r="4"/><circle cx="1080" cy="620" r="6"/><circle cx="380" cy="560" r="3"/></g>
+    <path d="M300 120 q10 26 0 40 q-10-14 0-40z" fill="#fff" opacity=".9"/>
+    <path d="M1090 210 q8 20 0 32 q-8-12 0-32z" fill="#fff" opacity=".9"/>
+  </svg>
+  <div class="mirror">
+    <span class="kicker">Bočkova 261, Bystřice nad Pernštejnem</span>
+    <h1>Chvíle jen pro vaši pleť</h1>
+    <p>Kosmetický salón, kde si na vás udělám čas. Ošetření vybereme spolu podle toho, co vaše pleť právě potřebuje.</p>
+    <div class="btns"><a class="btn dark" href="#denik">Co dnes potřebuje pleť?</a><a class="btn light" href="tel:+420737665111">Objednat se</a></div>
+  </div>
+</section>
+</div>
+
+<section class="diary" id="denik">
+  <div class="wrap">
+    <h2>Pleťový deník: napište mi, jak se vaše pleť cítí</h2>
+    <p class="lede">Tři krátké otázky, ze kterých vznikne zápis pro objednávku. Na místě vše proberu a ošetření přizpůsobím vaší pleti.</p>
+    <div class="dgrid">
+      <div>
+        <div class="q" role="radiogroup" aria-label="Jak se pleť cítí"><p class="l">Jak se vaše pleť cítí?</p><div class="pills" data-k="feel">
+          <button class="pill" role="radio" aria-checked="true" data-v="suchá a napjatá">Suchá a napjatá</button>
+          <button class="pill" role="radio" aria-checked="false" data-v="mastná a lesklá">Mastná a lesklá</button>
+          <button class="pill" role="radio" aria-checked="false" data-v="citlivá, ráda zčervená">Citlivá</button>
+          <button class="pill" role="radio" aria-checked="false" data-v="unavená, bez jasu">Unavená</button>
+          <button class="pill" role="radio" aria-checked="false" data-v="smíšená">Smíšená</button>
+        </div></div>
+        <div class="q" role="radiogroup" aria-label="Co si přejete"><p class="l">Co si od návštěvy přejete?</p><div class="pills" data-k="goal">
+          <button class="pill" role="radio" aria-checked="true" data-v="hloubkově vyčistit">Vyčistit</button>
+          <button class="pill" role="radio" aria-checked="false" data-v="dodat vláhu">Dodat vláhu</button>
+          <button class="pill" role="radio" aria-checked="false" data-v="zklidnit">Zklidnit</button>
+          <button class="pill" role="radio" aria-checked="false" data-v="hlavně si odpočinout">Odpočinout si</button>
+          <button class="pill" role="radio" aria-checked="false" data-v="poradit s domácí péčí">Poradit s péčí doma</button>
+        </div></div>
+        <div class="q" role="radiogroup" aria-label="Kdy se vám hodí"><p class="l">Kdy se vám hodí přijít?</p><div class="pills" data-k="time">
+          <button class="pill" role="radio" aria-checked="false" data-v="dopoledne">Dopoledne</button>
+          <button class="pill" role="radio" aria-checked="true" data-v="odpoledne">Odpoledne</button>
+          <button class="pill" role="radio" aria-checked="false" data-v="je mi to jedno">Je mi to jedno</button>
+        </div></div>
+      </div>
+      <div class="page" aria-live="polite">
+        <h3>Můj zápis</h3>
+        <div class="row">Pleť: <b id="rFeel"></b></div>
+        <div class="row">Přání: <b id="rGoal"></b></div>
+        <div class="row">Termín: <b id="rTime"></b></div>
+        <p class="adv" id="adv"></p>
+        <a class="btn dark" href="#kontakt">Poslat zápis a objednat se</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pece">
+  <div class="wrap">
+    <h2>Péče v salónu</h2>
+    <div class="svc">
+      <article>
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="34" rx="18" ry="22" fill="none" stroke="#2F4A45" stroke-width="2"/><path d="M24 30q3-3 6 0M34 30q3-3 6 0M27 42q5 4 10 0" stroke="#2F4A45" stroke-width="2" fill="none"/><circle cx="50" cy="14" r="5" fill="#C9A46C"/></svg>
+        <h3>Ošetření pleti</h3><p>Péče sestavená podle typu a aktuálního stavu vaší pleti.</p>
+      </article>
+      <article>
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8q14 20 0 44q-14-24 0-44z" fill="#9DB5A8"/><path d="M20 54h24" stroke="#2F4A45" stroke-width="2"/></svg>
+        <h3>Čištění a hydratace</h3><p>Pleť zbavíme nečistot a vrátíme jí vláhu a svěžest.</p>
+      </article>
+      <article>
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 40q18-22 36 0" stroke="#2F4A45" stroke-width="2" fill="none"/><path d="M16 26q16-10 32 0" stroke="#C9A46C" stroke-width="3" fill="none"/></svg>
+        <h3>Rady pro péči doma</h3><p>Poradím, jak o pleť pečovat mezi návštěvami.</p>
+      </article>
+    </div>
+    <p class="disc">Kompletní nabídku ošetření a ceník doplníme podle vašich podkladů.</p>
+  </div>
+</section>
+
+<section class="visit" id="navsteva">
+  <div class="wrap">
+    <h2>Jak probíhá návštěva</h2>
+    <div class="tl">
+      <div><h3>Objednání</h3><p>Zavoláte nebo napíšete a domluvíme termín, který se vám hodí.</p></div>
+      <div><h3>Rozhovor</h3><p>Na začátku se pobavíme o vaší pleti a o tom, co od péče čekáte.</p></div>
+      <div><h3>Ošetření</h3><p>V klidu a bez spěchu, s péčí vybranou přímo pro vás.</p></div>
+      <div><h3>Doporučení</h3><p>Odejdete s radou, jak pleti pomoci i doma.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Ze salónu</h2>
+    <div class="gal">
+      <div class="ph"><span>Sem přijdou fotky vašeho salónu</span></div>
+      <div class="ph"><span>Ošetření</span></div>
+      <div class="ph"><span>Detail péče</span></div>
+      <div class="ph"><span>Salón</span></div>
+      <div class="ph"><span>Kosmetika</span></div>
+      <div class="ph"><span>Atmosféra</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <h2 style="font-size:clamp(32px,4vw,48px)">Objednejte se</h2>
+    <div class="cgrid">
+      <div class="ci">
+        <a class="big" href="tel:+420737665111">737 665 111</a>
+        <p><a href="mailto:s.kolbabkova@seznam.cz">s.kolbabkova@seznam.cz</a></p>
+        <p>Kosmetický salón Soňa Kolbábková<br>Bočkova 261<br>593 01 Bystřice nad Pernštejnem</p>
+        <p class="small">Termín si domluvíme telefonicky nebo e-mailem. IČO 46224271</p>
+      </div>
+      <form id="f" novalidate>
+        <label>Jméno<input name="n" autocomplete="name"></label>
+        <label>Telefon<input name="t" type="tel" autocomplete="tel"></label>
+        <label>Zpráva<textarea id="msg" name="m"></textarea></label>
+        <button class="btn dark" type="submit">Odeslat</button>
+        <p class="thanks" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Kosmetický salón Soňa Kolbábková</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+const ADV={
+ "suchá a napjatá":"Suché pleti prospívá jemné čištění a důkladná hydratace.",
+ "mastná a lesklá":"U mastné pleti je důležité šetrné, ale důkladné čištění.",
+ "citlivá, ráda zčervená":"Citlivé pleti vybereme jemnou a zklidňující péči.",
+ "unavená, bez jasu":"Unavené pleti pomůže vyčištění, vláha a chvíle klidu.",
+ "smíšená":"Smíšená pleť potřebuje v každé části obličeje trochu jinou péči."
+};
+const st={};
+document.querySelectorAll('.pills').forEach(g=>{
+  const k=g.dataset.k;const btns=[...g.querySelectorAll('.pill')];
+  st[k]=g.querySelector('[aria-checked=true]').dataset.v;
+  btns.forEach((b,i)=>{
+    b.tabIndex=b.getAttribute('aria-checked')==='true'?0:-1;
+    b.addEventListener('click',()=>pick(b));
+    b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();const n=btns[(i+d+btns.length)%btns.length];pick(n);n.focus()}});
+  });
+  function pick(b){btns.forEach(x=>{x.setAttribute('aria-checked',x===b);x.tabIndex=x===b?0:-1});st[k]=b.dataset.v;render()}
+});
+function render(){
+  document.getElementById('rFeel').textContent=st.feel;
+  document.getElementById('rGoal').textContent=st.goal;
+  document.getElementById('rTime').textContent=st.time;
+  document.getElementById('adv').textContent=ADV[st.feel]+' Konkrétní ošetření vybereme spolu na místě.';
+  const G={"hloubkově vyčistit":"bych ji ráda hloubkově vyčistila","dodat vláhu":"bych jí ráda dodala vláhu","zklidnit":"bych ji ráda zklidnila","hlavně si odpočinout":"si chci hlavně odpočinout","poradit s domácí péčí":"bych ráda poradila s péčí doma"};
+  document.getElementById('msg').value=`Dobrý den, ráda bych se objednala. Moje pleť je ${st.feel} a ${G[st.goal]}. Hodí se mi ${st.time}.`;
+}
+render();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').classList.add('on')});
+</script>
+</body>
+</html>

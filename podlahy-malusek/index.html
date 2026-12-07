@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Podlahy Malúšek – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --graphite:#22272C;
+  --slab:#3A4148;
+  --concrete:#B8BDC1;
+  --dust:#EEF0F1;
+  --sheen:#7FB3D5;
+  --signal:#F2C230;
+  --ink:#15191C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Mona Sans",system-ui,sans-serif;color:var(--ink);background:var(--dust);line-height:1.55;font-size:17px}
+.mono{font-family:"JetBrains Mono",monospace}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.ribbon{background:var(--signal);color:var(--ink);font-size:14px;text-align:center;padding:8px 14px}
+header{background:var(--graphite);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff1a}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.04em}
+.brand svg{flex:none}
+.brand small{display:block;font-weight:400;font-size:12px;letter-spacing:.02em;color:var(--concrete)}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+.nav ul a{text-decoration:none;color:#dfe3e6}
+.nav ul a:hover{color:#fff}
+.call{background:#fff;color:var(--ink);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:4px;white-space:nowrap;font-size:15px}
+.call:hover{background:var(--signal)}
+
+/* HERO */
+.hero{background:linear-gradient(180deg,var(--graphite) 0%,#2b3137 58%,#1a1e22 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:78px;padding-bottom:0;position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,7.4vw,96px);line-height:.98;font-weight:800;letter-spacing:-.02em;max-width:12ch}
+.reflect{font-size:clamp(40px,7.4vw,96px);line-height:.98;font-weight:800;letter-spacing:-.02em;max-width:12ch;transform:scaleY(-1);opacity:.16;
+  -webkit-mask-image:linear-gradient(0deg,#000 0%,transparent 62%);mask-image:linear-gradient(0deg,#000 0%,transparent 62%);
+  filter:blur(1.2px);margin-top:4px;user-select:none;pointer-events:none}
+.hero-row{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-top:34px;position:relative;z-index:3}
+.hero p.lead{font-size:19px;color:#d9dee2;max-width:52ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:14px 22px;border-radius:4px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.y{background:var(--signal);color:var(--ink)}
+.btn.y:hover{background:#ffd54f}
+.btn.o{border-color:#ffffff66;color:#fff}
+.btn.o:hover{border-color:#fff}
+.specs{border-left:2px solid var(--signal);padding-left:18px;font-size:14px;color:#cfd5da}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed #ffffff26}
+.specs b{color:#fff;font-weight:600}
+.floor{display:block;width:100%;height:auto;margin-top:30px}
+.trowel{transform-origin:0 0;animation:spin 3.2s linear infinite}
+.sweep{animation:sweep 4.5s ease-in-out .3s 1 both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sweep{from{transform:translateX(-700px)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.trowel,.sweep{animation:none}}
+
+/* BUILDER */
+.builder{padding:86px 0;background:var(--dust)}
+.builder h2,.section h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.015em;font-weight:800;max-width:20ch}
+.intro{max-width:60ch;margin-top:12px;color:#3c4349}
+.bgrid{display:grid;grid-template-columns:380px 1fr;gap:30px;margin-top:38px}
+.panel{background:#fff;border:1px solid #d5d9dc;border-radius:6px;padding:24px}
+.panel fieldset{border:0;margin-bottom:22px}
+.panel legend{font-weight:700;margin-bottom:10px;font-size:15px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid #d5d9dc;border-radius:5px;padding:10px 12px;cursor:pointer;font-size:15px}
+.opt input{margin-top:4px;accent-color:var(--graphite)}
+.opt:has(input:checked){border-color:var(--graphite);background:#f4f6f7}
+.opt span small{display:block;color:#5b646b;font-size:13px}
+.range{display:flex;align-items:center;gap:12px}
+.range input{flex:1;accent-color:var(--graphite)}
+.range output{min-width:74px;text-align:right;font-weight:600}
+.toggle{display:flex;align-items:center;gap:10px;font-size:15px}
+.toggle input{width:20px;height:20px;accent-color:var(--graphite)}
+.toggle.off{opacity:.45}
+.view{background:var(--graphite);border-radius:6px;color:#fff;padding:26px;display:flex;flex-direction:column;gap:18px}
+.view svg{width:100%;height:auto;background:#1b1f23;border-radius:4px}
+.view h3{font-size:24px;font-weight:800}
+.legend{list-style:none;display:grid;gap:6px;font-size:15px;color:#e6eaed}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend i{width:18px;height:18px;border-radius:3px;flex:none;border:1px solid #ffffff33}
+.legend .hot{color:#ff8a80}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.facts div{background:#ffffff0f;border-radius:4px;padding:12px;font-size:14px;color:#cdd3d8}
+.facts b{display:block;color:#fff;font-size:17px;margin-top:2px}
+.view .btn{align-self:flex-start}
+
+/* SECTIONS */
+.section{padding:86px 0}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:36px;border-top:2px solid var(--ink)}
+.svc article{padding:28px 26px 28px 0;border-bottom:1px solid #c8cdd1;display:grid;grid-template-columns:56px 1fr;gap:16px}
+.svc article:nth-child(odd){border-right:1px solid #c8cdd1}
+.svc article:nth-child(even){padding-left:26px}
+.svc h3{font-size:21px;margin-bottom:6px}
+.svc p{color:#3c4349;font-size:16px}
+.sheet{background:#fff;padding:86px 0}
+.table{margin-top:34px;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.trow{display:grid;grid-template-columns:200px 1fr 1fr;border-bottom:1px solid #cfd4d8}
+.trow:last-child{border-bottom:0}
+.trow>*{padding:16px 18px}
+.trow.h{background:var(--ink);color:#fff;font-weight:700;font-size:15px}
+.trow .k{font-weight:700;background:#f4f6f7}
+.trow p{font-size:15.5px;color:#30373c}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px;counter-reset:s}
+.steps li{list-style:none;border-top:4px solid var(--slab);padding-top:16px}
+.steps li b{display:block;font-size:19px;margin-bottom:6px}
+.steps li p{font-size:15.5px;color:#3c4349}
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:12px;margin-top:34px}
+.ph{border-radius:4px;position:relative;overflow:hidden;background:linear-gradient(115deg,#5d666e 0%,#8d959b 40%,#c3c8cc 48%,#8d959b 56%,#4e575e 100%);display:flex;align-items:flex-end;padding:14px;color:#fff;font-size:14px}
+.ph:first-child{grid-row:span 2}
+.ph span{background:#15191Ccc;padding:6px 10px;border-radius:3px}
+.contact{background:var(--graphite);color:#fff;padding:86px 0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:30px}
+.cinfo a.big{font-size:clamp(28px,3.4vw,40px);font-weight:800;text-decoration:none;display:inline-block;margin:6px 0 16px;border-bottom:3px solid var(--signal)}
+.cinfo dl{display:grid;grid-template-columns:110px 1fr;gap:10px 14px;font-size:16px;color:#d8dde1}
+.cinfo dt{color:var(--concrete)}
+form{background:#fff;color:var(--ink);border-radius:6px;padding:26px;display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input[type=text],input[type=tel],input[type=email],textarea{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #c8cdd1;border-radius:4px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.note{display:none;background:#fff6d6;border-left:4px solid var(--signal);padding:12px;font-size:15px}
+.note.on{display:block}
+footer{background:var(--ink);color:#aab2b8;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){
+  .nav ul{display:none}
+  .hero-row,.bgrid,.cgrid{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .svc{grid-template-columns:1fr}
+  .svc article,.svc article:nth-child(even){padding:22px 0;border-right:0}
+  .trow{grid-template-columns:1fr}
+  .trow.h{display:none}
+  .trow .k{background:var(--ink);color:#fff}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 140px 140px}
+  .ph:first-child{grid-column:span 2;grid-row:auto}
+  .floor{margin-top:0}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .facts{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .brand small{display:none}
+  .call{padding:9px 12px;font-size:14px}
+  .reflect{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Návrh nového webu pro <b>Podlahy Malúšek</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Podlahy Malúšek, úvod">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="4" fill="#3A4148" stroke="#B8BDC1"/><path d="M6 27h26" stroke="#F2C230" stroke-width="3"/><path d="M9 21c5-5 15-5 20 0" stroke="#fff" stroke-width="2.4" fill="none"/><circle cx="19" cy="13" r="3" fill="#7FB3D5"/></svg>
+      <span>PODLAHY MALÚŠEK<small>leštěné a lité podlahy, Vysočina</small></span>
+    </a>
+    <ul>
+      <li><a href="#skladba">Skladba podlahy</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#postup">Postup</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="call" href="tel:+420604429315">Zavolat 604 429 315</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Beton hladký jako zrcadlo.</h1>
+    <div class="reflect" aria-hidden="true">Beton hladký jako zrcadlo.</div>
+    <div class="hero-row">
+      <div>
+        <p class="lead">Strojně hlazené betonové podlahy s minerálními vsypy, lité anhydritové potěry, garáže a základové desky. Jiří Malúšek, Bystřice nad Pernštejnem a okolí.</p>
+        <div class="hero-cta">
+          <a class="btn y" href="#skladba">Navrhnout skladbu podlahy</a>
+          <a class="btn o" href="tel:+420604429315">604 429 315</a>
+        </div>
+      </div>
+      <div class="specs mono" aria-label="Základní údaje">
+        <div><span>Zhotovení betonové podlahy</span><b>1 až 3 dny</b></div>
+        <div><span>Pochůzná</span><b>následující den</b></div>
+        <div><span>Plné parametry</span><b>do 28 dní</b></div>
+        <div><span>Tloušťka vrstvy</span><b>od 6 cm, ideálně 10+</b></div>
+      </div>
+    </div>
+  </div>
+  <svg class="floor" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4148"/><stop offset="1" stop-color="#15191c"/></linearGradient>
+      <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#cfe6f5" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <polygon points="0,260 1400,260 1400,60 0,60" fill="url(#fl)"/>
+    <g stroke="#ffffff14">
+      <line x1="0" y1="110" x2="1400" y2="110"/><line x1="0" y1="170" x2="1400" y2="170"/>
+      <line x1="350" y1="60" x2="200" y2="260"/><line x1="700" y1="60" x2="700" y2="260"/><line x1="1050" y1="60" x2="1200" y2="260"/>
+    </g>
+    <g class="sweep"><polygon points="560,60 760,60 900,260 620,260" fill="url(#gl)"/></g>
+    <g transform="translate(1120 150)">
+      <ellipse cx="0" cy="40" rx="120" ry="24" fill="#000" opacity=".35"/>
+      <g class="trowel"><g stroke="#B8BDC1" stroke-width="10" stroke-linecap="round"><line x1="-95" y1="0" x2="95" y2="0" transform="scale(1 .25)"/><line x1="0" y1="-95" x2="0" y2="95" transform="scale(1 .25)"/></g></g>
+      <ellipse cx="0" cy="0" rx="104" ry="26" fill="none" stroke="#F2C230" stroke-width="5"/>
+      <rect x="-18" y="-40" width="36" height="40" rx="4" fill="#F2C230"/>
+    </g>
+  </svg>
+</section>
+
+<section class="builder" id="skladba">
+  <div class="wrap">
+    <h2>Poskládejte si podlahu dřív, než přijedeme</h2>
+    <p class="intro">Vyberte, co stavíte, a nastavte plochu. Náčrt ukáže skladbu vrstev a poptávka se vám předvyplní. Přesné řešení s vámi vždy projdeme na místě.</p>
+    <div class="bgrid">
+      <div class="panel">
+        <fieldset>
+          <legend>Co potřebujete?</legend>
+          <div class="opts" id="types">
+            <label class="opt"><input type="radio" name="t" value="garaz" checked><span>Podlaha v garáži<small>hlazený beton s minerálním vsypem</small></span></label>
+            <label class="opt"><input type="radio" name="t" value="deska"><span>Základová deska<small>pro garáž nebo rodinný dům</small></span></label>
+            <label class="opt"><input type="radio" name="t" value="dilna"><span>Dílna, sklad, parkovací stání<small>strojně hlazená podlaha s vsypem</small></span></label>
+            <label class="opt"><input type="radio" name="t" value="anhydrit"><span>Litý anhydritový potěr<small>podklad pro finální podlahu v domě</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><label for="area" style="display:inline;font-weight:700">Přibližná plocha</label></legend>
+          <div class="range"><input type="range" id="area" min="10" max="400" step="5" value="40"><output for="area" id="areaOut" class="mono">40 m²</output></div>
+        </fieldset>
+        <fieldset>
+          <legend>Doplněk</legend>
+          <label class="toggle off" id="heatWrap"><input type="checkbox" id="heat" disabled> Podlahové topení pod potěrem</label>
+        </fieldset>
+      </div>
+      <div class="view" aria-live="polite">
+        <h3 id="vTitle">Podlaha v garáži</h3>
+        <svg id="section" viewBox="0 0 600 220" role="img" aria-label="Řez skladbou podlahy"></svg>
+        <ul class="legend" id="legend"></ul>
+        <div class="facts">
+          <div>Plocha<b id="fArea">40 m²</b></div>
+          <div>Realizace<b id="fTime">1 až 3 dny</b></div>
+          <div>Pochůzná<b id="fWalk">další den</b></div>
+        </div>
+        <a class="btn y" href="#kontakt" id="toForm">Poslat tuto poptávku</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sluzby">
+  <div class="wrap">
+    <h2>Na co se specializujeme</h2>
+    <div class="svc">
+      <article>
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="30" width="48" height="18" fill="#3A4148"/><path d="M4 30h48" stroke="#7FB3D5" stroke-width="3"/><path d="M14 22l6-12h16l6 12z" fill="none" stroke="#22272C" stroke-width="2.5"/></svg>
+        <div><h3>Strojně hlazené betonové podlahy</h3><p>S minerálními vsypy pro garáže, dílny, sklady i parkovací stání. Hladký povrch, který se snadno udržuje a vydrží provozní zátěž.</p></div>
+      </article>
+      <article>
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M6 40c8-6 14 6 22 0s14 6 22 0" fill="none" stroke="#7FB3D5" stroke-width="3"/><rect x="4" y="44" width="48" height="6" fill="#3A4148"/><path d="M28 8v22" stroke="#22272C" stroke-width="3"/><path d="M20 22l8 8 8-8" fill="none" stroke="#22272C" stroke-width="3"/></svg>
+        <div><h3>Lité anhydritové potěry</h3><p>Podklad pro finální podlahu v rodinných domech, kancelářích i sociálních zařízeních. Dobře vede teplo, proto se hodí k podlahovému topení.</p></div>
+      </article>
+      <article>
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M8 26L28 10l20 16v22H8z" fill="none" stroke="#22272C" stroke-width="2.5"/><rect x="18" y="32" width="20" height="16" fill="#3A4148"/><path d="M18 36h20M18 40h20M18 44h20" stroke="#B8BDC1"/></svg>
+        <div><h3>Garážové podlahy</h3><p>Pevná a hladká podlaha do garáže, kterou stačí zamést a umýt. Odolá olejům, soli i pneumatikám.</p></div>
+      </article>
+      <article>
+        <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="34" width="48" height="12" fill="#3A4148"/><g stroke="#F2C230" stroke-width="2"><path d="M10 34v12M22 34v12M34 34v12M46 34v12"/></g><path d="M4 28h48" stroke="#22272C" stroke-width="2.5" stroke-dasharray="4 4"/></svg>
+        <div><h3>Základové desky</h3><p>Desku pro garáž nebo dům navrhneme spolu s vámi a zajistíme beton včetně čerpadla a všeho potřebného.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="wrap">
+    <h2>Technický list v kostce</h2>
+    <p class="intro">Proč hlazený beton a proč anhydrit. Bez zbytečných slov, tak jak se nás zákazníci nejčastěji ptají.</p>
+    <div class="table" role="table" aria-label="Srovnání podlah">
+      <div class="trow h" role="row"><span role="columnheader">Vlastnost</span><span role="columnheader">Hlazená betonová podlaha</span><span role="columnheader">Litý anhydritový potěr</span></div>
+      <div class="trow" role="row"><span class="k" role="rowheader">Pokládka</span><p role="cell">Na mnoho různých povrchů, vrstva od 6 cm, nejlépe 10 cm a více.</p><p role="cell">Tekutý materiál dokonale zateče a vyplní každou skulinku v podlaze.</p></div>
+      <div class="trow" role="row"><span class="k" role="rowheader">Rychlost</span><p role="cell">Hotovo za 1 až 3 dny, druhý den pochůzné, plné parametry do 28 dní.</p><p role="cell">Běžné místnosti zvládneme během pár hodin na stavbě.</p></div>
+      <div class="trow" role="row"><span class="k" role="rowheader">Údržba a odolnost</span><p role="cell">Hladký povrch téměř bez údržby, vysoká odolnost proti zátěži.</p><p role="cell">Odolnost proti roztažnosti, nízké riziko prasklin.</p></div>
+      <div class="trow" role="row"><span class="k" role="rowheader">Kam se hodí</span><p role="cell">Garáže, dílny, sklady, parkovací stání, haly.</p><p role="cell">Rodinné domy, kanceláře, podlahové topení.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="postup">
+  <div class="wrap">
+    <h2>Jak to probíhá</h2>
+    <ol class="steps">
+      <li><b>Zavoláte nebo napíšete</b><p>Řeknete nám, co stavíte a jak velká plocha to je.</p></li>
+      <li><b>Prohlídka a návrh</b><p>Vše s vámi projdeme, aby řešení bylo co nejlepší a nejefektivnější.</p></li>
+      <li><b>Realizace</b><p>Zajistíme beton i čerpadlo, podlahu položíme a strojně vyhladíme.</p></li>
+      <li><b>Předání</b><p>Řekneme vám, kdy na podlahu můžete chodit a kdy ji plně zatížit.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <h2>Ukázky zakázek</h2>
+    <div class="gallery">
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Garáž</span></div>
+      <div class="ph"><span>Anhydrit</span></div>
+      <div class="ph"><span>Hala</span></div>
+      <div class="ph"><span>Základová deska</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <h2 style="font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.1">Pojďme probrat vaši podlahu</h2>
+    <div class="cgrid">
+      <div class="cinfo">
+        <a class="big mono" href="tel:+420604429315">+420 604 429 315</a>
+        <dl>
+          <dt>Majitel</dt><dd>Jiří Malúšek</dd>
+          <dt>E-mail</dt><dd><a href="mailto:jirimalusek@seznam.cz">jirimalusek@seznam.cz</a></dd>
+          <dt>Adresa</dt><dd>Jívová 888, 593 01 Bystřice nad Pernštejnem</dd>
+          <dt>IČO</dt><dd>70405034</dd>
+          <dt>Působíme</dt><dd>Bystřice nad Pernštejnem a Vysočina</dd>
+        </dl>
+      </div>
+      <form id="form" novalidate>
+        <label>Jméno<input type="text" name="jmeno" autocomplete="name"></label>
+        <label>Telefon<input type="tel" name="tel" autocomplete="tel"></label>
+        <label>E-mail<input type="email" name="email" autocomplete="email"></label>
+        <label>Zpráva<textarea name="msg" id="msg">Dobrý den, mám zájem o podlahu v garáži, přibližně 40 m².</textarea></label>
+        <button class="btn y" type="submit">Odeslat poptávku</button>
+        <p class="note" id="note" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Podlahy Malúšek</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+const T={
+  garaz:{n:"Podlaha v garáži",time:"1 až 3 dny",walk:"další den",msg:"podlahu v garáži",
+    layers:[["Minerální vsyp, strojně hlazený","#9aa3aa",14],["Betonová deska","#6b747b",64],["Podkladní vrstva","#4a5157",40],["Zhutněný štěrk","#8a7a62",50]]},
+  deska:{n:"Základová deska",time:"podle projektu",walk:"další den",msg:"základovou desku",
+    layers:[["Betonová deska s výztuží","#6b747b",80],["Hydroizolace","#2c5b7a",10],["Podkladní beton","#4a5157",36],["Zhutněný štěrk","#8a7a62",56]]},
+  dilna:{n:"Dílna, sklad, stání",time:"1 až 3 dny",walk:"další den",msg:"hlazenou podlahu do dílny nebo skladu",
+    layers:[["Minerální vsyp, strojně hlazený","#9aa3aa",14],["Betonová deska","#6b747b",76],["Podkladní vrstva","#4a5157",40],["Zhutněný štěrk","#8a7a62",50]]},
+  anhydrit:{n:"Litý anhydritový potěr",time:"pár hodin",walk:"podle druhu potěru",msg:"litý anhydritový potěr",
+    layers:[["Finální krytina (dlažba, vinyl, dřevo)","#c9b48f",14],["Anhydritový potěr","#d9d4c7",50],["Tepelná izolace","#e8e3a8",44],["Nosná konstrukce","#4a5157",50]]}
+};
+const svg=document.getElementById('section'),area=document.getElementById('area'),heat=document.getElementById('heat'),hw=document.getElementById('heatWrap');
+function draw(){
+  const k=document.querySelector('input[name=t]:checked').value,d=T[k],a=+area.value;
+  heat.disabled=k!=='anhydrit';hw.classList.toggle('off',heat.disabled);if(heat.disabled)heat.checked=false;
+  let y=24,out='<line x1="20" y1="16" x2="580" y2="16" stroke="#7FB3D5" stroke-width="1" stroke-dasharray="3 5"/>',lg='';
+  d.layers.forEach((l,i)=>{
+    out+=`<rect x="20" y="${y}" width="560" height="${l[2]}" fill="${l[1]}"/>`;
+    if(i===0&&k!=='deska'&&k!=='anhydrit')out+=`<rect x="20" y="${y}" width="560" height="4" fill="#cfe6f5" opacity=".8"/>`;
+    if(heat.checked&&i===1){for(let x=50;x<570;x+=43)out+=`<circle cx="${x}" cy="${y+l[2]-12}" r="8" fill="none" stroke="#e2574c" stroke-width="3"/>`}
+    lg+=`<li><i style="background:${l[1]}"></i>${l[0]}</li>`;
+    if(heat.checked&&i===1)lg+='<li class="hot"><i style="background:#e2574c"></i>Trubky podlahového topení</li>';
+    y+=l[2];
+  });
+  document.getElementById('legend').innerHTML=lg;
+  svg.innerHTML=out;
+  document.getElementById('vTitle').textContent=d.n;
+  document.getElementById('areaOut').textContent=a+' m²';
+  document.getElementById('fArea').textContent=a+' m²';
+  document.getElementById('fTime').textContent=d.time;
+  document.getElementById('fWalk').textContent=d.walk;
+  document.getElementById('msg').value=`Dobrý den, mám zájem o ${d.msg}${heat.checked?' s podlahovým topením':''}, přibližně ${a} m². Prosím o nezávaznou nabídku.`;
+}
+document.querySelectorAll('input[name=t]').forEach(r=>r.addEventListener('change',draw));
+area.addEventListener('input',draw);heat.addEventListener('change',draw);draw();
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('note').classList.add('on')});
+</script>
+</body>
+</html>

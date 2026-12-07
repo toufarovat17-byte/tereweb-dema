@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Autoservis Karel Rotkovský – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asphalt:#1E2329;
+  --panel:#2A3038;
+  --amber:#F2A900;
+  --red:#D7263D;
+  --blue:#2E86AB;
+  --chalk:#F3F4F2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Barlow",system-ui,sans-serif;font-size:17px;line-height:1.55;color:#1b1f24;background:var(--chalk)}
+h1,h2,h3,.cond{font-family:"Saira Condensed",sans-serif;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.demo{background:var(--amber);color:#1b1f24;text-align:center;font-size:14px;padding:8px 14px}
+header{background:var(--asphalt);color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand .cond{font-size:24px;font-weight:800;line-height:.95}
+.brand .cond small{display:block;font-size:14px;font-weight:500;color:#aeb6bf;letter-spacing:.06em}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:15.5px}
+.nav ul a{text-decoration:none;color:#d4d9de}
+.nav ul a:hover{color:var(--amber)}
+.phone{background:var(--amber);color:#1b1f24;text-decoration:none;font-family:"Saira Condensed";font-weight:700;font-size:20px;padding:8px 16px;border-radius:3px;white-space:nowrap}
+.phone:hover{background:#ffc226}
+
+.hero{background:var(--asphalt);color:#fff;padding:56px 0 80px;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(54px,8.6vw,118px);font-weight:800}
+.hero h1 span{display:block;color:var(--amber)}
+.hero p{font-size:19px;color:#c9d0d6;max-width:44ch;margin-top:20px}
+.hb{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;font-family:"Saira Condensed";text-transform:uppercase;font-weight:700;font-size:19px;letter-spacing:.03em;padding:12px 22px;border-radius:3px;text-decoration:none;border:2px solid var(--amber);cursor:pointer}
+.btn.a{background:var(--amber);color:#1b1f24}
+.btn.a:hover{background:#ffc226}
+.btn.g{color:#fff;background:transparent}
+.btn.g:hover{background:#ffffff14}
+.gauge{width:100%;height:auto;max-width:520px;justify-self:end}
+.needle{transform-origin:260px 260px;transform:rotate(-120deg);animation:rev 2.4s cubic-bezier(.3,.1,.2,1) .3s forwards}
+@keyframes rev{0%{transform:rotate(-120deg)}55%{transform:rotate(70deg)}100%{transform:rotate(-40deg)}}
+@media (prefers-reduced-motion:reduce){.needle{animation:none;transform:rotate(-40deg)}}
+
+.dash{padding:90px 0;background:var(--chalk)}
+.dash h2,.sec h2{font-size:clamp(40px,5.4vw,68px);font-weight:800}
+.dash .sub{max-width:62ch;margin-top:14px;color:#454c54}
+.dgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-top:40px}
+.lights{background:var(--asphalt);border-radius:14px;padding:26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;box-shadow:inset 0 0 0 6px #14181c}
+.lt{background:#14181c;border:2px solid #333b44;border-radius:10px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#69737d;cursor:pointer;font:inherit;font-size:13px;padding:8px;text-align:center}
+.lt svg{width:46px;height:46px}
+.lt:hover{border-color:#56616c}
+.lt[aria-pressed=true]{border-color:currentColor;box-shadow:0 0 22px -4px currentColor}
+.lt[aria-pressed=true] span{color:#fff}
+.lt.r[aria-pressed=true]{color:var(--red)}
+.lt.y[aria-pressed=true]{color:var(--amber)}
+.lt.b[aria-pressed=true]{color:#4fb3dd}
+.res{background:#fff;border-radius:14px;padding:28px;border-top:8px solid #c9ced3;display:flex;flex-direction:column;gap:14px}
+.res.r{border-top-color:var(--red)}
+.res.y{border-top-color:var(--amber)}
+.res.b{border-top-color:var(--blue)}
+.res h3{font-size:34px;font-weight:800}
+.badge{align-self:flex-start;font-family:"Saira Condensed";text-transform:uppercase;font-weight:700;font-size:16px;padding:4px 12px;border-radius:3px;background:#e7e9eb}
+.res.r .badge{background:var(--red);color:#fff}
+.res.y .badge{background:var(--amber)}
+.res.b .badge{background:var(--blue);color:#fff}
+.res p{color:#3b424a}
+.res small{color:#6b737b;font-size:14px}
+.res .btn{align-self:flex-start;margin-top:auto}
+
+.sec{padding:90px 0}
+.tread{margin-top:38px;border-top:3px solid #1b1f24}
+.tread li{list-style:none;display:grid;grid-template-columns:90px 1fr 1.3fr;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid #cfd3d7}
+.tread svg{width:70px;height:40px}
+.tread h3{font-size:30px;font-weight:700}
+.tread p{color:#454c54}
+.voices{background:var(--panel);color:#fff;padding:90px 0}
+.voices h2{font-size:clamp(40px,5.4vw,68px);font-weight:800}
+.score{display:flex;align-items:baseline;gap:14px;margin-top:18px;color:#c9d0d6}
+.score b{font-family:"Saira Condensed";font-size:64px;color:var(--amber);font-weight:800}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.vgrid blockquote{border-left:4px solid var(--amber);padding:6px 0 6px 20px;font-size:21px}
+.vgrid cite{display:block;font-style:normal;font-size:14px;color:#aeb6bf;margin-top:8px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.ph{aspect-ratio:1;border-radius:6px;background:
+  repeating-linear-gradient(135deg,#2a3038 0 14px,#232930 14px 28px);color:#fff;display:flex;align-items:flex-end;padding:12px;font-size:14px}
+.ph span{background:#1E2329;border-left:3px solid var(--amber);padding:5px 10px}
+.contact{background:var(--asphalt);color:#fff;padding:90px 0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:46px;margin-top:30px}
+.contact h2{font-size:clamp(40px,5.4vw,68px);font-weight:800}
+.big{font-family:"Saira Condensed";font-weight:800;font-size:clamp(44px,6vw,72px);color:var(--amber);text-decoration:none;display:block;line-height:1}
+.cinfo p{margin-top:14px;color:#d4d9de}
+form{background:#fff;color:#1b1f24;border-radius:10px;padding:26px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,textarea,select{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #c4c9ce;border-radius:4px;width:100%;background:#fff}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.msg{display:none;background:#fff4d1;border-left:4px solid var(--amber);padding:12px;font-size:15px}
+.msg.on{display:block}
+footer{background:#14181c;color:#9aa3ac;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:920px){
+  .nav ul{display:none}
+  .hgrid,.dgrid,.cgrid,.vgrid{grid-template-columns:1fr}
+  .gauge{justify-self:center;max-width:380px}
+  .tread li{grid-template-columns:70px 1fr}
+  .tread li p{grid-column:2}
+  .gal{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .brand .cond{font-size:20px}
+  .phone{font-size:17px;padding:7px 11px}
+  .lights{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px}
+  .lt{aspect-ratio:auto;min-height:104px}
+  .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo">Návrh nového webu pro <b>Autoservis Karel Rotkovský</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Autoservis Karel Rotkovský, úvod">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="#F2A900" stroke-width="4"/><circle cx="22" cy="22" r="8" fill="none" stroke="#fff" stroke-width="3"/><g stroke="#fff" stroke-width="3"><path d="M22 3v8M22 33v8M3 22h8M33 22h8"/></g></svg>
+      <span class="cond">Rotkovský<small>autoservis a pneuservis</small></span>
+    </a>
+    <ul><li><a href="#palubka">Co svítí</a></li><li><a href="#sluzby">Služby</a></li><li><a href="#recenze">Recenze</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+    <a class="phone" href="tel:+420777592075">777 592 075</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Auto zpátky<span>na cestu.</span></h1>
+      <p>Autoservis a pneuservis v Průmyslové ulici v Bystřici nad Pernštejnem. Opravy, servis i přezutí pneumatik na jednom místě.</p>
+      <div class="hb"><a class="btn a" href="#palubka">Něco mi svítí</a><a class="btn g" href="#kontakt">Objednat servis</a></div>
+    </div>
+    <svg class="gauge" viewBox="0 32 520 410" aria-hidden="true">
+      <circle cx="260" cy="260" r="220" fill="#14181c" stroke="#333b44" stroke-width="6"/>
+      <path d="M90 360 A220 220 0 1 1 430 360" fill="none" stroke="#2A3038" stroke-width="22"/>
+      <path d="M352 76 A220 220 0 0 1 430 360" fill="none" stroke="#D7263D" stroke-width="22" stroke-dasharray="4 6"/>
+      <g id="ticks" stroke="#e6e9ec" stroke-width="3"></g>
+      <g font-family="Saira Condensed" font-size="28" fill="#c9d0d6" text-anchor="middle" id="nums"></g>
+      <text x="260" y="330" text-anchor="middle" font-family="Saira Condensed" font-size="22" fill="#69737d">x1000 ot/min</text>
+      <g class="needle"><path d="M256 260 L260 70 L264 260 Z" fill="#F2A900"/></g>
+      <circle cx="260" cy="260" r="22" fill="#2A3038" stroke="#F2A900" stroke-width="4"/>
+    </svg>
+  </div>
+</section>
+
+<section class="dash" id="palubka">
+  <div class="wrap">
+    <h2>Co vám svítí na palubce?</h2>
+    <p class="sub">Klikněte na kontrolku, kterou vidíte. Řekneme vám, jak moc spěchat, a rovnou vám připravíme objednávku do servisu. Přesnou příčinu zjistíme až u nás na diagnostice.</p>
+    <div class="dgrid">
+      <div class="lights" id="lights" role="group" aria-label="Kontrolky"></div>
+      <div class="res" id="res" aria-live="polite">
+        <span class="badge" id="rBadge">Vyberte kontrolku</span>
+        <h3 id="rTitle">Žádná kontrolka nevybrána</h3>
+        <p id="rText">Vyberte vlevo symbol, který vám svítí. Pokud si nejste jistí, zavolejte nám.</p>
+        <small>Orientační rada, nenahrazuje diagnostiku vozu.</small>
+        <a class="btn a" href="#kontakt">Objednat do servisu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sluzby">
+  <div class="wrap">
+    <h2>Autoservis i pneuservis</h2>
+    <ul class="tread">
+      <li><svg viewBox="0 0 70 40" aria-hidden="true"><rect x="2" y="8" width="66" height="24" rx="4" fill="#1E2329"/><g stroke="#F2A900" stroke-width="3"><path d="M12 8l8 24M28 8l8 24M44 8l8 24"/></g></svg><h3>Opravy aut</h3><p>Opravy osobních automobilů podle toho, co vůz potřebuje.</p></li>
+      <li><svg viewBox="0 0 70 40" aria-hidden="true"><rect x="2" y="8" width="66" height="24" rx="4" fill="#1E2329"/><g stroke="#F2A900" stroke-width="3"><path d="M10 20h50M22 8v24M48 8v24"/></g></svg><h3>Servis a údržba</h3><p>Pravidelný servis, aby auto spolehlivě jezdilo dál.</p></li>
+      <li><svg viewBox="0 0 70 40" aria-hidden="true"><rect x="2" y="8" width="66" height="24" rx="4" fill="#1E2329"/><g stroke="#F2A900" stroke-width="3"><path d="M10 14l10 6-10 6M30 14l10 6-10 6M50 14l10 6-10 6"/></g></svg><h3>Pneuservis</h3><p>Přezutí, montáž a vyvážení kol. Letní i zimní sezóna.</p></li>
+      <li><svg viewBox="0 0 70 40" aria-hidden="true"><rect x="2" y="8" width="66" height="24" rx="4" fill="#1E2329"/><g fill="#F2A900"><circle cx="18" cy="20" r="4"/><circle cx="35" cy="20" r="4"/><circle cx="52" cy="20" r="4"/></g></svg><h3>Diagnostika závad</h3><p>Když něco svítí nebo zní divně, podíváme se, kde je problém.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="voices" id="recenze">
+  <div class="wrap">
+    <h2>Co říkají zákazníci</h2>
+    <div class="score"><b>4,3</b><span>hodnocení z 6 recenzí na Firmy.cz</span></div>
+    <div class="vgrid">
+      <blockquote>„Příjemný pán na příjmu, dobře se s ním jedná, doporučuju.“<cite>Martin S., Firmy.cz, únor 2026</cite></blockquote>
+      <blockquote>„Super přístup.“<cite>Zákazník, Firmy.cz, říjen 2026</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Z dílny</h2>
+    <div class="gal">
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Dílna</span></div>
+      <div class="ph"><span>Pneuservis</span></div>
+      <div class="ph"><span>Příjem vozu</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <h2>Objednejte se</h2>
+    <div class="cgrid">
+      <div class="cinfo">
+        <a class="big" href="tel:+420777592075">777 592 075</a>
+        <p><a href="mailto:info@autoservis-rk.cz">info@autoservis-rk.cz</a></p>
+        <p>Autoservis Karel Rotkovský<br>Průmyslová 1418<br>593 01 Bystřice nad Pernštejnem</p>
+        <p style="font-size:14px;color:#9aa3ac">IČO 75657066</p>
+      </div>
+      <form id="f" novalidate>
+        <div class="two"><label>Jméno<input name="n" autocomplete="name"></label><label>Telefon<input name="t" type="tel" autocomplete="tel"></label></div>
+        <div class="two"><label>Značka a model<input name="car" placeholder="např. Škoda Octavia"></label><label>SPZ (nepovinné)<input name="spz"></label></div>
+        <label>Co je potřeba<textarea id="msg" name="m">Dobrý den, chtěl bych objednat auto do servisu.</textarea></label>
+        <button class="btn a" type="submit">Odeslat objednávku</button>
+        <p class="msg" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Autoservis Karel Rotkovský</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+// gauge ticks
+(function(){const t=document.getElementById('ticks'),n=document.getElementById('nums');let h='',m='';
+for(let i=0;i<=8;i++){const a=(-120+i*30)*Math.PI/180,x1=260+Math.sin(a)*196,y1=260-Math.cos(a)*196,x2=260+Math.sin(a)*176,y2=260-Math.cos(a)*176;
+h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;m+=`<text x="${260+Math.sin(a)*148}" y="${270-Math.cos(a)*148}">${i}</text>`}
+t.innerHTML=h;n.innerHTML=m})();
+const L=[
+ {k:"motor",n:"Motor",c:"y",u:"Brzy do servisu",t:"Kontrola motoru",d:"Řídicí jednotka hlásí závadu motoru nebo emisí. Pokud kontrolka bliká a motor cuká, jeďte opatrně a co nejdřív k nám.",svg:'<path d="M8 20h6v-4h8v-4h10l4 4h6v6h4v8h-4v6h-6l-4 4H18l-4-4H8z" fill="none" stroke="currentColor" stroke-width="3"/>'},
+ {k:"olej",n:"Tlak oleje",c:"r",u:"Zastavte hned",t:"Tlak oleje",d:"Motor nemusí mít dost oleje nebo tlaku. Bezpečně zastavte, vypněte motor a nejezděte dál. Zavolejte nám.",svg:'<path d="M6 30h22l10-8 8 2-10 10H6z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M42 30q2 4 0 6q-2-2 0-6z" fill="currentColor"/>'},
+ {k:"brzdy",n:"Brzdy",c:"r",u:"Zastavte hned",t:"Brzdový systém",d:"Může jít o nízkou hladinu brzdové kapaliny nebo závadu brzd. S brzdami neriskujte, auto přivezte nebo nám zavolejte.",svg:'<circle cx="24" cy="24" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 12a18 18 0 0 0 0 24M38 12a18 18 0 0 1 0 24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 18v7M24 29v1" stroke="currentColor" stroke-width="3"/>'},
+ {k:"baterie",n:"Dobíjení",c:"r",u:"Do servisu ještě dnes",t:"Dobíjení baterie",d:"Alternátor nejspíš nedobíjí. Auto pojede jen na baterii a brzy může zhasnout. Dojeďte co nejkratší cestou k nám.",svg:'<rect x="8" y="14" width="32" height="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 10v4M34 10v4M14 25h6M28 25h6M31 22v6" stroke="currentColor" stroke-width="3"/>'},
+ {k:"teplota",n:"Teplota",c:"r",u:"Zastavte hned",t:"Přehřátý motor",d:"Motor je příliš teplý. Zastavte, nechte ho vychladnout a víčko chladiče za horka neotvírejte.",svg:'<path d="M24 8v20" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="32" r="5" fill="currentColor"/><path d="M28 14h6M28 20h6M10 40q4-3 8 0t8 0 8 0 8 0" fill="none" stroke="currentColor" stroke-width="3"/>'},
+ {k:"pneu",n:"Tlak pneu",c:"y",u:"Brzy do servisu",t:"Tlak v pneumatikách",d:"Některá pneumatika má nízký tlak. Zkontrolujte ji, dohustěte, a pokud tlak znovu klesá, přijeďte na pneuservis.",svg:'<path d="M12 12q-4 12 0 24h24q4-12 0-24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 18v9M24 31v1" stroke="currentColor" stroke-width="3"/>'},
+ {k:"abs",n:"ABS",c:"y",u:"Brzy do servisu",t:"ABS",d:"Brzdy fungují, ale bez protiblokovacího systému. Jezděte opatrněji a objednejte se na diagnostiku.",svg:'<circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="3"/><text x="24" y="29" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="Saira Condensed">ABS</text>'},
+ {k:"servis",n:"Servis",c:"b",u:"Naplánujte termín",t:"Servisní interval",d:"Blíží se pravidelný servis. Nic nehoří, ale objednejte se, ať auto vydrží spolehlivé.",svg:'<path d="M14 34l12-12M30 10a8 8 0 0 0-4 14l10 10a4 4 0 0 0 6-6L32 18a8 8 0 0 0-2-8l-4 4-4-2-2-4z" fill="none" stroke="currentColor" stroke-width="3"/>'}
+];
+const box=document.getElementById('lights'),res=document.getElementById('res');
+L.forEach(l=>{const b=document.createElement('button');b.className='lt '+l.c;b.setAttribute('aria-pressed','false');b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${l.svg}</svg><span>${l.n}</span>`;
+  b.addEventListener('click',()=>{box.querySelectorAll('.lt').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    res.className='res '+l.c;document.getElementById('rBadge').textContent=l.u;document.getElementById('rTitle').textContent=l.t;document.getElementById('rText').textContent=l.d;
+    document.getElementById('msg').value=`Dobrý den, na palubní desce mi svítí kontrolka: ${l.t.toLowerCase()}. Prosím o termín v servisu.`});
+  box.appendChild(b)});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').classList.add('on')});
+</script>
+</body>
+</html>

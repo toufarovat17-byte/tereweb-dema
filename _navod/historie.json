@@ -974,5 +974,104 @@
     "hero": "centrovaná široká typografie s gradientovým slovem, pod ní celošířkový SVG řez podlahou s trubkami od studené po teplou a stoupajícími vlnami tepla",
     "interakce": "plánovač podlahového topení: místnost, plocha posuvníkem, typ podlahy a doplňky, SVG smyčka trubek se překreslí podle rozměrů, předvyplnění formuláře",
     "layout": "tmavý ovládací panel vedle světlého náhledu, tmavá sekce 3 gradientových karet služeb, 3 sloupce s barevnou horní linkou, vodorovně posuvná galerie, kontakt bílá karta + formulář"
+  },
+  {
+    "slug": "podlahy-malusek",
+    "datum": "2026-12-07",
+    "obor": "strojně hlazené betonové podlahy, lité anhydritové potěry, základové desky",
+    "pisma": [
+      "Mona Sans",
+      "JetBrains Mono"
+    ],
+    "paleta": [
+      "#22272C",
+      "#3A4148",
+      "#B8BDC1",
+      "#EEF0F1",
+      "#7FB3D5",
+      "#F2C230"
+    ],
+    "hero": "obří nadpis na grafitové ploše se zrcadlovým odrazem textu, pod ním SVG lesklá betonová podlaha s přejíždějícím odleskem a rotující hladičkou, vpravo technické údaje v mono písmu",
+    "interakce": "skladba podlahy: typ (garáž, základová deska, dílna, anhydrit), plocha posuvníkem, podlahové topení, živý SVG řez vrstvami s legendou a fakty o realizaci, předvyplnění poptávky",
+    "layout": "služby jako 2x2 řádky s ikonami a linkami, technický list jako srovnávací tabulka, postup 4 sloupce s horní linkou, galerie 1 velká + 4 s lesklým gradientem, grafitový kontakt"
+  },
+  {
+    "slug": "rp-podlahy",
+    "datum": "2026-12-07",
+    "obor": "pokládka podlah (dřevo, laminát, vinyl, PVC, koberce, marmoleum, lité podlahy), montáž dveří",
+    "pisma": [
+      "Brygada 1918",
+      "Wix Madefor Text"
+    ],
+    "paleta": [
+      "#F7F7F4",
+      "#1F4D3F",
+      "#C89B63",
+      "#6B4A2F",
+      "#DDE6E0",
+      "#262626"
+    ],
+    "hero": "bílý split, vlevo patkový nadpis s kurzívou v ořechové barvě, vpravo text a oblá tlačítka, pod tím celošířkový pás 7 vzorků podlah, které vyjedou zespodu",
+    "interakce": "vizualizér místnosti: výběr místnosti (obývák, kuchyň, ložnice, garáž) a materiálu, SVG perspektivní pokoj s překreslenou podlahou (prkna, dlaždice, koberec, mramorování), tip k materiálu, předvyplnění formuláře",
+    "layout": "nabídka jako index 2 sloupce s barevnými vzorky, lahvově zelený pás 3 důvodů s dubovou levou linkou, vodorovně posuvná galerie vzorů, kontakt šalvějová karta + formulář"
+  },
+  {
+    "slug": "kosmeticky-salon-sona-kolbabkova",
+    "datum": "2026-12-07",
+    "obor": "kosmetický salón",
+    "pisma": [
+      "Marcellus",
+      "Kumbh Sans"
+    ],
+    "paleta": [
+      "#F4F6F3",
+      "#2F4A45",
+      "#9DB5A8",
+      "#E3ECE6",
+      "#C9A46C"
+    ],
+    "hero": "karta přes ilustraci: oválné zrcadlo se zlatým rámem uprostřed celoplošné SVG scény s pohupujícími se listy a kapkami",
+    "interakce": "pleťový deník: 3 skupiny radio pilulek (jak se pleť cítí, přání, část dne), linkovaný zápis s orientační radou, předvyplnění objednávky",
+    "layout": "tmavě šalvějový proužek, bílá sekce deníku 2 sloupce, péče jako 3 karty s obloukovým vrškem, tmavá časová osa 4 kroky se zlatou linkou, galerie 3x2 gradienty, kontakt text + formulář"
+  },
+  {
+    "slug": "autoservis-karel-rotkovsky",
+    "datum": "2026-12-07",
+    "obor": "autoservis a pneuservis",
+    "pisma": [
+      "Saira Condensed",
+      "Barlow"
+    ],
+    "paleta": [
+      "#1E2329",
+      "#2A3038",
+      "#F2A900",
+      "#D7263D",
+      "#2E86AB",
+      "#F3F4F2"
+    ],
+    "hero": "split na asfaltové ploše, vlevo obří kondenzovaný verzálkový nadpis s jantarovým druhým řádkem, vpravo SVG otáčkoměr s ručičkou, která se při načtení vytočí",
+    "interakce": "Co svítí na palubce: 8 kontrolek jako tlačítka (aria-pressed), barevná karta s naléhavostí a orientační radou, předvyplnění objednávky do servisu",
+    "layout": "služby jako řádky s ikonou běhounu, tmavý pás se skutečnými recenzemi a skóre 4,3, galerie 4 pruhované čtverce, asfaltový kontakt s obřím telefonem"
+  },
+  {
+    "slug": "radek-blaha",
+    "datum": "2026-12-07",
+    "obor": "stavební firma, rodinné domy na klíč, rekonstrukce bytových jader, zednické práce",
+    "pisma": [
+      "Encode Sans Expanded",
+      "Source Serif 4"
+    ],
+    "paleta": [
+      "#10263A",
+      "#3A7CA5",
+      "#E8692E",
+      "#EDEFF2",
+      "#C9D3DC",
+      "#FFFFFF"
+    ],
+    "hero": "horizontální pás: nadpis na milimetrové mřížce a pod ním SVG pás 4 fází stavby domu (základy, zdivo, krov, hotový dům), které postupně naskočí, s popisky v tmavém pruhu",
+    "interakce": "před a po bytového jádra: posuvník a tažení porovnává umakart a zděnou koupelnu, vedle checklist přání s počtem a předvyplněním poptávky",
+    "layout": "služby 3 sloupce oddělené linkami pod silnou čarou, tmavý postup jako tabulka nadpis vlevo text vpravo, galerie 3x2 modrotiskové plány, kontakt s formulářem v silném rámu"
   }
 ]
