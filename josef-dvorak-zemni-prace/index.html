@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Josef Dvořák, zemní práce – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tomorrow:wght@500;700;800&family=Overpass:wght@400;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--map:#E9EEE3;--contour:#8A6A43;--water:#3D8FC6;--yellow:#F5B700;--ink:#1E231C;--grass:#C9D8B4;--white:#fff;--muted:#525A4C;
+--h:'Tomorrow',system-ui,sans-serif;--b:'Overpass',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--b);font-size:17px;line-height:1.6;color:var(--ink);background:var(--white)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.strip{background:var(--ink);color:#e9eee3;font-size:14px;text-align:center;padding:8px 16px}
+nav{background:var(--yellow)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font-family:var(--h);font-weight:800;font-size:20px;line-height:1}
+.logo small{display:block;font-family:var(--b);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.links{display:flex;gap:26px;font-weight:600;font-size:15px}.links a{text-decoration:none}.links a:hover{text-decoration:underline}
+.call{background:var(--ink);color:var(--yellow);text-decoration:none;font-family:var(--h);font-weight:700;padding:10px 16px;white-space:nowrap;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+/* hero map */
+.hero{position:relative;background:var(--map);overflow:hidden;min-height:560px;display:flex;align-items:center}
+.hero svg.topo{position:absolute;inset:0;width:100%;height:100%}
+.topo .c{fill:none;stroke:var(--contour);stroke-width:1.3;opacity:.45}
+.topo .c.b{stroke-width:2.2;opacity:.6}
+.topo .dig{fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:14 9;stroke-dashoffset:400;animation:dig 2.2s ease-out .3s forwards}
+@keyframes dig{to{stroke-dashoffset:0}}
+.topo .pond{fill:var(--water);transform-origin:1120px 380px;transform:scale(0);animation:fill 1s cubic-bezier(.3,1.4,.5,1) 2.2s forwards}
+@keyframes fill{to{transform:scale(1)}}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:70px;padding-bottom:70px}
+.hero h1{font-family:var(--h);font-weight:800;font-size:clamp(40px,6.4vw,82px);line-height:1;margin:0 0 20px;max-width:12ch;text-shadow:0 0 18px var(--map),0 0 4px var(--map)}
+.hero p{max-width:470px;font-size:19px;margin:0 0 26px;background:rgba(233,238,227,.85)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--h);font-weight:700;font-size:16px;padding:14px 22px;text-decoration:none;border:0;cursor:pointer;display:inline-block}
+.btn.y{background:var(--yellow);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}.btn.y:hover{transform:translate(1px,1px);box-shadow:3px 3px 0 var(--ink)}
+.btn.k{background:var(--ink);color:#fff}
+.coord{position:absolute;right:20px;bottom:16px;font-family:var(--h);font-size:13px;color:var(--contour);z-index:1}
+/* sections */
+section{padding:84px 0}
+h2{font-family:var(--h);font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.05;margin:0 0 12px}
+.sub{color:var(--muted);max-width:640px;margin:0 0 38px}
+/* planner */
+.plan{background:var(--ink);color:#fff}
+.plan .sub{color:#b9c2b1}
+.pg{display:grid;grid-template-columns:330px 1fr;gap:30px;align-items:start}
+.layers{display:grid;gap:10px}
+.layers button{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;background:#2a3127;color:#fff;border:2px solid #3a4336;padding:13px 14px;cursor:pointer}
+.layers button:hover{border-color:#6b7763}
+.layers button[aria-pressed="true"]{border-color:var(--yellow);background:#343a23}
+.sw{width:26px;height:26px;flex:none;border:2px solid #fff}
+.layers b{display:block;font-weight:700}
+.layers small{display:block;color:#b9c2b1;font-size:14px;line-height:1.35}
+.board{background:var(--map);border:2px solid #3a4336;position:relative}
+.board svg{display:block;width:100%;height:auto}
+.legend{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#2a3127;padding:14px 16px}
+.legend p{margin:0;font-size:15px;color:#dfe5d8}
+.lyr{opacity:0;transition:opacity .45s}
+.lyr.on{opacity:1}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:3px solid var(--ink)}
+.svc div{padding:26px 24px 26px 0;border-bottom:1px solid #d7ddd0}
+.svc div:nth-child(3n+2),.svc div:nth-child(3n+3){padding-left:24px;border-left:1px solid #d7ddd0}
+.svc h3{font-family:var(--h);font-weight:700;font-size:21px;margin:10px 0 6px}
+.svc p{margin:0;color:var(--muted)}
+/* how */
+.how{background:var(--map)}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:54px 1fr;gap:14px;padding:16px 0;border-bottom:1px dashed var(--contour)}
+.steps li::before{content:counter(s);font-family:var(--h);font-weight:800;font-size:26px;width:46px;height:46px;display:grid;place-items:center;background:var(--yellow);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--muted)}
+.hrs{background:var(--white);border:2px solid var(--ink);padding:26px;box-shadow:8px 8px 0 var(--yellow)}
+.hrs h3{font-family:var(--h);margin:0 0 6px;font-size:24px}
+.hrs .big{font-family:var(--h);font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1;margin:10px 0}
+.hrs p{margin:0;color:var(--muted)}
+/* gallery */
+.gal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px}
+.ph{min-height:230px;display:grid;place-items:center;text-align:center;padding:18px;font-family:var(--h);font-weight:700;border:2px solid var(--ink);
+background:repeating-radial-gradient(circle at 30% 60%,var(--map) 0 14px,#d9e1cf 14px 16px)}
+.ph:nth-child(2){background:repeating-linear-gradient(45deg,#f3d27a 0 12px,var(--yellow) 12px 24px)}
+.ph:nth-child(3){background:repeating-radial-gradient(circle at 70% 30%,#cfe2ef 0 12px,#b5d3e8 12px 14px)}
+.ph span{background:var(--white);padding:8px 12px;border:2px solid var(--ink)}
+/* contact */
+.cg{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+.cl{display:grid;gap:0;margin:0}
+.cl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #d7ddd0}
+.cl dt{font-family:var(--h);font-weight:700;color:var(--contour)}
+.cl dd{margin:0;font-weight:600}
+form{background:var(--map);padding:26px;display:grid;gap:14px;border:2px solid var(--ink)}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,textarea{font:inherit;font-size:16px;border:2px solid #b8c2ac;padding:11px 13px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.ok{display:none;background:var(--ink);color:#fff;padding:13px 15px;font-size:15px}.ok.show{display:block}
+footer{background:var(--ink);color:#b9c2b1;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:920px){.links{display:none}.pg,.hg,.cg{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.svc div:nth-child(n){padding:22px 18px 22px 0;border-left:0}.svc div:nth-child(2n){padding-left:18px;border-left:1px solid #d7ddd0}}
+@media (max-width:600px){.svc{grid-template-columns:1fr}.svc div:nth-child(2n){padding-left:0;border-left:0}.gal{grid-template-columns:1fr}.hero{min-height:520px}.logo small{display:none}section{padding:60px 0}.cl div{grid-template-columns:1fr;gap:2px}.coord{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.topo .dig{stroke-dashoffset:0}.topo .pond{transform:none}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Josef Dvořák, zemní práce</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav><div class="wrap">
+  <a class="logo" href="#" aria-label="Josef Dvořák, zemní práce, úvod">
+    <svg width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><rect x="2" y="20" width="22" height="9" fill="#1E231C"/><rect x="6" y="11" width="12" height="9" fill="#1E231C"/><circle cx="7" cy="30" r="3" fill="#F5B700" stroke="#1E231C" stroke-width="2"/><circle cx="19" cy="30" r="3" fill="#F5B700" stroke="#1E231C" stroke-width="2"/><path d="M18 14 L32 4 L42 16" fill="none" stroke="#1E231C" stroke-width="3.2" stroke-linejoin="round"/><path d="M38 16 h8 l-3 7 h-6z" fill="#1E231C"/></svg>
+    <span>Josef Dvořák<small>zemní práce · Pivonice</small></span>
+  </a>
+  <div class="links"><a href="#plan">Plán pozemku</a><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a></div>
+  <a class="call" href="tel:+420732302868">732 302 868</a>
+</div></nav>
+
+<header class="hero">
+  <svg class="topo" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g>
+      <path class="c" d="M-20 520 C 200 470 380 540 620 480 S 1000 420 1460 470"/>
+      <path class="c b" d="M-20 460 C 220 410 400 480 640 420 S 1020 360 1460 410"/>
+      <path class="c" d="M-20 400 C 240 350 420 420 660 360 S 1040 300 1460 350"/>
+      <path class="c" d="M-20 340 C 260 290 440 360 680 300 S 1060 240 1460 290"/>
+      <path class="c b" d="M-20 280 C 280 230 460 300 700 240 S 1080 180 1460 230"/>
+      <path class="c" d="M-20 220 C 300 170 480 240 720 180 S 1100 120 1460 170"/>
+      <path class="c" d="M-20 160 C 320 110 500 180 740 120 S 1120 60 1460 110"/>
+      <path class="c b" d="M-20 100 C 340 50 520 120 760 60 S 1140 0 1460 50"/>
+      <ellipse class="c" cx="1120" cy="380" rx="160" ry="90"/>
+      <ellipse class="c" cx="1120" cy="380" rx="110" ry="60"/>
+    </g>
+    <path class="dig" d="M760 520 C 860 470 960 430 1040 400"/>
+    <path class="pond" d="M1050 380 C 1050 340 1110 330 1160 340 S 1210 390 1180 410 S 1060 420 1050 380Z"/>
+  </svg>
+  <div class="wrap">
+    <h1>Připravíme terén pro vaši stavbu</h1>
+    <p>Zemní a výkopové práce, terénní úpravy, výkopy pro kanalizace i rybníky. Josef Dvořák z Pivonic u Bystřice nad Pernštejnem.</p>
+    <div class="btns"><a class="btn y" href="#plan">Naplánovat práce</a><a class="btn k" href="tel:+420732302868">Zavolat</a></div>
+  </div>
+  <div class="coord">Pivonice · Bystřice nad Pernštejnem</div>
+</header>
+
+<section class="plan" id="plan"><div class="wrap">
+  <h2>Co se bude na pozemku dělat?</h2>
+  <p class="sub">Zapněte práce, které potřebujete. Na plánku uvidíte, kde se bude kopat, a seznam rovnou pošlete jako poptávku.</p>
+  <div class="pg">
+    <div class="layers" id="layers">
+      <button type="button" aria-pressed="false" data-l="zaklady"><span class="sw" style="background:repeating-linear-gradient(45deg,#1E231C 0 3px,#F5B700 3px 7px)"></span><span><b>Výkop základů</b><small>pro rodinný dům, garáž nebo přístavbu</small></span></button>
+      <button type="button" aria-pressed="false" data-l="kanal"><span class="sw" style="background:#8A6A43"></span><span><b>Kanalizace a přípojky</b><small>rýha od domu k ulici</small></span></button>
+      <button type="button" aria-pressed="false" data-l="rybnik"><span class="sw" style="background:#3D8FC6"></span><span><b>Rybník nebo jezírko</b><small>výkop a tvarování dna i břehů</small></span></button>
+      <button type="button" aria-pressed="false" data-l="teren"><span class="sw" style="background:#C9D8B4"></span><span><b>Terénní úpravy</b><small>srovnání a vyspádování pozemku</small></span></button>
+      <button type="button" aria-pressed="false" data-l="priprava"><span class="sw" style="background:#fff;border-style:dashed"></span><span><b>Přípravné práce</b><small>skrývka a příprava staveniště</small></span></button>
+    </div>
+    <div>
+      <div class="board">
+        <svg viewBox="0 0 720 460" role="img" aria-label="Plánek pozemku s vybranými pracemi">
+          <rect width="720" height="460" fill="#E9EEE3"/>
+          <g fill="none" stroke="#8A6A43" stroke-width="1" opacity=".35"><path d="M0 120 C 200 90 400 150 720 100"/><path d="M0 200 C 220 170 420 230 720 180"/><path d="M0 280 C 240 250 440 310 720 260"/></g>
+          <rect x="0" y="400" width="720" height="60" fill="#c3c7bd"/><text x="20" y="436" font-family="Tomorrow" font-size="16" fill="#1E231C" font-weight="700">ULICE</text>
+          <rect x="30" y="30" width="660" height="350" fill="none" stroke="#1E231C" stroke-width="2" stroke-dasharray="8 6"/>
+          <g class="lyr" id="L-teren"><path d="M380 60 H670 V200 C 600 230 470 190 380 210Z" fill="#C9D8B4"/><g stroke="#6f8a55" stroke-width="2"><path d="M420 110 l20 0 m-8 -6 l8 6 l-8 6"/><path d="M520 140 l20 0 m-8 -6 l8 6 l-8 6"/></g></g>
+          <g class="lyr" id="L-priprava"><rect x="80" y="120" width="250" height="210" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 7"/></g>
+          <g class="lyr" id="L-zaklady"><defs><pattern id="h" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#F5B700"/><rect width="4" height="10" fill="#1E231C"/></pattern></defs><path d="M110 150 H300 V300 H110Z M128 168 V282 H282 V168Z" fill="url(#h)" fill-rule="evenodd"/></g>
+          <rect x="128" y="168" width="154" height="114" fill="#fff" stroke="#1E231C" stroke-width="2"/><text x="205" y="231" text-anchor="middle" font-family="Tomorrow" font-weight="700" font-size="17" fill="#1E231C">DŮM</text>
+          <g class="lyr" id="L-kanal"><path d="M205 282 V350 H420 V400" fill="none" stroke="#8A6A43" stroke-width="10" stroke-linejoin="round"/><circle cx="420" cy="398" r="10" fill="#1E231C"/></g>
+          <g class="lyr" id="L-rybnik"><path d="M470 260 C 480 220 560 215 620 235 S 680 320 630 345 S 470 330 470 260Z" fill="#3D8FC6"/><path d="M500 270 C 520 250 570 250 600 262" fill="none" stroke="#9cc8e6" stroke-width="3"/></g>
+          <g font-family="Tomorrow" font-size="13" fill="#1E231C"><text x="36" y="24">HRANICE POZEMKU</text></g>
+        </svg>
+      </div>
+      <div class="legend" aria-live="polite"><p id="sum">Zatím nic nevybráno.</p><button class="btn y" type="button" id="send">Poslat poptávku</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="sluzby"><div class="wrap">
+  <h2>Služby</h2>
+  <p class="sub">Od první skrývky ornice až po hotový terén kolem domu.</p>
+  <div class="svc">
+    <div><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 26 H32 M8 26 V14 H28 V26" fill="none" stroke="#1E231C" stroke-width="2.5"/><path d="M8 14 L18 6 L28 14" fill="none" stroke="#F5B700" stroke-width="2.5"/></svg><h3>Výkopy základů</h3><p>Výkopy pro základy domů, garáží a dalších staveb.</p></div>
+    <div><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 10 H20 V28 H32" fill="none" stroke="#8A6A43" stroke-width="4"/></svg><h3>Výkopy kanalizací</h3><p>Rýhy pro kanalizaci a přípojky.</p></div>
+    <div><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="20" rx="14" ry="9" fill="#3D8FC6"/></svg><h3>Výkopy rybníků</h3><p>Hloubení rybníků a vodních ploch.</p></div>
+    <div><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 24 C 10 16 18 28 33 18" fill="none" stroke="#6f8a55" stroke-width="3"/><path d="M3 30 H33" stroke="#1E231C" stroke-width="2.5"/></svg><h3>Terénní úpravy</h3><p>Srovnání pozemku, úpravy svahů a okolí domu.</p></div>
+    <div><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="8" width="24" height="20" fill="none" stroke="#1E231C" stroke-width="2.5" stroke-dasharray="4 3"/></svg><h3>Přípravné práce</h3><p>Příprava staveniště před začátkem stavby.</p></div>
+    <div><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 28 L14 10 L22 22 L26 16 L32 28Z" fill="#F5B700" stroke="#1E231C" stroke-width="2"/></svg><h3>Zemní práce</h3><p>Další výkopové a zemní práce podle domluvy.</p></div>
+  </div>
+</div></section>
+
+<section class="how"><div class="wrap hg">
+  <div>
+    <h2>Jak to probíhá</h2>
+    <ol class="steps">
+      <li><div><b>Zavoláte</b><span>Popíšete, co a kde je potřeba vykopat nebo upravit.</span></div></li>
+      <li><div><b>Prohlídka na místě</b><span>Podíváme se na pozemek, příjezd a podmínky.</span></div></li>
+      <li><div><b>Domluva termínu a ceny</b><span>Dostanete jasnou představu, co a kdy se bude dít.</span></div></li>
+      <li><div><b>Práce na pozemku</b><span>Provedeme výkopy a úpravy, aby mohla navázat stavba.</span></div></li>
+    </ol>
+  </div>
+  <div class="hrs">
+    <h3>Kdy nás zastihnete</h3>
+    <div class="big">Po až Pá<br>6.00 až 18.00</div>
+    <p>Telefon <a href="tel:+420732302868">+420 732 302 868</a></p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Hotové práce</h2>
+  <p class="sub">Místo pro fotky výkopů, rybníků a upravených pozemků.</p>
+  <div class="gal"><div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div><div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div><div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div></div>
+</div></section>
+
+<section id="kontakt" style="padding-top:10px"><div class="wrap cg">
+  <div>
+    <h2>Kontakt</h2>
+    <p class="sub">Nejrychleji po telefonu. Napsat můžete kdykoli.</p>
+    <dl class="cl">
+      <div><dt>Telefon</dt><dd><a href="tel:+420732302868">+420 732 302 868</a></dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:dvorak.pep@seznam.cz">dvorak.pep@seznam.cz</a></dd></div>
+      <div><dt>Adresa</dt><dd>Pivonice 30<br>593 01 Bystřice nad Pernštejnem</dd></div>
+      <div><dt>IČO</dt><dd>74583166</dd></div>
+    </dl>
+  </div>
+  <form id="f">
+    <label>Jméno<input required autocomplete="name"></label>
+    <label>Telefon nebo e-mail<input required></label>
+    <label>Co a kde je potřeba udělat<textarea id="msg"></textarea></label>
+    <button class="btn y" type="submit">Odeslat poptávku</button>
+    <div class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Josef Dvořák, zemní práce</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+var N={zaklady:'výkop základů',kanal:'kanalizace a přípojky',rybnik:'rybník nebo jezírko',teren:'terénní úpravy',priprava:'přípravné práce'},on=[];
+document.querySelectorAll('#layers button').forEach(function(b){b.onclick=function(){var l=b.dataset.l,i=on.indexOf(l);if(i>-1)on.splice(i,1);else on.push(l);b.setAttribute('aria-pressed',i<0);document.getElementById('L-'+l).classList.toggle('on',i<0);
+ document.getElementById('sum').textContent=on.length?'Vybráno: '+on.map(function(x){return N[x]}).join(', ')+'.':'Zatím nic nevybráno.'}});
+document.getElementById('send').onclick=function(){var m=document.getElementById('msg');m.value='Dobrý den, na pozemku potřebuji:\n'+on.map(function(x){return '• '+N[x]}).join('\n')+'\nMísto: ';document.getElementById('kontakt').scrollIntoView();setTimeout(function(){m.focus()},400)};
+document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').classList.add('show')};
+</script>
+</body>
+</html>

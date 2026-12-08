@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aleš Svoboda – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aleo:wght@600;800&family=Hind:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--slate:#22303C;--slate2:#2C3E4D;--wood:#D8A15F;--wood2:#EBC48C;--fir:#2F5D50;--ink:#1A1F24;--bg:#F3F4F2;--white:#fff;--muted:#56616B;
+--h:'Aleo',Georgia,serif;--b:'Hind',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--b);font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--wood);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.strip{background:var(--wood);color:var(--ink);font-size:14.5px;text-align:center;padding:8px 16px}
+nav{background:var(--slate);color:#fff}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;gap:12px;align-items:center;text-decoration:none}
+.logo b{font-family:var(--h);font-size:22px;font-weight:800;line-height:1}
+.logo small{display:block;font-size:13.5px;color:var(--wood2);margin-top:2px}
+.links{display:flex;gap:26px;font-size:16px}.links a{text-decoration:none;opacity:.8}.links a:hover{opacity:1}
+.call{background:var(--wood);color:var(--ink);text-decoration:none;font-weight:600;padding:9px 16px;border-radius:3px;white-space:nowrap}
+.call:hover{background:var(--wood2)}
+/* hero */
+.hero{background:var(--slate);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch;min-height:520px}
+.hero .txt{align-self:center;padding:60px 0}
+.hero h1{font-family:var(--h);font-weight:800;font-size:clamp(40px,5.8vw,74px);line-height:1.02;margin:0 0 20px}
+.hero p{font-size:19px;color:#d4dbe1;max-width:460px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--b);font-weight:600;font-size:17px;padding:13px 22px;border-radius:3px;text-decoration:none;border:2px solid transparent;cursor:pointer;display:inline-block}
+.btn.w{background:var(--wood);color:var(--ink)}.btn.w:hover{background:var(--wood2)}
+.btn.o{border-color:#6d7e8c;color:#fff;background:transparent}.btn.o:hover{border-color:#fff}
+.boards{position:relative;display:flex;gap:0;margin-right:-20px}
+.boards i{flex:1;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 8%,transparent 92%,rgba(255,255,255,.12)),var(--c);transform:translateY(-102%);animation:drop .7s cubic-bezier(.2,.8,.2,1) forwards;position:relative;overflow:hidden}
+.boards i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(120,70,20,.16) 46px 48px,transparent 48px 120px);opacity:.8}
+.boards i:nth-child(odd)::after{background-position:0 30px}
+@keyframes drop{to{transform:none}}
+.boards .tag{position:absolute;left:24px;bottom:24px;background:var(--white);color:var(--ink);padding:12px 16px;border-radius:3px;font-size:15px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);z-index:2;max-width:250px}
+.boards .tag b{font-family:var(--h);display:block;font-size:18px}
+/* sections */
+section{padding:84px 0}
+h2{font-family:var(--h);font-weight:800;font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 12px}
+.sub{color:var(--muted);max-width:620px;margin:0 0 38px}
+/* visualizer */
+.viz{background:var(--white)}
+.vg{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.stage{border-radius:4px;overflow:hidden;border:1px solid #dfe2df;background:var(--bg)}
+.stage svg{display:block;width:100%;height:auto}
+.cap{padding:12px 16px;font-size:15px;color:var(--muted);border-top:1px solid #dfe2df;background:var(--white)}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-family:var(--h);font-weight:800;font-size:19px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;font-size:16px;padding:8px 14px;border:2px solid #d3d8dc;background:var(--white);border-radius:3px;cursor:pointer;color:var(--ink);display:flex;gap:8px;align-items:center}
+.opt:hover{border-color:#9aa6b0}
+.opt[aria-checked="true"]{border-color:var(--fir);background:#e7f0ec}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.area{display:flex;gap:12px;align-items:center}
+.area input{width:100%;accent-color:var(--fir)}
+.area output{font-family:var(--h);font-weight:800;font-size:22px;min-width:76px;text-align:right}
+.note{font-size:14px;color:var(--muted);margin:14px 0 18px}
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--white);border-radius:4px;overflow:hidden;border:1px solid #dfe2df}
+.card .art{height:170px;background:var(--slate);display:flex;align-items:center;justify-content:center}
+.card .in{padding:24px}
+.card h3{font-family:var(--h);font-size:25px;margin:0 0 8px}
+.card ul{margin:0;padding-left:20px;color:var(--muted)}
+/* why */
+.why{background:var(--fir);color:#fff}
+.why .sub{color:#c7dbd3}
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.3)}
+.wg div{padding:22px 22px 0 0}
+.wg div+div{padding-left:22px;border-left:1px solid rgba(255,255,255,.3)}
+.wg b{font-family:var(--h);font-size:20px;display:block;margin-bottom:6px}
+.wg p{margin:0;color:#c7dbd3;font-size:16.5px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px}
+.ph{display:grid;place-items:center;text-align:center;padding:16px;font-size:15px;font-weight:600;border-radius:3px;
+background:repeating-linear-gradient(90deg,#e8c088 0 38px,#d8a15f 38px 40px)}
+.ph:nth-child(1){grid-column:span 2;grid-row:span 2}
+.ph:nth-child(2){background:repeating-linear-gradient(0deg,#c58c4b 0 30px,#b37a3b 30px 32px)}
+.ph:nth-child(3){background:repeating-linear-gradient(45deg,#ebc48c 0 26px,#d8a15f 26px 28px)}
+.ph:nth-child(4){grid-column:span 2;background:var(--slate);color:#fff}
+.ph span{background:rgba(255,255,255,.92);color:var(--ink);padding:8px 12px;border-radius:3px}
+/* contact */
+.cg{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+.cl{list-style:none;padding:0;margin:0}
+.cl li{padding:14px 0;border-bottom:1px solid #d8dcd8;display:grid;grid-template-columns:120px 1fr;gap:12px}
+.cl span{color:var(--muted)}
+.cl a{font-weight:600;color:var(--fir)}
+form{background:var(--white);border:1px solid #dfe2df;border-radius:4px;padding:26px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=text],textarea{font:inherit;font-size:16px;border:2px solid #d3d8dc;border-radius:3px;padding:11px 13px;background:var(--bg);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.ok{display:none;background:var(--fir);color:#fff;padding:13px 15px;border-radius:3px;font-size:15.5px}.ok.show{display:block}
+footer{background:var(--slate);color:#aebac4;font-size:14.5px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:920px){.links{display:none}.hero .wrap{grid-template-columns:1fr;min-height:0}.boards{height:240px;margin:0 -20px}.vg,.cg,.svc{grid-template-columns:1fr}.wg{grid-template-columns:1fr 1fr}.wg div:nth-child(3){border-left:0;padding-left:0}.wg div{padding-bottom:20px}}
+@media (max-width:600px){.hero .txt{padding:44px 0 34px}.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.wg{grid-template-columns:1fr}.wg div+div{border-left:0;padding-left:0}section{padding:60px 0}.cl li{grid-template-columns:1fr;gap:2px}.logo small{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.boards i{transform:none}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Aleš Svoboda</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav><div class="wrap">
+  <a class="logo" href="#" aria-label="Aleš Svoboda, úvod">
+    <svg width="44" height="40" viewBox="0 0 44 40" aria-hidden="true"><path d="M3 22 L22 4 L41 22" fill="none" stroke="#D8A15F" stroke-width="3.4" stroke-linejoin="round"/><path d="M10 16 V36 M17 10 V36 M24 6 V36 M31 11 V36" stroke="#EBC48C" stroke-width="3"/><path d="M8 36 H36" stroke="#fff" stroke-width="2.5"/></svg>
+    <span><b>Aleš Svoboda</b><small>krovy a obklady z palubek</small></span>
+  </a>
+  <div class="links"><a href="#palubky">Palubky</a><a href="#sluzby">Služby</a><a href="#kontakt">Kontakt</a></div>
+  <a class="call" href="tel:+420604170152">604 170 152</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="txt">
+    <h1>Krov nad hlavou, dřevo na stěnách</h1>
+    <p>Vyrábíme střešní konstrukce a obkládáme stropy i stěny dřevěnými palubkami. Tesařská práce z Bystřice nad Pernštejnem.</p>
+    <div class="btns"><a class="btn w" href="#palubky">Vyzkoušet palubky</a><a class="btn o" href="#kontakt">Poptat krov</a></div>
+  </div>
+  <div class="boards" aria-hidden="true">
+    <i style="--c:#D8A15F;animation-delay:.05s"></i><i style="--c:#E2B272;animation-delay:.12s"></i><i style="--c:#CF9654;animation-delay:.19s"></i><i style="--c:#EBC48C;animation-delay:.26s"></i><i style="--c:#D6A060;animation-delay:.33s"></i><i style="--c:#E0AE6C;animation-delay:.4s"></i><i style="--c:#CD9350;animation-delay:.47s"></i><i style="--c:#E6BC80;animation-delay:.54s"></i>
+    <div class="tag"><b>Pod Horou 382</b>Bystřice nad Pernštejnem · Po až Pá 7 až 16</div>
+  </div>
+</div></header>
+
+<section class="viz" id="palubky"><div class="wrap">
+  <h2>Jak bude obklad vypadat?</h2>
+  <p class="sub">Vyberte místo, směr kladení a odstín. Náhled se hned překreslí. Hotovou představu nám pošlete a domluvíme se na zaměření.</p>
+  <div class="vg">
+    <div class="stage">
+      <svg id="room" viewBox="0 0 600 400" role="img" aria-label="Náhled obkladu z palubek">
+        <defs><clipPath id="area"><polygon id="clipPoly" points="0,0 600,0 600,400 0,400"/></clipPath></defs>
+        <rect width="600" height="400" fill="#F3F4F2"/>
+        <g id="scene"></g>
+        <g clip-path="url(#area)"><g id="planks"></g></g>
+        <polygon id="outline" fill="none" stroke="#22303C" stroke-width="3"/>
+        <g id="extra"></g>
+      </svg>
+      <div class="cap" id="cap" aria-live="polite"></div>
+    </div>
+    <div>
+      <fieldset><legend>Kam</legend><div class="opts" role="radiogroup" data-g="misto">
+        <button class="opt" type="button" role="radio" data-v="stena" aria-checked="true">Stěna</button>
+        <button class="opt" type="button" role="radio" data-v="strop" aria-checked="false">Strop a podkroví</button>
+        <button class="opt" type="button" role="radio" data-v="stit" aria-checked="false">Štít chaty</button>
+      </div></fieldset>
+      <fieldset><legend>Směr palubek</legend><div class="opts" role="radiogroup" data-g="smer">
+        <button class="opt" type="button" role="radio" data-v="h" aria-checked="true">Vodorovně</button>
+        <button class="opt" type="button" role="radio" data-v="v" aria-checked="false">Svisle</button>
+        <button class="opt" type="button" role="radio" data-v="d" aria-checked="false">Šikmo</button>
+      </div></fieldset>
+      <fieldset><legend>Odstín</legend><div class="opts" role="radiogroup" data-g="ton">
+        <button class="opt" type="button" role="radio" data-v="prirodni" aria-checked="true"><span class="dot" style="background:#E2B272"></span>Přírodní</button>
+        <button class="opt" type="button" role="radio" data-v="svetly" aria-checked="false"><span class="dot" style="background:#F1DDBA"></span>Světlý</button>
+        <button class="opt" type="button" role="radio" data-v="tmavy" aria-checked="false"><span class="dot" style="background:#8E5A2E"></span>Tmavý</button>
+        <button class="opt" type="button" role="radio" data-v="sedy" aria-checked="false"><span class="dot" style="background:#A7A39B"></span>Šedý</button>
+      </div></fieldset>
+      <fieldset><legend>Přibližná plocha</legend><div class="area"><input type="range" id="m2" min="5" max="150" step="5" value="30" aria-label="Plocha v metrech čtverečních"><output id="m2o">30 m²</output></div></fieldset>
+      <p class="note">Odstíny jsou jen ilustrační. Konkrétní dřevo a povrchovou úpravu doporučíme při zaměření.</p>
+      <button class="btn w" type="button" id="send">Poslat představu jako poptávku</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="sluzby"><div class="wrap">
+  <h2>Co děláme</h2>
+  <p class="sub">Dvě věci, které umíme dobře: konstrukci střechy a dřevěný obklad.</p>
+  <div class="svc">
+    <article class="card"><div class="art"><svg width="220" height="130" viewBox="0 0 220 130" aria-hidden="true"><path d="M10 110 L110 20 L210 110" fill="none" stroke="#D8A15F" stroke-width="8" stroke-linejoin="round"/><path d="M30 110 H190" stroke="#EBC48C" stroke-width="7"/><path d="M60 110 L110 66 L160 110 M110 20 V110 M70 74 H150" stroke="#EBC48C" stroke-width="4" fill="none"/></svg></div>
+      <div class="in"><h3>Střešní konstrukce</h3><ul><li>Výroba krovů a střešních konstrukcí</li><li>Práce podle projektu nebo podle domluvy</li></ul></div></article>
+    <article class="card"><div class="art" style="background:#2F5D50"><svg width="220" height="130" viewBox="0 0 220 130" aria-hidden="true"><g fill="#E2B272"><rect x="20" y="14" width="180" height="20"/><rect x="20" y="38" width="180" height="20" fill="#D8A15F"/><rect x="20" y="62" width="180" height="20"/><rect x="20" y="86" width="180" height="20" fill="#D8A15F"/></g><path d="M20 34 H200 M20 58 H200 M20 82 H200" stroke="#9a6a35" stroke-width="2"/></svg></div>
+      <div class="in"><h3>Obklady z palubek</h3><ul><li>Obklad stěn a stropů dřevěnými palubkami</li><li>Pomůžeme s výběrem směru a odstínu</li></ul></div></article>
+  </div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <h2>Jak spolupracujeme</h2>
+  <p class="sub">Od první schůzky po hotový krov nebo obklad s jedním člověkem, se kterým se domluvíte.</p>
+  <div class="wg">
+    <div><b>Telefonát</b><p>Řeknete, co plánujete, a domluvíme prohlídku.</p></div>
+    <div><b>Zaměření</b><p>Přijedeme, změříme a probereme materiál.</p></div>
+    <div><b>Nabídka</b><p>Dostanete cenu a termín, na kterém se dohodneme.</p></div>
+    <div><b>Realizace</b><p>Konstrukci vyrobíme a namontujeme, obklad položíme.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Realizace</h2>
+  <p class="sub">Místo pro fotky krovů a hotových obkladů.</p>
+  <div class="gal"><div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div><div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div><div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div><div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div></div>
+</div></section>
+
+<section id="kontakt" style="padding-top:10px"><div class="wrap cg">
+  <div>
+    <h2>Kontakt</h2>
+    <p class="sub">Volejte ve všední dny od 7 do 16 hodin.</p>
+    <ul class="cl">
+      <li><span>Telefon</span><a href="tel:+420604170152">+420 604 170 152</a></li>
+      <li><span>E-mail</span><a href="mailto:selaaavi@seznam.cz">selaaavi@seznam.cz</a></li>
+      <li><span>Adresa</span><div>Pod Horou 382<br>593 01 Bystřice nad Pernštejnem</div></li>
+      <li><span>Pracovní doba</span><div>Po až Pá 7.00 až 16.00</div></li>
+      <li><span>IČO</span><div>72361816</div></li>
+    </ul>
+  </div>
+  <form id="f">
+    <label>Jméno<input type="text" required autocomplete="name"></label>
+    <label>Telefon nebo e-mail<input type="text" required></label>
+    <label>Co plánujete<textarea id="msg"></textarea></label>
+    <button class="btn w" type="submit">Odeslat poptávku</button>
+    <div class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Aleš Svoboda</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+var st={misto:'stena',smer:'h',ton:'prirodni'};
+var T={prirodni:['#E2B272','#D8A15F','#9a6a35'],svetly:['#F3E1C0','#EAD3AB','#c3a77a'],tmavy:['#93603A','#84532F','#4f301a'],sedy:['#B3AFA7','#A39F97','#6f6b64']};
+var L={misto:{stena:'stěna',strop:'strop a podkroví',stit:'štít chaty'},smer:{h:'vodorovně',v:'svisle',d:'šikmo'},ton:{prirodni:'přírodní',svetly:'světlý',tmavy:'tmavý',sedy:'šedý'}};
+var SH={stena:'60,40 540,40 540,360 60,360',strop:'60,250 180,60 420,60 540,250',stit:'60,360 60,200 300,40 540,200 540,360'};
+function draw(){
+  var c=T[st.ton],pts=SH[st.misto],g='',i;
+  document.getElementById('clipPoly').setAttribute('points',pts);
+  document.getElementById('outline').setAttribute('points',pts);
+  var sc='';
+  if(st.misto==='strop')sc='<polygon points="60,250 540,250 600,400 0,400" fill="#e4e6e2"/><line x1="60" y1="250" x2="0" y2="400" stroke="#c9ccc7" stroke-width="2"/><line x1="540" y1="250" x2="600" y2="400" stroke="#c9ccc7" stroke-width="2"/>';
+  if(st.misto==='stena')sc='<rect x="0" y="360" width="600" height="40" fill="#e4e6e2"/>';
+  if(st.misto==='stit')sc='<rect x="0" y="360" width="600" height="40" fill="#cfd8cc"/>';
+  document.getElementById('scene').innerHTML=sc;
+  var w=34;
+  if(st.smer==='h'){for(i=0;i<16;i++)g+='<rect x="0" y="'+(i*w)+'" width="600" height="'+w+'" fill="'+c[i%2]+'"/><line x1="0" y1="'+(i*w)+'" x2="600" y2="'+(i*w)+'" stroke="'+c[2]+'" stroke-width="2"/>'}
+  else if(st.smer==='v'){for(i=0;i<20;i++)g+='<rect x="'+(i*w)+'" y="0" width="'+w+'" height="400" fill="'+c[i%2]+'"/><line x1="'+(i*w)+'" y1="0" x2="'+(i*w)+'" y2="400" stroke="'+c[2]+'" stroke-width="2"/>'}
+  else{g+='<g transform="rotate(-35 300 200)">';for(i=-12;i<30;i++)g+='<rect x="-300" y="'+(i*w)+'" width="1200" height="'+w+'" fill="'+c[(i+40)%2]+'"/><line x1="-300" y1="'+(i*w)+'" x2="900" y2="'+(i*w)+'" stroke="'+c[2]+'" stroke-width="2"/>';g+='</g>'}
+  // knots
+  for(i=0;i<7;i++){var x=90+((i*137)%440),y=70+((i*89)%260);g+='<ellipse cx="'+x+'" cy="'+y+'" rx="6" ry="3.5" fill="'+c[2]+'" opacity=".45"/>'}
+  document.getElementById('planks').innerHTML=g;
+  var ex='';if(st.misto==='stit')ex='<rect x="250" y="210" width="100" height="90" fill="#F3F4F2" stroke="#22303C" stroke-width="3"/><line x1="300" y1="210" x2="300" y2="300" stroke="#22303C" stroke-width="3"/>';
+  if(st.misto==='stena')ex='<rect x="380" y="120" width="110" height="130" fill="#dbe7ef" stroke="#22303C" stroke-width="3"/><line x1="435" y1="120" x2="435" y2="250" stroke="#22303C" stroke-width="3"/>';
+  document.getElementById('extra').innerHTML=ex;
+  document.getElementById('cap').textContent='Palubky: '+L.misto[st.misto]+', '+L.smer[st.smer]+', odstín '+L.ton[st.ton]+', asi '+document.getElementById('m2').value+' m².';
+}
+document.querySelectorAll('[role=radiogroup]').forEach(function(gr){var k=gr.dataset.g,bs=gr.querySelectorAll('.opt');
+  bs.forEach(function(b,ix){b.tabIndex=b.getAttribute('aria-checked')==='true'?0:-1;
+    b.onclick=function(){sel(b)};
+    b.onkeydown=function(e){var n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=bs[(ix+1)%bs.length];if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=bs[(ix-1+bs.length)%bs.length];if(n){e.preventDefault();sel(n);n.focus()}};
+  });
+  function sel(b){bs.forEach(function(x){x.setAttribute('aria-checked',x===b);x.tabIndex=x===b?0:-1});st[k]=b.dataset.v;draw()}
+});
+var m2=document.getElementById('m2');m2.oninput=function(){document.getElementById('m2o').textContent=m2.value+' m²';draw()};
+draw();
+document.getElementById('send').onclick=function(){var m=document.getElementById('msg');m.value='Dobrý den, mám zájem o obklad z palubek:\n• místo: '+L.misto[st.misto]+'\n• směr: '+L.smer[st.smer]+'\n• odstín: '+L.ton[st.ton]+'\n• plocha asi '+m2.value+' m²\n';document.getElementById('kontakt').scrollIntoView();setTimeout(function(){m.focus()},400)};
+document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').classList.add('show')};
+</script>
+</body>
+</html>

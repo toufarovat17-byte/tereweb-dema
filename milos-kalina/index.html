@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Miloš Kalina, kola a motocykly – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--pine:#0F3D33;--pine2:#165445;--red:#E63946;--chrome:#C7CCD1;--sky:#E4F0EC;--ink:#14201C;--white:#fff;--muted:#4D5C57;
+--head:'Chakra Petch',system-ui,sans-serif;--body:'Be Vietnam Pro',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--white);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.strip{background:var(--red);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+nav{background:var(--pine);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:700;font-size:21px;letter-spacing:.02em;text-transform:uppercase}
+.logo em{font-style:normal;color:var(--chrome);font-weight:500;font-size:14px;display:block;letter-spacing:.08em;line-height:1}
+.links{display:flex;gap:26px;font-size:15px}
+.links a{text-decoration:none;opacity:.8}.links a:hover{opacity:1}
+.call{background:var(--red);color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;padding:9px 16px;border-radius:4px;letter-spacing:.03em;white-space:nowrap}
+.call:hover{background:#c92d3a}
+/* hero: stage profile */
+.hero{background:var(--pine);color:#fff;padding:60px 0 0;position:relative;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.hero h1{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:clamp(42px,7vw,92px);line-height:.95;margin:0;letter-spacing:-.01em}
+.hero h1 span{display:block;color:var(--chrome)}
+.hero p{margin:0 0 8px;font-size:18px;opacity:.9;max-width:430px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{font-family:var(--head);font-weight:700;letter-spacing:.03em;text-transform:uppercase;font-size:16px;padding:13px 22px;border-radius:4px;text-decoration:none;border:2px solid transparent;cursor:pointer;display:inline-block}
+.btn.r{background:var(--red);color:#fff}.btn.r:hover{background:#c92d3a}
+.btn.g{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}.btn.g:hover{border-color:#fff}
+.profile{display:block;width:100%;height:auto;margin-top:40px}
+.profile .ln{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 2.4s ease-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.profile text{font-family:var(--head);font-size:15px;fill:#fff;font-weight:600}
+.profile .km{fill:var(--chrome);font-size:13px;font-weight:500}
+/* hours strip */
+.hours{background:var(--ink);color:#fff}
+.hours .wrap{display:flex;align-items:center;gap:22px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.hours b{font-family:var(--head);text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:var(--chrome)}
+.days{display:flex;gap:6px;flex-wrap:wrap}
+.days span{font-family:var(--head);font-size:14px;padding:4px 10px;border-radius:3px;border:1px solid #33433e;color:#7f8f8a}
+.days span.on{background:var(--red);border-color:var(--red);color:#fff}
+/* sections */
+section{padding:84px 0}
+h2{font-family:var(--head);text-transform:uppercase;font-weight:700;font-size:clamp(30px,4.4vw,50px);line-height:1;margin:0 0 12px}
+.sub{color:var(--muted);max-width:620px;margin:0 0 38px}
+/* diag */
+.diag{background:var(--sky)}
+.dg{display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:start}
+.seg{display:inline-flex;background:var(--white);border-radius:6px;padding:4px;margin-bottom:20px;border:1px solid #c9ddd5}
+.seg button{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:15px;letter-spacing:.04em;border:0;background:transparent;padding:9px 18px;border-radius:4px;cursor:pointer;color:var(--muted);display:flex;gap:8px;align-items:center}
+.seg button[aria-pressed="true"]{background:var(--pine);color:#fff}
+.sym{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sym button{font:inherit;text-align:left;background:var(--white);border:2px solid transparent;border-radius:8px;padding:14px 16px;cursor:pointer;color:var(--ink);display:flex;gap:12px;align-items:flex-start;box-shadow:0 1px 0 #c9ddd5}
+.sym button:hover{border-color:#a9c7bc}
+.sym button[aria-pressed="true"]{border-color:var(--red)}
+.sym .tick{opacity:0}.sym button[aria-pressed="true"] .tick{opacity:1}.sym button[aria-pressed="true"] .rim{fill:#E63946;stroke:#E63946}.sym button[aria-pressed="true"] .tick{stroke:#fff}
+.sym svg{flex:none;margin-top:2px}
+.sym b{display:block;font-weight:600;font-size:16px}
+.sym small{color:var(--muted);font-size:14px;line-height:1.4;display:block}
+.ticket{background:var(--white);border-radius:8px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(15,61,51,.6)}
+.ticket .th{background:var(--pine);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-family:var(--head);text-transform:uppercase;letter-spacing:.05em}
+.ticket .th span{font-size:13px;color:var(--chrome)}
+.ticket ol{margin:0;padding:14px 20px 4px 40px;min-height:120px}
+.ticket li{padding:6px 0;border-bottom:1px dashed #d5e0dc;font-size:15.5px}
+.ticket .empty{list-style:none;margin-left:-20px;color:var(--muted)}
+.ticket .tf{padding:14px 20px 20px}
+.ticket .tf p{font-size:13px;color:var(--muted);margin:10px 0 0}
+.ticket .btn{width:100%;text-align:center}
+/* services */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--pine);border-radius:8px;overflow:hidden}
+.col{padding:30px}
+.col+.col{border-left:2px solid var(--pine)}
+.col h3{font-family:var(--head);text-transform:uppercase;font-size:26px;margin:0 0 16px;display:flex;gap:12px;align-items:center}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:11px 0;border-top:1px solid #dde5e2;display:flex;gap:10px}
+.col li::before{content:"";width:8px;height:8px;background:var(--red);transform:rotate(45deg);margin-top:9px;flex:none}
+/* why */
+.why{background:var(--pine);color:#fff}
+.why .sub{color:#b8cec6}
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.wg div{border-top:4px solid var(--red);padding-top:16px}
+.wg h3{font-family:var(--head);text-transform:uppercase;margin:0 0 6px;font-size:21px}
+.wg p{margin:0;color:#b8cec6}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ph{aspect-ratio:4/3;border-radius:6px;display:grid;place-items:center;text-align:center;padding:18px;font-family:var(--head);font-weight:600;color:var(--pine);background:
+ radial-gradient(circle,transparent 18px,var(--chrome) 19px,var(--chrome) 21px,transparent 22px) 0 0/64px 64px,var(--sky)}
+.ph:nth-child(2n){background:repeating-linear-gradient(-30deg,var(--sky) 0 14px,#d3e6df 14px 28px)}
+.ph span{background:var(--white);padding:8px 12px;border-radius:4px}
+/* contact */
+.cg{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+.cl{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.cl li{display:grid;grid-template-columns:110px 1fr;gap:10px;border-bottom:1px solid #dde5e2;padding-bottom:12px}
+.cl span{font-family:var(--head);text-transform:uppercase;color:var(--muted);font-size:14px;letter-spacing:.05em}
+.cl a{color:var(--pine);font-weight:600}
+form{background:var(--sky);border-radius:8px;padding:26px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,textarea{font:inherit;font-size:16px;border:2px solid #c9ddd5;border-radius:6px;padding:11px 13px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.ok{display:none;background:var(--pine);color:#fff;border-radius:6px;padding:13px 15px;font-size:15px}.ok.show{display:block}
+footer{background:var(--ink);color:#9fb0aa;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:920px){.links{display:none}.hero .top,.dg,.cg{grid-template-columns:1fr}.wg{grid-template-columns:1fr}}
+@media (max-width:640px){.sym{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.col+.col{border-left:0;border-top:2px solid var(--pine)}.gal{grid-template-columns:1fr 1fr}section{padding:60px 0}.logo em{display:none}.cl li{grid-template-columns:1fr;gap:2px}.profile{height:150px}.profile text{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.profile .ln{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Miloš Kalina, kola a motocykly</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav><div class="wrap">
+  <a class="logo" href="#" aria-label="Miloš Kalina, úvod">
+    <svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><circle cx="9" cy="20" r="8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="35" cy="20" r="8" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M9 20 L17 8 H30 L35 20 M17 8 L22 20 H9 M22 20 L30 8" fill="none" stroke="#E63946" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    <span>Kalina<em>kola · motocykly</em></span>
+  </a>
+  <div class="links"><a href="#servis">Servis</a><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a></div>
+  <a class="call" href="tel:+420603830197">603 830 197</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap top">
+    <h1>Do kopců<span>bez starostí</span></h1>
+    <div>
+      <p>Prodej a servis kol i motocyklů v Bystřici nad Pernštejnem. Ať vás čeká Vysočina na kole, nebo na motorce, připravíme stroj, aby jel jak má.</p>
+      <div class="btns"><a class="btn r" href="#servis">Co je potřeba opravit?</a><a class="btn g" href="#kontakt">Kde nás najdete</a></div>
+    </div>
+  </div>
+  <svg class="profile" viewBox="0 0 1440 260" preserveAspectRatio="none" role="img" aria-label="Výškový profil cesty přes Vysočinu">
+    <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#165445"/><stop offset="1" stop-color="#0F3D33"/></linearGradient></defs>
+    <path d="M0 210 L120 190 L220 200 L330 140 L420 155 L520 90 L600 110 L700 60 L790 95 L880 120 L980 70 L1080 130 L1180 105 L1290 160 L1440 140 L1440 260 L0 260Z" fill="url(#gr)"/>
+    <g stroke="#2a6b5b" stroke-width="1"><line x1="330" y1="140" x2="330" y2="260"/><line x1="700" y1="60" x2="700" y2="260"/><line x1="980" y1="70" x2="980" y2="260"/><line x1="1290" y1="160" x2="1290" y2="260"/></g>
+    <path class="ln" d="M0 210 L120 190 L220 200 L330 140 L420 155 L520 90 L600 110 L700 60 L790 95 L880 120 L980 70 L1080 130 L1180 105 L1290 160 L1440 140"/>
+    <circle cx="700" cy="60" r="7" fill="#E63946"/>
+    <text x="712" y="48">vrchol</text>
+    <text class="km" x="336" y="246">brzdy</text><text class="km" x="706" y="246">řazení</text><text class="km hide" x="986" y="246">řetěz</text><text class="km hide" x="1296" y="246">kola</text>
+    <text class="km" x="20" y="246">BYSTŘICE N. P.</text>
+  </svg>
+</header>
+<div class="hours"><div class="wrap"><b>Otevřeno</b><div class="days"><span class="on">Po 9 až 18</span><span>Út</span><span class="on">St 9 až 18</span><span>Čt</span><span class="on">Pá 9 až 18</span><span>So</span><span>Ne</span></div></div></div>
+
+<section class="diag" id="servis"><div class="wrap">
+  <h2>Co to dělá?</h2>
+  <p class="sub">Vyberte, s čím přijedete. Sestavíme servisní lístek a rovnou nám ho můžete poslat, ať víme, co připravit.</p>
+  <div class="dg">
+    <div>
+      <div class="seg" role="group" aria-label="Typ stroje">
+        <button type="button" aria-pressed="true" data-v="kolo">Kolo</button>
+        <button type="button" aria-pressed="false" data-v="moto">Motocykl</button>
+      </div>
+      <div class="sym" id="sym"></div>
+    </div>
+    <aside class="ticket" aria-live="polite">
+      <div class="th">Servisní lístek <span id="tv">KOLO</span></div>
+      <ol id="tl"><li class="empty">Vyberte příznaky vlevo.</li></ol>
+      <div class="tf"><button class="btn r" id="send" type="button">Poslat lístek</button><p>Konečný rozsah opravy a cenu domluvíme, až stroj uvidíme.</p></div>
+    </aside>
+  </div>
+</div></section>
+
+<section id="nabidka"><div class="wrap">
+  <h2>Prodej i servis</h2>
+  <p class="sub">Kola i motocykly pod jednou střechou v Bratrské ulici v Bystřici nad Pernštejnem.</p>
+  <div class="cols">
+    <div class="col"><h3><svg width="34" height="24" viewBox="0 0 44 30" aria-hidden="true"><circle cx="9" cy="20" r="8" fill="none" stroke="#0F3D33" stroke-width="2.6"/><circle cx="35" cy="20" r="8" fill="none" stroke="#0F3D33" stroke-width="2.6"/><path d="M9 20 L17 8 H30 L35 20 M17 8 L22 20 H9 M22 20 L30 8" fill="none" stroke="#E63946" stroke-width="2.6"/></svg>Kola</h3>
+      <ul><li>Prodej kol, včetně silničních</li><li>Servis a opravy jízdních kol</li><li>Seřízení brzd a řazení</li><li>Opravy defektů a kol</li><li>Příprava na sezónu</li></ul></div>
+    <div class="col"><h3><svg width="34" height="24" viewBox="0 0 44 30" aria-hidden="true"><circle cx="9" cy="21" r="7.5" fill="none" stroke="#0F3D33" stroke-width="2.6"/><circle cx="35" cy="21" r="7.5" fill="none" stroke="#0F3D33" stroke-width="2.6"/><path d="M9 21 L19 12 H28 L35 21 M14 8 H20 L19 12 M28 12 L31 6" fill="none" stroke="#E63946" stroke-width="2.6"/></svg>Motocykly</h3>
+      <ul><li>Prodej motocyklů</li><li>Servis a opravy motocyklů</li><li>Kontrola brzd a řetězu</li><li>Přezutí a opravy kol</li><li>Příprava na sezónu</li></ul></div>
+  </div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <h2>Proč k nám</h2>
+  <p class="sub">Místní dílna, kde se o váš stroj postará člověk, kterého znáte jménem.</p>
+  <div class="wg">
+    <div><h3>Kola i motorky</h3><p>Nemusíte hledat dva servisy. Kolo i motocykl přivezete na stejné místo.</p></div>
+    <div><h3>Prodej s poradenstvím</h3><p>Pomůžeme vybrat stroj, který sedí vám i tomu, kde jezdíte.</p></div>
+    <div><h3>Přímo v Bystřici</h3><p>Najdete nás v Bratrské ulici 99 v Bystřici nad Pernštejnem.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Z dílny</h2>
+  <p class="sub">Místo pro fotky opravených kol, motorek a prodejny.</p>
+  <div class="gal"><div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div><div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div><div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div></div>
+</div></section>
+
+<section id="kontakt" style="padding-top:10px"><div class="wrap cg">
+  <div>
+    <h2>Kontakt</h2>
+    <p class="sub">Před cestou se klidně ozvěte, ať víme, že přijedete.</p>
+    <ul class="cl">
+      <li><span>Telefon</span><a href="tel:+420603830197">+420 603 830 197</a></li>
+      <li><span>E-mail</span><a href="mailto:cyklokalina@post.cz">cyklokalina@post.cz</a></li>
+      <li><span>Adresa</span><div>Bratrská 99<br>593 01 Bystřice nad Pernštejnem</div></li>
+      <li><span>Otevřeno</span><div>Po, St, Pá 9.00 až 18.00</div></li>
+    </ul>
+  </div>
+  <form id="f">
+    <label>Jméno<input required autocomplete="name"></label>
+    <label>Telefon nebo e-mail<input required></label>
+    <label>Zpráva<textarea id="msg"></textarea></label>
+    <button class="btn r" type="submit">Odeslat</button>
+    <div class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Miloš Kalina</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+var S={
+ kolo:[['Brzdy skřípou nebo málo brzdí','kontrola a seřízení brzd'],['Nejde přeřadit, přeskakuje řetěz','seřízení řazení, kontrola řetězu'],['Píchlá duše nebo plášť','oprava defektu'],['Kolo „hází“, má osmičku','vycentrování kola'],['Vrže a klape','kontrola ložisek a šroubů'],['Chystám se na sezónu','celková prohlídka kola']],
+ moto:[['Brzdy povolují nebo pískají','kontrola brzd'],['Řetěz je volný nebo hlučný','kontrola a napnutí řetězové sady'],['Ojeté nebo poškozené pneumatiky','výměna pneumatik'],['Motorka stála přes zimu','příprava na sezónu'],['Něco nezní dobře','prohlídka a diagnostika'],['Pravidelný servis','servisní prohlídka']]
+};
+var v='kolo',pick={kolo:new Set(),moto:new Set()};
+var ic='<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle class="rim" cx="11" cy="11" r="9" fill="none" stroke="#0F3D33" stroke-width="2"/><path class="tick" d="M6.5 11.5l3 3 6-6" fill="none" stroke="#E63946" stroke-width="2.4"/></svg>';
+function drawSym(){var el=document.getElementById('sym');el.innerHTML='';S[v].forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',pick[v].has(i));b.innerHTML=ic+'<span><b>'+s[0]+'</b><small>'+s[1]+'</small></span>';b.onclick=function(){pick[v].has(i)?pick[v].delete(i):pick[v].add(i);b.setAttribute('aria-pressed',pick[v].has(i));drawT()};el.appendChild(b)});drawT()}
+function lines(){var out=[];['kolo','moto'].forEach(function(k){pick[k].forEach(function(i){out.push((k==='kolo'?'Kolo: ':'Motocykl: ')+S[k][i][1])})});return out}
+function drawT(){var l=lines(),t=document.getElementById('tl');t.innerHTML=l.length?l.map(function(x){return '<li>'+x+'</li>'}).join(''):'<li class="empty">Vyberte příznaky vlevo.</li>';document.getElementById('tv').textContent=v==='kolo'?'KOLO':'MOTOCYKL'}
+document.querySelectorAll('.seg button').forEach(function(b){b.onclick=function(){v=b.dataset.v;document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});drawSym()}});
+drawSym();
+document.getElementById('send').onclick=function(){var m=document.getElementById('msg'),l=lines();m.value='Dobrý den, potřebuji servis:\n'+(l.length?l.map(function(x){return '• '+x}).join('\n'):'')+'\n';document.getElementById('kontakt').scrollIntoView();setTimeout(function(){m.focus()},400)};
+document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').classList.add('show')};
+</script>
+</body>
+</html>

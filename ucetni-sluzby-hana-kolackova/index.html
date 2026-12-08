@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Účetní služby Hana Koláčková – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&family=Geist+Mono:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--paper:#F7F8FA;--ink:#121826;--blue:#2B4EFF;--mint:#BFE8D4;--amber:#FFB020;--grey:#5F6876;--rule:#DDE1E8;--white:#fff;
+--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.strip{background:var(--ink);color:#e6e9ef;font-size:14px;text-align:center;padding:8px 16px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.logo{display:flex;gap:12px;align-items:center;text-decoration:none}
+.mono{font-family:var(--mono)}
+.mark{width:42px;height:42px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.logo b{display:block;font-size:17px;line-height:1.1}
+.logo small{font-family:var(--mono);font-size:12px;color:var(--grey)}
+.links{display:flex;gap:28px;font-size:15px}
+.links a{text-decoration:none;color:var(--grey)}
+.links a:hover{color:var(--ink)}
+.call{background:var(--ink);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-weight:500;font-size:15px;white-space:nowrap}
+.call:hover{background:var(--blue)}
+/* hero */
+.hero{padding:64px 0 80px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.kicker{font-family:var(--mono);font-size:14px;color:var(--blue);margin:0 0 18px}
+h1{font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 22px}
+.lead{font-size:19px;color:var(--grey);max-width:500px;margin:0 0 28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.facts li{font-family:var(--mono);font-size:13.5px;background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:6px 10px}
+/* interactive card */
+.card{background:var(--white);border:1px solid var(--rule);border-radius:18px;box-shadow:0 24px 50px -30px rgba(18,24,38,.35);overflow:hidden;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card header{padding:20px 22px 6px}
+.card h2{font-size:20px;margin:0;letter-spacing:-.01em}
+.card header p{margin:4px 0 0;color:var(--grey);font-size:15px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 22px 18px}
+.who button{font:inherit;font-size:15px;text-align:left;padding:11px 12px;border:1.5px solid var(--rule);background:var(--paper);border-radius:10px;cursor:pointer;color:var(--ink);line-height:1.3}
+.who button:hover{border-color:#b8c0cc}
+.who button[aria-pressed="true"]{border-color:var(--blue);background:#eef1ff}
+.who button span{display:block;font-family:var(--mono);font-size:12px;color:var(--grey)}
+.sheet{border-top:1px dashed var(--rule);padding:16px 22px 22px;background:var(--white)}
+.sheet .h{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;color:var(--grey);margin-bottom:6px}
+.sheet ul{list-style:none;margin:0 0 16px;padding:0;min-height:144px}
+.sheet li{display:flex;gap:10px;align-items:center;min-height:36px;font-size:15.5px;line-height:1.25;border-bottom:1px solid #eef0f4}
+.sheet li i{font-style:normal;font-family:var(--mono);font-size:12px;background:var(--mint);color:#0e4a33;padding:2px 7px;border-radius:6px;margin-left:auto;white-space:nowrap}
+.sheet li.pop{animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.go{display:block;width:100%;font:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px;cursor:pointer}
+.go:hover{background:#1d3be0}
+.go:disabled{background:#b9c3d6;cursor:not-allowed}
+/* ledger services */
+section{padding:84px 0}
+h2.s{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.05;margin:0 0 12px}
+.sub{color:var(--grey);max-width:620px;margin:0 0 40px}
+.ledger{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:90px 1fr 1.3fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.row .code{font-family:var(--mono);font-size:13px;color:var(--blue)}
+.row h3{margin:0;font-size:20px;letter-spacing:-.01em}
+.row p{margin:0;color:var(--grey)}
+/* why */
+.dark{background:var(--ink);color:#fff}
+.dark .sub{color:#aab3c2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.quote{font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:-.02em;font-weight:500;margin:0;border-left:4px solid var(--amber);padding-left:22px}
+.why{display:grid;gap:14px}
+.why div{background:#1c2436;border-radius:14px;padding:18px 20px}
+.why b{display:block;margin-bottom:4px}
+.why p{margin:0;color:#aab3c2;font-size:15.5px}
+.flow{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #2c3549;border-radius:14px;overflow:hidden}
+.flow div{padding:20px;border-right:1px solid #2c3549}
+.flow div:last-child{border-right:0}
+.flow span{font-family:var(--mono);font-size:12.5px;color:var(--amber)}
+.flow h3{margin:6px 0 4px;font-size:17px}
+.flow p{margin:0;font-size:14.5px;color:#aab3c2}
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.ph{border-radius:14px;min-height:220px;display:grid;place-items:center;text-align:center;padding:20px;font-family:var(--mono);font-size:13.5px;color:var(--grey);border:1px solid var(--rule);
+background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/28px 100%,var(--white)}
+.ph:nth-child(2){background:var(--mint);border-color:var(--mint);color:#0e4a33}
+.ph:nth-child(3){background:#eef1ff;border-color:#eef1ff;color:var(--blue)}
+/* contact */
+.cgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+.ctab{width:100%;border-collapse:collapse;font-size:16px}
+.ctab th{text-align:left;font-family:var(--mono);font-weight:400;font-size:13px;color:var(--grey);padding:14px 16px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top;width:120px}
+.ctab td{padding:14px 0;border-bottom:1px solid var(--rule);font-weight:500}
+.ctab a{text-decoration:none;color:var(--blue)}
+form{background:var(--white);border:1px solid var(--rule);border-radius:18px;padding:26px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,textarea{font:inherit;font-size:16px;border:1.5px solid var(--rule);border-radius:10px;padding:11px 13px;background:var(--paper);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.ok{display:none;background:var(--mint);color:#0e4a33;border-radius:10px;padding:13px 15px;font-size:15px}
+.ok.show{display:block}
+footer{border-top:1px solid var(--rule);padding:24px 0;font-size:14px;color:var(--grey)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:920px){.hgrid,.split,.cgrid{grid-template-columns:1fr}.links{display:none}.flow{grid-template-columns:1fr 1fr}.flow div:nth-child(2){border-right:0}.flow div:nth-child(-n+2){border-bottom:1px solid #2c3549}}
+@media (max-width:600px){.who{grid-template-columns:1fr}.sheet li{font-size:14.5px}.row{grid-template-columns:1fr;gap:4px}.gal{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow div{border-right:0;border-bottom:1px solid #2c3549}section{padding:60px 0}.logo small{display:none}.call{padding:9px 12px;font-size:14px}.ctab th{width:90px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Účetní služby Hana Koláčková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav><div class="wrap">
+  <a class="logo" href="#" aria-label="Účetní služby Hana Koláčková, úvod"><span class="mark" aria-hidden="true">HK</span><span><b>Hana Koláčková</b><small>účetní služby · Bystřice n. P.</small></span></a>
+  <div class="links"><a href="#sluzby">Služby</a><a href="#spoluprace">Spolupráce</a><a href="#kontakt">Kontakt</a></div>
+  <a class="call" href="tel:+420734582016">734 582 016</a>
+</div></nav>
+
+<header class="hero"><div class="wrap hgrid">
+  <div>
+    <p class="kicker">Účetnictví · daňová evidence · mzdy</p>
+    <h1>Papíry nechte na mně. Vy se věnujte práci.</h1>
+    <p class="lead">Vedu účetnictví, daňovou evidenci a mzdovou agendu pro živnostníky i firmy z Bystřice nad Pernštejnem a okolí. Pomůžu i s úřady, když teprve začínáte.</p>
+    <ul class="facts"><li>DPH · KH · SH</li><li>daňová přiznání</li><li>mzdy a smlouvy</li><li>formulář A1</li></ul>
+  </div>
+  <div class="card" aria-labelledby="ct">
+    <header><h2 id="ct">Co pro vás mám zpracovávat?</h2><p>Vyberte, co o vás platí. Hned uvidíte, s čím vám pomůžu.</p></header>
+    <div class="who" id="who">
+      <button type="button" aria-pressed="false" data-k="start">Teprve začínám<span>zakládám živnost</span></button>
+      <button type="button" aria-pressed="false" data-k="osvc">Jsem OSVČ<span>neplátce DPH</span></button>
+      <button type="button" aria-pressed="false" data-k="dph">Jsem plátce DPH<span>OSVČ nebo firma</span></button>
+      <button type="button" aria-pressed="false" data-k="io">Identifikovaná osoba<span>služby ze zahraničí</span></button>
+      <button type="button" aria-pressed="false" data-k="firma">Mám s.r.o.<span>podvojné účetnictví</span></button>
+      <button type="button" aria-pressed="false" data-k="zam">Mám zaměstnance<span>nebo je chci přijmout</span></button>
+      <button type="button" aria-pressed="false" data-k="a1">Pracuji v zahraničí<span>vysílání pracovníků</span></button>
+    </div>
+    <div class="sheet" aria-live="polite">
+      <div class="h"><span>AGENDA</span><span id="cnt">0 položek</span></div>
+      <ul id="list"><li style="color:#5F6876">Zatím nic nevybráno.</li></ul>
+      <button class="go" id="go" type="button" disabled>Poslat jako poptávku</button>
+    </div>
+  </div>
+</div></header>
+
+<section id="sluzby"><div class="wrap">
+  <h2 class="s">Služby</h2>
+  <p class="sub">Vše, co potřebujete, aby vaše čísla seděla a úřady byly spokojené.</p>
+  <div class="ledger">
+    <div class="row"><span class="code">01.1</span><h3>Vedení účetnictví</h3><p>Podvojné účetnictví pro firmy a podnikatele, kteří ho vést musí nebo chtějí.</p></div>
+    <div class="row"><span class="code">01.2</span><h3>Daňová evidence</h3><p>Přehledná evidence příjmů a výdajů pro živnostníky.</p></div>
+    <div class="row"><span class="code">02.1</span><h3>Mzdová agenda</h3><p>Výpočet mezd, přihlášení zaměstnavatele a příprava pracovních smluv.</p></div>
+    <div class="row"><span class="code">03.1</span><h3>DPH, kontrolní a souhrnné hlášení</h3><p>Připravím podklady pro přiznání k DPH, kontrolní hlášení i souhrnné hlášení.</p></div>
+    <div class="row"><span class="code">03.2</span><h3>Daňová přiznání</h3><p>Zpracování podkladů pro daňová přiznání.</p></div>
+    <div class="row"><span class="code">04.1</span><h3>Začátek podnikání</h3><p>Podpora a komunikace s úřady při zakládání živnosti.</p></div>
+    <div class="row"><span class="code">04.2</span><h3>Identifikované osoby a formulář A1</h3><p>Agenda identifikovaných osob a žádosti o formulář A1 pro práci v zahraničí.</p></div>
+  </div>
+</div></section>
+
+<section class="dark" id="spoluprace"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2 class="s">Proč místní účetní</h2>
+      <p class="sub">Účetní, která je kousek od vás, se dá zastihnout. Doklady předáte osobně nebo elektronicky, podle toho, co vám vyhovuje.</p>
+      <p class="quote">Jedna kontaktní osoba pro účetnictví, daně, mzdy i úřady.</p>
+    </div>
+    <div class="why">
+      <div><b>Osobní přístup</b><p>Se svými klienty jednám sama, nemusíte nic vysvětlovat znovu jinému člověku.</p></div>
+      <div><b>Hlídám povinnosti za vás</b><p>Ozvu se, když budu potřebovat podklady, abyste nic nezmeškali.</p></div>
+      <div><b>Srozumitelně</b><p>Vysvětlím, co a proč se odevzdává, bez zbytečných odborných slov.</p></div>
+    </div>
+  </div>
+  <div class="flow">
+    <div><span class="mono">KROK 1</span><h3>Úvodní schůzka</h3><p>Probereme, co děláte a co je potřeba vést.</p></div>
+    <div><span class="mono">KROK 2</span><h3>Předání dokladů</h3><p>Faktury a účtenky předáte osobně nebo e-mailem.</p></div>
+    <div><span class="mono">KROK 3</span><h3>Zpracování</h3><p>Vše zaúčtuji a připravím potřebná hlášení.</p></div>
+    <div><span class="mono">KROK 4</span><h3>Podání a přehled</h3><p>Výkazy se včas odevzdají a vy víte, jak na tom jste.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="s">Kancelář a práce</h2>
+  <p class="sub">Místo pro fotky kanceláře a ukázky, jak spolupráce vypadá.</p>
+  <div class="gal"><div class="ph">Sem přijdou fotky vašich zakázek</div><div class="ph">Sem přijdou fotky vašich zakázek</div><div class="ph">Sem přijdou fotky vašich zakázek</div></div>
+</div></section>
+
+<section id="kontakt" style="padding-top:20px"><div class="wrap cgrid">
+  <div>
+    <h2 class="s">Kontakt</h2>
+    <p class="sub">Zavolejte nebo napište, schůzku domluvíme podle vašich možností.</p>
+    <table class="ctab">
+      <tr><th>Telefon</th><td><a href="tel:+420734582016">+420 734 582 016</a></td></tr>
+      <tr><th>E-mail</th><td><a href="mailto:Kolackova.ucto@seznam.cz">Kolackova.ucto@seznam.cz</a></td></tr>
+      <tr><th>Adresa</th><td>Za Rybníčkem 1750<br>593 01 Bystřice nad Pernštejnem</td></tr>
+      <tr><th>IČO</th><td class="mono">22487522</td></tr>
+    </table>
+  </div>
+  <form id="f">
+    <label>Jméno nebo firma<input required autocomplete="name"></label>
+    <label>Telefon nebo e-mail<input required></label>
+    <label>S čím potřebujete pomoct<textarea id="msg"></textarea></label>
+    <button class="go" type="submit">Odeslat</button>
+    <div class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Účetní služby Hana Koláčková</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+var MAP={
+ start:[['Podpora při zakládání živnosti','úřady'],['Daňová evidence od začátku','evidence']],
+ osvc:[['Daňová evidence','evidence'],['Podklady pro daňové přiznání','přiznání']],
+ dph:[['Podklady pro přiznání k DPH','DPH'],['Kontrolní hlášení','KH'],['Souhrnné hlášení','SH']],
+ io:[['Agenda identifikované osoby','DPH']],
+ firma:[['Vedení účetnictví','účetnictví'],['Podklady pro daňové přiznání','přiznání']],
+ zam:[['Mzdová agenda','mzdy'],['Přihlášení zaměstnavatele','úřady'],['Pracovní smlouvy','mzdy']],
+ a1:[['Žádost o formulář A1','A1']]
+};
+var sel=new Set(),list=document.getElementById('list'),go=document.getElementById('go');
+document.querySelectorAll('#who button').forEach(function(b){b.onclick=function(){var k=b.dataset.k;if(sel.has(k)){sel.delete(k);b.setAttribute('aria-pressed','false')}else{sel.add(k);b.setAttribute('aria-pressed','true')}draw(k)}});
+function items(){var seen={},out=[];sel.forEach(function(k){MAP[k].forEach(function(i){if(!seen[i[0]]){seen[i[0]]=1;out.push(i)}})});return out}
+function draw(last){var it=items();
+ if(!it.length){list.innerHTML='<li style="color:#5F6876">Zatím nic nevybráno.</li>';go.disabled=true}
+ else{list.innerHTML=it.map(function(i){return '<li class="'+(MAP[last]&&MAP[last].some(function(m){return m[0]===i[0]})&&sel.has(last)?'pop':'')+'">✓ '+i[0]+'<i>'+i[1]+'</i></li>'}).join('');go.disabled=false}
+ document.getElementById('cnt').textContent=it.length+(it.length===1?' položka':it.length>1&&it.length<5?' položky':' položek');
+}
+go.onclick=function(){var m=document.getElementById('msg');m.value='Dobrý den, mám zájem o:\n'+items().map(function(i){return '• '+i[0]}).join('\n')+'\n';document.getElementById('kontakt').scrollIntoView();setTimeout(function(){m.focus()},400)};
+document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').classList.add('show')};
+</script>
+</body>
+</html>

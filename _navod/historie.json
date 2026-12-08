@@ -1073,5 +1073,100 @@
     "hero": "horizontální pás: nadpis na milimetrové mřížce a pod ním SVG pás 4 fází stavby domu (základy, zdivo, krov, hotový dům), které postupně naskočí, s popisky v tmavém pruhu",
     "interakce": "před a po bytového jádra: posuvník a tažení porovnává umakart a zděnou koupelnu, vedle checklist přání s počtem a předvyplněním poptávky",
     "layout": "služby 3 sloupce oddělené linkami pod silnou čarou, tmavý postup jako tabulka nadpis vlevo text vpravo, galerie 3x2 modrotiskové plány, kontakt s formulářem v silném rámu"
+  },
+  {
+    "slug": "milena-bauerova",
+    "datum": "2026-12-08",
+    "obor": "šití, opravy a úpravy oděvů, bytový textil, strojní vyšívání",
+    "pisma": [
+      "Bodoni Moda",
+      "Readex Pro"
+    ],
+    "paleta": [
+      "#1B2A41",
+      "#EEF2F6",
+      "#C2185B",
+      "#F2C94C",
+      "#FFFFFF"
+    ],
+    "hero": "plná navy plocha s obří Bodoni typografií a kurzívou, pod nadpisem se našije přerušovaný steh, vpravo SVG cívka nití, dole celošířkový krejčovský metr, který vyjede zleva",
+    "interakce": "ceník na míru: záložky oděvů (kalhoty, sukně, šaty, bundy, textil, výšivka) se skutečnými cenami z jejich ceníku, výběr položek na žlutý lístek zakázky se součtem od X Kč, kalkulačka výšivky podle počtu stehů a nitě, přenos do formuláře",
+    "layout": "bílá sekce ceníku se stickým lístkem, služby 2 sloupce oddělené čárkovanými stehy, navy postup se 3 kroky na čárkované lince a 3 rámečky dobré vědět, galerie 4 látkové vzorky s entlovaným okrajem"
+  },
+  {
+    "slug": "ucetni-sluzby-hana-kolackova",
+    "datum": "2026-12-08",
+    "obor": "účetní služby, daňová evidence, mzdy",
+    "pisma": [
+      "Geist",
+      "Geist Mono"
+    ],
+    "paleta": [
+      "#F7F8FA",
+      "#121826",
+      "#2B4EFF",
+      "#BFE8D4",
+      "#FFB020"
+    ],
+    "hero": "interakce přímo v hero: vlevo hustý tmavý grotesk nadpis s mono štítky, vpravo bílá karta Co pro vás mám zpracovávat, která při načtení vyjede",
+    "interakce": "výběr Kdo jste (začínám, OSVČ, plátce DPH, identifikovaná osoba, s.r.o., zaměstnavatel, práce v zahraničí) skládá agendu s mono štítky (DPH, KH, mzdy...), počítadlo položek a poslání jako poptávka",
+    "layout": "služby jako účetní kniha: řádky s kódem 01.1, názvem a popisem pod silnou čarou, tmavá sekce s citací a 3 kartami, 4 kroky v orámované tabulce, galerie 2:1:1, kontakt jako tabulka"
+  },
+  {
+    "slug": "milos-kalina",
+    "datum": "2026-12-08",
+    "obor": "prodej a servis kol a motocyklů",
+    "pisma": [
+      "Chakra Petch",
+      "Be Vietnam Pro"
+    ],
+    "paleta": [
+      "#0F3D33",
+      "#E63946",
+      "#C7CCD1",
+      "#E4F0EC",
+      "#14201C"
+    ],
+    "hero": "tmavě zelená plocha s verzálkovým technickým nadpisem a pod ním celošířkový výškový profil etapy přes Vysočinu, jehož linie se vykreslí, s červeným vrcholem; pod hero černý pruh otevíracích dnů",
+    "interakce": "Co to dělá: přepínač kolo/motocykl, 6 příznaků jako karty (skřípou brzdy, přeskakuje řetěz...), servisní lístek s očíslovanými úkony za obě vozidla, přenos do formuláře",
+    "layout": "světle zelená diagnostika s lístkem vpravo, nabídka jako 2 sloupce Kola a Motocykly v jednom rámu, zelená sekce 3 důvody s červenou horní linkou, galerie 3 vzorované dlaždice"
+  },
+  {
+    "slug": "josef-dvorak-zemni-prace",
+    "datum": "2026-12-08",
+    "obor": "zemní a výkopové práce, terénní úpravy, výkopy kanalizací a rybníků",
+    "pisma": [
+      "Tomorrow",
+      "Overpass"
+    ],
+    "paleta": [
+      "#E9EEE3",
+      "#8A6A43",
+      "#3D8FC6",
+      "#F5B700",
+      "#1E231C"
+    ],
+    "hero": "celoplošná topografická mapa s vrstevnicemi, přes ni nadpis; přerušovaná čára výkopu se vykreslí a na konci se naplní modrý rybník",
+    "interakce": "plánek pozemku shora: 5 vrstev prací (základy, kanalizace, rybník, terénní úpravy, přípravné práce) se zapínají tlačítky a objeví se na plánku s domem a ulicí, souhrn a poptávka",
+    "layout": "žlutá navigace, tmavá sekce plánku s vrstvami vlevo, služby 3x2 tabulka s ikonami pod silnou čarou, mapová sekce postupu s kosočtverci a kartou pracovní doby se žlutým stínem"
+  },
+  {
+    "slug": "ales-svoboda",
+    "datum": "2026-12-08",
+    "obor": "tesařství, výroba střešních konstrukcí, obklady z palubek",
+    "pisma": [
+      "Aleo",
+      "Hind"
+    ],
+    "paleta": [
+      "#22303C",
+      "#D8A15F",
+      "#EBC48C",
+      "#2F5D50",
+      "#F3F4F2"
+    ],
+    "hero": "split na břidlicové ploše: vlevo patkový slab nadpis, vpravo stěna svislých palubek, které postupně spadnou shora, s bílou kartou adresy",
+    "interakce": "vizualizér palubek: místo (stěna, strop, štít chaty), směr (vodorovně, svisle, šikmo), odstín a plocha, SVG náhled se překreslí s ořezem tvaru, přenos do poptávky",
+    "layout": "bílá sekce vizualizéru 2 sloupce, 2 velké karty služeb s ilustrací nahoře, zelený pás 4 kroků oddělených svislými linkami, mozaiková galerie z dřevěných vzorů"
   }
 ]

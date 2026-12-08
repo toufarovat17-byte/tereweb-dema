@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Šití Milena – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Readex+Pro:wght@300;400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A41; --fabric:#EEF2F6; --thread:#C2185B; --tape:#F2C94C; --white:#FFFFFF; --muted:#55657A; --line:#D3DBE5;
+  --serif:'Bodoni Moda',Georgia,serif; --sans:'Readex Pro',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-weight:300;color:var(--navy);background:var(--fabric);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tape);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.strip{background:var(--tape);color:var(--navy);font-size:14px;text-align:center;padding:8px 16px}
+nav{background:var(--navy);color:var(--white)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{white-space:nowrap;font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.01em}
+.logo small{display:block;font-size:12px;opacity:.75;font-weight:300;letter-spacing:.04em}
+.navlinks{display:flex;gap:26px;font-size:15px}
+.navlinks a{text-decoration:none;opacity:.85}
+.navlinks a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--thread);text-underline-offset:5px}
+.call{background:var(--thread);color:var(--white);text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+.call:hover{background:#a3134c}
+/* HERO */
+.hero{background:var(--navy);color:var(--white);position:relative;overflow:hidden;padding:70px 0 0}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,8vw,104px);line-height:.98;margin:0;letter-spacing:-.01em;max-width:11ch}
+.hero h1 i{font-style:italic;font-weight:500}
+.seam{display:block;width:min(560px,90%);height:18px;margin:22px 0 26px}
+.seam path{stroke:var(--thread);stroke-width:3;fill:none;stroke-dasharray:10 8;stroke-linecap:round}
+.hero p.lead{max-width:540px;font-size:19px;opacity:.9;margin:0 0 30px}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:60px}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn.y{background:var(--tape);color:var(--navy)}
+.btn.y:hover{background:#ffd95f}
+.btn.o{border-color:rgba(255,255,255,.55);color:var(--white);background:transparent}
+.btn.o:hover{border-color:var(--white)}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+.spool{justify-self:end;width:230px;margin-bottom:40px}
+.tape{display:block;width:100%;height:86px}
+.tape-move{animation:slide 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes slide{from{transform:translateX(-30%)}to{transform:none}}
+@keyframes sew{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+.seam path{animation:sew 2.2s ease-out both}
+/* sections */
+section{padding:84px 0}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 14px}
+.sub{max-width:640px;color:var(--muted);margin:0 0 40px}
+/* PRICE PICKER */
+.picker{background:var(--white)}
+.pk{display:grid;grid-template-columns:1fr 360px;gap:34px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{font-family:var(--sans);font-size:15px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);padding:8px 16px;border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--white)}
+.items{display:grid;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;font-family:var(--sans);font-size:16px;font-weight:300;color:var(--navy);background:var(--fabric);border:1.5px solid transparent;border-radius:12px;padding:13px 16px;cursor:pointer}
+.item:hover{border-color:var(--line)}
+.item[aria-pressed="true"]{border-color:var(--thread);background:#fbeef4}
+.item .pr{font-weight:600;white-space:nowrap}
+.item .ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);flex:none;display:grid;place-items:center;font-size:13px;color:var(--white)}
+.item[aria-pressed="true"] .ck{background:var(--thread);border-color:var(--thread)}
+.item .nm{flex:1}
+.emb{background:var(--fabric);border-radius:14px;padding:20px}
+.emb label{display:block;font-weight:600;margin:6px 0}
+.emb input[type=range]{width:100%;accent-color:var(--thread)}
+.emb .row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.emb .note{font-size:14px;color:var(--muted)}
+.ticket{position:sticky;top:20px;background:var(--tape);border-radius:6px 22px 22px 6px;padding:26px 24px 22px 42px;position:relative}
+.ticket::before{content:"";position:absolute;left:14px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--white);box-shadow:inset 0 0 0 2px var(--navy)}
+.ticket h3{font-family:var(--serif);font-size:26px;font-weight:700;margin:0 0 10px}
+.ticket ul{list-style:none;padding:0;margin:0 0 14px;min-height:60px;font-size:15px}
+.ticket li{display:flex;justify-content:space-between;gap:10px;}.ticket li span:last-child{white-space:nowrap}.ticket li{border-bottom:1.5px dashed rgba(27,42,65,.35);padding:7px 0}
+.ticket li.empty{border:0;color:#4b4c3c}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px;margin-bottom:14px}
+.total b{font-family:var(--serif);font-size:32px}
+.ticket .btn{width:100%;text-align:center;background:var(--navy);color:var(--white)}
+.ticket .fine{font-size:12.5px;margin:12px 0 0;line-height:1.45}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.svc article{padding:26px 0;border-top:2px dashed var(--line)}
+.svc h3{font-family:var(--serif);font-weight:700;font-size:24px;margin:0 0 6px;display:flex;gap:12px;align-items:center}
+.svc h3 svg{flex:none}
+.svc p{margin:0;color:var(--muted)}
+/* process */
+.process{background:var(--navy);color:var(--white)}
+.process .sub{color:#c3cdda}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:22px;border-top:3px dashed var(--thread)}
+.step{position:relative}
+.step .dot{width:46px;height:46px;border-radius:50%;background:var(--tape);color:var(--navy);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:22px;margin-bottom:16px}
+.step h3{margin:0 0 6px;font-weight:600;font-size:19px}
+.step p{margin:0;color:#c3cdda}
+.good{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.good div{border:1.5px solid rgba(255,255,255,.25);border-radius:14px;padding:18px;font-size:15px}
+.good b{display:block;color:var(--tape);font-weight:600;margin-bottom:4px}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sw{aspect-ratio:4/5;display:grid;place-items:center;text-align:center;padding:18px;font-size:14px;color:var(--navy);
+  clip-path:polygon(0 4%,4% 0,8% 4%,12% 0,16% 4%,20% 0,24% 4%,28% 0,32% 4%,36% 0,40% 4%,44% 0,48% 4%,52% 0,56% 4%,60% 0,64% 4%,68% 0,72% 4%,76% 0,80% 4%,84% 0,88% 4%,92% 0,96% 4%,100% 0,100% 100%,0 100%)}
+.sw:nth-child(1){background:repeating-linear-gradient(45deg,#dfe6ee 0 8px,#e9eef4 8px 16px)}
+.sw:nth-child(2){background:radial-gradient(circle at 6px 6px,#f4c6d7 2.5px,transparent 3px) 0 0/16px 16px,#fbeef4}
+.sw:nth-child(3){background:linear-gradient(90deg,rgba(27,42,65,.12) 50%,transparent 50%) 0 0/22px 22px,linear-gradient(rgba(27,42,65,.12) 50%,transparent 50%) 0 0/22px 22px,#f7f1d9}
+.sw:nth-child(4){background:repeating-linear-gradient(0deg,#dde4ec 0 3px,#eef2f6 3px 9px)}
+.sw span{background:var(--white);padding:8px 12px;border-radius:8px;box-shadow:0 1px 0 var(--line)}
+/* contact */
+.contact{background:var(--white)}
+.cgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.cinfo dl{margin:0;display:grid;gap:14px}
+.cinfo dt{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.cinfo dd{margin:0;font-size:19px;font-weight:400}
+.cinfo dd a{text-decoration:none;border-bottom:2px solid var(--thread)}
+form{display:grid;gap:14px;background:var(--fabric);padding:26px;border-radius:18px}
+form label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,textarea{font:inherit;font-weight:300;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--white);color:var(--navy)}
+textarea{min-height:130px;resize:vertical}
+form .btn{background:var(--thread);color:var(--white);justify-self:start}
+.ok{display:none;background:var(--navy);color:var(--white);padding:14px 16px;border-radius:10px;font-size:15px}
+.ok.show{display:block}
+footer{background:var(--navy);color:#c3cdda;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){
+  .navlinks{display:none}
+  .hero-grid,.pk,.cgrid{grid-template-columns:1fr}
+  .spool{display:none}
+  .ticket{position:relative;top:0}
+  .svc{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .good{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .steps{grid-template-columns:1fr}
+  .steps::before{display:none}
+  section{padding:60px 0}
+  .logo small{display:none}
+  .call{padding:9px 14px;font-size:14px}
+  .logo b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Šití Milena</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Šití Milena, úvod">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#F2C94C" stroke-width="2"/><path d="M11 29 L28 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="27" cy="11.5" rx="2.2" ry="1.2" transform="rotate(-48 27 11.5)" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M27 12 C34 18, 18 22, 13 31" stroke="#C2185B" stroke-width="1.8" fill="none" stroke-dasharray="3 3"/></svg>
+      <span><b>Šití Milena</b><small>Milena Bauerová · Bystřice n. P.</small></span>
+    </a>
+    <div class="navlinks"><a href="#cenik">Ceník</a><a href="#sluzby">Co ušiju</a><a href="#postup">Jak to probíhá</a><a href="#kontakt">Kontakt</a></div>
+    <a class="call" href="tel:+420731491945">Zavolat 731 491 945</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Zkrátíme, zúžíme, <i>vyměníme zip.</i></h1>
+      <svg class="seam" viewBox="0 0 560 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 Q 140 2 280 9 T 558 9"/></svg>
+      <p class="lead">Opravy a úpravy oblečení, šití bytového textilu a strojní vyšívání v Bystřici nad Pernštejnem. Přineste, co potřebuje spravit, a domluvíme se, jak to uděláme.</p>
+      <div class="btns"><a class="btn y" href="#cenik">Spočítat cenu úpravy</a><a class="btn o" href="#kontakt">Napsat zprávu</a></div>
+    </div>
+    <svg class="spool" viewBox="0 0 230 260" aria-hidden="true">
+      <rect x="45" y="20" width="140" height="22" rx="6" fill="#F2C94C"/>
+      <rect x="45" y="218" width="140" height="22" rx="6" fill="#F2C94C"/>
+      <rect x="60" y="42" width="110" height="176" fill="#C2185B"/>
+      <g stroke="#a3134c" stroke-width="2">
+        <line x1="60" y1="60" x2="170" y2="66"/><line x1="60" y1="80" x2="170" y2="86"/><line x1="60" y1="100" x2="170" y2="106"/><line x1="60" y1="120" x2="170" y2="126"/><line x1="60" y1="140" x2="170" y2="146"/><line x1="60" y1="160" x2="170" y2="166"/><line x1="60" y1="180" x2="170" y2="186"/><line x1="60" y1="200" x2="170" y2="206"/>
+      </g>
+      <path d="M170 150 C 210 170, 215 230, 160 258" stroke="#C2185B" stroke-width="3" fill="none"/>
+    </svg>
+  </div>
+  <svg class="tape" viewBox="0 0 1440 86" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="tape-move">
+      <rect x="-400" y="16" width="2400" height="54" fill="#F2C94C"/>
+      <g id="ticks" stroke="#1B2A41" stroke-width="1.5"></g>
+      <g id="nums" font-family="Readex Pro, sans-serif" font-size="13" fill="#1B2A41" font-weight="600"></g>
+    </g>
+  </svg>
+</header>
+
+<section class="picker" id="cenik">
+  <div class="wrap">
+    <h2>Kolik to bude stát?</h2>
+    <p class="sub">Vyberte, co potřebujete upravit. Ceny jsou orientační a vycházejí z aktuálního ceníku, konečná cena se řídí složitostí úpravy. Látka a zip nejsou v ceně.</p>
+    <div class="pk">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Druh oděvu"></div>
+        <div class="items" id="items" role="tabpanel"></div>
+        <div class="emb" id="emb" hidden>
+          <label for="st">Počet stehů výšivky: <span id="stv">8 000</span></label>
+          <input type="range" id="st" min="1000" max="40000" step="1000" value="8000">
+          <div class="row" role="radiogroup" aria-label="Druh nitě">
+            <button class="tab" type="button" data-n="6" aria-pressed="true">Polyesterová nit</button>
+            <button class="tab" type="button" data-n="15" aria-pressed="false">Metalická nit (zlatá, stříbrná)</button>
+          </div>
+          <p class="note">Malé logo nebo monogram mívá několik tisíc stehů. Jednoduchý návrh zpracujeme zdarma, pokud se zakázka realizuje.</p>
+          <button class="btn y" type="button" id="addEmb">Přidat výšivku na lístek</button>
+        </div>
+      </div>
+      <aside class="ticket" aria-live="polite">
+        <h3>Lístek zakázky</h3>
+        <ul id="tl"><li class="empty">Zatím nic. Vyberte úpravu vlevo.</li></ul>
+        <div class="total"><span>Orientačně</span><b id="sum">0 Kč</b></div>
+        <button class="btn" type="button" id="send">Poslat lístek jako poptávku</button>
+        <p class="fine">Oděvy k úpravě přijímáme čisté. Nejsme plátci DPH.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby">
+  <div class="wrap">
+    <h2>Co pro vás ušijeme</h2>
+    <p class="sub">Šití je naše řemeslo i radost. Zakázky bereme v dílně v Bystřici nad Pernštejnem.</p>
+    <div class="svc">
+      <article><h3><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 3h10l2 22h-6l-1-12-1 12H7z" fill="none" stroke="#C2185B" stroke-width="2"/></svg>Opravy a úpravy oděvů</h3><p>Krácení a zužování kalhot, sukní a šatů, povolení, zabrání, nový pásek nebo guma do pasu.</p></article>
+      <article><h3><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v24" stroke="#C2185B" stroke-width="2"/><path d="M10 6h8M10 10h8M10 14h8M10 18h8" stroke="#1B2A41" stroke-width="2"/></svg>Výměna zipů</h3><p>U bund, kalhot, sukní, šatů i ložního prádla. Krytý zip i jednoduché všití.</p></article>
+      <article><h3><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="7" width="22" height="15" rx="2" fill="none" stroke="#C2185B" stroke-width="2"/><path d="M3 12h22" stroke="#1B2A41" stroke-width="2"/></svg>Bytový textil a povlečení</h3><p>Zapravení záclon, závěsů a ubrusů, šití povlečení a potahů na míru z přinesených látek.</p></article>
+      <article><h3><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="#C2185B" stroke-width="2"/><path d="M9 14l3 3 7-7" stroke="#1B2A41" stroke-width="2" fill="none"/></svg>Zakázkové šití</h3><p>Kalhoty nebo šaty podle vašich představ a přesně na vaši postavu.</p></article>
+      <article><h3><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 22c4-10 8-10 10-4s6 6 10-4" fill="none" stroke="#C2185B" stroke-width="2"/></svg>Strojní vyšívání</h3><p>Loga, nápisy a monogramy na trička, mikiny, ručníky nebo povlečení. Digitalizujeme i vaši kresbu.</p></article>
+      <article><h3><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="6" y="6" width="16" height="16" fill="none" stroke="#C2185B" stroke-width="2" stroke-dasharray="3 2"/></svg>Záplaty a aplikace</h3><p>Opravy záplatováním a strojní našití nebo obšití aplikací.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="postup">
+  <div class="wrap">
+    <h2>Jak to probíhá</h2>
+    <p class="sub">Bez složitostí, jako u švadleny ve vedlejší ulici.</p>
+    <div class="steps">
+      <div class="step"><div class="dot">1</div><h3>Zavoláte nebo napíšete</h3><p>Řeknete, co potřebujete, a domluvíme se, kdy oděv přinesete.</p></div>
+      <div class="step"><div class="dot">2</div><h3>Změříme a domluvíme cenu</h3><p>Na místě vše prohlédneme, připíchneme délku a řekneme vám konečnou cenu.</p></div>
+      <div class="step"><div class="dot">3</div><h3>Vyzvednete hotovo</h3><p>Až bude úprava hotová, dáme vám vědět a oděv si vyzvednete.</p></div>
+    </div>
+    <div class="good">
+      <div><b>Přineste čisté</b>Oděvy k úpravě či opravě přijímáme vyprané.</div>
+      <div><b>Co nespravujeme</b>Opravy plavek, spodního prádla a ponožek neprovádíme.</div>
+      <div><b>Bez DPH</b>Nejsme plátci DPH, cena je konečná podle dohody.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ukázky práce</h2>
+    <p class="sub">Místo pro fotky hotových úprav, výšivek a ušitých kousků.</p>
+    <div class="gal">
+      <div class="sw"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="sw"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="sw"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="sw"><span>Sem přijdou fotky vašich zakázek</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap cgrid">
+    <div class="cinfo">
+      <h2>Domluvme se</h2>
+      <p class="sub">Nejrychleji po telefonu, ale stačí i krátká zpráva.</p>
+      <dl>
+        <div><dt>TELEFON</dt><dd><a href="tel:+420731491945">+420 731 491 945</a></dd></div>
+        <div><dt>E-MAIL</dt><dd><a href="mailto:mila.bauerova@seznam.cz">mila.bauerova@seznam.cz</a></dd></div>
+        <div><dt>ADRESA</dt><dd>Nádražní 908<br>593 01 Bystřice nad Pernštejnem</dd></div>
+        <div><dt>IČO</dt><dd>06808093</dd></div>
+      </dl>
+    </div>
+    <form id="f">
+      <label>Jméno<input name="n" autocomplete="name" required></label>
+      <label>Telefon nebo e-mail<input name="c" required></label>
+      <label>Co potřebujete ušít nebo upravit<textarea name="m" id="msg"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <div class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Šití Milena, Milena Bauerová</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+// measuring tape
+(function(){
+  var t=document.getElementById('ticks'),n=document.getElementById('nums'),s='',h='';
+  for(var i=0;i<=200;i++){var x=-400+i*12;var len=i%10===0?24:(i%5===0?16:9);s+='<line x1="'+x+'" y1="16" x2="'+x+'" y2="'+(16+len)+'"/>';if(i%10===0&&i>0)h+='<text x="'+(x+3)+'" y="62">'+(i/10*10)+'</text>';}
+  t.innerHTML=s;n.innerHTML=h;
+})();
+var DATA={
+ 'Kalhoty':[['Krácení kalhot strojem',70],['Krácení kalhot ručně',110],['Krácení kalhot s chránítkem, manžetami',160],['Krácení sport. kalhot se zipem',240],['Úžení po celé délce',240],['Úžení od kolen nahoru',190],['Úžení od kolen dolů',110],['Všití klínů do boků nebo kroku',220],['Zabrání v pase záševkou',100],['Výměna zipu, džíny',120],['Výměna zipu, látkové kalhoty',110],['Oprava váčku',30]],
+ 'Sukně':[['Krácení délky ručně',130],['Krácení zvonové, kolové ručně',110],['Krácení vrchem do gumy',150],['Krácení skládané sukně vrchem',200],['Povolení, zabrání se zipem',200],['Povolení, zabrání s páskem',130],['Ušití nového pásku',110],['Zapravení gumy do pasu',80],['Výměna zipu',80]],
+ 'Šaty':[['Krácení délky strojem',120],['Krácení délky ručně',140],['Krácení zvonové, kolové',110],['Krácení v pase i se zipem',200],['Zabírání s úpravou rukávů',200],['Zabírání boků',130],['Zabírání zadního dílu',130],['Snížení živůtku v pase',120],['Výměna zipu nad 25 cm',100]],
+ 'Bundy':[['Výměna zipu, outdoorová bunda',400],['Výměna zipu, péřová bunda',220],['Krytý zip bundy',180],['Jednoduché všití zipu',150],['Dětská bunda, krytý zip',120],['Dětská bunda, jednoduchý zip',100],['Zip v kapse',70]],
+ 'Textil':[['Šití cíchy se zipem',100],['Šití polštáře se zipem',60],['Výměna zipu cícha, i se zipem',120],['Výměna zipu polštář, i se zipem',70],['Založení okrajů záclon (1 bm)',25],['Oprava záplatováním',50]],
+ 'Výšivka':null
+};
+var tabs=document.querySelector('.tabs'),items=document.getElementById('items'),emb=document.getElementById('emb'),cart=[];
+var names={'Kalhoty':'Kalhoty','Sukně':'Sukně','Šaty':'Šaty','Bundy':'Bundy a zipy','Textil':'Ložní a bytový textil','Výšivka':'Výšivka'};
+Object.keys(DATA).forEach(function(k,i){var b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.textContent=names[k];b.setAttribute('aria-selected',i===0);b.onclick=function(){show(k,b)};tabs.appendChild(b)});
+function fmt(v){return v.toLocaleString('cs-CZ')+' Kč'}
+function show(k,btn){
+  tabs.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t===btn)});
+  if(!DATA[k]){items.hidden=true;emb.hidden=false;return}
+  items.hidden=false;emb.hidden=true;items.innerHTML='';
+  DATA[k].forEach(function(it){var id=k+':'+it[0];var b=document.createElement('button');b.type='button';b.className='item';
+    b.setAttribute('aria-pressed',cart.some(function(c){return c.id===id}));
+    b.innerHTML='<span class="ck" aria-hidden="true">✓</span><span class="nm">'+it[0]+'</span><span class="pr">od '+fmt(it[1])+'</span>';
+    b.onclick=function(){var ix=cart.findIndex(function(c){return c.id===id});if(ix>-1){cart.splice(ix,1);b.setAttribute('aria-pressed','false')}else{cart.push({id:id,name:names[k]+': '+it[0],p:it[1]});b.setAttribute('aria-pressed','true')}render()};
+    items.appendChild(b)});
+}
+function render(){var ul=document.getElementById('tl');
+  if(!cart.length){ul.innerHTML='<li class="empty">Zatím nic. Vyberte úpravu vlevo.</li>'}
+  else ul.innerHTML=cart.map(function(c){return '<li><span>'+c.name+'</span><span>'+(c.emb?'':'od ')+fmt(c.p)+'</span></li>'}).join('');
+  document.getElementById('sum').textContent=(cart.length?'od ':'')+fmt(cart.reduce(function(a,c){return a+c.p},0));
+}
+var st=document.getElementById('st'),nit=6;
+st.oninput=function(){document.getElementById('stv').textContent=(+st.value).toLocaleString('cs-CZ')};
+emb.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){nit=+b.dataset.n;emb.querySelectorAll('[data-n]').forEach(function(x){x.setAttribute('aria-pressed',x===b)})}});
+document.getElementById('addEmb').onclick=function(){var p=Math.ceil(st.value/1000)*nit;cart.push({id:'emb'+Date.now(),name:'Výšivka '+(+st.value).toLocaleString('cs-CZ')+' stehů, '+(nit===6?'polyester':'metalická nit'),p:p,emb:1});render()};
+show('Kalhoty',tabs.firstChild);
+document.getElementById('send').onclick=function(){
+  var m=document.getElementById('msg');
+  m.value=cart.length?'Dobrý den, potřebuji:\n'+cart.map(function(c){return '• '+c.name}).join('\n')+'\n':'Dobrý den, potřebuji upravit: ';
+  document.getElementById('kontakt').scrollIntoView();setTimeout(function(){m.focus()},400);
+};
+document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').classList.add('show')};
+</script>
+</body>
+</html>
