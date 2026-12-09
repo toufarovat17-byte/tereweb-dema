@@ -1168,5 +1168,104 @@
     "hero": "split na břidlicové ploše: vlevo patkový slab nadpis, vpravo stěna svislých palubek, které postupně spadnou shora, s bílou kartou adresy",
     "interakce": "vizualizér palubek: místo (stěna, strop, štít chaty), směr (vodorovně, svisle, šikmo), odstín a plocha, SVG náhled se překreslí s ořezem tvaru, přenos do poptávky",
     "layout": "bílá sekce vizualizéru 2 sloupce, 2 velké karty služeb s ilustrací nahoře, zelený pás 4 kroků oddělených svislými linkami, mozaiková galerie z dřevěných vzorů"
+  },
+  {
+    "slug": "ladislav-planka",
+    "datum": "2026-12-09",
+    "obor": "kovářství a zámečnictví, brány, ploty, schodiště, posilovací stroje",
+    "pisma": [
+      "Vollkorn SC",
+      "Work Sans"
+    ],
+    "paleta": [
+      "#26292E",
+      "#3B3F46",
+      "#E2572B",
+      "#F1C24B",
+      "#3E6FA8",
+      "#F4F5F6"
+    ],
+    "hero": "plná železně šedá plocha s obří kapitálkovou patkovou typografií, vpravo SVG kovadlina s rozžhavenou tyčí a odletujícími jiskrami, dole pás popouštěcích barev oceli",
+    "interakce": "konfigurátor brány a plotu: typ (dvoukřídlá brána, branka, plotové pole, zábradlí), zakončení tyčí, ozdoba (spirály, kruhy), hustota posuvníkem, povrch; živý SVG náčrt a souhrn vložený do formuláře",
+    "layout": "šedá sekce konfigurátoru s panelem vlevo, výroba jako 3x2 tabulka s linkami, tmavý postup ve 4 sloupcích s barevnými linkami popouštění, šrafovaná galerie"
+  },
+  {
+    "slug": "josef-havranek",
+    "datum": "2026-12-09",
+    "obor": "zakázková výroba nábytku, dveří, zárubní, schodů a kuchyní, obnova historického nábytku",
+    "pisma": [
+      "Familjen Grotesk",
+      "Newsreader"
+    ],
+    "paleta": [
+      "#EEF1F4",
+      "#1E3B33",
+      "#C8A26B",
+      "#6E4B32",
+      "#3355CC",
+      "#1A1C1E"
+    ],
+    "hero": "asymetrická mřížka na výkresovém papíře s rastrem, vlevo grotesk nadpis s kurzívou, vpravo axonometrická komoda, ze které se vysunou šuplíky a vykreslí se modré kóty, razítko výkresu",
+    "interakce": "konfigurátor interiérových dveří: výplň, materiál (masiv s kresbou, lamino), odstín vzorky, směr otevírání s obloukem, zárubeň; SVG dveře a souhrn do formuláře",
+    "layout": "orámovaný konfigurátor náhled a ovládání, katalog 4x2 s ilustracemi na papíře, borovicově zelený pás důvodů s dubovými linkami, čárkovaná galerie"
+  },
+  {
+    "slug": "josef-dvoracek",
+    "datum": "2026-12-09",
+    "obor": "stavby a rekonstrukce rodinných domů, zednické práce, omítky, zateplení, sádrokartony",
+    "pisma": [
+      "Epilogue",
+      "Atkinson Hyperlegible"
+    ],
+    "paleta": [
+      "#12343B",
+      "#F7F7F5",
+      "#C9CCCF",
+      "#9BBF3A",
+      "#FFC93C",
+      "#B9503A"
+    ],
+    "hero": "velká verzálková typografie na tmavě petrolejové ploše, přes prostřední řádek přejede hladítko a nanese světlou omítku, dole žlutý pás vodováhy s bublinou",
+    "interakce": "řez stěnou: záložky problémů (vlhká zeď, studená zeď, popraskaná omítka, nová příčka), SVG řez s postupně nanášenými vrstvami, legenda a kroky řešení, předvyplnění poptávky",
+    "layout": "třísloupcový orámovaný panel řezu, práce jako 2 sloupce řádků se vzorky materiálů, žlutá sekce postupu, vodorovně posuvná galerie, tmavý kontakt"
+  },
+  {
+    "slug": "roman-janousek",
+    "datum": "2026-12-09",
+    "obor": "zednické a obkladačské práce, rekonstrukce bytových jader",
+    "pisma": [
+      "Syne",
+      "Rubik"
+    ],
+    "paleta": [
+      "#FFFFFF",
+      "#D5D8DC",
+      "#0F6E6E",
+      "#14232B",
+      "#E0A526",
+      "#EAF3F2"
+    ],
+    "hero": "celoplošná mozaika dlaždic se spárami, které se postupně pokládají, přes ni bílá dlaždice s širokým nadpisem",
+    "interakce": "plánovač obkladu: formát dlaždic, pokládka na střih nebo na vazbu, barva dlaždic a spáry, rozměry stěny; SVG stěna s vanou a výpočet plochy v m²",
+    "layout": "mátová sekce plánovače 2 sloupce, služby jako dlaždice se spárou s jednou zelenou, tmavá sekce postupu jádra, galerie jako dlaždicová mřížka"
+  },
+  {
+    "slug": "ilona-navratilova",
+    "datum": "2026-12-09",
+    "obor": "oprava obuvi, batohů a zavazadel",
+    "pisma": [
+      "Young Serif",
+      "Schibsted Grotesk"
+    ],
+    "paleta": [
+      "#5B1A2A",
+      "#E8F1EE",
+      "#1C2541",
+      "#C9A227",
+      "#FFFFFF"
+    ],
+    "hero": "split na mátové ploše, vlevo bordó patkový nadpis, vpravo SVG bota se šněrováním a špulkou nitě, po podrážce se šije šev a jede jehla",
+    "interakce": "zakázkový lístek: výběr věci (dámské a pánské boty, batoh, taška, kufr), závady jako přepínače podle věci, termín; papírový lístek s perforací se vyplňuje a předvyplní formulář",
+    "layout": "bílá sekce s volbami vlevo a lístkem vpravo, tmavě modrý pás oprav se stehovou linkou, 3 mátové karty důvodů, čárkovaná galerie"
   }
 ]

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ladislav Plánka – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn+SC:wght@600;900&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zelezo:#26292E;   /* kované železo */
+  --okuj:#3B3F46;     /* okuje */
+  --zar:#E2572B;      /* třešňový žár */
+  --slama:#F1C24B;    /* slámová popouštěcí barva */
+  --modr:#3E6FA8;     /* modrá popouštěcí barva */
+  --krida:#F4F5F6;
+  --bila:#FFFFFF;
+  --text:#1D1F23;
+  --sed:#5E636B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bila);color:var(--text);font:400 17px/1.6 "Work Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Vollkorn SC",Georgia,serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--slama);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.pruh{background:#111215;color:#C9CCD1;font-size:14px;text-align:center;padding:8px 16px}
+.pruh b{color:#fff}
+header.nav{background:var(--zelezo);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #000}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.znak{display:flex;align-items:center;gap:12px;text-decoration:none}
+.znak svg{flex:none}
+.znak span{font-family:"Vollkorn SC",serif;font-weight:900;font-size:22px;letter-spacing:.02em}
+.znak small{display:block;font:500 12px "Work Sans",sans-serif;color:#AEB3BA;letter-spacing:.04em}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:#D5D8DD;font-weight:500}
+.nav ul a:hover{color:var(--slama)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--zar);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border:0;border-radius:3px;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:hover{background:#C9461D}
+.btn.ghost{background:transparent;border:2px solid #fff}
+.btn.ghost:hover{background:#fff;color:var(--zelezo)}
+@media(max-width:860px){.nav ul{display:none}}
+@media(max-width:520px){.znak span{font-size:18px;white-space:nowrap}.znak small{display:none}.nav .btn{padding:10px 14px}}
+
+/* HERO: plná plocha železa, kovadlina a jiskry */
+.hero{background:var(--zelezo);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:70px;padding-bottom:0}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:900;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;display:block;color:var(--slama)}
+.hero p.lead{font-size:20px;color:#D2D5DA;max-width:520px;margin:22px 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:70px}
+.kovadlina{align-self:end}
+.kovadlina svg{width:100%;height:auto;display:block}
+.jiskra{opacity:0;transform-origin:250px 118px;animation:jiskra 2.4s ease-out infinite}
+.jiskra:nth-child(2){animation-delay:.25s}.jiskra:nth-child(3){animation-delay:.5s}.jiskra:nth-child(4){animation-delay:.8s}.jiskra:nth-child(5){animation-delay:1.1s}.jiskra:nth-child(6){animation-delay:1.35s}
+@keyframes jiskra{0%{opacity:0;transform:translate(0,0) scale(1)}8%{opacity:1}60%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}100%{opacity:0}}
+.zhava{animation:zhava 2.4s ease-in-out infinite}
+@keyframes zhava{0%,100%{fill:#E2572B}50%{fill:#F1C24B}}
+.popousteni{height:14px;background:linear-gradient(90deg,#D9D3C4,#F1C24B 18%,#C98A2E 34%,#8E4A7A 52%,#3E6FA8 70%,#6FA0C8 86%,#B9C3CC)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:44px}.hero .cta{padding-bottom:10px}.kovadlina{max-width:420px;margin:0 auto}}
+
+/* sekce */
+section{padding:84px 0}
+.nadpis{max-width:640px;margin-bottom:40px}
+.nadpis h2{font-size:clamp(32px,4.4vw,52px);font-weight:900}
+.nadpis p{color:var(--sed);margin:12px 0 0}
+
+/* KONFIGURÁTOR */
+#navrh{background:var(--krida)}
+.konf{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
+.panel{background:#fff;border:1px solid #D9DCE0;padding:24px}
+.panel fieldset{border:0;margin:0 0 20px;padding:0}
+.panel legend{font-weight:600;margin-bottom:10px}
+.volby{display:flex;flex-wrap:wrap;gap:8px}
+.volby input{position:absolute;opacity:0;pointer-events:none}
+.volby label{border:2px solid #C8CCD2;padding:8px 12px;border-radius:3px;cursor:pointer;font-size:15px;background:#fff}
+.volby input:checked+label{border-color:var(--zelezo);background:var(--zelezo);color:#fff}
+.volby input:focus-visible+label{outline:3px solid var(--zar);outline-offset:2px}
+.panel input[type=range]{width:100%;accent-color:var(--zar)}
+.hodnota{font-weight:600}
+.platno{background:linear-gradient(#E7EAEE,#F7F8F9 70%,#D7DBDF 70%,#CDD2D7);border:1px solid #D9DCE0;position:relative}
+.platno svg{display:block;width:100%;height:auto}
+.souhrn{background:var(--zelezo);color:#fff;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.souhrn p{margin:0;max-width:620px}
+.souhrn strong{color:var(--slama)}
+@media(max-width:900px){.konf{grid-template-columns:1fr}}
+
+/* VÝROBA */
+.vyroba{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:3px solid var(--zelezo)}
+.vyroba article{padding:28px 26px 30px 0;border-bottom:1px solid #D9DCE0}
+.vyroba article:nth-child(3n+2),.vyroba article:nth-child(3n){padding-left:26px;border-left:1px solid #D9DCE0}
+.vyroba h3{font-size:26px;font-weight:600;margin:14px 0 8px}
+.vyroba p{margin:0;color:var(--sed)}
+.vyroba svg{width:46px;height:46px}
+@media(max-width:860px){.vyroba{grid-template-columns:1fr}.vyroba article{padding:24px 0!important;border-left:0!important}}
+
+/* POSTUP */
+.postup{background:var(--okuj);color:#fff}
+.postup .nadpis p{color:#C5C9CF}
+.kroky{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:k}
+.kroky li{list-style:none;border-top:4px solid var(--slama);padding-top:16px}
+.kroky li:nth-child(2){border-color:#C98A2E}.kroky li:nth-child(3){border-color:#8E4A7A}.kroky li:nth-child(4){border-color:var(--modr)}
+.kroky h3{font-size:24px;font-weight:600;margin-bottom:8px}
+.kroky p{margin:0;color:#D2D5DA}
+.kroky ol{padding:0;margin:0}
+@media(max-width:860px){.kroky{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.kroky{grid-template-columns:1fr}}
+
+/* GALERIE */
+.galerie{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:14px}
+.foto{background:repeating-linear-gradient(135deg,#2E3238 0 14px,#34383F 14px 28px);color:#C9CCD1;display:flex;align-items:flex-end;padding:16px;font-size:15px;position:relative}
+.foto:first-child{grid-row:span 2}
+.foto span{background:rgba(0,0,0,.45);padding:6px 10px}
+@media(max-width:760px){.galerie{grid-template-columns:1fr 1fr;grid-template-rows:auto}.foto{min-height:150px}.foto:first-child{grid-column:span 2;grid-row:auto;min-height:220px}}
+
+/* KONTAKT */
+#kontakt{background:var(--krida)}
+.kontakt{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+.udaje dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:12px 16px}
+.udaje dt{color:var(--sed)}
+.udaje dd{margin:0;font-weight:600}
+.udaje a{text-decoration:none;border-bottom:2px solid var(--zar)}
+form{background:#fff;border:1px solid #D9DCE0;padding:26px;display:grid;gap:14px}
+form label{font-weight:500;display:grid;gap:6px;font-size:15px}
+form input,form textarea,form select{font:inherit;padding:11px 12px;border:1px solid #B9BEC5;border-radius:3px;background:#fff}
+form textarea{min-height:110px;resize:vertical}
+.ok{display:none;background:#E9F2E6;border-left:4px solid #3C7A3A;padding:12px 14px;font-size:15px}
+@media(max-width:860px){.kontakt{grid-template-columns:1fr}}
+footer{background:#111215;color:#AEB3BA;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.jiskra{opacity:0}}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Ladislav Plánka</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="znak" href="#" aria-label="Ladislav Plánka, úvod">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#E2572B"/><path d="M9 31h24M13 31V13q8-6 16 0v18M21 31V9" stroke="#fff" stroke-width="3" fill="none"/><circle cx="21" cy="9" r="2.6" fill="#F1C24B"/></svg>
+      <span>Ladislav Plánka<small>kovářství a zámečnictví</small></span>
+    </a>
+    <ul>
+      <li><a href="#navrh">Navrhnout bránu</a></li>
+      <li><a href="#vyroba">Co vyrábíme</a></li>
+      <li><a href="#postup">Postup</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420603396295">Zavolat</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1>Kované brány, ploty a zábradlí <em>z Bystřice</em></h1>
+      <p class="lead">Kovářské a zámečnické výrobky podle našich návrhů i podle vašich představ. Ploty, brány, schodiště, mříže i jednoduché ocelové konstrukce včetně montáže a povrchové úpravy.</p>
+      <div class="cta">
+        <a class="btn" href="#navrh">Navrhnout si bránu</a>
+        <a class="btn ghost" href="tel:+420603396295">603 396 295</a>
+      </div>
+    </div>
+    <div class="kovadlina" aria-hidden="true">
+      <svg viewBox="0 0 500 330">
+        <g>
+          <circle class="jiskra" cx="250" cy="118" r="4" fill="#F1C24B" style="--dx:-90px;--dy:-80px"/>
+          <circle class="jiskra" cx="250" cy="118" r="3" fill="#E2572B" style="--dx:70px;--dy:-110px"/>
+          <circle class="jiskra" cx="250" cy="118" r="3.5" fill="#F1C24B" style="--dx:120px;--dy:-50px"/>
+          <circle class="jiskra" cx="250" cy="118" r="2.5" fill="#fff" style="--dx:-130px;--dy:-30px"/>
+          <circle class="jiskra" cx="250" cy="118" r="3" fill="#F1C24B" style="--dx:20px;--dy:-130px"/>
+          <circle class="jiskra" cx="250" cy="118" r="2.5" fill="#E2572B" style="--dx:-40px;--dy:-120px"/>
+        </g>
+        <!-- rozžhavená tyč -->
+        <rect x="150" y="112" width="210" height="12" rx="3" fill="#7A3B22"/>
+        <rect class="zhava" x="215" y="112" width="80" height="12" rx="3" fill="#E2572B"/>
+        <!-- kovadlina -->
+        <path d="M70 124h300q60 0 90-24-6 34-70 46l-40 10v40h-190v-34q-60-4-90-38z" fill="#4A4F57"/>
+        <path d="M70 124h300q60 0 90-24-6 34-70 46" fill="none" stroke="#6B717A" stroke-width="3"/>
+        <rect x="150" y="196" width="190" height="34" fill="#3B3F46"/>
+        <path d="M120 330l30-100h190l30 100z" fill="#33373D"/>
+        <rect x="100" y="320" width="300" height="10" fill="#1B1D21"/>
+      </svg>
+    </div>
+  </div>
+  <div class="popousteni" aria-hidden="true"></div>
+</section>
+
+<section id="navrh">
+  <div class="wrap">
+    <div class="nadpis">
+      <h2>Navrhněte si bránu nebo plot</h2>
+      <p>Vyberte, co potřebujete, a hned uvidíte náčrt. Hotový návrh nám pošlete a ozveme se s dalším postupem. Výrobek uděláme přesně na míru vašeho vjezdu.</p>
+    </div>
+    <div class="konf">
+      <div class="panel">
+        <fieldset>
+          <legend>Co vyrobit</legend>
+          <div class="volby" id="typ">
+            <input type="radio" name="typ" id="t1" value="brana" checked><label for="t1">Dvoukřídlá brána</label>
+            <input type="radio" name="typ" id="t2" value="branka"><label for="t2">Branka</label>
+            <input type="radio" name="typ" id="t3" value="plot"><label for="t3">Plotové pole</label>
+            <input type="radio" name="typ" id="t4" value="zabradli"><label for="t4">Zábradlí</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Zakončení tyčí</legend>
+          <div class="volby">
+            <input type="radio" name="hrot" id="h1" value="rovne" checked><label for="h1">Rovné</label>
+            <input type="radio" name="hrot" id="h2" value="hrot"><label for="h2">Kované hroty</label>
+            <input type="radio" name="hrot" id="h3" value="oblouk"><label for="h3">Oblouk</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Ozdoba</legend>
+          <div class="volby">
+            <input type="radio" name="ozdoba" id="o1" value="zadna" checked><label for="o1">Bez ozdob</label>
+            <input type="radio" name="ozdoba" id="o2" value="spirala"><label for="o2">Spirály</label>
+            <input type="radio" name="ozdoba" id="o3" value="kruhy"><label for="o3">Kruhy</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Hustota tyčí: <span class="hodnota" id="hustotaTxt">střední</span></legend>
+          <input type="range" id="hustota" min="1" max="3" value="2" aria-label="Hustota tyčí">
+        </fieldset>
+        <fieldset style="margin:0">
+          <legend>Povrchová úprava</legend>
+          <div class="volby">
+            <input type="radio" name="barva" id="b1" value="#26292E" checked><label for="b1">Černá</label>
+            <input type="radio" name="barva" id="b2" value="#5B6670"><label for="b2">Antracit</label>
+            <input type="radio" name="barva" id="b3" value="#2F5A45"><label for="b3">Zelená</label>
+            <input type="radio" name="barva" id="b4" value="#8E949A"><label for="b4">Pozink</label>
+          </div>
+        </fieldset>
+      </div>
+      <div>
+        <div class="platno"><svg id="nakres" viewBox="0 0 640 360" role="img" aria-label="Náčrt navrženého výrobku"></svg></div>
+        <div class="souhrn">
+          <p id="souhrnTxt"></p>
+          <a class="btn" href="#kontakt" id="poslat">Poslat návrh</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vyroba">
+  <div class="wrap">
+    <div class="nadpis">
+      <h2>Co vyrábíme</h2>
+      <p>Kovářské a zámečnické výrobky i práce ze dřeva. Podle vlastních návrhů nebo podle vašich výkresů.</p>
+    </div>
+    <div class="vyroba">
+      <article>
+        <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M6 40V16l4-6 4 6v24M20 40V16l4-6 4 6v24M34 40V16l4-6 4 6v24M4 26h40M4 36h40" stroke="#26292E" stroke-width="2.5" fill="none"/></svg>
+        <h3>Brány, ploty a mříže</h3>
+        <p>Kované i jednoduché ocelové brány, branky, plotová pole a mříže do oken. Kování dveří a krbové nářadí.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 42h10V32h10V22h10V12h8M10 32l-4-10M20 22l-4-10" stroke="#26292E" stroke-width="2.5" fill="none"/></svg>
+        <h3>Schodiště a zábradlí</h3>
+        <p>Ocelová schodiště, zábradlí a jednoduché ocelové konstrukce. Návrh zpracujeme, nebo vyrobíme podle vašeho výkresu.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M6 12h34v8H6zM10 20v20M36 20v20M4 40h38" stroke="#26292E" stroke-width="2.5" fill="none"/><circle cx="23" cy="16" r="2" fill="#E2572B"/></svg>
+        <h3>Garážová vrata</h3>
+        <p>Výroba garážových vrat na míru otvoru, včetně montáže.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M4 23h8M34 23h8M12 15v16M34 15v16M8 18v10M38 18v10M12 23h22" stroke="#26292E" stroke-width="3" fill="none"/></svg>
+        <h3>Posilovací stroje</h3>
+        <p>Výroba posilovacích strojů a vybavení zázemí posiloven. Stroje zhotovíme i podle přání zákazníka.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M6 10h34v8H6zM6 18h34v8H6zM6 26h34v8H6zM10 34v6M36 34v6" stroke="#26292E" stroke-width="2.5" fill="none"/></svg>
+        <h3>Vybavení obchodů a škol</h3>
+        <p>Pulty, regály, stoly a osvětlovací konstrukce do obchodů. Školní lavice a šatny.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 46 46" aria-hidden="true"><path d="M8 40V8h30v32M8 24h30M23 8v32" stroke="#26292E" stroke-width="2.5" fill="none"/><circle cx="20" cy="31" r="1.6" fill="#26292E"/><circle cx="26" cy="31" r="1.6" fill="#26292E"/></svg>
+        <h3>Truhlářské výrobky</h3>
+        <p>Výrobky z masivu i z lamina, podle našich návrhů nebo podle vašich přání a představ.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="postup" id="postup">
+  <div class="wrap">
+    <div class="nadpis">
+      <h2>Jak to probíhá</h2>
+      <p>Od prvního telefonu po hotový výrobek na místě.</p>
+    </div>
+    <ol class="kroky">
+      <li><h3>Zavoláte</h3><p>Řeknete, co potřebujete. Stačí pár fotek místa nebo vlastní náčrt.</p></li>
+      <li><h3>Návrh</h3><p>Připravíme návrh, nebo vyjdeme z vašeho výkresu a domluvíme detaily.</p></li>
+      <li><h3>Výroba</h3><p>Výrobek zhotovíme v dílně. Povrch povoskujeme nebo pozinkujeme pod vrchní nátěr.</p></li>
+      <li><h3>Montáž</h3><p>Hotový výrobek přivezeme a namontujeme.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="nadpis">
+      <h2>Ukázky práce</h2>
+      <p>Sem přijdou fotky vašich zakázek.</p>
+    </div>
+    <div class="galerie">
+      <div class="foto"><span>Sem přijdou fotky vašich zakázek: brány</span></div>
+      <div class="foto"><span>Zábradlí</span></div>
+      <div class="foto"><span>Schodiště</span></div>
+      <div class="foto"><span>Mříže</span></div>
+      <div class="foto"><span>Posilovací stroje</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap kontakt">
+    <div class="udaje">
+      <div class="nadpis" style="margin-bottom:28px">
+        <h2>Kontakt</h2>
+        <p>Zavolejte nebo napište, rádi probereme vaši představu.</p>
+      </div>
+      <dl>
+        <dt>Telefon</dt><dd><a href="tel:+420603396295">+420 603 396 295</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:planka.lad@seznam.cz">planka.lad@seznam.cz</a></dd>
+        <dt>Adresa</dt><dd>Lipová 894<br>593 01 Bystřice nad Pernštejnem</dd>
+      </dl>
+    </div>
+    <form id="formular" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input name="kontakt"></label>
+      <label>Co potřebujete<textarea name="zprava" id="zprava"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Ladislav Plánka</span><span>Návrh připravila Tereweb.cz</span></div>
+</footer>
+
+<script>
+(function(){
+  var svg=document.getElementById('nakres');
+  var NS='http://www.w3.org/2000/svg';
+  var nazvy={brana:'dvoukřídlá brána',branka:'branka',plot:'plotové pole',zabradli:'zábradlí'};
+  var hrotN={rovne:'rovné zakončení',hrot:'kované hroty',oblouk:'horní oblouk'};
+  var ozN={zadna:'bez ozdob',spirala:'se spirálami',kruhy:'s kruhy'};
+  var barN={'#26292E':'černá','#5B6670':'antracit','#2F5A45':'zelená','#8E949A':'pozink'};
+  var hustN={1:'řidší',2:'střední',3:'hustá'};
+  function val(n){return document.querySelector('input[name='+n+']:checked').value}
+  function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+  function kresli(){
+    while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var typ=val('typ'),hrot=val('hrot'),oz=val('ozdoba'),c=val('barva'),h=+document.getElementById('hustota').value;
+    document.getElementById('hustotaTxt').textContent=hustN[h];
+    var x0,x1,top,bot=300,kridla=1;
+    if(typ==='brana'){x0=70;x1=570;top=90;kridla=2}
+    else if(typ==='branka'){x0=230;x1=410;top=90}
+    else if(typ==='plot'){x0=60;x1=580;top=140}
+    else {x0=60;x1=580;top=170}
+    // sloupky
+    if(typ!=='zabradli'){el('rect',{x:x0-22,y:top-20,width:20,height:bot-top+40,fill:'#9AA0A7'});el('rect',{x:x1+2,y:top-20,width:20,height:bot-top+40,fill:'#9AA0A7'})}
+    else{[x0,x0+260,x1].forEach(function(x){el('rect',{x:x-5,y:top-10,width:10,height:bot-top+30,fill:c})})}
+    var sw=7, krok=[0,38,28,20][h];
+    var segs=kridla===2?[[x0,(x0+x1)/2-4],[(x0+x1)/2+4,x1]]:[[x0,x1]];
+    segs.forEach(function(s){
+      var a=s[0],b=s[1],w=b-a,stred=(a+b)/2;
+      function horni(x){
+        if(hrot==='oblouk'){var t=(x-a)/w;return top-40*Math.sin(Math.PI*t)}
+        return top;
+      }
+      // rám
+      el('rect',{x:a,y:bot-14,width:w,height:12,fill:c});
+      if(hrot==='oblouk'){
+        var d='M'+a+' '+top;for(var i=0;i<=40;i++){var xx=a+w*i/40;d+=' L'+xx.toFixed(1)+' '+(horni(xx)+30).toFixed(1)}
+        el('path',{d:d,stroke:c,'stroke-width':10,fill:'none'});
+      }else{
+        el('rect',{x:a,y:top+26,width:w,height:10,fill:c});
+      }
+      el('rect',{x:a,y:top-(typ==='zabradli'?6:0),width:8,height:bot-top,fill:c});
+      el('rect',{x:b-8,y:top,width:8,height:bot-top,fill:c});
+      var n=Math.max(2,Math.round(w/krok));
+      for(var i=1;i<n;i++){
+        var x=a+w*i/n, y=horni(x);
+        if(typ==='zabradli')y=top;
+        el('rect',{x:x-sw/2,y:y,width:sw,height:bot-y-6,fill:c});
+        if(hrot==='hrot'&&typ!=='zabradli'){el('path',{d:'M'+(x-8)+' '+(y+2)+' L'+x+' '+(y-20)+' L'+(x+8)+' '+(y+2)+'Z',fill:c})}
+        else if(hrot==='rovne'&&typ!=='zabradli'){el('rect',{x:x-6,y:y-6,width:12,height:6,fill:c})}
+      }
+      if(typ==='zabradli'){el('rect',{x:a-4,y:top-14,width:w+8,height:14,rx:4,fill:'#7A5534'})}
+      // ozdoby
+      if(oz!=='zadna'){
+        var cy=(top+bot)/2+10, poc=kridla===2?2:(w>300?3:1);
+        for(var j=0;j<poc;j++){
+          var cx=a+w*(j+1)/(poc+1);
+          if(oz==='kruhy'){el('circle',{cx:cx,cy:cy,r:30,stroke:c,'stroke-width':7,fill:'none'});el('circle',{cx:cx,cy:cy,r:12,stroke:c,'stroke-width':6,fill:'none'})}
+          else{var p='M'+cx+' '+cy;for(var t=0;t<=60;t++){var an=t/60*Math.PI*4,r=3+t*0.55;p+=' L'+(cx+r*Math.cos(an)).toFixed(1)+' '+(cy+r*Math.sin(an)).toFixed(1)}el('path',{d:p,stroke:c,'stroke-width':6,fill:'none','stroke-linecap':'round'})}
+        }
+      }
+    });
+    if(typ==='brana'||typ==='branka'){var mx=typ==='brana'?(x0+x1)/2+14:x1-26;el('rect',{x:mx,y:(top+bot)/2,width:10,height:26,rx:2,fill:'#C9A227'})}
+    var txt='Váš návrh: <strong>'+nazvy[typ]+'</strong>, '+hrotN[hrot]+', '+ozN[oz]+', '+hustN[h]+' výplň, povrch '+barN[c]+'. Rozměry upřesníme na místě.';
+    document.getElementById('souhrnTxt').innerHTML=txt;
+    document.getElementById('poslat').dataset.text='Dobrý den, mám zájem o: '+nazvy[typ]+', '+hrotN[hrot]+', '+ozN[oz]+', '+hustN[h]+' výplň, povrch '+barN[c]+'.';
+  }
+  document.querySelectorAll('.panel input').forEach(function(i){i.addEventListener('input',kresli);i.addEventListener('change',kresli)});
+  document.getElementById('poslat').addEventListener('click',function(){document.getElementById('zprava').value=this.dataset.text});
+  kresli();
+  document.getElementById('formular').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});
+})();
+</script>
+</body>
+</html>

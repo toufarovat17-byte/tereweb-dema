@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Roman Janoušek – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dlazba:#FFFFFF;
+  --spara:#D5D8DC;
+  --keramika:#0F6E6E; /* glazura */
+  --noc:#14232B;
+  --horcice:#E0A526;
+  --mlha:#EAF3F2;
+  --sed:#52616A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--noc);font:400 17px/1.6 "Rubik",system-ui,sans-serif}
+h1,h2,h3{font-family:"Syne",sans-serif;margin:0;line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--horcice);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.pruh{background:var(--keramika);color:#D8ECEA;font-size:14px;text-align:center;padding:8px 16px}
+.pruh b{color:#fff}
+nav{background:#fff;border-bottom:1px solid var(--spara);position:sticky;top:0;z-index:30}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;font-family:"Syne";font-weight:800;font-size:19px}
+.logo svg{flex:none}
+.menu{display:flex;gap:24px}
+.menu a{text-decoration:none;color:var(--sed)}
+.menu a:hover{color:var(--noc)}
+.btn{display:inline-block;background:var(--noc);color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font:500 16px "Rubik",sans-serif;border:0;cursor:pointer}
+.btn:hover{background:#000}
+.btn.h{background:var(--horcice);color:var(--noc)}
+.btn.h:hover{background:#C98F14}
+@media(max-width:860px){.menu{display:none}}
+@media(max-width:480px){.logo{font-size:15px;white-space:nowrap;gap:8px}.logo svg{width:30px;height:30px}nav .btn{padding:10px 13px}}
+
+/* HERO: mozaika dlaždic */
+.hero{position:relative;background:var(--spara);overflow:hidden}
+.mozaika{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;padding:4px}
+.mozaika i{aspect-ratio:1;background:#fff;display:block;opacity:0;transform:scale(.6);animation:polozit .5s forwards}
+.mozaika i.k{background:var(--keramika)}
+.mozaika i.n{background:var(--noc)}
+.mozaika i.hh{background:var(--horcice)}
+.mozaika i.m{background:var(--mlha)}
+@keyframes polozit{to{opacity:1;transform:none}}
+.hero .mozaika{position:absolute;inset:0;align-content:start}
+.karta{position:relative;z-index:2;max-width:760px;margin:clamp(60px,8vw,110px) 0 clamp(60px,8vw,110px) calc(100%/12*1 + 4px);background:#fff;padding:clamp(22px,3vw,44px)}
+.karta h1{font-size:clamp(30px,4.6vw,64px);font-weight:800}
+.karta p{margin:16px 0 22px;color:var(--sed);font-size:18px;max-width:560px}
+.karta .ak{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:860px){
+  .mozaika{grid-template-columns:repeat(6,1fr)}
+  .mozaika i:nth-child(n+37){display:none}
+  .hero .mozaika{position:static}
+  .karta{margin:4px 4px 0}
+  .hero{display:flex;flex-direction:column-reverse;padding-top:0}
+}
+
+section{padding:86px 0}
+.tit{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:38px}
+.tit h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;max-width:620px}
+.tit p{color:var(--sed);max-width:440px;margin:0}
+
+/* PLÁNOVAČ OBKLADU */
+#planovac{background:var(--mlha)}
+.plan{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+.stena{background:#fff;border-radius:14px;padding:18px}
+.stena svg{display:block;width:100%;height:auto;border-radius:6px}
+.ovl{background:#fff;border-radius:14px;padding:22px}
+.ovl h3{font-size:16px;margin:0 0 10px;font-weight:700}
+.g{margin-bottom:20px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{font:500 15px "Rubik";padding:10px 8px;border:1.5px solid var(--spara);background:#fff;border-radius:8px;cursor:pointer;color:var(--noc);text-align:left}
+.seg button small{display:block;color:var(--sed);font-size:12px}
+.seg button[aria-pressed=true]{border-color:var(--keramika);background:var(--keramika);color:#fff}
+.seg button[aria-pressed=true] small{color:#CFE8E6}
+.spary{display:flex;gap:10px}
+.spary button{width:38px;height:38px;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--spara);cursor:pointer}
+.spary button[aria-pressed=true]{box-shadow:0 0 0 3px var(--horcice)}
+.rozm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rozm label{font-size:14px;color:var(--sed);display:grid;gap:4px}
+.rozm input{font:500 16px "Rubik";padding:9px 10px;border:1.5px solid var(--spara);border-radius:8px;width:100%}
+.vys{background:var(--noc);color:#fff;border-radius:12px;padding:16px 18px;margin-top:4px}
+.vys strong{font-family:"Syne";font-size:28px;display:block;color:var(--horcice)}
+.vys p{margin:4px 0 12px;font-size:14px;color:#B7C5CC}
+@media(max-width:920px){.plan{grid-template-columns:1fr}}
+
+/* SLUŽBY */
+.sluzby{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--spara);padding:4px;border-radius:6px}
+.sluzby div{background:#fff;padding:28px}
+.sluzby div:nth-child(2){background:var(--keramika);color:#fff}
+.sluzby div:nth-child(2) p{color:#D6ECEA}
+.sluzby h3{font-size:24px;margin-bottom:10px}
+.sluzby p{margin:0;color:var(--sed)}
+.sluzby svg{width:44px;height:44px;margin-bottom:12px}
+@media(max-width:860px){.sluzby{grid-template-columns:1fr}}
+
+/* JÁDRO */
+.jadro{background:var(--noc);color:#fff}
+.jadro .tit p{color:#B7C5CC}
+.kroky{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.kroky div{background:#1D303A;padding:24px;border-top:6px solid var(--horcice)}
+.kroky div:nth-child(2){border-color:var(--keramika)}.kroky div:nth-child(3){border-color:#fff}.kroky div:nth-child(4){border-color:var(--mlha)}
+.kroky h3{font-size:21px;margin-bottom:8px}
+.kroky p{margin:0;color:#C8D3D8;font-size:16px}
+@media(max-width:860px){.kroky{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.kroky{grid-template-columns:1fr}}
+
+/* GALERIE */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--spara);padding:4px;border-radius:6px}
+.gal div{aspect-ratio:1;background:var(--mlha);display:flex;align-items:flex-end;padding:14px;font-size:15px;color:var(--sed);background-image:linear-gradient(var(--spara) 2px,transparent 2px),linear-gradient(90deg,var(--spara) 2px,transparent 2px);background-size:40px 40px}
+.gal div:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;color:var(--noc);font-weight:500}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}}
+
+/* KONTAKT */
+.kont{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.kont .info div{padding:16px 0;border-bottom:1px solid var(--spara)}
+.kont .info span{display:block;font-size:14px;color:var(--sed)}
+.kont .info a,.kont .info b{font-family:"Syne";font-weight:700;font-size:22px;text-decoration:none}
+form{background:var(--mlha);border-radius:14px;padding:26px;display:grid;gap:14px}
+form label{display:grid;gap:6px;font-size:15px;font-weight:500}
+form input,form textarea{font:inherit;padding:11px 12px;border:1.5px solid var(--spara);border-radius:8px;background:#fff}
+form textarea{min-height:110px;resize:vertical}
+.ok{display:none;margin:0;background:#fff;border-left:4px solid var(--keramika);padding:12px 14px;font-size:15px;border-radius:6px}
+@media(max-width:860px){.kont{grid-template-columns:1fr}}
+footer{background:var(--keramika);color:#D8ECEA;padding:24px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.mozaika i{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Zednické práce Roman Janoušek</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Roman Janoušek, úvod">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" fill="#D5D8DC"/><rect x="2" y="2" width="16" height="16" fill="#0F6E6E"/><rect x="20" y="2" width="16" height="16" fill="#fff"/><rect x="2" y="20" width="16" height="16" fill="#fff"/><rect x="20" y="20" width="16" height="16" fill="#E0A526"/></svg>
+      Roman Janoušek
+    </a>
+    <div class="menu"><a href="#planovac">Plánovač obkladu</a><a href="#sluzby">Služby</a><a href="#jadro">Bytové jádro</a><a href="#kontakt">Kontakt</a></div>
+    <a class="btn" href="tel:+420732492673">Zavolat</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="mozaika" id="moz" aria-hidden="true"></div>
+  <div class="karta">
+    <h1>Koupelny, obklady a zednické práce v Bystřici</h1>
+    <p>Zednické a obkladačské práce a rekonstrukce bytových jader. Z umakartového jádra uděláme zděnou koupelnu s novým obkladem.</p>
+    <div class="ak"><a class="btn h" href="#planovac">Naplánovat obklad</a><a class="btn" href="tel:+420732492673">732 492 673</a></div>
+  </div>
+</header>
+
+<section id="planovac">
+  <div class="wrap">
+    <div class="tit">
+      <h2>Vyzkoušejte si obklad na stěně</h2>
+      <p>Zvolte formát dlaždic, způsob pokládky a barvu spáry. Podle rozměrů stěny spočítáme orientační plochu. Výsledek pošlete jako poptávku.</p>
+    </div>
+    <div class="plan">
+      <div class="stena"><svg id="st" viewBox="0 0 600 400" role="img" aria-label="Náhled obkladu stěny"></svg></div>
+      <div class="ovl">
+        <div class="g"><h3>Formát dlaždic</h3><div class="seg" data-k="f">
+          <button type="button" data-v="30x60" aria-pressed="true">30 × 60<small>moderní obdélník</small></button>
+          <button type="button" data-v="60x60" aria-pressed="false">60 × 60<small>velký čtverec</small></button>
+          <button type="button" data-v="10x30" aria-pressed="false">10 × 30<small>metro obklad</small></button>
+          <button type="button" data-v="20x20" aria-pressed="false">20 × 20<small>klasický čtverec</small></button>
+        </div></div>
+        <div class="g"><h3>Pokládka</h3><div class="seg" data-k="p">
+          <button type="button" data-v="strih" aria-pressed="true">Na střih</button>
+          <button type="button" data-v="vazba" aria-pressed="false">Na vazbu</button>
+        </div></div>
+        <div class="g"><h3>Barva dlaždic</h3><div class="spary" data-k="d">
+          <button type="button" data-v="#F4F4F2" data-n="bílá" aria-label="Bílá" aria-pressed="true" style="background:#F4F4F2"></button>
+          <button type="button" data-v="#BFC3C4" data-n="šedý beton" aria-label="Šedý beton" aria-pressed="false" style="background:#BFC3C4"></button>
+          <button type="button" data-v="#0F6E6E" data-n="smaragd" aria-label="Smaragdová" aria-pressed="false" style="background:#0F6E6E"></button>
+          <button type="button" data-v="#D9C4A3" data-n="písková" aria-label="Písková" aria-pressed="false" style="background:#D9C4A3"></button>
+          <button type="button" data-v="#2B3338" data-n="antracit" aria-label="Antracit" aria-pressed="false" style="background:#2B3338"></button>
+        </div></div>
+        <div class="g"><h3>Spára</h3><div class="spary" data-k="s">
+          <button type="button" data-v="#FFFFFF" data-n="bílá" aria-label="Bílá spára" aria-pressed="false" style="background:#fff"></button>
+          <button type="button" data-v="#A9AEB2" data-n="šedá" aria-label="Šedá spára" aria-pressed="true" style="background:#A9AEB2"></button>
+          <button type="button" data-v="#2B3338" data-n="tmavá" aria-label="Tmavá spára" aria-pressed="false" style="background:#2B3338"></button>
+        </div></div>
+        <div class="g rozm">
+          <label>Šířka stěny (m)<input type="number" id="w" min="0.5" max="10" step="0.1" value="2.4"></label>
+          <label>Výška obkladu (m)<input type="number" id="h" min="0.5" max="4" step="0.1" value="2.0"></label>
+        </div>
+        <div class="vys" aria-live="polite">
+          <strong id="m2">4,8 m²</strong>
+          <p id="pop">orientační plocha obkladu, materiál navíc na prořez upřesníme na místě</p>
+          <a class="btn h" href="#kontakt" id="posl">Poslat poptávku</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby">
+  <div class="wrap">
+    <div class="tit"><h2>Co pro vás uděláme</h2><p>Zednické a obkladačské práce v Bystřici nad Pernštejnem a okolí.</p></div>
+    <div class="sluzby">
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 12h16v8H4zM24 12h16v8H24zM4 24h8v8H4zM16 24h16v8H16zM36 24h4v8h-4z" fill="#14232B"/></svg><h3>Zednické práce</h3><p>Zdění příček, omítky, úpravy otvorů a další zednické práce v domě i bytě.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 4h17v17H4zM23 4h17v17H23zM4 23h17v17H4zM23 23h17v17H23z" fill="none" stroke="#fff" stroke-width="2.5"/></svg><h3>Obklady a dlažby</h3><p>Pokládka obkladů a dlažeb v koupelnách, na toaletách, v kuchyních i na chodbách.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 40V10q0-6 6-6h4M8 22h28v10a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8" fill="none" stroke="#14232B" stroke-width="2.5"/><circle cx="20" cy="8" r="3" fill="#E0A526"/></svg><h3>Rekonstrukce bytových jader</h3><p>Výměna umakartového jádra za zděnou koupelnu a toaletu, včetně obkladů.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="jadro" id="jadro">
+  <div class="wrap">
+    <div class="tit"><h2>Jak probíhá rekonstrukce jádra</h2><p>Postup domluvíme předem, ať víte, co vás čeká.</p></div>
+    <div class="kroky">
+      <div><h3>Prohlídka</h3><p>Přijedeme, změříme koupelnu a probereme, jak má vypadat.</p></div>
+      <div><h3>Bourání</h3><p>Odstraníme staré umakartové jádro a připravíme prostor.</p></div>
+      <div><h3>Zdění</h3><p>Vyzdíme nové příčky a připravíme stěny pod obklad.</p></div>
+      <div><h3>Obklady</h3><p>Položíme obklady a dlažbu podle vašeho výběru.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tit"><h2>Hotové koupelny</h2><p>Sem přijdou fotky vašich zakázek.</p></div>
+    <div class="gal"><div>Sem přijdou fotky vašich zakázek</div><div>Koupelna</div><div>Toaleta</div><div>Kuchyň</div><div>Chodba</div></div>
+  </div>
+</section>
+
+<section id="kontakt" style="padding-top:0">
+  <div class="wrap kont">
+    <div>
+      <div class="tit" style="margin-bottom:10px"><h2>Domluvíme se</h2></div>
+      <p style="color:var(--sed)">Zavolejte nebo napište, co chcete udělat. Ozveme se a domluvíme prohlídku.</p>
+      <div class="info">
+        <div><span>Telefon</span><a href="tel:+420732492673">+420 732 492 673</a></div>
+        <div><span>E-mail</span><a href="mailto:rjstav04@gmail.com">rjstav04@gmail.com</a></div>
+        <div><span>Adresa</span><b>Pod Kaštany 232, 593 01 Bystřice nad Pernštejnem</b></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input name="kontakt"></label>
+      <label>Co potřebujete<textarea id="zprava" name="zprava"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Zednické práce Roman Janoušek</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  // mozaika
+  var m=document.getElementById('moz'),vz='w w k w w n w hh w w m w  w m w w k w w w w n w w  k w w hh w w m w w w k w  w w n w w k w w hh w w m'.split(/\s+/),cls={w:'',k:'k',n:'n',hh:'hh',m:'m'},h='';
+  for(var i=0;i<84;i++){h+='<i class="'+cls[vz[i%vz.length]]+'" style="animation-delay:'+((i%12)*40+Math.floor(i/12)*90)+'ms"></i>'}
+  m.innerHTML=h;
+  // plánovač
+  var st={f:'30x60',p:'strih',d:'#F4F4F2',s:'#A9AEB2'},nm={d:'bílá',s:'šedá'};
+  document.querySelectorAll('[data-k]').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st[g.dataset.k]=b.dataset.v;if(b.dataset.n)nm[g.dataset.k]=b.dataset.n;kresli()})});
+  ['w','h'].forEach(function(id){document.getElementById(id).addEventListener('input',kresli)});
+  function kresli(){
+    var svg=document.getElementById('st'),W=600,H=400,sc=4.2; // px na cm
+    var f=st.f.split('x'),tw=+f[1]*sc/ (st.f==='10x30'?1:1),th=+f[0]*sc;
+    if(st.f==='30x60'){tw=60*sc*0.5;th=30*sc*0.5}else if(st.f==='60x60'){tw=60*sc*0.5;th=60*sc*0.5}else if(st.f==='10x30'){tw=30*sc*0.5;th=10*sc*0.5}else{tw=20*sc*0.5;th=20*sc*0.5}
+    var g=3,o='<rect width="600" height="400" fill="'+st.s+'"/>';
+    var light=st.d==='#2B3338'||st.d==='#0F6E6E';
+    for(var r=0,y=0;y<H;r++,y+=th){
+      var off=(st.p==='vazba'&&r%2)?-(tw/2):0;
+      for(var x=off;x<W;x+=tw){
+        o+='<rect x="'+(x+g/2).toFixed(1)+'" y="'+(y+g/2).toFixed(1)+'" width="'+(tw-g).toFixed(1)+'" height="'+(th-g).toFixed(1)+'" fill="'+st.d+'"/>';
+        o+='<rect x="'+(x+g/2+3).toFixed(1)+'" y="'+(y+g/2+3).toFixed(1)+'" width="'+(tw*0.35).toFixed(1)+'" height="2" fill="'+(light?'rgba(255,255,255,.12)':'rgba(255,255,255,.7)')+'"/>';
+      }
+    }
+    // vana a baterie pro měřítko
+    o+='<rect x="40" y="300" width="300" height="100" rx="8" fill="#FFFFFF" stroke="#14232B" stroke-width="2"/><path d="M320 300v-90h-20" fill="none" stroke="#9AA3A8" stroke-width="6" stroke-linecap="round"/><circle cx="296" cy="210" r="8" fill="#9AA3A8"/>';
+    o+='<rect x="430" y="120" width="110" height="140" rx="4" fill="#E8EEF2" stroke="#14232B" stroke-width="2"/>';
+    svg.innerHTML=o;
+    var w=parseFloat(document.getElementById('w').value.replace(',','.'))||0,hh=parseFloat(document.getElementById('h').value.replace(',','.'))||0;
+    var a=Math.max(0,w*hh);
+    document.getElementById('m2').textContent=a.toFixed(1).replace('.',',')+' m²';
+    document.getElementById('posl').dataset.t='Dobrý den, mám zájem o obklad: formát '+st.f.replace('x',' × ')+' cm, pokládka '+(st.p==='strih'?'na střih':'na vazbu')+', barva '+nm.d+', spára '+nm.s+', plocha cca '+a.toFixed(1).replace('.',',')+' m².';
+  }
+  document.getElementById('posl').addEventListener('click',function(){document.getElementById('zprava').value=this.dataset.t});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});
+  kresli();
+})();
+</script>
+</body>
+</html>

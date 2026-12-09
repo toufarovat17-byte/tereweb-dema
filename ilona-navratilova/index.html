@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oprava obuvi a zavazadel Ilona Navrátilová – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bordo:#5B1A2A;   /* bordó kůže */
+  --mata:#E8F1EE;    /* mátový papír */
+  --namornik:#1C2541;/* tmavě modrá nit */
+  --mosaz:#C9A227;   /* mosazné očko */
+  --bila:#FFFFFF;
+  --sed:#4E5A63;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bila);color:var(--namornik);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mosaz);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.pruh{background:var(--namornik);color:#C8CEDC;font-size:14px;text-align:center;padding:8px 16px}
+.pruh b{color:#fff}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:74px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.15}
+.logo b{font-family:"Young Serif";font-weight:400;font-size:19px;display:block}
+.logo small{font-size:13px;color:var(--sed)}
+.logo svg{flex:none}
+.menu{display:flex;gap:24px}
+.menu a{text-decoration:none;color:var(--sed);font-weight:500}
+.menu a:hover{color:var(--bordo)}
+.btn{display:inline-block;text-decoration:none;font:600 16px "Schibsted Grotesk",sans-serif;padding:12px 22px;background:var(--bordo);color:#fff;border:2px solid var(--bordo);border-radius:4px;cursor:pointer}
+.btn:hover{background:#45121F}
+.btn.o{background:transparent;color:var(--bordo)}
+.btn.o:hover{background:var(--bordo);color:#fff}
+@media(max-width:860px){.menu{display:none}}
+@media(max-width:420px){.logo small{display:none}.nav .btn{padding:10px 14px}}
+
+/* HERO split s ilustrací boty na kopytě */
+.hero{background:var(--mata)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(38px,5.4vw,68px);color:var(--bordo)}
+.hero p{font-size:19px;color:#36414A;margin:20px 0 28px;max-width:500px}
+.hero .ak{display:flex;gap:12px;flex-wrap:wrap}
+.hero .adr{margin-top:26px;font-size:15px;color:var(--sed);display:flex;gap:8px;align-items:center}
+.ilu svg{width:100%;height:auto;display:block}
+.steh{stroke-dasharray:6 6;stroke-dashoffset:0}
+.sit{stroke-dasharray:600;stroke-dashoffset:600;animation:sit 2.6s .4s ease-out forwards}
+@keyframes sit{to{stroke-dashoffset:0}}
+.jehla{animation:jehla 2.6s .4s ease-out forwards;offset-path:path("M118 226 C 170 246, 260 250, 352 238 S 420 196, 430 160");offset-distance:0%;offset-rotate:auto}
+@keyframes jehla{to{offset-distance:100%}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:36px}.ilu{max-width:460px;margin:0 auto}}
+
+section{padding:84px 0}
+.tt{margin-bottom:36px;max-width:640px}
+.tt h2{font-size:clamp(30px,4vw,48px);color:var(--bordo)}
+.tt p{color:var(--sed);margin:12px 0 0}
+
+/* ZAKÁZKOVÝ LÍSTEK */
+#listek{background:#fff}
+.lgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:start}
+.krok{margin-bottom:26px}
+.krok h3{font-family:"Schibsted Grotesk";font-weight:700;font-size:16px;margin-bottom:10px}
+.vec{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.vec button,.zav button{font:500 15px "Schibsted Grotesk";background:#fff;border:2px solid #CBD5D1;border-radius:6px;cursor:pointer;color:var(--namornik)}
+.vec button{padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.vec svg{width:44px;height:34px}
+.vec button[aria-pressed=true],.zav button[aria-pressed=true]{border-color:var(--bordo);background:#F7ECEE}
+.zav{display:flex;flex-wrap:wrap;gap:8px}
+.zav button{padding:9px 14px}
+.listek{background:#FFFDF6;border:1px solid #D8CFB5;position:relative;padding:26px 24px 22px;box-shadow:0 1px 0 #D8CFB5,0 10px 24px -14px rgba(28,37,65,.35);font-family:"Schibsted Grotesk"}
+.listek::before{content:"";position:absolute;left:0;right:0;top:64px;border-top:2px dashed #D8CFB5}
+.listek .hl{display:flex;justify-content:space-between;align-items:center;height:30px;margin-bottom:22px}
+.listek .hl b{font-family:"Young Serif";font-weight:400;font-size:20px;color:var(--bordo)}
+.listek .hl span{width:22px;height:22px;border-radius:50%;background:var(--mosaz);box-shadow:inset 0 0 0 6px #A8851A}
+.listek dl{display:grid;grid-template-columns:110px 1fr;gap:8px 10px;margin:0 0 18px}
+.listek dt{color:var(--sed);font-size:14px}
+.listek dd{margin:0;font-weight:600}
+.listek .pozn{font-size:14px;color:var(--sed);border-top:1px solid #E7E0CC;padding-top:12px;margin:0 0 16px}
+@media(max-width:900px){.lgrid{grid-template-columns:1fr}.vec{grid-template-columns:repeat(3,1fr)}}
+
+/* CO OPRAVUJI */
+.opravy{background:var(--namornik);color:#fff}
+.opravy .tt h2{color:#fff}
+.opravy .tt p{color:#C8CEDC}
+.seznam{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.seznam div{padding:26px 26px 26px 0;border-top:2px dashed rgba(201,162,39,.6)}
+.seznam h3{font-size:26px;margin-bottom:8px;color:#fff}
+.seznam p{margin:0;color:#C8CEDC}
+@media(max-width:860px){.seznam{grid-template-columns:1fr}}
+
+/* PROČ */
+.proc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.proc div{background:var(--mata);padding:24px;border-radius:6px}
+.proc h3{font-size:22px;color:var(--bordo);margin-bottom:8px}
+.proc p{margin:0;color:var(--sed)}
+@media(max-width:860px){.proc{grid-template-columns:1fr}}
+
+/* GALERIE */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal div{border:2px dashed #CBD5D1;border-radius:6px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--sed);background:radial-gradient(circle at 20% 20%,#F7ECEE 0 30%,transparent 31%),#fff}
+.gal div:first-child{grid-column:span 2;color:var(--bordo);font-weight:600}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}.gal div{min-height:140px}}
+
+/* KONTAKT */
+#kontakt{background:var(--mata)}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.kg ul{list-style:none;padding:0;margin:20px 0 0}
+.kg li{padding:14px 0;border-bottom:1px solid #C9D8D2}
+.kg li span{display:block;font-size:14px;color:var(--sed)}
+.kg li a,.kg li b{font-size:20px;font-weight:600;text-decoration:none}
+form{background:#fff;padding:26px;border-radius:6px;display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:500;font-size:15px}
+form input,form textarea{font:inherit;border:2px solid #CBD5D1;border-radius:4px;padding:10px 12px}
+form textarea{min-height:110px;resize:vertical}
+.ok{display:none;margin:0;background:#F7ECEE;border-left:4px solid var(--bordo);padding:12px 14px;font-size:15px}
+@media(max-width:860px){.kg{grid-template-columns:1fr}}
+footer{background:var(--bordo);color:#EBD3D8;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.sit{animation:none;stroke-dashoffset:0}.jehla{animation:none;offset-distance:100%}}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Oprava obuvi a zavazadel Ilona Navrátilová</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Oprava obuvi Ilona Navrátilová, úvod">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#5B1A2A"/><circle cx="22" cy="22" r="16" fill="none" stroke="#C9A227" stroke-width="1.5" stroke-dasharray="3 3"/><text x="22" y="28" text-anchor="middle" font-family="Young Serif, serif" font-size="17" fill="#fff">IN</text></svg>
+      <span><b>Ilona Navrátilová</b><small>oprava obuvi a zavazadel</small></span>
+    </a>
+    <nav class="menu" aria-label="Hlavní"><a href="#listek">Co opravit</a><a href="#opravy">Opravy</a><a href="#kontakt">Kde mě najdete</a></nav>
+    <a class="btn" href="tel:+420608774644">Zavolat</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1>Oblíbené boty i batoh ještě nevyhazujte</h1>
+      <p>Opravuji obuv, batohy, tašky a další zboží v dílně v Bystřici nad Pernštejnem. Přineste je ukázat, domluvíme se, co s nimi.</p>
+      <div class="ak"><a class="btn" href="#listek">Co potřebuji opravit</a><a class="btn o" href="tel:+420608774644">608 774 644</a></div>
+      <div class="adr"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 17s6-6 6-10A6 6 0 0 0 3 7c0 4 6 10 6 10z" fill="#5B1A2A"/><circle cx="9" cy="7" r="2" fill="#fff"/></svg>Okružní 975, Bystřice nad Pernštejnem</div>
+    </div>
+    <div class="ilu" aria-hidden="true">
+      <svg viewBox="0 0 480 340">
+        <rect x="40" y="300" width="420" height="12" rx="6" fill="#1C2541" opacity=".12"/>
+        <!-- kopyto a bota -->
+        <path d="M200 40 h70 q14 0 14 14 v120 q60 10 110 24 q50 16 50 48 v20 H96 q-20 0-20-20 v-30 q0-28 28-30 l96-10z" fill="#5B1A2A"/>
+        <path d="M200 40 h70 q14 0 14 14 v28 h-84z" fill="#45121F"/>
+        <path d="M76 266 H444 v16 q0 10-10 10 H86 q-10 0-10-10z" fill="#1C2541"/>
+        <path d="M76 266 v-14 H444 v14" fill="#2A3459"/>
+        <path d="M352 266 h92 v22 h-92z" fill="#1C2541"/>
+        <!-- očka a tkaničky -->
+        <g fill="#C9A227"><circle cx="222" cy="100" r="5"/><circle cx="262" cy="100" r="5"/><circle cx="222" cy="130" r="5"/><circle cx="262" cy="130" r="5"/><circle cx="222" cy="160" r="5"/><circle cx="262" cy="160" r="5"/></g>
+        <path d="M222 100 L262 130 M262 100 L222 130 M222 130 L262 160 M262 130 L222 160" stroke="#E8F1EE" stroke-width="3"/>
+        <!-- šev se šije -->
+        <path class="steh" d="M118 226 C 170 246, 260 250, 352 238 S 420 196, 430 160" stroke="#5B1A2A" stroke-width="0" fill="none"/>
+        <path class="sit" d="M118 226 C 170 246, 260 250, 352 238 S 420 196, 430 160" stroke="#E8F1EE" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M118 226 C 170 246, 260 250, 352 238 S 420 196, 430 160" stroke="#5B1A2A" stroke-width="3" fill="none" stroke-dasharray="7 7"/>
+        <g class="jehla"><path d="M-22 0 h40 l6 0" stroke="#9AA3AD" stroke-width="3" stroke-linecap="round"/><circle cx="-18" cy="0" r="2" fill="#E8F1EE"/></g>
+        <!-- špulka nitě -->
+        <g transform="translate(60 150)"><rect x="-18" y="-40" width="36" height="8" rx="2" fill="#C9A227"/><rect x="-12" y="-32" width="24" height="56" fill="#1C2541"/><path d="M-12 -24h24M-12 -16h24M-12 -8h24M-12 0h24M-12 8h24M-12 16h24" stroke="#2A3459"/><rect x="-18" y="24" width="36" height="8" rx="2" fill="#C9A227"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="listek">
+  <div class="wrap">
+    <div class="tt">
+      <h2>Co potřebujete opravit?</h2>
+      <p>Vyberte věc a závadu. Vyplní se vám zakázkový lístek, který mi můžete rovnou poslat. Jestli a jak se dá věc opravit, posoudím, až ji uvidím.</p>
+    </div>
+    <div class="lgrid">
+      <div>
+        <div class="krok"><h3>1. Co nesete</h3>
+          <div class="vec" data-k="vec">
+            <button type="button" data-v="dámské boty" aria-pressed="true"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M4 26 L20 8 l4 4 c4 8 10 10 16 12 v4 H4z M30 28 v4" stroke="#1C2541" stroke-width="2" fill="#F7ECEE"/></svg>Dámské boty</button>
+            <button type="button" data-v="pánské boty" aria-pressed="false"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M6 10h12v10c10 0 20 2 22 8v2H4v-6c0-2 2-4 2-4z" stroke="#1C2541" stroke-width="2" fill="#F7ECEE"/></svg>Pánské boty</button>
+            <button type="button" data-v="batoh" aria-pressed="false"><svg viewBox="0 0 44 34" aria-hidden="true"><rect x="10" y="8" width="24" height="24" rx="6" stroke="#1C2541" stroke-width="2" fill="#F7ECEE"/><path d="M16 8a6 6 0 0 1 12 0M14 20h16" stroke="#1C2541" stroke-width="2" fill="none"/></svg>Batoh</button>
+            <button type="button" data-v="taška nebo kabelka" aria-pressed="false"><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M8 14h28l-3 18H11z" stroke="#1C2541" stroke-width="2" fill="#F7ECEE"/><path d="M15 14a7 9 0 0 1 14 0" stroke="#1C2541" stroke-width="2" fill="none"/></svg>Taška</button>
+            <button type="button" data-v="kufr" aria-pressed="false"><svg viewBox="0 0 44 34" aria-hidden="true"><rect x="8" y="10" width="28" height="20" rx="3" stroke="#1C2541" stroke-width="2" fill="#F7ECEE"/><path d="M17 10V5h10v5M14 30v3M30 30v3" stroke="#1C2541" stroke-width="2" fill="none"/></svg>Kufr</button>
+          </div>
+        </div>
+        <div class="krok"><h3>2. Co se stalo</h3><div class="zav" id="zav"></div></div>
+        <div class="krok" style="margin:0"><h3>3. Kdy to potřebujete</h3>
+          <div class="zav" data-k="kdy">
+            <button type="button" data-v="nespěchá" aria-pressed="true">Nespěchá</button>
+            <button type="button" data-v="co nejdřív" aria-pressed="false">Co nejdřív</button>
+          </div>
+        </div>
+      </div>
+      <div class="listek" aria-live="polite">
+        <div class="hl"><b>Zakázkový lístek</b><span aria-hidden="true"></span></div>
+        <dl>
+          <dt>Věc</dt><dd id="lVec"></dd>
+          <dt>Závada</dt><dd id="lZav"></dd>
+          <dt>Termín</dt><dd id="lKdy"></dd>
+        </dl>
+        <p class="pozn">Věc přineste do dílny na Okružní 975 nebo předem zavolejte na 608 774 644.</p>
+        <a class="btn" href="#kontakt" id="poslat">Poslat lístek</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="opravy" id="opravy">
+  <div class="wrap">
+    <div class="tt"><h2>Co opravuji</h2><p>Obuv, batohy a další zboží. Podle stavu věci poradím, co má smysl opravit.</p></div>
+    <div class="seznam">
+      <div><h3>Obuv</h3><p>Dámské, pánské i dětské boty. Podpatky, podrážky, rozpárané švy a další opravy.</p></div>
+      <div><h3>Batohy a tašky</h3><p>Zipy, popruhy, ucha a roztržené švy na batozích, taškách a kabelkách.</p></div>
+      <div><h3>Zavazadla a jiné zboží</h3><p>Opravy zavazadel a dalších věcí z kůže i textilu. Stačí přinést ukázat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tt"><h2>Proč opravit</h2></div>
+    <div class="proc">
+      <div><h3>Boty, které sedí</h3><p>Rozchozené boty jsou pohodlnější než nové. Oprava je vrátí do provozu.</p></div>
+      <div><h3>Méně vyhozených věcí</h3><p>Opravená taška nebo batoh vydrží další roky a nekončí v odpadu.</p></div>
+      <div><h3>Osobně a v Bystřici</h3><p>Věc přinesete do dílny a domluvíte se přímo se mnou.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="tt"><h2>Před a po</h2><p>Sem přijdou fotky vašich zakázek.</p></div>
+    <div class="gal"><div>Sem přijdou fotky vašich zakázek</div><div>Nové podpatky</div><div>Vyměněný zip</div><div>Opravený popruh</div><div>Nová podrážka</div></div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap kg">
+    <div>
+      <div class="tt" style="margin-bottom:0"><h2>Kde mě najdete</h2><p>Přineste věc ukázat, nebo nejdřív zavolejte.</p></div>
+      <ul>
+        <li><span>Telefon</span><a href="tel:+420608774644">+420 608 774 644</a></li>
+        <li><span>E-mail</span><a href="mailto:opravnaobuvinmnm@gmail.com">opravnaobuvinmnm@gmail.com</a></li>
+        <li><span>Dílna</span><b>Okružní 975, 593 01 Bystřice nad Pernštejnem</b></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input name="kontakt"></label>
+      <label>Co potřebujete opravit<textarea id="zprava" name="zprava"></textarea></label>
+      <button class="btn" type="submit">Odeslat</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Oprava obuvi a zavazadel Ilona Navrátilová</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var Z={
+    'dámské boty':['ulomený podpatek','sešlapané podpatky','odlepená podrážka','rozpáraný šev','nefunkční zip'],
+    'pánské boty':['prošlapaná podrážka','odlepená podrážka','sešlapané podpatky','rozpáraný šev','nový podpatek'],
+    'batoh':['rozbitý zip','utržený popruh','roztržený šev','utržené ucho'],
+    'taška nebo kabelka':['rozbitý zip','utržené ucho','roztržený šev','uvolněné kování'],
+    'kufr':['roztržený šev','rozbitý zip','utržené ucho']
+  };
+  var st={vec:'dámské boty',zav:[],kdy:'nespěchá'};
+  function zavady(){
+    var z=document.getElementById('zav');st.zav=[];
+    z.innerHTML=Z[st.vec].map(function(t){return '<button type="button" aria-pressed="false" data-v="'+t+'">'+t.charAt(0).toUpperCase()+t.slice(1)+'</button>'}).join('');
+  }
+  document.getElementById('zav').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);var v=b.dataset.v;st.zav=on?st.zav.concat(v):st.zav.filter(function(x){return x!==v});lis()});
+  document.querySelectorAll('[data-k]').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});st[g.dataset.k]=b.dataset.v;if(g.dataset.k==='vec')zavady();lis()})});
+  function lis(){
+    document.getElementById('lVec').textContent=st.vec.charAt(0).toUpperCase()+st.vec.slice(1);
+    document.getElementById('lZav').textContent=st.zav.length?st.zav.join(', '):'vyberte vlevo';
+    document.getElementById('lKdy').textContent=st.kdy;
+  }
+  document.getElementById('poslat').addEventListener('click',function(){document.getElementById('zprava').value='Dobrý den, potřebuji opravit: '+st.vec+(st.zav.length?' ('+st.zav.join(', ')+')':'')+'. Termín: '+st.kdy+'.'});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});
+  zavady();lis();
+})();
+</script>
+</body>
+</html>

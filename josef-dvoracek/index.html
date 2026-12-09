@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Josef Dvořáček – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700;800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#12343B;    /* hluboká fasádní */
+  --omitka:#F7F7F5;  /* čerstvá omítka */
+  --eps:#C9CCCF;     /* polystyren */
+  --sitka:#9BBF3A;   /* armovací síťka */
+  --zluta:#FFC93C;   /* vodováha */
+  --cihla:#B9503A;   /* cihla v řezu */
+  --text:#172226;
+  --sed:#57646A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font:400 17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Epilogue",sans-serif;margin:0;line-height:1.02;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--zluta);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.pruh{background:#0B2328;color:#B9CACD;font-size:14px;text-align:center;padding:8px 16px}
+.pruh b{color:#fff}
+.nav{position:sticky;top:0;z-index:30;background:var(--teal);color:#fff}
+.nav .wrap{height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.znacka{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Epilogue";font-weight:800;font-size:19px}
+.odkazy{display:flex;gap:26px}
+.odkazy a{text-decoration:none;color:#C7D6D9}
+.odkazy a:hover{color:#fff}
+.btn{display:inline-block;background:var(--zluta);color:#1A1A1A;text-decoration:none;font-weight:700;padding:12px 20px;border:0;cursor:pointer;font:700 16px "Atkinson Hyperlegible",sans-serif;border-radius:0}
+.btn:hover{background:#F0B51E}
+.btn.tm{background:var(--teal);color:#fff}
+.btn.tm:hover{background:#0B2328}
+@media(max-width:860px){.odkazy{display:none}}
+
+/* HERO: velká typografie, hladítko stáhne omítku */
+.hero{background:var(--teal);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{padding-top:74px;padding-bottom:0;position:relative}
+.hero h1{font-size:clamp(48px,9.6vw,140px);font-weight:900;text-transform:uppercase;line-height:1.1}
+.hero h1 .r2{display:block;position:relative;margin:.08em 0 .1em;color:var(--teal);width:max-content;max-width:100%}
+.hero h1 .r2 .vrstva{position:absolute;inset:-0.12em -14px -0.02em;background:var(--omitka);transform-origin:left;transform:scaleX(0);animation:stahni 1.3s .3s cubic-bezier(.6,.1,.2,1) forwards;z-index:0}
+.hero h1 .r2 span{position:relative;z-index:1;padding:0 4px}
+.hladitko{position:absolute;top:50%;left:0;width:90px;height:44px;transform:translate(-100%,-50%);animation:jed 1.3s .3s cubic-bezier(.6,.1,.2,1) forwards;z-index:2}
+@keyframes stahni{to{transform:scaleX(1)}}
+@keyframes jed{to{left:100%;transform:translate(0,-50%)}}
+.hero .spod{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;margin-top:40px;padding-bottom:60px;align-items:end}
+.hero p{font-size:20px;color:#CFDCDE;margin:0;max-width:600px}
+.hero .akce{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.vodovaha{height:22px;background:var(--zluta);position:relative}
+.vodovaha::after{content:"";position:absolute;left:50%;top:5px;width:60px;height:12px;margin-left:-30px;border-radius:6px;background:#CDEAD0;border:2px solid #1A1A1A;box-sizing:border-box}
+@media(max-width:860px){.hero .spod{grid-template-columns:1fr}.hero .akce{justify-content:flex-start}.hladitko{width:60px}}
+
+section{padding:86px 0}
+.titul h2{font-size:clamp(34px,5vw,62px);font-weight:900;text-transform:uppercase;line-height:.95}
+.titul p{max-width:620px;color:var(--sed);margin:14px 0 40px}
+
+/* INTERAKCE: řez stěnou */
+#stena{background:var(--omitka)}
+.rez{display:grid;grid-template-columns:300px 1fr 300px;gap:0;background:#fff;border:2px solid var(--text)}
+.problemy{border-right:2px solid var(--text);display:flex;flex-direction:column}
+.problemy button{all:unset;cursor:pointer;padding:18px 20px;border-bottom:1px solid #D5DADC;font-weight:700;display:flex;gap:12px;align-items:center}
+.problemy button:last-child{border-bottom:0}
+.problemy button .ico{width:30px;height:30px;flex:none;border:2px solid var(--text);display:grid;place-items:center;font-size:14px}
+.problemy button[aria-selected=true]{background:var(--teal);color:#fff}
+.problemy button[aria-selected=true] .ico{border-color:var(--zluta);background:var(--zluta);color:#1A1A1A}
+.problemy button:focus-visible{outline:3px solid var(--zluta);outline-offset:-3px}
+.kresba{padding:24px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(0deg,#fff 0 23px,#EEF1F2 23px 24px)}
+.kresba svg{width:100%;max-width:440px;height:auto}
+.vrstvaG{transition:transform .5s ease,opacity .5s}
+.reseni{border-left:2px solid var(--text);padding:22px}
+.reseni h3{font-size:24px;margin-bottom:10px}
+.reseni ol{padding-left:20px;margin:0 0 20px}
+.reseni li{margin-bottom:8px}
+.legenda{display:flex;flex-direction:column;gap:6px;font-size:14px;margin-bottom:18px}
+.legenda span{display:flex;gap:8px;align-items:center}
+.legenda i{width:16px;height:16px;border:1px solid #333;display:inline-block}
+@media(max-width:1000px){.rez{grid-template-columns:1fr}.problemy{border-right:0;border-bottom:2px solid var(--text);flex-direction:row;flex-wrap:wrap}.problemy button{flex:1 1 50%;border-right:1px solid #D5DADC;box-sizing:border-box}.reseni{border-left:0;border-top:2px solid var(--text)}}
+
+/* PRÁCE */
+.prace{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid var(--text)}
+.prace>div{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid #D5DADC}
+.prace>div:nth-child(odd){padding-right:30px}
+.prace>div:nth-child(even){padding-left:30px;border-left:1px solid #D5DADC}
+.prace h3{font-size:24px;font-weight:800;text-transform:uppercase}
+.prace p{margin:0;color:var(--sed)}
+.vzorek{height:64px;border:2px solid var(--text)}
+@media(max-width:800px){.prace{grid-template-columns:1fr}.prace>div{padding:22px 0!important;border-left:0!important;grid-template-columns:80px 1fr}}
+
+/* POSTUP */
+.postup{background:var(--zluta)}
+.postup .titul p{color:#3E3A26}
+.radky{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid #1A1A1A}
+.radky div{padding:22px 20px 10px 0}
+.radky b{display:block;font-family:"Epilogue";font-size:22px;font-weight:800;margin-bottom:6px}
+@media(max-width:800px){.radky{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.radky{grid-template-columns:1fr}}
+
+/* GALERIE */
+.gal{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.gal div{flex:0 0 300px;height:240px;scroll-snap-align:start;background:linear-gradient(180deg,var(--omitka) 0 55%,var(--eps) 55% 70%,#E3B9AE 70%);border:2px solid var(--text);display:flex;align-items:flex-start;padding:16px;font-weight:700}
+@media(max-width:480px){.gal div{flex-basis:78%}}
+
+/* KONTAKT */
+#kontakt{background:var(--teal);color:#fff}
+#kontakt .titul p{color:#C7D6D9}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.kgrid dl{margin:0}
+.kgrid dt{color:#9FB6BA;font-size:14px;margin-top:18px}
+.kgrid dd{margin:2px 0 0;font-size:22px;font-weight:700;font-family:"Epilogue"}
+.kgrid dd a{text-decoration:none;border-bottom:3px solid var(--zluta)}
+form{background:#fff;color:var(--text);padding:26px;display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+form input,form textarea{font:inherit;border:2px solid #A9B3B7;padding:11px 12px;border-radius:0}
+form textarea{min-height:110px;resize:vertical}
+.ok{display:none;margin:0;background:#EAF3D6;border-left:4px solid var(--sitka);padding:12px 14px;font-size:15px}
+@media(max-width:860px){.kgrid{grid-template-columns:1fr}}
+footer{background:#0B2328;color:#9FB6BA;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(prefers-reduced-motion:reduce){.hero h1 .r2 .vrstva{animation:none;transform:scaleX(1)}.hladitko{display:none}.vrstvaG{transition:none}}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Josef Dvořáček</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="znacka" href="#" aria-label="Josef Dvořáček, úvod">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" fill="#FFC93C"/><path d="M6 12h12v7H6zM20 12h12v7H20zM6 21h6v7H6zM14 21h12v7H14zM28 21h4v7h-4z" fill="#12343B"/></svg>
+      Josef Dvořáček
+    </a>
+    <nav class="odkazy" aria-label="Hlavní"><a href="#stena">Co se zdí</a><a href="#prace">Práce</a><a href="#postup">Postup</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="btn" href="tel:+420723948657">Zavolat</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <h1>Stavby<span class="r2"><span class="vrstva" aria-hidden="true"></span><span>a omítky</span><svg class="hladitko" viewBox="0 0 90 44" aria-hidden="true"><path d="M4 30h82l-6 10H10z" fill="#9AA3A7" stroke="#172226" stroke-width="2"/><path d="M40 30V14h10v16" fill="#172226"/><rect x="30" y="2" width="30" height="14" rx="6" fill="#B9503A" stroke="#172226" stroke-width="2"/></svg></span>v Bystřici</h1>
+    <div class="spod">
+      <p>Stavby a rekonstrukce rodinných domů. Zednické, obkladačské, bourací a sádrokartonářské práce, izolace, štukové, sanační a sádrové omítky a zateplovací systémy.</p>
+      <div class="akce"><a class="btn" href="#stena">Co trápí vaši zeď?</a><a class="btn tm" style="border:2px solid #fff" href="tel:+420723948657">723 948 657</a></div>
+    </div>
+  </div>
+  <div class="vodovaha" aria-hidden="true"></div>
+</section>
+
+<section id="stena">
+  <div class="wrap">
+    <div class="titul">
+      <h2>Co trápí vaši zeď?</h2>
+      <p>Vyberte problém a podívejte se do řezu stěnou, jaké vrstvy obvykle pomohou. Na místě vše posoudíme a navrhneme řešení pro váš dům.</p>
+    </div>
+    <div class="rez">
+      <div class="problemy" role="tablist" aria-label="Problém se zdí">
+        <button role="tab" aria-selected="true" data-p="vlhka"><span class="ico">1</span>Vlhká, opadává omítka</button>
+        <button role="tab" aria-selected="false" data-p="studena"><span class="ico">2</span>Studená zeď, vysoké účty</button>
+        <button role="tab" aria-selected="false" data-p="praskla"><span class="ico">3</span>Popraskaná stará omítka</button>
+        <button role="tab" aria-selected="false" data-p="pricka"><span class="ico">4</span>Potřebuji novou příčku</button>
+      </div>
+      <div class="kresba"><svg id="rezSvg" viewBox="0 0 440 340" role="img" aria-label="Řez stěnou s vrstvami"></svg></div>
+      <div class="reseni" aria-live="polite">
+        <h3 id="rTit"></h3>
+        <div class="legenda" id="rLeg"></div>
+        <ol id="rKroky"></ol>
+        <a class="btn" href="#kontakt" id="rBtn">Chci tohle řešit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prace">
+  <div class="wrap">
+    <div class="titul"><h2>Co děláme</h2><p>Od nové stavby rodinného domu po opravu jedné místnosti.</p></div>
+    <div class="prace">
+      <div><div class="vzorek" style="background:repeating-linear-gradient(0deg,#B9503A 0 14px,#EDE7E2 14px 16px)"></div><div><h3>Stavby a rekonstrukce</h3><p>Stavby a rekonstrukce rodinných domů, přestavby a zednické práce.</p></div></div>
+      <div><div class="vzorek" style="background:repeating-linear-gradient(90deg,#fff 0 18px,#D5DADC 18px 20px),#fff"></div><div><h3>Obklady</h3><p>Obkladačské práce v koupelnách, kuchyních i na chodbách.</p></div></div>
+      <div><div class="vzorek" style="background:linear-gradient(135deg,#9AA3A7 25%,#C9CCCF 25% 50%,#9AA3A7 50% 75%,#C9CCCF 75%);background-size:18px 18px"></div><div><h3>Bourací práce</h3><p>Bourání příček, otvorů a starých konstrukcí před rekonstrukcí.</p></div></div>
+      <div><div class="vzorek" style="background:#EEF0F1;box-shadow:inset 0 0 0 10px #fff"></div><div><h3>Sádrokartony</h3><p>Příčky, podhledy a předstěny ze sádrokartonu.</p></div></div>
+      <div><div class="vzorek" style="background:linear-gradient(#F7F7F5 0 40%,#E7E3DA 40%)"></div><div><h3>Omítky</h3><p>Štukové, sanační a sádrové omítky.</p></div></div>
+      <div><div class="vzorek" style="background:linear-gradient(90deg,#C9CCCF 0 60%,#9BBF3A 60% 66%,#F7F7F5 66%)"></div><div><h3>Izolace a zateplení</h3><p>Izolace a zateplovací systémy fasád.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="postup" id="postup">
+  <div class="wrap">
+    <div class="titul"><h2>Jak postupujeme</h2><p>Jasně a bez zbytečných překvapení.</p></div>
+    <div class="radky">
+      <div><b>Prohlídka</b>Přijedeme, podíváme se na stavbu a probereme, co chcete.</div>
+      <div><b>Nabídka</b>Navrhneme postup a pošleme cenovou nabídku.</div>
+      <div><b>Práce</b>Domluvíme termín a pustíme se do práce.</div>
+      <div><b>Předání</b>Projdeme hotovou práci společně s vámi.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="titul"><h2>Naše práce</h2><p>Sem přijdou fotky vašich zakázek.</p></div>
+    <div class="gal" tabindex="0" aria-label="Galerie zakázek, posouvejte do strany">
+      <div>Sem přijdou fotky vašich zakázek</div><div>Rekonstrukce domu</div><div>Nová omítka</div><div>Zateplení fasády</div><div>Obklady</div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap kgrid">
+    <div class="titul">
+      <h2>Ozvěte se</h2>
+      <p>Napište nebo zavolejte, domluvíme se na prohlídce.</p>
+      <dl>
+        <dt>Telefon</dt><dd><a href="tel:+420723948657">+420 723 948 657</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:job76@seznam.cz">job76@seznam.cz</a></dd>
+        <dt>Adresa</dt><dd>Cibulkova 72, 593 01 Bystřice nad Pernštejnem</dd>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input autocomplete="name" name="jmeno"></label>
+      <label>Telefon nebo e-mail<input name="kontakt"></label>
+      <label>Co potřebujete<textarea id="zprava" name="zprava"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Josef Dvořáček</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var V={
+    zdivo:['#B9503A','zdivo'],sanacni:['#E7E3DA','sanační omítka'],stuk:['#F7F7F5','štuková omítka'],
+    eps:['#C9CCCF','tepelná izolace'],lepidlo:['#8F979B','lepidlo a armovací síťka'],fasada:['#F2E7C9','fasádní omítka'],
+    stara:['#D9CBB8','stará omítka'],sadrova:['#FAFAFA','sádrová omítka'],penetrace:['#BFD7E6','penetrace'],
+    sdk:['#E9ECEE','sádrokarton'],profil:['#7F8A90','ocelový profil a izolace']
+  };
+  var P={
+    vlhka:{t:'Vlhká zeď',v:['zdivo','sanacni','stuk'],k:['Otlučeme poškozenou omítku a necháme zdivo proschnout.','Naneseme sanační omítku, která vlhkost propustí a nezničí se solemi.','Povrch dokončíme štukem a stěna je připravená na malbu.']},
+    studena:{t:'Studená zeď',v:['zdivo','eps','lepidlo','fasada'],k:['Připravíme podklad a nalepíme tepelnou izolaci.','Izolaci přetáhneme lepidlem s armovací síťkou.','Fasádu dokončíme omítkou podle vašeho výběru.']},
+    praskla:{t:'Popraskaná omítka',v:['zdivo','penetrace','sadrova'],k:['Odstraníme uvolněné části staré omítky.','Podklad napenetrujeme, aby nová vrstva dobře držela.','Naneseme sádrovou omítku a stěnu vyhladíme.']},
+    pricka:{t:'Nová příčka',v:['sdk','profil','sdk'],k:['Zaměříme místnost a osadíme ocelové profily.','Do příčky vložíme izolaci a opláštíme ji sádrokartonem.','Spoje zatmelíme a příčka je připravená na malbu nebo obklad.']}
+  };
+  var svg=document.getElementById('rezSvg'),cur='vlhka';
+  function kresli(){
+    var p=P[cur],h='',x=30,sirky={zdivo:150,sdk:22,profil:120,eps:90};
+    h+='<text x="30" y="24" font-family="Epilogue" font-weight="800" font-size="14" fill="#172226">INTERIÉR / ZEĎ</text><text x="410" y="24" text-anchor="end" font-family="Epilogue" font-weight="800" font-size="14" fill="#172226">'+(cur==='pricka'?'MÍSTNOST':(cur==='studena'?'VENKU':'MÍSTNOST'))+'</text>';
+    p.v.forEach(function(k,i){
+      var w=sirky[k]||(k==='lepidlo'?14:26);
+      if(cur==='pricka'&&i===0){x=110}
+      var c=V[k][0];
+      h+='<g class="vrstvaG" style="opacity:0;transform:translateX(30px)" data-i="'+i+'"><rect x="'+x+'" y="40" width="'+w+'" height="270" fill="'+c+'" stroke="#172226" stroke-width="1.5"/>';
+      if(k==='zdivo'){for(var r=0;r<9;r++){var y=40+r*30;h+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+w)+'" y2="'+y+'" stroke="#EDE7E2" stroke-width="3"/>';var off=r%2?w/2:w/4;h+='<line x1="'+(x+off)+'" y1="'+y+'" x2="'+(x+off)+'" y2="'+(y+30)+'" stroke="#EDE7E2" stroke-width="3"/>'}}
+      if(k==='lepidlo'){for(var y=46;y<310;y+=10)h+='<path d="M'+(x+2)+' '+y+' l'+(w-4)+' 5" stroke="#9BBF3A" stroke-width="1.6"/>'}
+      if(k==='eps'){for(var y=60;y<310;y+=40)h+='<circle cx="'+(x+30)+'" cy="'+y+'" r="5" fill="#fff"/><circle cx="'+(x+62)+'" cy="'+(y+18)+'" r="4" fill="#fff"/>'}
+      if(k==='profil'){h+='<path d="M'+x+' 40v270M'+(x+w)+' 40v270" stroke="#4E585D" stroke-width="6"/>';for(var y=50;y<310;y+=22)h+='<path d="M'+(x+8)+' '+y+' q'+(w/4)+' 10 '+(w/2-8)+' 0 t'+(w/2-8)+' 0" stroke="#E4C871" stroke-width="3" fill="none"/>'}
+      h+='</g>';
+      x+=w;
+    });
+    h+='<line x1="20" y1="320" x2="420" y2="320" stroke="#172226" stroke-width="2"/>';
+    svg.innerHTML=h;
+    var g=svg.querySelectorAll('.vrstvaG');
+    g.forEach(function(e,i){setTimeout(function(){e.style.opacity=1;e.style.transform='none'},80+i*160)});
+    document.getElementById('rTit').textContent=p.t;
+    var seen={},leg='';p.v.forEach(function(k){if(seen[k])return;seen[k]=1;leg+='<span><i style="background:'+V[k][0]+'"></i>'+V[k][1]+'</span>'});
+    document.getElementById('rLeg').innerHTML=leg;
+    document.getElementById('rKroky').innerHTML=p.k.map(function(s){return '<li>'+s+'</li>'}).join('');
+  }
+  var tabs=document.querySelectorAll('.problemy button');
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});cur=b.dataset.p;kresli()});
+    b.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowDown'||e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowUp'||e.key==='ArrowLeft')n=tabs[(i+tabs.length-1)%tabs.length];if(n){e.preventDefault();n.focus();n.click()}});
+  });
+  document.getElementById('rBtn').addEventListener('click',function(){document.getElementById('zprava').value='Dobrý den, potřebuji řešit: '+P[cur].t.toLowerCase()+'. Můžeme se domluvit na prohlídce?'});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});
+  kresli();
+})();
+</script>
+</body>
+</html>

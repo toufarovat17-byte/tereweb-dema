@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Josef Havránek – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papir:#EEF1F4;   /* výkresový papír */
+  --borovice:#1E3B33;/* tmavá borovice */
+  --dub:#C8A26B;     /* dub */
+  --orech:#6E4B32;   /* ořech */
+  --kota:#3355CC;    /* kótovací modrá */
+  --inkoust:#1A1C1E;
+  --sed:#55606A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--inkoust);font:400 17px/1.6 "Familjen Grotesk",system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:700;letter-spacing:-.015em}
+.serif{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:500}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--kota);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.pruh{background:var(--borovice);color:#CFDAD5;text-align:center;font-size:14px;padding:8px 16px}
+.pruh b{color:#fff}
+nav{border-bottom:1px solid #D3D9DF;background:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:19px}
+.logo svg{flex:none}
+.menu{display:flex;gap:28px}
+.menu a{text-decoration:none;color:var(--sed);font-weight:500}
+.menu a:hover{color:var(--inkoust)}
+.tel{display:inline-flex;align-items:center;gap:8px;background:var(--borovice);color:#fff;text-decoration:none;padding:11px 18px;border-radius:999px;font-weight:600;white-space:nowrap}
+.tel:hover{background:#163029}
+@media(max-width:880px){.menu{display:none}}
+@media(max-width:420px){.logo span{font-size:16px}.tel{padding:10px 14px}}
+
+/* HERO asymetrická mřížka s axonometrickou skříní */
+.hero{background:var(--papir);background-image:linear-gradient(#DCE2E8 1px,transparent 1px),linear-gradient(90deg,#DCE2E8 1px,transparent 1px);background-size:32px 32px;border-bottom:1px solid #D3D9DF}
+.hero .wrap{display:grid;grid-template-columns:7fr 5fr;gap:24px;padding-top:64px;padding-bottom:64px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,78px)}
+.hero h1 .serif{color:var(--orech);font-size:1.05em}
+.hero p{font-size:19px;color:#36404A;max-width:560px;margin:22px 0 30px}
+.akce{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border:2px solid var(--inkoust);padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--inkoust);color:#fff;cursor:pointer;font:600 16px "Familjen Grotesk",sans-serif}
+.btn:hover{background:#000}
+.btn.light{background:transparent;color:var(--inkoust)}
+.btn.light:hover{background:#fff}
+.vykres{position:relative}
+.vykres svg{width:100%;height:auto;display:block}
+.suplik{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.hero.ready .s1{transform:translate(-34px,20px)}
+.hero.ready .s2{transform:translate(-22px,13px);transition-delay:.25s}
+.kotace{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.4s .6s}
+.hero.ready .kotace{stroke-dashoffset:0}
+.razitko{position:absolute;right:0;bottom:-10px;background:#fff;border:1.5px solid var(--inkoust);font-size:12px;padding:8px 12px;line-height:1.4}
+.razitko b{display:block;font-size:13px}
+@media(max-width:880px){.hero .wrap{grid-template-columns:1fr;padding-top:40px}.vykres{max-width:440px}}
+
+section{padding:88px 0}
+.hlava{display:grid;grid-template-columns:5fr 7fr;gap:30px;margin-bottom:44px;align-items:end}
+.hlava h2{font-size:clamp(32px,4.4vw,54px)}
+.hlava p{color:var(--sed);margin:0;max-width:560px}
+@media(max-width:880px){.hlava{grid-template-columns:1fr}}
+
+/* KONFIGURÁTOR DVEŘÍ */
+#dvere{background:#fff}
+.konf{display:grid;grid-template-columns:1fr 420px;gap:0;border:1.5px solid var(--inkoust)}
+.nahled{background:var(--papir);display:flex;align-items:center;justify-content:center;padding:30px;border-right:1.5px solid var(--inkoust);min-height:520px}
+.nahled svg{width:100%;max-width:360px;height:auto}
+.ovladani{padding:28px}
+.ovladani h3{font-size:15px;text-transform:none;color:var(--sed);font-weight:600;margin:0 0 10px}
+.skupina{margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 15px "Familjen Grotesk",sans-serif;border:1.5px solid #B7C0C9;background:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--inkoust)}
+.chips button[aria-pressed=true]{background:var(--borovice);border-color:var(--borovice);color:#fff}
+.vzorky{display:flex;gap:10px;flex-wrap:wrap}
+.vzorky button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #B7C0C9;cursor:pointer}
+.vzorky button[aria-pressed=true]{box-shadow:0 0 0 3px var(--kota)}
+.popis{font-size:14px;color:var(--sed);margin-top:6px}
+.vysledek{border-top:1.5px solid var(--inkoust);padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;grid-column:1/-1;background:#fff}
+.vysledek p{margin:0;max-width:700px}
+@media(max-width:940px){.konf{grid-template-columns:1fr}.nahled{border-right:0;border-bottom:1.5px solid var(--inkoust);min-height:0}}
+
+/* SORTIMENT jako katalog */
+.katalog{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pol{border-top:1.5px solid var(--inkoust);padding-top:16px}
+.pol svg{width:100%;height:120px;background:var(--papir);display:block;margin-bottom:14px}
+.pol h3{font-size:21px;margin-bottom:6px}
+.pol p{margin:0;color:var(--sed);font-size:16px}
+@media(max-width:940px){.katalog{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.katalog{grid-template-columns:1fr}}
+
+/* PROČ */
+.proc{background:var(--borovice);color:#fff}
+.proc .hlava p{color:#C6D3CD}
+.duvody{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.duvody div{border-left:3px solid var(--dub);padding-left:20px}
+.duvody h3{font-size:24px;margin-bottom:8px}
+.duvody p{margin:0;color:#D5DFDA}
+@media(max-width:880px){.duvody{grid-template-columns:1fr}}
+
+/* GALERIE */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.ph{background:var(--papir);border:1.5px dashed #9AA6B2;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--sed);padding:16px;font-size:15px}
+.ph:nth-child(1){grid-column:span 3}.ph:nth-child(2){grid-column:span 3}.ph:nth-child(n+3){grid-column:span 2}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}.ph{grid-column:span 1!important}.ph:first-child{grid-column:span 2!important}}
+
+/* KONTAKT */
+#kontakt{background:var(--papir)}
+.kont{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.kont ul{list-style:none;padding:0;margin:24px 0 0}
+.kont li{padding:14px 0;border-bottom:1px solid #C9D1D9;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kont li span{color:var(--sed)}
+.kont li a,.kont li strong{font-weight:600;text-decoration:none}
+form{background:#fff;border:1.5px solid var(--inkoust);padding:26px;display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:500;font-size:15px}
+form input,form textarea{font:inherit;border:1.5px solid #B7C0C9;border-radius:6px;padding:11px 12px}
+form textarea{min-height:120px;resize:vertical}
+.ok{display:none;margin:0;background:#E6F0EC;color:var(--borovice);padding:12px 14px;border-radius:6px;font-size:15px}
+@media(max-width:880px){.kont{grid-template-columns:1fr}}
+footer{padding:28px 0;font-size:14px;color:var(--sed);background:#fff}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(prefers-reduced-motion:reduce){.suplik,.kotace{transition:none}}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Josef Havránek</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Josef Havránek, úvod">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#1E3B33"/><path d="M11 9v22M29 9v22M11 20h18" stroke="#C8A26B" stroke-width="3"/><path d="M5 35h30" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 2"/></svg>
+      <span>Josef Havránek</span>
+    </a>
+    <div class="menu"><a href="#dvere">Dveře na míru</a><a href="#vyroba">Výroba</a><a href="#proc">Proč my</a><a href="#kontakt">Kontakt</a></div>
+    <a class="tel" href="tel:+420776150551">Zavolat</a>
+  </div>
+</nav>
+
+<main>
+<header class="hero" id="hero">
+  <div class="wrap">
+    <div>
+      <h1>Nábytek, dveře a schody <span class="serif">přesně na míru</span> vašeho domu</h1>
+      <p>Zakázková truhlářská výroba z Bystřice nad Pernštejnem. Kuchyňské linky s 3D návrhem, interiérové dveře a zárubně, schody, postele i pergoly. Z masivního dřeva nebo z lamina.</p>
+      <div class="akce"><a class="btn" href="#dvere">Navrhnout dveře</a><a class="btn light" href="tel:+420776150551">776 150 551</a></div>
+    </div>
+    <div class="vykres" aria-hidden="true">
+      <svg viewBox="0 0 420 400">
+        <!-- axonometrická komoda -->
+        <g stroke="#1A1C1E" stroke-width="1.6" stroke-linejoin="round">
+          <path d="M210 60 L360 135 L210 210 L60 135 Z" fill="#E3C99C"/>
+          <path d="M60 135 L210 210 L210 350 L60 275 Z" fill="#C8A26B"/>
+          <path d="M210 210 L360 135 L360 275 L210 350 Z" fill="#A9844F"/>
+          <g class="suplik s1"><path d="M72 160 L198 223 L198 262 L72 199 Z" fill="#D6B47E"/><path d="M112 192 l46 23" stroke-width="3"/></g>
+          <g class="suplik s2"><path d="M72 212 L198 275 L198 330 L72 267 Z" fill="#D6B47E"/><path d="M112 252 l46 23" stroke-width="3"/></g>
+          <path d="M60 275 l0 14 M210 350 l0 14 M360 275 l0 14" stroke-width="3"/>
+        </g>
+        <!-- kóty -->
+        <g stroke="#3355CC" stroke-width="1.3" fill="none">
+          <path class="kotace" d="M40 145 L40 290 M34 145 h12 M34 290 h12"/>
+          <path class="kotace" d="M220 372 L372 296 M216 366 l8 12 M368 290 l8 12"/>
+        </g>
+        <text x="16" y="222" fill="#3355CC" font-size="13" font-family="Familjen Grotesk" transform="rotate(-90 22 222)">na míru</text>
+        <text x="300" y="352" fill="#3355CC" font-size="13" font-family="Familjen Grotesk" transform="rotate(-27 300 352)">podle zaměření</text>
+      </svg>
+      <div class="razitko"><b>Výkres č. 1</b>masiv nebo lamino</div>
+    </div>
+  </div>
+</header>
+
+<section id="dvere">
+  <div class="wrap">
+    <div class="hlava">
+      <h2>Navrhněte si interiérové dveře</h2>
+      <p>Zvolte výplň, materiál, odstín a směr otevírání. Náčrt se mění podle vás. Hotový návrh pošlete jedním klikem a domluvíme se na zaměření. Odstíny jsou jen orientační.</p>
+    </div>
+    <div class="konf">
+      <div class="nahled"><svg id="dv" viewBox="0 0 300 470" role="img" aria-label="Náčrt navržených dveří"></svg></div>
+      <div class="ovladani">
+        <div class="skupina"><h3>Výplň</h3><div class="chips" data-k="vypln">
+          <button type="button" data-v="plne" aria-pressed="true">Plné</button>
+          <button type="button" data-v="sklo" aria-pressed="false">Celoskleněné</button>
+          <button type="button" data-v="tretina" aria-pressed="false">Sklo nahoře</button>
+          <button type="button" data-v="kazety" aria-pressed="false">Kazety</button>
+        </div></div>
+        <div class="skupina"><h3>Materiál</h3><div class="chips" data-k="mat">
+          <button type="button" data-v="masiv" aria-pressed="true">Masivní dřevo</button>
+          <button type="button" data-v="lamino" aria-pressed="false">Lamino</button>
+        </div><p class="popis" id="matPopis"></p></div>
+        <div class="skupina"><h3>Odstín</h3><div class="vzorky" data-k="barva">
+          <button type="button" data-v="#D9B98A" data-n="světlý dub" aria-label="Světlý dub" aria-pressed="true" style="background:#D9B98A"></button>
+          <button type="button" data-v="#A87645" data-n="buk" aria-label="Buk" aria-pressed="false" style="background:#A87645"></button>
+          <button type="button" data-v="#6E4B32" data-n="ořech" aria-label="Ořech" aria-pressed="false" style="background:#6E4B32"></button>
+          <button type="button" data-v="#F3F3F1" data-n="bílá" aria-label="Bílá" aria-pressed="false" style="background:#F3F3F1"></button>
+          <button type="button" data-v="#3D4448" data-n="antracit" aria-label="Antracit" aria-pressed="false" style="background:#3D4448"></button>
+        </div></div>
+        <div class="skupina"><h3>Otevírání</h3><div class="chips" data-k="smer">
+          <button type="button" data-v="leve" aria-pressed="true">Levé</button>
+          <button type="button" data-v="prave" aria-pressed="false">Pravé</button>
+        </div></div>
+        <div class="skupina" style="margin:0"><h3>K dveřím</h3><div class="chips" data-k="zar">
+          <button type="button" data-v="ano" aria-pressed="true">Se zárubní</button>
+          <button type="button" data-v="ne" aria-pressed="false">Jen dveřní křídlo</button>
+        </div></div>
+      </div>
+      <div class="vysledek"><p id="souhrn"></p><a class="btn" href="#kontakt" id="poslat">Poslat návrh</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="vyroba" style="padding-top:0">
+  <div class="wrap">
+    <div class="hlava">
+      <h2>Co pro vás vyrobíme</h2>
+      <p>Zakázková výroba z masivního dřeva nebo z lamina. Každý kus podle zaměření u vás doma.</p>
+    </div>
+    <div class="katalog">
+      <div class="pol"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M30 100V40h140v60M30 62h140M70 40v60M110 40v22M150 40v60" stroke="#1A1C1E" stroke-width="2" fill="#E3C99C"/><path d="M30 40l10-14h120l10 14" stroke="#1A1C1E" stroke-width="2" fill="#fff"/></svg><h3>Kuchyňské linky</h3><p>Linky na míru včetně 3D návrhu, ať víte, jak bude kuchyň vypadat, ještě před výrobou.</p></div>
+      <div class="pol"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="72" y="14" width="56" height="98" fill="#C8A26B" stroke="#1A1C1E" stroke-width="2"/><rect x="64" y="8" width="72" height="104" fill="none" stroke="#1A1C1E" stroke-width="2"/><circle cx="118" cy="66" r="3" fill="#1A1C1E"/></svg><h3>Dveře a zárubně</h3><p>Interiérové dveře a zárubně podle vašeho otvoru a představy.</p></div>
+      <div class="pol"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M40 108h24V88h24V68h24V48h24V28h24" stroke="#1A1C1E" stroke-width="2" fill="none"/><path d="M40 108h24V88h24V68h24V48h24V28h24v80z" fill="#E3C99C" opacity=".7"/></svg><h3>Schody</h3><p>Dřevěné schody vyrobené přesně do vašeho prostoru.</p></div>
+      <div class="pol"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="30" y="58" width="140" height="30" fill="#C8A26B" stroke="#1A1C1E" stroke-width="2"/><rect x="30" y="34" width="18" height="54" fill="#A9844F" stroke="#1A1C1E" stroke-width="2"/><rect x="50" y="48" width="40" height="12" rx="4" fill="#fff" stroke="#1A1C1E" stroke-width="2"/><path d="M36 88v14M164 88v14" stroke="#1A1C1E" stroke-width="3"/></svg><h3>Postele a nábytek</h3><p>Postele, skříně a bytový nábytek do každé místnosti.</p></div>
+      <div class="pol"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M30 40h140M30 40v70M170 40v70M60 40v-8M90 40v-8M120 40v-8M150 40v-8" stroke="#1A1C1E" stroke-width="2.5"/><path d="M30 32h140" stroke="#A9844F" stroke-width="6"/></svg><h3>Pergoly</h3><p>Dřevěné pergoly na terasu a do zahrady.</p></div>
+      <div class="pol"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M50 30h100v56H50z" fill="#A9844F" stroke="#1A1C1E" stroke-width="2"/><path d="M56 86v22M144 86v22M50 58h100" stroke="#1A1C1E" stroke-width="2"/><path d="M60 40c20 6 30-6 40 0s26 6 40 0" stroke="#E3C99C" stroke-width="2" fill="none"/></svg><h3>Obnova starého nábytku</h3><p>Obnova historického nábytku, aby rodinné kusy sloužily dál.</p></div>
+      <div class="pol"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M40 100l60-30 60 30-60 14z" fill="#EEF1F4" stroke="#3355CC" stroke-width="1.5"/><path d="M40 100V50l60-30 60 30v50" fill="none" stroke="#3355CC" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M100 70V20" stroke="#3355CC" stroke-width="1.5" stroke-dasharray="4 3"/></svg><h3>3D návrhy</h3><p>Prostorový návrh kuchyně, ve kterém si vše vyzkoušíte předem.</p></div>
+      <div class="pol"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="30" y="30" width="60" height="60" fill="#D6B47E" stroke="#1A1C1E" stroke-width="2"/><path d="M30 44h60M30 58h60M30 72h60" stroke="#A9844F"/><rect x="110" y="30" width="60" height="60" fill="#F3F3F1" stroke="#1A1C1E" stroke-width="2"/></svg><h3>Masiv i lamino</h3><p>Podle rozpočtu a použití poradíme, který materiál se hodí víc.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proc" id="proc">
+  <div class="wrap">
+    <div class="hlava">
+      <h2>Proč nábytek na míru</h2>
+      <p>Co od nás dostanete, když nekoupíte hotový kus z katalogu.</p>
+    </div>
+    <div class="duvody">
+      <div><h3>Využijete každý centimetr</h3><p>Výrobek děláme podle zaměření, takže sedne i do zkosené stěny, pod schody nebo do podkroví.</p></div>
+      <div><h3>Kuchyň uvidíte předem</h3><p>Ve 3D návrhu si projdete rozvržení, dekory i úchytky dřív, než začne výroba.</p></div>
+      <div><h3>Jeden člověk od návrhu po montáž</h3><p>Domlouváte se přímo s tím, kdo nábytek vyrábí. Bez prostředníků.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="hlava"><h2>Hotové zakázky</h2><p>Sem přijdou fotky vašich zakázek.</p></div>
+    <div class="gal">
+      <div class="ph">Sem přijdou fotky vašich zakázek: kuchyně</div>
+      <div class="ph">Interiérové dveře</div>
+      <div class="ph">Schody</div>
+      <div class="ph">Postel</div>
+      <div class="ph">Pergola</div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap kont">
+    <div>
+      <h2 style="font-size:clamp(32px,4.4vw,54px)">Domluvíme <span class="serif">zaměření</span></h2>
+      <p style="color:var(--sed)">Zavolejte nebo napište, co potřebujete vyrobit. Ozveme se a domluvíme se na dalším postupu.</p>
+      <ul>
+        <li><span>Telefon</span><a href="tel:+420776150551">+420 776 150 551</a></li>
+        <li><span>E-mail</span><a href="mailto:havranekk@seznam.cz">havranekk@seznam.cz</a></li>
+        <li><span>Adresa</span><strong>Pod Horou 314, 593 01 Bystřice nad Pernštejnem</strong></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input name="kontakt"></label>
+      <label>Co potřebujete vyrobit<textarea id="zprava" name="zprava"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Josef Havránek</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  requestAnimationFrame(function(){setTimeout(function(){document.getElementById('hero').classList.add('ready')},200)});
+  var st={vypln:'plne',mat:'masiv',barva:'#D9B98A',smer:'leve',zar:'ano'};
+  var names={plne:'plné',sklo:'celoskleněné',tretina:'se sklem nahoře',kazety:'kazetové',masiv:'z masivního dřeva',lamino:'z lamina',leve:'levé',prave:'pravé'};
+  var bn='světlý dub';
+  document.querySelectorAll('[data-k]').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      st[g.dataset.k]=b.dataset.v; if(b.dataset.n)bn=b.dataset.n; kresli();
+    });
+  });
+  function kresli(){
+    var s=document.getElementById('dv'),c=st.barva,tm=(c==='#3D4448'||c==='#6E4B32');
+    var line=tm?'#111':'#1A1C1E';
+    var h='';
+    h+='<rect x="0" y="455" width="300" height="15" fill="#C9D1D9"/>';
+    if(st.zar==='ano')h+='<path d="M30 455V20h240v435" fill="none" stroke="'+line+'" stroke-width="2"/><path d="M30 455V20h240v435h-14V34H44v421z" fill="'+c+'" stroke="'+line+'" stroke-width="1.5"/>';
+    h+='<rect x="46" y="36" width="208" height="417" fill="'+c+'" stroke="'+line+'" stroke-width="2"/>';
+    if(st.mat==='masiv'){for(var i=0;i<9;i++){var x=58+i*23;h+='<path d="M'+x+' 40 C'+(x+6)+' 150 '+(x-6)+' 300 '+(x+3)+' 450" stroke="'+(tm?'rgba(255,255,255,.12)':'rgba(0,0,0,.10)')+'" fill="none"/>'}}
+    var sk='<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9F2F8"/><stop offset=".5" stop-color="#C6DBEA"/><stop offset="1" stop-color="#E9F2F8"/></linearGradient>';
+    h='<defs>'+sk+'</defs>'+h;
+    if(st.vypln==='sklo')h+='<rect x="80" y="70" width="140" height="350" fill="url(#g)" stroke="'+line+'" stroke-width="1.5"/>';
+    if(st.vypln==='tretina')h+='<rect x="80" y="70" width="140" height="130" fill="url(#g)" stroke="'+line+'" stroke-width="1.5"/><rect x="80" y="240" width="140" height="180" fill="none" stroke="'+line+'" stroke-width="1.2"/>';
+    if(st.vypln==='kazety'){[[80,70],[80,200],[80,330]].forEach(function(p){h+='<rect x="'+p[0]+'" y="'+p[1]+'" width="140" height="100" fill="none" stroke="'+line+'" stroke-width="1.4"/><rect x="'+(p[0]+10)+'" y="'+(p[1]+10)+'" width="120" height="80" fill="none" stroke="'+line+'" stroke-width=".8"/>'})}
+    var kx=st.smer==='leve'?222:62;
+    h+='<rect x="'+(kx-4)+'" y="240" width="20" height="6" rx="3" fill="#B9BEC3" stroke="#555"/><circle cx="'+(kx+6)+'" cy="262" r="3" fill="#777"/>';
+    var zx=st.smer==='leve'?50:248;
+    h+='<rect x="'+(zx-2)+'" y="90" width="6" height="26" fill="#9AA0A6"/><rect x="'+(zx-2)+'" y="370" width="6" height="26" fill="#9AA0A6"/>';
+    // oblouk otevírání
+    var ax=st.smer==='leve'?46:254, ex=st.smer==='leve'?254:46;
+    h+='<path d="M'+ex+' 453 A208 208 0 0 '+(st.smer==='leve'?0:1)+' '+ax+' 245" fill="none" stroke="#3355CC" stroke-dasharray="5 4" opacity=".55"/>';
+    s.innerHTML=h;
+    document.getElementById('matPopis').textContent=st.mat==='masiv'?'Masivní dřevo: přirozená kresba, dá se v budoucnu renovovat.':'Lamino: odolný povrch a snadná údržba, šetrnější k rozpočtu.';
+    var t='Dveře '+names[st.vypln]+', '+names[st.mat]+', odstín '+bn+', otevírání '+names[st.smer]+(st.zar==='ano'?', se zárubní':', jen dveřní křídlo')+'.';
+    document.getElementById('souhrn').innerHTML='<strong>Váš návrh:</strong> '+t+' Rozměry upřesníme při zaměření.';
+    document.getElementById('poslat').dataset.t='Dobrý den, mám zájem o '+t.charAt(0).toLowerCase()+t.slice(1);
+  }
+  document.getElementById('poslat').addEventListener('click',function(){document.getElementById('zprava').value=this.dataset.t});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});
+  kresli();
+})();
+</script>
+</body>
+</html>
