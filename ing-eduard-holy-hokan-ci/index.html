@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HOKAN.CI, Ing. Eduard Holý – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=Martian+Mono:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --papir:#FAFAF7;
+  --inkoust:#1B2B48;
+  --linka:#2C7DA0;
+  --rastr:#D9E4EA;
+  --signal:#F26B1D;
+  --beton:#8E989E;
+  --text:#1E2430;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;color:var(--text);background:var(--papir);font-size:18px;line-height:1.55}
+.mono{font-family:"Martian Mono",ui-monospace,monospace}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.proužek{background:var(--inkoust);color:#E7EEF5;font-size:14px;text-align:center;padding:8px 16px}
+.proužek b{color:#fff}
+nav{border-bottom:1.5px solid var(--inkoust);background:var(--papir);position:sticky;top:0;z-index:20}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.znak{display:flex;align-items:center;gap:12px;text-decoration:none}
+.znak svg{flex:none}
+.znak strong{font-size:21px;letter-spacing:.04em;color:var(--inkoust);line-height:1}
+.znak small{display:block;font-size:13px;color:#4b5565;letter-spacing:.02em}
+.menu{display:flex;gap:26px;list-style:none;font-weight:500}
+.menu a{text-decoration:none;font-size:16px}
+.menu a:hover{color:var(--linka)}
+.tel{background:var(--signal);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;font-size:16px;white-space:nowrap}
+.tel:hover{background:#d65712}
+/* HERO: výkresový list */
+.hero{padding:42px 0 64px;background-image:linear-gradient(var(--rastr) 1px,transparent 1px),linear-gradient(90deg,var(--rastr) 1px,transparent 1px);background-size:28px 28px}
+.list{border:2px solid var(--inkoust);background:rgba(250,250,247,.88);position:relative;display:grid;grid-template-columns:1.05fr 1fr}
+.list::before{content:"";position:absolute;inset:8px;border:1px solid var(--inkoust);pointer-events:none}
+.hero-text{padding:52px 44px 40px}
+.hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1.02;color:var(--inkoust);font-weight:700;letter-spacing:-.01em}
+.hero p.lead{margin-top:22px;font-size:20px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-block;padding:14px 22px;font-weight:700;text-decoration:none;border:2px solid var(--inkoust);font-size:17px;cursor:pointer;font-family:inherit}
+.btn.plna{background:var(--inkoust);color:#fff}
+.btn.plna:hover{background:#0f1b30}
+.btn.prazdna{background:transparent;color:var(--inkoust)}
+.btn.prazdna:hover{background:#fff}
+.vykres{border-left:1px solid var(--inkoust);position:relative;padding:28px 24px 120px;display:flex;align-items:center;justify-content:center}
+.vykres svg{width:100%;height:auto;max-width:520px}
+.draw path,.draw line,.draw polyline,.draw rect{stroke-dasharray:900;stroke-dashoffset:900;animation:kresli 2.4s ease forwards}
+.draw .d2{animation-delay:.5s}.draw .d3{animation-delay:1s}.draw .d4{animation-delay:1.4s}
+@keyframes kresli{to{stroke-dashoffset:0}}
+.razitko{position:absolute;right:8px;bottom:8px;border-top:1px solid var(--inkoust);border-left:1px solid var(--inkoust);display:grid;grid-template-columns:auto auto;font-size:11px;background:var(--papir)}
+.razitko div{padding:6px 10px;border-right:1px solid var(--inkoust);border-bottom:1px solid var(--inkoust)}
+.razitko div:nth-child(2n){border-right:0}
+.razitko .k{color:#5b6576}
+.razitko .v{color:var(--inkoust);font-weight:700}
+/* sekce */
+section{padding:84px 0}
+.sec-h{display:flex;align-items:baseline;gap:18px;margin-bottom:34px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(30px,3.6vw,44px);color:var(--inkoust);line-height:1.1}
+.sec-h .kota{flex:1;min-width:120px;height:12px;border-left:1.5px solid var(--linka);border-right:1.5px solid var(--linka);position:relative}
+.sec-h .kota::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px solid var(--linka)}
+/* zadání */
+#zadani{background:var(--inkoust);color:#E8EEF6}
+#zadani .sec-h h2{color:#fff}
+#zadani .sec-h .kota{border-color:#7FB7D0}
+#zadani .sec-h .kota::after{border-color:#7FB7D0}
+.zad{display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+fieldset{border:0;margin-bottom:26px}
+legend{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#9FC3D6;margin-bottom:12px}
+.volby{display:flex;flex-wrap:wrap;gap:10px}
+.volby button{font-family:inherit;font-size:17px;background:transparent;color:#fff;border:1.5px solid #5d7393;padding:10px 16px;cursor:pointer;text-align:left}
+.volby button:hover{border-color:#fff}
+.volby button[aria-pressed="true"]{background:var(--signal);border-color:var(--signal);color:#fff;font-weight:600}
+.vysledek{background:var(--papir);color:var(--text);border:2px solid #fff;position:relative}
+.vysledek svg{display:block;width:100%;height:auto;border-bottom:1px solid var(--inkoust);background-image:linear-gradient(var(--rastr) 1px,transparent 1px),linear-gradient(90deg,var(--rastr) 1px,transparent 1px);background-size:20px 20px}
+.vysledek .obsah{padding:22px 24px 26px}
+.vysledek h3{font-size:24px;color:var(--inkoust);margin-bottom:10px}
+.vysledek ul{list-style:none;margin:12px 0 20px}
+.vysledek li{padding:8px 0 8px 28px;border-bottom:1px dashed #c8d1d9;position:relative}
+.vysledek li::before{content:"";position:absolute;left:4px;top:16px;width:12px;height:2px;background:var(--signal)}
+.stavba path,.stavba rect,.stavba polyline,.stavba line{transition:opacity .4s}
+/* služby */
+.sluzby{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--inkoust);border-left:1px solid var(--inkoust)}
+.sl{padding:28px 26px 30px;border-right:1px solid var(--inkoust);border-bottom:1px solid var(--inkoust);background:#fff}
+.sl .poz{font-size:12px;color:var(--linka)}
+.sl h3{font-size:24px;color:var(--inkoust);margin:10px 0 8px;line-height:1.15}
+.sl p{font-size:17px;color:#3a4352}
+.sl svg{margin-top:4px}
+/* proč */
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--inkoust)}
+.proc>div{padding:34px 32px}
+.proc>div+div{border-left:1px solid var(--inkoust)}
+.proc h3{font-size:26px;color:var(--inkoust);margin-bottom:10px}
+.proc ul{list-style:none}
+.proc li{padding:10px 0;border-bottom:1px solid var(--rastr)}
+.proc li b{color:var(--inkoust)}
+/* galerie */
+.galerie{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:220px;gap:14px}
+.ph{border:1.5px dashed var(--linka);background:repeating-linear-gradient(135deg,#fff 0 14px,#F0F4F7 14px 15px);display:flex;align-items:flex-end;padding:16px;position:relative}
+.ph:first-child{grid-row:span 2}
+.ph span{background:var(--papir);border:1px solid var(--inkoust);padding:6px 10px;font-size:13px}
+.ph i{position:absolute;top:12px;left:14px;font-style:normal;font-size:12px;color:var(--linka)}
+/* kontakt */
+#kontakt{background:#EEF3F6;border-top:2px solid var(--inkoust)}
+.kon{display:grid;grid-template-columns:1fr 1.2fr;gap:44px}
+.kon dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:19px}
+.kon dt{color:#5b6576;font-size:15px;padding-top:3px}
+.kon dd a{color:var(--inkoust);font-weight:600}
+form{background:#fff;border:2px solid var(--inkoust);padding:28px}
+label{display:block;font-weight:600;margin:0 0 6px;font-size:16px;color:var(--inkoust)}
+input,textarea,select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1.5px solid #9aa6b2;background:#fff;margin-bottom:16px;color:var(--text)}
+input:focus,textarea:focus{border-color:var(--inkoust)}
+.hlaska{display:none;margin-top:14px;padding:12px 14px;background:#FFF1E8;border-left:4px solid var(--signal)}
+.hlaska.on{display:block}
+footer{background:var(--inkoust);color:#C9D6E4;padding:28px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+@media (max-width:960px){
+  .menu{display:none}
+  .list,.zad,.kon,.proc{grid-template-columns:1fr}
+  .vykres{border-left:0;border-top:1px solid var(--inkoust)}
+  .proc>div+div{border-left:0;border-top:1px solid var(--inkoust)}
+  .sluzby{grid-template-columns:1fr 1fr}
+  .galerie{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  .hero{padding:20px 0 40px}
+  .hero-text{padding:34px 22px 28px}
+  .sluzby{grid-template-columns:1fr}
+  .galerie{grid-template-columns:1fr;grid-auto-rows:170px}
+  .ph:first-child{grid-row:auto}
+  section{padding:60px 0}
+  .tel{padding:9px 12px;font-size:15px}
+  .znak small{display:none}
+  .vykres{padding:20px 14px 110px}
+  form{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .draw path,.draw line,.draw polyline,.draw rect{animation:none;stroke-dashoffset:0}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="proužek">Návrh nového webu pro <b>HOKAN.CI, Ing. Eduard Holý</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a href="#" class="znak" aria-label="HOKAN.CI úvod">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="1.5" y="1.5" width="41" height="41" fill="none" stroke="#1B2B48" stroke-width="2"/><path d="M8 34V20L22 9l14 11v14" fill="none" stroke="#1B2B48" stroke-width="2.5"/><path d="M8 34h28" stroke="#F26B1D" stroke-width="3"/><path d="M18 34v-9h8v9" fill="none" stroke="#2C7DA0" stroke-width="2"/></svg>
+      <span><strong>HOKAN.CI</strong><small>Ing. Eduard Holý, stavby a projekty</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="#zadani">Vaše stavba</a></li>
+      <li><a href="#sluzby">Co děláme</a></li>
+      <li><a href="#realizace">Realizace</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="tel" href="tel:+420604167453">Zavolat 604 167 453</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="list">
+      <div class="hero-text">
+        <p class="mono" style="font-size:13px;color:var(--linka);margin-bottom:18px">Bystřice nad Pernštejnem a okolí</p>
+        <h1>Od výkresu po klíč od domu. Projektujeme i stavíme.</h1>
+        <p class="lead">Navrhneme projektovou dokumentaci, postavíme rodinný dům, stáj nebo sklad a opravíme starší budovu. K tomu znalecké posudky a odhady nemovitostí z jedné ruky.</p>
+        <div class="cta">
+          <a class="btn plna" href="#zadani">Popsat moji stavbu</a>
+          <a class="btn prazdna" href="tel:+420566553400">Kancelář 566 553 400</a>
+        </div>
+      </div>
+      <div class="vykres">
+        <svg class="draw" viewBox="0 0 520 380" role="img" aria-label="Technický výkres rodinného domu">
+          <g fill="none" stroke="#1B2B48" stroke-width="2">
+            <path d="M70 300V170L230 70l160 100v130"/>
+            <path class="d2" d="M390 170l70-40v130l-70 40"/>
+            <path class="d2" d="M230 70l70-40 160 100"/>
+            <rect class="d3" x="110" y="200" width="60" height="50"/>
+            <rect class="d3" x="290" y="200" width="60" height="50"/>
+            <path class="d3" d="M200 300v-80h60v80"/>
+          </g>
+          <g stroke="#2C7DA0" stroke-width="1.4" fill="none">
+            <path class="d4" d="M70 330h320M70 322v16M390 322v16"/>
+            <path class="d4" d="M40 300V170M32 300h16M32 170h16"/>
+          </g>
+          <path class="d4" d="M20 300h480" stroke="#F26B1D" stroke-width="3"/>
+          <g font-family="Martian Mono, monospace" font-size="11" fill="#2C7DA0">
+            <text x="200" y="350">12 000</text>
+            <text x="8" y="240" transform="rotate(-90 14 240)">3 200</text>
+          </g>
+        </svg>
+        <div class="razitko mono" aria-hidden="true">
+          <div class="k">Stavebník</div><div class="v">vy</div>
+          <div class="k">Projekt</div><div class="v">HOKAN.CI</div>
+          <div class="k">Místo</div><div class="v">Bystřice n. P.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="zadani" aria-labelledby="zad-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="zad-h">Co chystáte? Sestavte si zadání</h2><span class="kota" aria-hidden="true"></span></div>
+    <div class="zad">
+      <div>
+        <fieldset>
+          <legend class="mono">1. Typ stavby</legend>
+          <div class="volby" data-skupina="typ">
+            <button type="button" aria-pressed="true" data-v="dum">Rodinný dům</button>
+            <button type="button" aria-pressed="false" data-v="rek">Rekonstrukce a oprava</button>
+            <button type="button" aria-pressed="false" data-v="hosp">Stáj, sklad, hnojiště</button>
+            <button type="button" aria-pressed="false" data-v="prum">Průmyslová stavba</button>
+            <button type="button" aria-pressed="false" data-v="odhad">Odhad nemovitosti</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="mono">2. Kde právě jste</legend>
+          <div class="volby" data-skupina="faze">
+            <button type="button" aria-pressed="true" data-v="napad">Mám pozemek nebo nápad</button>
+            <button type="button" aria-pressed="false" data-v="projekt">Mám hotový projekt</button>
+            <button type="button" aria-pressed="false" data-v="stoji">Budova stojí</button>
+          </div>
+        </fieldset>
+        <p style="color:#B8CBE0;font-size:16px">Zadání se propíše do formuláře dole, stačí doplnit kontakt.</p>
+      </div>
+      <div class="vysledek" aria-live="polite">
+        <svg viewBox="0 0 480 200" aria-hidden="true" class="stavba">
+          <path d="M20 170h440" stroke="#F26B1D" stroke-width="3"/>
+          <g id="s-dum" fill="none" stroke="#1B2B48" stroke-width="2"><path d="M150 170V100l90-55 90 55v70"/><rect x="175" y="115" width="34" height="30"/><rect x="270" y="115" width="34" height="30"/><path d="M225 170v-42h30v42"/></g>
+          <g id="s-hosp" fill="none" stroke="#1B2B48" stroke-width="2" opacity="0"><path d="M60 170v-70l120-40 120 40v70"/><path d="M60 100h240"/><path d="M150 170v-50h60v50"/><path d="M330 170v-30h110v30" stroke="#2C7DA0"/><path d="M330 150h110" stroke="#2C7DA0" stroke-dasharray="6 5"/></g>
+          <g id="s-prum" fill="none" stroke="#1B2B48" stroke-width="2" opacity="0"><path d="M70 170V90l60 30V90l60 30V90l60 30v50"/><path d="M250 170V60h120v110"/><path d="M280 60V30h20v30"/><rect x="280" y="90" width="60" height="20"/></g>
+          <g id="s-odhad" fill="none" stroke="#1B2B48" stroke-width="2" opacity="0"><path d="M120 170V100l80-50 80 50v70"/><circle cx="330" cy="90" r="34" stroke="#2C7DA0"/><path d="M354 114l40 40" stroke="#2C7DA0" stroke-width="5"/><path d="M314 92l12 12 22-26" stroke="#F26B1D" stroke-width="3"/></g>
+          <g id="s-lesen" stroke="#8E989E" stroke-width="1.5" fill="none" opacity="0"><path d="M130 170V40M350 170V40M130 70h220M130 110h220M130 150h220"/><path d="M130 70l220 40M130 110l220 40" stroke-dasharray="4 4"/></g>
+        </svg>
+        <div class="obsah">
+          <h3 id="v-nadpis">Rodinný dům od pozemku</h3>
+          <p id="v-text">Začneme projektem a dovedeme stavbu až do konce.</p>
+          <ul id="v-seznam"></ul>
+          <a class="btn plna" href="#kontakt" id="v-btn">Poslat zadání</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" aria-labelledby="sl-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="sl-h">Co pro vás uděláme</h2><span class="kota" aria-hidden="true"></span></div>
+    <div class="sluzby">
+      <div class="sl"><span class="poz mono">Projekce</span><h3>Projektová dokumentace</h3><p>Vypracujeme projekt pro rodinné domy, hospodářské i průmyslové stavby a rekonstrukce.</p></div>
+      <div class="sl"><span class="poz mono">Stavba</span><h3>Rodinné domy na klíč</h3><p>Postavíme dům od základů až po předání, včetně zemních prací a inženýrských sítí.</p></div>
+      <div class="sl"><span class="poz mono">Zemědělství</span><h3>Stáje, sklady, hnojiště</h3><p>Stavíme zemědělské a průmyslové stavby podle provozu, který v nich poběží.</p></div>
+      <div class="sl"><span class="poz mono">Obnova</span><h3>Rekonstrukce a opravy</h3><p>Opravíme a zrekonstruujeme starší budovy, zateplíme fasádu.</p></div>
+      <div class="sl"><span class="poz mono">Řemesla</span><h3>Kamenické, tesařské a zemní práce</h3><p>Řemeslné práce zajistíme sami, bez dlouhého shánění dalších firem.</p></div>
+      <div class="sl"><span class="poz mono">Posudky</span><h3>Znalecké posudky a odhady</h3><p>Oceníme nemovitost a zpracujeme znalecký posudek, například při prodeji, dědictví nebo pro banku.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="proc-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="proc-h">Proč projekt i stavbu u nás</h2><span class="kota" aria-hidden="true"></span></div>
+    <div class="proc">
+      <div>
+        <h3>Jeden člověk od začátku do konce</h3>
+        <p>Kdo stavbu navrhne, ten ví, jak ji postavit. Ing. Eduard Holý se zabývá projektovou činností i pozemním stavitelstvím, takže výkres a realizace spolu mluví.</p>
+      </div>
+      <div>
+        <h3>Jak spolupráce probíhá</h3>
+        <ul>
+          <li><b>Zavoláte nebo napíšete,</b> co chystáte a kde.</li>
+          <li><b>Domluvíme schůzku</b> na místě nebo v kanceláři v Bystřici.</li>
+          <li><b>Připravíme projekt nebo nabídku</b> na stavbu či posudek.</li>
+          <li><b>Stavíme a předáme</b> hotovou stavbu.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="realizace" aria-labelledby="re-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="re-h">Realizace</h2><span class="kota" aria-hidden="true"></span></div>
+    <div class="galerie">
+      <div class="ph"><i class="mono">List 01</i><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><i class="mono">List 02</i><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><i class="mono">List 03</i><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><i class="mono">List 04</i><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><i class="mono">List 05</i><span>Sem přijdou fotky vašich zakázek</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" aria-labelledby="ko-h">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="ko-h">Kontakt</h2><span class="kota" aria-hidden="true"></span></div>
+    <div class="kon">
+      <div>
+        <dl>
+          <dt>Mobil</dt><dd><a href="tel:+420604167453">+420 604 167 453</a></dd>
+          <dt>Kancelář</dt><dd><a href="tel:+420566553400">+420 566 553 400</a></dd>
+          <dt>E-mail</dt><dd><a href="mailto:hokan.ci@seznam.cz">hokan.ci@seznam.cz</a></dd>
+          <dt>Adresa</dt><dd>Bočkova 260<br>593 01 Bystřice nad Pernštejnem</dd>
+        </dl>
+      </div>
+      <form id="formular" novalidate>
+        <label for="f-jmeno">Jméno</label>
+        <input id="f-jmeno" name="jmeno" autocomplete="name">
+        <label for="f-kontakt">Telefon nebo e-mail</label>
+        <input id="f-kontakt" name="kontakt">
+        <label for="f-zprava">Zadání</label>
+        <textarea id="f-zprava" name="zprava" rows="5"></textarea>
+        <button class="btn plna" type="submit">Odeslat poptávku</button>
+        <p class="hlaska" id="hlaska" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 HOKAN.CI, Ing. Eduard Holý</span>
+    <span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var stav={typ:'dum',faze:'napad'};
+  var typy={
+    dum:{n:'Rodinný dům',obr:'s-dum',s:['Projektová dokumentace domu','Zemní práce a inženýrské sítě','Hrubá stavba, krov a střecha','Dokončení a předání na klíč']},
+    rek:{n:'Rekonstrukce a oprava',obr:'s-dum',s:['Prohlídka a návrh řešení','Projekt změny stavby','Opravy, tesařské a kamenické práce','Zateplení fasády']},
+    hosp:{n:'Stáj, sklad, hnojiště',obr:'s-hosp',s:['Projekt podle provozu','Zemní práce a základy','Stavba objektu','Napojení na sítě']},
+    prum:{n:'Průmyslová stavba',obr:'s-prum',s:['Projektová dokumentace','Inženýrské sítě','Realizace stavby','Předání do provozu']},
+    odhad:{n:'Odhad nemovitosti',obr:'s-odhad',s:['Prohlídka nemovitosti','Ocenění','Znalecký posudek','Předání posudku']}
+  };
+  var faze={
+    napad:{t:'od pozemku',p:'Začneme projektem a dovedeme stavbu až do konce.',skip:0},
+    projekt:{t:'podle hotového projektu',p:'Projekt už máte, postavíme podle něj.',skip:1},
+    stoji:{t:'u stojící budovy',p:'Budovu prohlédneme a navrhneme, co s ní dál.',skip:0}
+  };
+  function vykresli(){
+    var t=typy[stav.typ],f=faze[stav.faze];
+    ['s-dum','s-hosp','s-prum','s-odhad'].forEach(function(id){document.getElementById(id).setAttribute('opacity',id===t.obr?1:0)});
+    document.getElementById('s-lesen').setAttribute('opacity',stav.faze==='projekt'&&stav.typ!=='odhad'?1:0);
+    var nad=t.n+' '+f.t,txt=f.p,seznam=t.s.slice();
+    if(stav.typ==='odhad'){nad='Odhad nemovitosti';txt='Ocenění a znalecký posudek pro prodej, dědictví nebo banku.'}
+    else if(f.skip){seznam=seznam.slice(1)}
+    else if(stav.faze==='stoji'&&stav.typ!=='rek'){seznam=['Prohlídka stavby','Návrh oprav nebo přestavby','Projekt změny','Realizace prací']}
+    document.getElementById('v-nadpis').textContent=nad;
+    document.getElementById('v-text').textContent=txt;
+    var ul=document.getElementById('v-seznam');ul.innerHTML='';
+    seznam.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
+    document.getElementById('f-zprava').value='Dobrý den, chystám: '+nad.toLowerCase()+'. Prosím o kontakt.';
+  }
+  document.querySelectorAll('.volby').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      stav[g.dataset.skupina]=b.dataset.v;vykresli();
+    });
+  });
+  vykresli();
+  document.getElementById('formular').addEventListener('submit',function(e){e.preventDefault();document.getElementById('hlaska').classList.add('on')});
+})();
+</script>
+</body>
+</html>

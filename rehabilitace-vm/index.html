@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rehabilitace VM – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wght@500;700;800;900&family=Inclusive+Sans:ital@0;1&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --tyrkys:#0E7C86;
+  --voda:#E6F4F1;
+  --korall:#FF7A59;
+  --hlubina:#183642;
+  --bila:#FFFFFF;
+  --mlha:#F5F8F7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inclusive Sans",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--hlubina);background:var(--bila)}
+h1,h2,h3,.hb{font-family:"Hubot Sans",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--korall);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.pruh{background:var(--hlubina);color:#D7E6EA;font-size:14px;text-align:center;padding:8px 16px}
+.pruh b{color:#fff}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid #E3ECEA}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Hubot Sans";font-weight:800;font-size:22px}
+.logo span small{display:block;font-family:"Inclusive Sans";font-weight:400;font-size:13px;color:#4B6670}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--tyrkys)}
+.zav{background:var(--tyrkys);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600;white-space:nowrap}
+.zav:hover{background:#0a636b}
+/* hero: velká typografie + páteř */
+.hero{background:var(--voda);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 220px;gap:30px;align-items:center;padding-top:70px;padding-bottom:70px}
+.hero h1{font-size:clamp(52px,9vw,128px);line-height:.9;font-weight:900;letter-spacing:-.03em;text-transform:lowercase}
+.hero h1 .r1{display:block}
+.hero h1 .r2{display:block;color:var(--tyrkys);padding-left:.6em}
+.hero h1 .r3{display:block}
+.hero p{font-size:21px;max-width:30em;margin-top:28px}
+.hero .bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.b{display:inline-block;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:999px;font-size:17px;border:2px solid var(--hlubina);cursor:pointer;font-family:inherit}
+.b.tm{background:var(--hlubina);color:#fff}
+.b.tm:hover{background:#0f242c}
+.b.sv{background:transparent}
+.b.sv:hover{background:#fff}
+.pater svg{width:100%;height:auto;display:block}
+.obratel{transition:transform .2s linear}
+/* dnes otevřeno */
+.dnes{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:16px;margin-bottom:22px}
+.dnes i{width:10px;height:10px;border-radius:50%;background:var(--korall)}
+.dnes.otev i{background:#2BA84A}
+section{padding:90px 0}
+h2{font-size:clamp(36px,4.6vw,58px);line-height:1;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.lead{max-width:36em;font-size:19px;color:#36525C;margin-bottom:40px}
+/* mapa těla */
+.mapa{display:grid;grid-template-columns:340px 1fr;gap:50px;align-items:center}
+.telo svg{width:100%;height:auto;display:block}
+.telo .bod{cursor:pointer}
+.telo .bod circle{fill:#fff;stroke:var(--tyrkys);stroke-width:3;transition:all .2s}
+.telo .bod:hover circle,.telo .bod:focus circle{fill:#BFE3DE}
+.telo .bod[aria-pressed="true"] circle{fill:var(--korall);stroke:var(--korall)}
+.telo .bod:focus{outline:none}
+.telo .bod:focus-visible circle{stroke:var(--hlubina);stroke-width:5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{font:inherit;font-size:16px;padding:8px 16px;border-radius:999px;border:2px solid #CFE3E0;background:#fff;cursor:pointer;color:var(--hlubina)}
+.chips button:hover{border-color:var(--tyrkys)}
+.chips button[aria-pressed="true"]{background:var(--korall);border-color:var(--korall);color:#fff}
+.karta{background:var(--mlha);border-radius:24px;padding:30px}
+.karta h3{font-size:30px;font-weight:800;margin-bottom:6px}
+.karta ul{margin:12px 0 22px;padding-left:20px}
+.karta li{margin:6px 0}
+.karta .hint{color:#4B6670;font-style:italic}
+/* jak to probíhá: vodorovná osa */
+.osa{background:var(--hlubina);color:#E2EEF0}
+.osa h2{color:#fff}
+.kroky{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;margin-top:20px}
+.kroky::before{content:"";position:absolute;top:22px;left:22px;right:22px;height:3px;background:repeating-linear-gradient(90deg,var(--korall) 0 14px,transparent 14px 24px)}
+.krok{position:relative}
+.krok .tecka{width:46px;height:46px;border-radius:50%;background:var(--tyrkys);border:4px solid var(--hlubina);display:grid;place-items:center;margin-bottom:16px;position:relative}
+.krok .tecka svg{display:block}
+.krok h3{font-size:22px;color:#fff;margin-bottom:6px}
+/* hodiny */
+.hod{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:19px}
+th,td{text-align:left;padding:14px 8px;border-bottom:1px solid #DCE8E6}
+th{font-family:"Hubot Sans";font-weight:700}
+tr.dnesni{background:var(--voda)}
+tr.dnesni th::after{content:" dnes";font-size:13px;color:var(--tyrkys);font-family:"Inclusive Sans";font-weight:400}
+.pozn{font-size:15px;color:#4B6670;margin-top:12px}
+/* galerie */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ph{aspect-ratio:1;border-radius:50% 50% 24px 24px;background:radial-gradient(circle at 50% 30%,#fff 0 30%,transparent 31%),var(--voda);display:flex;align-items:flex-end;justify-content:center;padding:26px;text-align:center;color:#36525C;font-weight:600}
+.ph:nth-child(2){border-radius:24px;background:radial-gradient(circle at 50% 40%,#FFE3DA 0 28%,transparent 29%),var(--mlha)}
+/* kontakt */
+.kontakt{background:var(--voda)}
+.ko{display:grid;grid-template-columns:1fr 1.15fr;gap:46px}
+.ko .r{padding:14px 0;border-bottom:2px solid #fff}
+.ko .r small{display:block;color:#4B6670;font-size:14px}
+.ko .r a,.ko .r strong{font-family:"Hubot Sans";font-weight:700;font-size:22px;text-decoration:none}
+form{background:#fff;padding:30px;border-radius:24px}
+label{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;padding:12px 16px;border:2px solid #CFE3E0;border-radius:14px;margin-bottom:16px}
+input:focus,textarea:focus{border-color:var(--tyrkys)}
+.info{display:none;margin-top:14px;background:var(--voda);padding:12px 16px;border-radius:14px}
+.info.on{display:block}
+footer{background:var(--hlubina);color:#B4CAD0;padding:26px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+@media (max-width:940px){
+  nav ul{display:none}
+  .hero .wrap{grid-template-columns:1fr 120px}
+  .mapa,.hod,.ko{grid-template-columns:1fr}
+  .telo{max-width:300px;margin:0 auto}
+  .kroky{grid-template-columns:1fr 1fr}
+  .kroky::before{display:none}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  .logo span small{display:none}
+  .zav{padding:9px 14px;font-size:15px}
+  .hero .wrap{grid-template-columns:1fr 70px;gap:12px;padding-top:40px;padding-bottom:50px}
+  .hero h1 .r2{padding-left:.3em}
+  .kroky{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .gal .ph:nth-child(3){grid-column:1/-1;aspect-ratio:2/1}
+  section{padding:60px 0}
+  .karta,form{padding:22px}
+  table{font-size:16px}
+  th,td{padding:12px 4px}
+}
+@media (prefers-reduced-motion:reduce){.obratel{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Rehabilitace VM, spol. s r.o.</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Rehabilitace VM, úvod">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0E7C86"/><g fill="#fff"><rect x="15" y="7" width="10" height="5" rx="2.5"/><rect x="14" y="14" width="12" height="5" rx="2.5"/><rect x="14" y="21" width="12" height="5" rx="2.5"/><rect x="15" y="28" width="10" height="5" rx="2.5"/></g></svg>
+      <span>Rehabilitace VM<small>Bystřice nad Pernštejnem</small></span>
+    </a>
+    <ul>
+      <li><a href="#bolest">Co vás trápí</a></li>
+      <li><a href="#hodiny">Ordinační hodiny</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="zav" href="tel:+420604699698">Objednat se</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="dnes" id="dnes"><i></i><span id="dnes-t">Ordinační hodiny Po až Pá od 6:30</span></span>
+      <h1><span class="r1">zpátky</span><span class="r2">do pohybu</span><span class="r3">bez bolesti</span></h1>
+      <p>Rehabilitační ordinace v Bystřici nad Pernštejnem, Zahradní 580. Objednejte se telefonicky nebo e-mailem.</p>
+      <div class="bt">
+        <a class="b tm" href="tel:+420604699698">604 699 698</a>
+        <a class="b sv" href="#bolest">Co mě trápí</a>
+      </div>
+    </div>
+    <div class="pater" aria-hidden="true">
+      <svg viewBox="0 0 120 520" id="pater">
+        <path d="M60 10V510" stroke="#BFE3DE" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="bolest" aria-labelledby="bo-h">
+  <div class="wrap">
+    <h2 id="bo-h">Kde to bolí?</h2>
+    <p class="lead">Klikněte na místo na těle nebo vyberte ze seznamu. Pomůže nám to připravit se na vaši první návštěvu.</p>
+    <div class="mapa">
+      <div class="telo">
+        <svg viewBox="0 0 300 490" role="group" aria-label="Mapa těla">
+          <g fill="#E6F4F1" stroke="#0E7C86" stroke-width="3" stroke-linejoin="round">
+            <circle cx="150" cy="58" r="38"/>
+            <path d="M130 96h40v20h-40z"/>
+            <path d="M84 120q66-18 132 0l16 120-24 6-14-90v110l10 170h-40l-10-150-10 150h-40l10-170V156l-14 90-24-6z"/>
+          </g>
+          <g class="bod" data-m="krk" tabindex="0" role="button" aria-pressed="false" aria-label="Krk"><circle cx="150" cy="106" r="13"/></g>
+          <g class="bod" data-m="ramena" tabindex="0" role="button" aria-pressed="false" aria-label="Ramena"><circle cx="96" cy="132" r="13"/><circle cx="204" cy="132" r="13"/></g>
+          <g class="bod" data-m="zada" tabindex="0" role="button" aria-pressed="false" aria-label="Záda"><circle cx="150" cy="170" r="13"/></g>
+          <g class="bod" data-m="kriz" tabindex="0" role="button" aria-pressed="false" aria-label="Kříž a bedra"><circle cx="150" cy="240" r="13"/></g>
+          <g class="bod" data-m="kycel" tabindex="0" role="button" aria-pressed="false" aria-label="Kyčle"><circle cx="118" cy="282" r="13"/><circle cx="182" cy="282" r="13"/></g>
+          <g class="bod" data-m="koleno" tabindex="0" role="button" aria-pressed="false" aria-label="Kolena"><circle cx="122" cy="390" r="13"/><circle cx="178" cy="390" r="13"/></g>
+          <g class="bod" data-m="kotnik" tabindex="0" role="button" aria-pressed="false" aria-label="Kotníky"><circle cx="124" cy="448" r="13"/><circle cx="176" cy="448" r="13"/></g>
+        </svg>
+      </div>
+      <div>
+        <div class="chips" id="chips">
+          <button type="button" data-m="krk" aria-pressed="false">Krk</button>
+          <button type="button" data-m="ramena" aria-pressed="false">Ramena</button>
+          <button type="button" data-m="zada" aria-pressed="false">Záda</button>
+          <button type="button" data-m="kriz" aria-pressed="false">Kříž a bedra</button>
+          <button type="button" data-m="kycel" aria-pressed="false">Kyčle</button>
+          <button type="button" data-m="koleno" aria-pressed="false">Kolena</button>
+          <button type="button" data-m="kotnik" aria-pressed="false">Kotníky</button>
+          <button type="button" data-m="po" aria-pressed="false">Po úrazu nebo operaci</button>
+        </div>
+        <div class="karta" aria-live="polite">
+          <h3 id="k-nadpis">Vyberte, co vás trápí</h3>
+          <p id="k-text" class="hint">Můžete označit i více míst najednou.</p>
+          <ul id="k-seznam">
+            <li>Pohodlné oblečení, ve kterém se dobře hýbe</li>
+            <li>Lékařské zprávy, pokud je máte</li>
+            <li>Poukaz od lékaře, pokud vás posílá</li>
+          </ul>
+          <a class="b tm" href="#kontakt">Objednat se</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="osa" aria-labelledby="os-h">
+  <div class="wrap">
+    <h2 id="os-h">Jak probíhá návštěva</h2>
+    <div class="kroky">
+      <div class="krok"><div class="tecka"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 3h4l1 4-2 1a10 10 0 0 0 5 5l1-2 4 1v4a2 2 0 0 1-2 2A15 15 0 0 1 2 5a2 2 0 0 1 2-2z" fill="#fff"/></svg></div><h3>Objednání</h3><p>Zavoláte nebo napíšete a domluvíme termín.</p></div>
+      <div class="krok"><div class="tecka"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M10 6v4l3 2" stroke="#fff" stroke-width="2.5" fill="none"/></svg></div><h3>Vyšetření</h3><p>Probereme, co vás bolí a od kdy.</p></div>
+      <div class="krok"><div class="tecka"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 15c3-8 11-8 14 0" stroke="#fff" stroke-width="2.5" fill="none"/><circle cx="10" cy="6" r="2.5" fill="#fff"/></svg></div><h3>Terapie</h3><p>Rehabilitace podle vašeho stavu.</p></div>
+      <div class="krok"><div class="tecka"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10l4 4 8-9" stroke="#fff" stroke-width="2.5" fill="none"/></svg></div><h3>Domů s plánem</h3><p>Víte, jak pokračovat i mezi návštěvami.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hodiny" aria-labelledby="ho-h">
+  <div class="wrap hod">
+    <div>
+      <h2 id="ho-h">Ordinační hodiny</h2>
+      <p class="lead">Najdete nás v Bystřici nad Pernštejnem na adrese Zahradní 580. Před návštěvou se prosím objednejte.</p>
+    </div>
+    <div>
+      <table>
+        <tbody id="tab">
+          <tr data-d="1"><th scope="row">Pondělí</th><td>6:30 až 12:00</td><td>12:30 až 15:30</td></tr>
+          <tr data-d="2"><th scope="row">Úterý</th><td>6:30 až 12:00</td><td>12:30 až 15:30</td></tr>
+          <tr data-d="3"><th scope="row">Středa</th><td>6:30 až 12:00</td><td>12:30 až 15:30</td></tr>
+          <tr data-d="4"><th scope="row">Čtvrtek</th><td>6:30 až 12:00</td><td>12:30 až 15:30</td></tr>
+          <tr data-d="5"><th scope="row">Pátek</th><td>6:30 až 12:00</td><td>12:30 až 15:00</td></tr>
+          <tr data-d="6"><th scope="row">Sobota a neděle</th><td colspan="2">zavřeno</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="ga-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="ga-h">Naše ordinace</h2>
+    <p class="lead">Místo pro fotky ordinace a vybavení.</p>
+    <div class="gal">
+      <div class="ph">Sem přijdou fotky vašich zakázek</div>
+      <div class="ph">Sem přijdou fotky vašich zakázek</div>
+      <div class="ph">Sem přijdou fotky vašich zakázek</div>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt" aria-labelledby="ko-h">
+  <div class="wrap ko">
+    <div>
+      <h2 id="ko-h">Objednání</h2>
+      <div class="r"><small>Telefon</small><a href="tel:+420604699698">+420 604 699 698</a></div>
+      <div class="r"><small>E-mail</small><a href="mailto:rehabilitacevm@gmail.com">rehabilitacevm@gmail.com</a></div>
+      <div class="r"><small>Adresa</small><strong>Zahradní 580, 593 01 Bystřice nad Pernštejnem</strong></div>
+    </div>
+    <form id="form" novalidate>
+      <label for="jm">Jméno</label><input id="jm" autocomplete="name">
+      <label for="tl">Telefon</label><input id="tl" autocomplete="tel">
+      <label for="zp">Co vás trápí</label><textarea id="zp" rows="5"></textarea>
+      <button class="b tm" type="submit">Odeslat žádost o termín</button>
+      <p class="info" id="info" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Rehabilitace VM, spol. s r.o.</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  /* páteř: obratle se při scrollu narovnají */
+  var svg=document.getElementById('pater'),ob=[],n=12,ns='http://www.w3.org/2000/svg';
+  for(var i=0;i<n;i++){
+    var g=document.createElementNS(ns,'g');g.setAttribute('class','obratel');
+    var y=30+i*40,w=44+Math.round(Math.sin(i/n*Math.PI)*22);
+    var r=document.createElementNS(ns,'rect');r.setAttribute('x',60-w/2);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',28);r.setAttribute('rx',12);
+    r.setAttribute('fill',i%4===2?'#FF7A59':'#0E7C86');g.appendChild(r);svg.appendChild(g);ob.push({g:g,o:Math.sin(i*0.9)*26});
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function srovnej(){
+    var p=reduce?1:Math.min(1,window.scrollY/350);
+    ob.forEach(function(o){o.g.setAttribute('transform','translate('+(o.o*(1-p)).toFixed(1)+' 0)')});
+  }
+  window.addEventListener('scroll',srovnej,{passive:true});srovnej();
+
+  /* dnes otevřeno */
+  var d=new Date(),den=d.getDay(),m=d.getHours()*60+d.getMinutes();
+  var konec=den===5?900:930,ot=den>=1&&den<=5&&m>=390&&m<konec&&!(m>=720&&m<750);
+  var el=document.getElementById('dnes');
+  document.getElementById('dnes-t').textContent=ot?'Právě máme otevřeno':'Teď máme zavřeno, objednat se můžete e-mailem';
+  if(ot)el.classList.add('otev');
+  var tr=document.querySelector('#tab tr[data-d="'+(den===0?6:Math.min(den,6))+'"]');if(tr)tr.classList.add('dnesni');
+
+  /* mapa těla */
+  var info={
+    krk:'krk',ramena:'ramena',zada:'záda',kriz:'kříž a bedra',kycel:'kyčle',koleno:'kolena',kotnik:'kotníky',po:'stav po úrazu nebo operaci'
+  };
+  var vyb={};
+  function prepni(mm){vyb[mm]=!vyb[mm];vykresli()}
+  function vykresli(){
+    document.querySelectorAll('[data-m]').forEach(function(e){e.setAttribute('aria-pressed',vyb[e.dataset.m]?'true':'false')});
+    var s=Object.keys(info).filter(function(k){return vyb[k]}).map(function(k){return info[k]});
+    var h=document.getElementById('k-nadpis'),t=document.getElementById('k-text');
+    if(!s.length){h.textContent='Vyberte, co vás trápí';t.textContent='Můžete označit i více míst najednou.';document.getElementById('zp').value='';return}
+    h.textContent='Trápí vás: '+s.join(', ');
+    t.textContent='Při objednání nám řekněte, od kdy potíže máte a co je zhoršuje. Na návštěvu si vezměte:';
+    document.getElementById('zp').value='Dobrý den, prosím o termín. Trápí mě: '+s.join(', ')+'.';
+  }
+  document.querySelectorAll('[data-m]').forEach(function(e){
+    e.addEventListener('click',function(){prepni(e.dataset.m)});
+    e.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();prepni(e.dataset.m)}});
+  });
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('info').classList.add('on')});
+})();
+</script>
+</body>
+</html>

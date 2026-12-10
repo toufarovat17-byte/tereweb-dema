@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vladimír Čížek, s.r.o. – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;600;700;800&family=Radio+Canada:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --bourka:#1F2A3A;
+  --nebe:#3E4478;
+  --blesk:#FFD23F;
+  --med:#C27C3E;
+  --svetla:#EEF1F6;
+  --text:#18202B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Radio Canada",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--text);background:var(--svetla)}
+h1,h2,h3,.al{font-family:"Alumni Sans",sans-serif;letter-spacing:.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blesk);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.ukazka{background:var(--blesk);color:var(--text);text-align:center;font-size:14px;padding:8px 16px}
+header.scena{position:relative;background:linear-gradient(180deg,#141B27 0%,var(--nebe) 75%,#5B5F97 100%);color:#fff;overflow:hidden}
+nav{position:relative;z-index:3}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font-family:"Alumni Sans";font-size:30px;font-weight:800;line-height:.9;letter-spacing:.02em}
+.logo small{display:block;font-size:13px;color:#C9CDEA}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{text-decoration:none;color:#E1E4F5}
+nav ul a:hover{color:var(--blesk)}
+.call{background:var(--blesk);color:var(--text);font-weight:600;text-decoration:none;padding:10px 18px;border-radius:30px;white-space:nowrap}
+.call:hover{background:#fff}
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;align-items:end;min-height:560px}
+.hero-text{padding:60px 0 90px}
+.hero h1{font-size:clamp(58px,8.5vw,120px);line-height:.86;font-weight:800;text-transform:uppercase}
+.hero h1 span{color:var(--blesk)}
+.hero p{font-size:21px;max-width:26em;margin:22px 0 30px;color:#DADDF2}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.b{display:inline-block;font-weight:600;text-decoration:none;border-radius:30px;padding:14px 24px;font-size:17px;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.b.zl{background:var(--blesk);color:var(--text)}
+.b.zl:hover{background:#fff}
+.b.ob{border-color:#fff;color:#fff}
+.b.ob:hover{background:rgba(255,255,255,.12)}
+.b.tm{background:var(--bourka);color:#fff}
+.b.tm:hover{background:#000}
+.ilu{align-self:stretch;position:relative}
+.ilu svg{position:absolute;bottom:0;right:0;width:100%;height:100%;overflow:visible}
+.zablesk{opacity:0;animation:uder 5s 1s infinite}
+@keyframes uder{0%,8%{opacity:0}9%{opacity:1}11%{opacity:.2}12%{opacity:1}18%,100%{opacity:0}}
+.proud{stroke-dasharray:14 400;stroke-dashoffset:414;animation:tece 5s 1s infinite}
+@keyframes tece{0%,10%{stroke-dashoffset:414;opacity:0}11%{opacity:1}30%{stroke-dashoffset:0;opacity:1}34%,100%{opacity:0}}
+.svit{animation:svit 5s 1s infinite}
+@keyframes svit{0%,8%{opacity:0}9%,12%{opacity:.35}20%,100%{opacity:0}}
+section{padding:90px 0}
+h2{font-size:clamp(44px,5.5vw,68px);line-height:.95;font-weight:800;text-transform:uppercase;margin-bottom:14px}
+.lead{max-width:38em;font-size:19px;color:#3B4656;margin-bottom:40px}
+/* průvodce */
+.pruv{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #d6dbe5}
+.otazky{padding:34px}
+.ot{margin-bottom:24px}
+.ot h3{font-size:28px;font-weight:700;margin-bottom:10px}
+.pill{display:flex;flex-wrap:wrap;gap:8px}
+.pill button{font-family:inherit;font-size:16px;border:2px solid #CBD2DE;background:#fff;color:var(--text);border-radius:30px;padding:9px 16px;cursor:pointer}
+.pill button:hover{border-color:var(--nebe)}
+.pill button[aria-pressed="true"]{background:var(--nebe);border-color:var(--nebe);color:#fff}
+.odpoved{background:var(--bourka);color:#fff;padding:30px 30px 34px;display:flex;flex-direction:column}
+.odpoved svg{width:100%;max-width:360px;height:auto;align-self:center;margin-bottom:18px}
+.odpoved h3{font-size:34px;font-weight:800;color:var(--blesk);line-height:1;margin-bottom:10px;text-transform:uppercase}
+.odpoved p{color:#D5D9E6;margin-bottom:20px}
+.strecha{transition:opacity .35s}
+/* služby */
+.sluzby{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.karta{background:#fff;border-radius:18px;padding:30px 26px;border-top:6px solid var(--med)}
+.karta:nth-child(2){border-top-color:var(--blesk)}
+.karta:nth-child(3){border-top-color:var(--nebe)}
+.karta h3{font-size:34px;font-weight:800;line-height:1;margin:16px 0 10px;text-transform:uppercase}
+.karta p{color:#3B4656}
+.karta ul{margin-top:12px;padding-left:20px;color:#3B4656}
+/* proč */
+.proc{background:linear-gradient(180deg,var(--nebe),var(--bourka));color:#fff}
+.proc .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center}
+.proc h2{color:#fff}
+.body{list-style:none}
+.body li{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.18);display:flex;gap:16px;align-items:flex-start}
+.body li svg{flex:none;margin-top:4px}
+.body b{display:block;font-family:"Alumni Sans";font-size:28px;line-height:1;margin-bottom:4px;color:var(--blesk)}
+/* galerie */
+.gal{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+.gal div{flex:0 0 300px;height:360px;scroll-snap-align:start;border-radius:18px;background:radial-gradient(circle at 70% 20%,#5B5F97,#1F2A3A);color:#E8EAF7;display:flex;align-items:flex-end;padding:22px;font-weight:500;position:relative;overflow:hidden}
+.gal div::before{content:"";position:absolute;top:30px;left:40%;width:3px;height:140px;background:var(--med);box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.gal div::after{content:"";position:absolute;top:20px;left:calc(40% - 10px);width:24px;height:24px;border:3px solid var(--blesk);border-radius:50%}
+/* kontakt */
+.kont{display:grid;grid-template-columns:1fr 1.1fr;gap:46px}
+.kont .info p{margin-bottom:16px;font-size:19px}
+.kont .info span{display:block;font-size:14px;color:#5B6676;text-transform:uppercase;letter-spacing:.06em}
+.kont .info a{font-weight:600;font-size:22px}
+form{background:#fff;padding:30px;border-radius:18px}
+label{display:block;font-weight:500;font-size:16px;margin-bottom:6px}
+input,textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid #CBD2DE;border-radius:10px;margin-bottom:16px}
+input:focus,textarea:focus{border-color:var(--nebe)}
+.zprava{display:none;margin-top:14px;padding:12px 16px;border-radius:10px;background:#FFF6D6}
+.zprava.on{display:block}
+footer{background:var(--bourka);color:#B9C0D3;padding:26px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--blesk)}
+@media (max-width:940px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-text{padding:30px 0 10px}
+  .ilu{height:300px}
+  .pruv,.proc .wrap,.kont{grid-template-columns:1fr}
+  .sluzby{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  .logo small{display:none}
+  .call{padding:9px 14px;font-size:15px}
+  .otazky,.odpoved{padding:22px}
+  section{padding:60px 0}
+  .gal div{flex-basis:240px;height:300px}
+  form{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .zablesk,.proud,.svit{animation:none}
+  .zablesk{opacity:1}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="ukazka">Návrh nového webu pro <b>Vladimír Čížek, s.r.o.</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="scena">
+  <nav aria-label="Hlavní navigace">
+    <div class="wrap">
+      <a href="#" class="logo" aria-label="Vladimír Čížek, úvod">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#FFD23F"/><path d="M22 6v26" stroke="#1F2A3A" stroke-width="3"/><circle cx="22" cy="8" r="3" fill="#1F2A3A"/><path d="M12 34h20" stroke="#C27C3E" stroke-width="4" stroke-linecap="round"/></svg>
+        <span><b>VLADIMÍR ČÍŽEK</b><small>elektro, revize, hromosvody</small></span>
+      </a>
+      <ul>
+        <li><a href="#pruvodce">Hromosvod</a></li>
+        <li><a href="#sluzby">Služby</a></li>
+        <li><a href="#zakazky">Zakázky</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <a class="call" href="tel:+420775681395">Zavolat 775 681 395</a>
+    </div>
+  </nav>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>Ať blesk<br>jde <span>do země,</span><br>ne do domu</h1>
+      <p>Elektroinstalační práce, revize elektrických zařízení a revize hromosvodů v Bystřici nad Pernštejnem a okolí.</p>
+      <div class="btns">
+        <a class="b zl" href="#pruvodce">Prověřit můj hromosvod</a>
+        <a class="b ob" href="#sluzby">Co děláme</a>
+      </div>
+    </div>
+    <div class="ilu" aria-hidden="true">
+      <svg viewBox="0 0 560 560" preserveAspectRatio="xMidYMax meet">
+        <rect class="svit" x="0" y="0" width="560" height="560" fill="#fff" opacity="0"/>
+        <g fill="#2A3350" opacity=".85"><ellipse cx="380" cy="70" rx="160" ry="44"/><ellipse cx="250" cy="95" rx="120" ry="36"/><ellipse cx="470" cy="110" rx="100" ry="30"/></g>
+        <path class="zablesk" d="M330 110 300 190h26l-30 80" fill="none" stroke="#FFD23F" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="-900" y="520" width="1700" height="60" fill="#16202C"/>
+        <path d="M150 520V380l140-100 140 100v140z" fill="#28344A"/>
+        <path d="M130 392l160-118 160 118" fill="none" stroke="#141B27" stroke-width="16" stroke-linejoin="round"/>
+        <rect x="200" y="420" width="50" height="50" fill="#FFD23F" opacity=".75"/>
+        <rect x="320" y="420" width="50" height="50" fill="#FFD23F" opacity=".45"/>
+        <path d="M290 274v-6" stroke="#C27C3E" stroke-width="5"/>
+        <path d="M290 270V250" stroke="#C27C3E" stroke-width="5"/>
+        <path d="M290 274 440 386v134h20" fill="none" stroke="#C27C3E" stroke-width="4"/>
+        <path class="proud" d="M290 250V274L440 386v134h20" fill="none" stroke="#FFD23F" stroke-width="6" stroke-linecap="round"/>
+        <path d="M460 520v24h-60" stroke="#C27C3E" stroke-width="4" fill="none" stroke-dasharray="6 6"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="pruvodce" aria-labelledby="pr-h">
+  <div class="wrap">
+    <h2 id="pr-h">Hromosvod ve třech otázkách</h2>
+    <p class="lead">Odpovězte a uvidíte, s čím vám můžeme pomoct. Je to jen orientační průvodce, přesně to posoudíme na místě.</p>
+    <div class="pruv">
+      <div class="otazky">
+        <div class="ot"><h3>Jaký je objekt?</h3>
+          <div class="pill" data-k="obj"><button type="button" aria-pressed="true" data-v="rodinný dům">Rodinný dům</button><button type="button" aria-pressed="false" data-v="chata">Chata</button><button type="button" aria-pressed="false" data-v="hospodářská budova">Hospodářská budova</button><button type="button" aria-pressed="false" data-v="provozovna">Provozovna</button></div>
+        </div>
+        <div class="ot"><h3>Jakou má střechu?</h3>
+          <div class="pill" data-k="str"><button type="button" aria-pressed="true" data-v="sedlova">Sedlová</button><button type="button" aria-pressed="false" data-v="plocha">Plochá</button><button type="button" aria-pressed="false" data-v="valbova">Valbová</button></div>
+        </div>
+        <div class="ot"><h3>Jak je na tom hromosvod?</h3>
+          <div class="pill" data-k="stav"><button type="button" aria-pressed="true" data-v="revize">Mám ho, nevím kdy byla revize</button><button type="button" aria-pressed="false" data-v="poskozeny">Je poškozený nebo uvolněný</button><button type="button" aria-pressed="false" data-v="zadny">Žádný nemám</button></div>
+        </div>
+      </div>
+      <div class="odpoved" aria-live="polite">
+        <svg viewBox="0 0 360 200" aria-hidden="true">
+          <path d="M0 190h360" stroke="#5B6676" stroke-width="3"/>
+          <g class="strecha" id="st-sedlova"><path d="M80 190v-80l100-60 100 60v80z" fill="#2E3B53"/><path d="M180 50V26" stroke="#C27C3E" stroke-width="4"/><path d="M180 50l100 60v80" fill="none" stroke="#C27C3E" stroke-width="3"/></g>
+          <g class="strecha" id="st-plocha" opacity="0"><path d="M70 190V80h220v110z" fill="#2E3B53"/><path d="M70 80h220M110 80V56M250 80V56" stroke="#C27C3E" stroke-width="3"/><path d="M290 80v110" stroke="#C27C3E" stroke-width="3"/></g>
+          <g class="strecha" id="st-valbova" opacity="0"><path d="M70 190v-80l60-50h100l60 50v80z" fill="#2E3B53"/><path d="M130 60h100M140 60V40M220 60V40" stroke="#C27C3E" stroke-width="3"/><path d="M230 60l60 50v80" fill="none" stroke="#C27C3E" stroke-width="3"/></g>
+          <g id="znacka"><circle cx="320" cy="40" r="22" fill="#FFD23F"/><path id="znacka-p" d="M310 40l7 7 14-15" stroke="#1F2A3A" stroke-width="4" fill="none"/></g>
+        </svg>
+        <h3 id="o-nadpis">Revize hromosvodu</h3>
+        <p id="o-text">Hromosvod prověříme, změříme uzemnění a vystavíme revizní zprávu.</p>
+        <a class="b zl" href="#kontakt" style="align-self:flex-start">Objednat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" aria-labelledby="sl-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="sl-h">Co děláme</h2>
+    <p class="lead">Elektřina v domě i ochrana před bleskem pod jednou střechou.</p>
+    <div class="sluzby">
+      <div class="karta">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="6" width="40" height="40" rx="10" fill="#F6E7D8"/><circle cx="19" cy="26" r="4" fill="#C27C3E"/><circle cx="33" cy="26" r="4" fill="#C27C3E"/></svg>
+        <h3>Elektroinstalace</h3>
+        <p>Elektroinstalační práce v domech, bytech a provozovnách.</p>
+      </div>
+      <div class="karta">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="6" width="40" height="40" rx="10" fill="#FFF3C4"/><path d="M17 16h18M17 24h18M17 32h10" stroke="#1F2A3A" stroke-width="3"/><path d="M30 36l4 4 8-9" stroke="#1F2A3A" stroke-width="3" fill="none"/></svg>
+        <h3>Revize elektro</h3>
+        <p>Revize elektrických zařízení s revizní zprávou, například při kolaudaci, prodeji nebo pro pojišťovnu.</p>
+      </div>
+      <div class="karta">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="6" width="40" height="40" rx="10" fill="#E3E5F3"/><path d="M28 10 18 28h9l-3 14 11-18h-9z" fill="#3E4478"/></svg>
+        <h3>Revize hromosvodů</h3>
+        <p>Kontrola jímačů, svodů a uzemnění, měření a revizní zpráva.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proc" aria-labelledby="pc-h">
+  <div class="wrap">
+    <h2 id="pc-h">Jak to probíhá</h2>
+    <ul class="body">
+      <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M16 2 6 16h7l-2 10 10-14h-7z" fill="#FFD23F"/></svg><div><b>Ozvete se</b>Zavoláte nebo napíšete, co potřebujete a kde objekt stojí.</div></li>
+      <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M16 2 6 16h7l-2 10 10-14h-7z" fill="#FFD23F"/></svg><div><b>Domluvíme termín</b>Přijedeme na místo v Bystřici nebo v okolí.</div></li>
+      <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M16 2 6 16h7l-2 10 10-14h-7z" fill="#FFD23F"/></svg><div><b>Práce a měření</b>Provedeme instalaci nebo revizi a vše změříme.</div></li>
+      <li><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M16 2 6 16h7l-2 10 10-14h-7z" fill="#FFD23F"/></svg><div><b>Papíry v pořádku</b>U revize dostanete revizní zprávu.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section id="zakazky" aria-labelledby="za-h">
+  <div class="wrap">
+    <h2 id="za-h">Zakázky</h2>
+    <p class="lead">Posuňte do strany a prohlédněte si další.</p>
+    <div class="gal" tabindex="0" aria-label="Galerie zakázek">
+      <div>Sem přijdou fotky vašich zakázek</div>
+      <div>Sem přijdou fotky vašich zakázek</div>
+      <div>Sem přijdou fotky vašich zakázek</div>
+      <div>Sem přijdou fotky vašich zakázek</div>
+      <div>Sem přijdou fotky vašich zakázek</div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" aria-labelledby="ko-h" style="padding-top:0">
+  <div class="wrap kont">
+    <div class="info">
+      <h2 id="ko-h">Kontakt</h2>
+      <p><span>Telefon</span><a href="tel:+420775681395">+420 775 681 395</a></p>
+      <p><span>E-mail</span><a href="mailto:cizekst@centrum.cz">cizekst@centrum.cz</a></p>
+      <p><span>Adresa</span>Nádražní 456<br>593 01 Bystřice nad Pernštejnem</p>
+    </div>
+    <form id="form" novalidate>
+      <label for="jm">Jméno</label><input id="jm" autocomplete="name">
+      <label for="kt">Telefon nebo e-mail</label><input id="kt">
+      <label for="zp">Zpráva</label><textarea id="zp" rows="5"></textarea>
+      <button class="b tm" type="submit">Odeslat</button>
+      <p class="zprava" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Vladimír Čížek, s.r.o.</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  var s={obj:'rodinný dům',str:'sedlova',stav:'revize'};
+  var txt={
+    revize:['Revize hromosvodu','Hromosvod prověříme, změříme uzemnění a vystavíme revizní zprávu.','M310 40l7 7 14-15'],
+    poskozeny:['Prohlídka a revize','Podíváme se, co je uvolněné nebo poškozené, a domluvíme další postup. Na závěr revize a zpráva.','M320 28v16M320 50v2'],
+    zadny:['Poradíme na místě','Přijedeme se podívat a poradíme, jak ochranu objektu před bleskem řešit.','M312 34a8 8 0 1 1 8 10v4M320 52v1']
+  };
+  function r(){
+    ['sedlova','plocha','valbova'].forEach(function(k){document.getElementById('st-'+k).setAttribute('opacity',k===s.str?1:0)});
+    var t=txt[s.stav];
+    document.getElementById('o-nadpis').textContent=t[0];
+    document.getElementById('o-text').textContent=t[1];
+    document.getElementById('znacka-p').setAttribute('d',t[2]);
+    var str={sedlova:'sedlovou',plocha:'plochou',valbova:'valbovou'}[s.str];
+    var stav={revize:'hromosvod mám, potřebuji revizi',poskozeny:'hromosvod je poškozený',zadny:'hromosvod nemám'}[s.stav];
+    document.getElementById('zp').value='Dobrý den, '+s.obj+' se '+str+' střechou, '+stav+'. Prosím o kontakt.';
+  }
+  document.querySelectorAll('.pill').forEach(function(g){
+    g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+      g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      s[g.dataset.k]=b.dataset.v;r();});
+  });
+  r();
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').classList.add('on')});
+})();
+</script>
+</body>
+</html>

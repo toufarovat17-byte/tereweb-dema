@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Simona Bártová, účetní – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hedvig+Letters+Sans&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --papir:#FBFBF8;
+  --svestka:#4A2545;
+  --mata:#CFE8E0;
+  --horcice:#E2B13C;
+  --ocel:#5A7D9A;
+  --inkoust:#1F1D2B;
+  --sedá:#6A6577;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Hedvig Letters Sans",system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--inkoust);background:var(--papir)}
+h1,h2,h3,.serif{font-family:"Hedvig Letters Serif",Georgia,serif;font-weight:400}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--horcice);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.note{background:var(--svestka);color:#F1E6EF;text-align:center;font-size:14px;padding:8px 16px}
+.note b{color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:80px;border-bottom:1px solid #E3E0E6}
+.mono{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mono span b{font-family:"Hedvig Letters Serif";font-weight:400;font-size:23px;display:block;line-height:1.1}
+.mono span small{font-size:13px;color:var(--sedá)}
+nav ul{display:flex;list-style:none;gap:26px}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--svestka);text-decoration:underline;text-underline-offset:5px}
+.tel{text-decoration:none;border:1.5px solid var(--svestka);color:var(--svestka);padding:9px 16px;border-radius:8px;white-space:nowrap;font-weight:600}
+.tel:hover{background:var(--svestka);color:#fff}
+/* hero asymetrický */
+.hero{padding:56px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:24px 50px}
+.hero h1{font-size:clamp(42px,5.6vw,74px);line-height:1.04;grid-column:1;letter-spacing:-.01em}
+.hero h1 em{font-style:normal}
+.hero .text{grid-column:1;font-size:20px;max-width:30em;color:#3A3646}
+.hero .police{grid-column:2;grid-row:1/3;align-self:end}
+.police svg{width:100%;height:auto;display:block}
+.sanon{transform-origin:bottom center;transform:translateY(0);transition:transform .3s}
+.police svg:hover .sanon:hover{transform:translateY(-10px)}
+.zasun{animation:zasun .9s cubic-bezier(.2,.8,.2,1) both}
+.zasun:nth-of-type(2){animation-delay:.08s}.zasun:nth-of-type(3){animation-delay:.16s}.zasun:nth-of-type(4){animation-delay:.24s}.zasun:nth-of-type(5){animation-delay:.32s}.zasun:nth-of-type(6){animation-delay:.4s}
+@keyframes zasun{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.akce{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.b{display:inline-block;text-decoration:none;padding:13px 22px;border-radius:8px;font-weight:600;font-size:17px;border:1.5px solid var(--svestka);cursor:pointer;font-family:inherit}
+.b.p{background:var(--svestka);color:#fff}
+.b.p:hover{background:#391b35}
+.b.o{color:var(--svestka);background:transparent}
+.b.o:hover{background:#F3ECF2}
+.fakta{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--inkoust);border-bottom:1px solid var(--inkoust);margin-top:40px}
+.fakta div{flex:1;min-width:200px;padding:16px 18px;border-left:1px solid #E3E0E6}
+.fakta div:first-child{border-left:0;padding-left:0}
+.fakta small{display:block;color:var(--sedá);font-size:14px}
+.fakta strong{font-family:"Hedvig Letters Serif";font-weight:400;font-size:21px}
+section{padding:90px 0}
+h2{font-size:clamp(34px,4vw,50px);line-height:1.08;margin-bottom:14px}
+.lead{max-width:36em;color:#3A3646;font-size:19px;margin-bottom:36px}
+/* obálka */
+.obalka-sec{background:var(--mata)}
+.ob{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.krok h3{font-size:24px;margin-bottom:10px}
+.vyber{display:grid;gap:10px;margin-bottom:26px}
+.vyber label{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid #B8D7CC;border-radius:10px;padding:13px 16px;cursor:pointer}
+.vyber label:hover{border-color:var(--svestka)}
+.vyber input{accent-color:var(--svestka);width:20px;height:20px;flex:none}
+.vyber label:has(input:checked){border-color:var(--svestka);box-shadow:inset 4px 0 0 var(--svestka)}
+.obalka{background:#fff;border-radius:6px;position:relative;padding:70px 30px 30px;box-shadow:0 18px 40px -24px rgba(74,37,69,.45)}
+.obalka::before{content:"";position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(to bottom right,transparent 49.5%,#EFE6EE 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#EFE6EE 50%) right/50% 100% no-repeat;border-radius:6px 6px 0 0}
+.obalka .stitek{position:absolute;top:14px;left:30px;background:var(--horcice);padding:4px 12px;border-radius:4px;font-size:14px;font-weight:600}
+.obalka h3{font-size:28px;margin-bottom:6px}
+.obalka p.pod{color:var(--sedá);margin-bottom:14px}
+.obalka ul{list-style:none;margin-bottom:22px}
+.obalka li{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed #DCD7DF;align-items:flex-start}
+.obalka li::before{content:"";flex:none;width:18px;height:22px;margin-top:3px;border:1.5px solid var(--svestka);border-radius:2px;background:linear-gradient(var(--svestka),var(--svestka)) 4px 6px/8px 1.5px no-repeat,linear-gradient(var(--svestka),var(--svestka)) 4px 11px/8px 1.5px no-repeat}
+/* služby jako hřbety šanonů */
+.hrbety{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:end}
+.hrbet{border-radius:6px 6px 2px 2px;color:#fff;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;min-height:340px;position:relative}
+.hrbet::after{content:"";position:absolute;left:50%;bottom:26px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5)}
+.hrbet:nth-child(1){background:var(--svestka);min-height:360px}
+.hrbet:nth-child(2){background:var(--ocel)}
+.hrbet:nth-child(3){background:var(--horcice);color:var(--inkoust)}
+.hrbet:nth-child(4){background:#2F4F4A;min-height:370px}
+.hrbet:nth-child(5){background:#7A4E6F}
+.hrbet .ets{background:#fff;color:var(--inkoust);border-radius:3px;padding:10px 12px;font-family:"Hedvig Letters Serif";font-size:21px;line-height:1.15}
+.hrbet p{font-size:16px;margin:14px 0 60px;opacity:.95}
+/* proč */
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.proc blockquote{font-family:"Hedvig Letters Serif";font-size:clamp(26px,3vw,36px);line-height:1.25;color:var(--svestka);border-left:4px solid var(--horcice);padding-left:24px}
+.proc dl div{padding:16px 0;border-bottom:1px solid #E3E0E6}
+.proc dt{font-family:"Hedvig Letters Serif";font-size:23px}
+.proc dd{color:#3A3646}
+/* galerie */
+.gal{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:16px}
+.ph{height:260px;border-radius:6px;background:repeating-linear-gradient(0deg,#fff 0 30px,#E8F2EE 30px 31px);border:1.5px solid #B8D7CC;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--sedá);position:relative}
+.ph::before{content:"";position:absolute;left:28px;top:0;bottom:0;border-left:1.5px solid #E9B9B0}
+.ph:nth-child(2){height:320px}
+/* kontakt */
+.kontakt{background:var(--svestka);color:#F3EAF1}
+.kontakt h2{color:#fff}
+.ko{display:grid;grid-template-columns:1fr 1.1fr;gap:46px}
+.ko p{margin-bottom:18px;font-size:19px}
+.ko small{display:block;color:#D6BFD2;font-size:14px}
+.ko a{color:#fff;font-weight:600}
+form{background:var(--papir);color:var(--inkoust);padding:30px;border-radius:10px}
+form label{display:block;font-weight:600;font-size:16px;margin-bottom:6px}
+form input,form textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #C9C3CE;border-radius:8px;margin-bottom:16px;background:#fff}
+form input:focus,form textarea:focus{border-color:var(--svestka)}
+.dik{display:none;margin-top:14px;background:var(--mata);padding:12px 14px;border-radius:8px}
+.dik.on{display:block}
+footer{background:var(--inkoust);color:#BFB9C6;padding:26px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:#fff}
+@media (max-width:960px){
+  nav ul{display:none}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .police{grid-column:1;grid-row:auto;max-width:420px}
+  .ob,.proc,.ko{grid-template-columns:1fr}
+  .hrbety{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .wrap{padding:0 16px}
+  .mono span small{display:none}
+  .mono span b{font-size:20px}
+  .tel{padding:8px 12px;font-size:15px}
+  .hrbety{grid-template-columns:1fr 1fr}
+  .hrbet,.hrbet:nth-child(1),.hrbet:nth-child(4){min-height:260px}
+  .gal{grid-template-columns:1fr}
+  .ph,.ph:nth-child(2){height:200px}
+  section{padding:60px 0}
+  .obalka{padding:66px 20px 24px}
+  .obalka .stitek{left:20px}
+  form{padding:20px}
+  .fakta div{min-width:100%;border-left:0;padding-left:0;border-top:1px solid #E3E0E6}
+  .fakta div:first-child{border-top:0}
+}
+@media (prefers-reduced-motion:reduce){.zasun{animation:none}html{scroll-behavior:auto}.sanon{transition:none}}
+</style>
+</head>
+<body>
+<div class="note">Návrh nového webu pro <b>Simona Bártová</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a href="#" class="mono" aria-label="Simona Bártová, úvod">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect x="1" y="1" width="44" height="44" rx="8" fill="#4A2545"/><text x="23" y="30" text-anchor="middle" font-family="Hedvig Letters Serif, Georgia, serif" font-size="20" fill="#fff">SB</text><path d="M10 36h26" stroke="#E2B13C" stroke-width="2.5"/></svg>
+      <span><b>Simona Bártová</b><small>účetní, diplomovaný ekonom</small></span>
+    </a>
+    <ul>
+      <li><a href="#obalka">Co přinést</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="tel" href="tel:+420731105995">731 105 995</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Doklady přinesete, <em>účetnictví</em> máte z krku.</h1>
+    <div class="text">
+      <p>Nabízím veškeré účetní služby včetně poradenství pro podnikatele z Bystřice nad Pernštejnem, Domanína a okolí. Jsem certifikovaná účetní (certifikát č. 004042) a diplomovaný ekonom.</p>
+      <div class="akce" style="margin-top:24px">
+        <a class="b p" href="#obalka">Co mám přinést?</a>
+        <a class="b o" href="#kontakt">Domluvit schůzku</a>
+      </div>
+    </div>
+    <div class="police" aria-hidden="true">
+      <svg viewBox="0 0 400 330">
+        <g class="sanon zasun"><rect x="20" y="60" width="58" height="250" rx="4" fill="#4A2545"/><rect x="28" y="90" width="42" height="70" rx="2" fill="#FBFBF8"/><text x="49" y="132" text-anchor="middle" font-size="15" font-family="Hedvig Letters Serif, serif" fill="#1F1D2B">2026</text><circle cx="49" cy="270" r="11" fill="none" stroke="#FBFBF8" stroke-width="2"/></g>
+        <g class="sanon zasun"><rect x="84" y="80" width="58" height="230" rx="4" fill="#5A7D9A"/><rect x="92" y="108" width="42" height="70" rx="2" fill="#FBFBF8"/><text x="113" y="150" text-anchor="middle" font-size="15" font-family="Hedvig Letters Serif, serif" fill="#1F1D2B">DPH</text><circle cx="113" cy="270" r="11" fill="none" stroke="#FBFBF8" stroke-width="2"/></g>
+        <g class="sanon zasun"><rect x="148" y="50" width="58" height="260" rx="4" fill="#E2B13C"/><rect x="156" y="80" width="42" height="70" rx="2" fill="#FBFBF8"/><text x="177" y="122" text-anchor="middle" font-size="13" font-family="Hedvig Letters Serif, serif" fill="#1F1D2B">Mzdy</text><circle cx="177" cy="270" r="11" fill="none" stroke="#1F1D2B" stroke-width="2"/></g>
+        <g class="sanon zasun"><rect x="212" y="70" width="58" height="240" rx="4" fill="#2F4F4A"/><rect x="220" y="98" width="42" height="70" rx="2" fill="#FBFBF8"/><text x="241" y="140" text-anchor="middle" font-size="13" font-family="Hedvig Letters Serif, serif" fill="#1F1D2B">Banka</text><circle cx="241" cy="270" r="11" fill="none" stroke="#FBFBF8" stroke-width="2"/></g>
+        <g class="sanon zasun"><rect x="276" y="96" width="58" height="214" rx="4" fill="#7A4E6F" transform="rotate(8 305 310)"/><rect x="284" y="122" width="42" height="64" rx="2" fill="#FBFBF8" transform="rotate(8 305 310)"/></g>
+        <rect x="0" y="310" width="400" height="14" rx="2" fill="#1F1D2B"/>
+        <g class="zasun"><rect x="346" y="270" width="44" height="40" rx="3" fill="#CFE8E0" stroke="#1F1D2B" stroke-width="2"/><path d="M352 282h32M352 292h22" stroke="#1F1D2B" stroke-width="2"/></g>
+      </svg>
+    </div>
+    <div class="fakta" style="grid-column:1/-1">
+      <div><small>Kde</small><strong>Domanín 64, Bystřice n. P.</strong></div>
+      <div><small>Telefon</small><strong>731 105 995</strong></div>
+      <div><small>Certifikát</small><strong>č. 004042</strong></div>
+    </div>
+  </div>
+</header>
+
+<section class="obalka-sec" id="obalka" aria-labelledby="ob-h">
+  <div class="wrap">
+    <h2 id="ob-h">Co dát do obálky pro účetní</h2>
+    <p class="lead">Zaškrtněte, co se vás týká, a uvidíte přehled dokladů, které je dobré nosit. Je to obecný seznam, podrobnosti doladíme spolu.</p>
+    <div class="ob">
+      <div class="krok">
+        <h3>Kdo jste?</h3>
+        <div class="vyber" role="radiogroup" aria-label="Forma podnikání">
+          <label><input type="radio" name="kdo" value="osvc" checked> OSVČ s daňovou evidencí</label>
+          <label><input type="radio" name="kdo" value="sro"> Společnost s.r.o.</label>
+          <label><input type="radio" name="kdo" value="zacinam"> Teprve začínám podnikat</label>
+        </div>
+        <h3>Co se vás ještě týká?</h3>
+        <div class="vyber">
+          <label><input type="checkbox" name="extra" value="dph"> Jsem plátce DPH</label>
+          <label><input type="checkbox" name="extra" value="mzdy"> Mám zaměstnance</label>
+          <label><input type="checkbox" name="extra" value="auto"> Používám auto k podnikání</label>
+        </div>
+      </div>
+      <div class="obalka" aria-live="polite">
+        <span class="stitek" id="o-stitek">OSVČ</span>
+        <h3 id="o-nadpis">Vaše obálka</h3>
+        <p class="pod" id="o-pod">Doklady za období, které spolu zpracujeme.</p>
+        <ul id="o-seznam"></ul>
+        <a class="b p" href="#kontakt">Domluvit spolupráci</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" aria-labelledby="sl-h">
+  <div class="wrap">
+    <h2 id="sl-h">S čím pomůžu</h2>
+    <p class="lead">Veškeré účetní služby a k tomu rada, když si nevíte rady.</p>
+    <div class="hrbety">
+      <div class="hrbet"><span class="ets">Účetnictví</span><p>Vedení podvojného účetnictví pro firmy.</p></div>
+      <div class="hrbet"><span class="ets">Daňová evidence</span><p>Evidence příjmů a výdajů pro živnostníky.</p></div>
+      <div class="hrbet"><span class="ets">Daně a DPH</span><p>Daňová přiznání a podklady pro úřady.</p></div>
+      <div class="hrbet"><span class="ets">Mzdy</span><p>Zpracování mezd, když máte zaměstnance.</p></div>
+      <div class="hrbet"><span class="ets">Poradenství</span><p>Odpovědi na otázky kolem podnikání a účetnictví.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pc-h" style="padding-top:0">
+  <div class="wrap proc">
+    <div>
+      <h2 id="pc-h">Proč se mnou</h2>
+      <blockquote>Účetní, která je kousek od vás a se kterou si vše vyřídíte osobně.</blockquote>
+    </div>
+    <dl>
+      <div><dt>Certifikovaná účetní</dt><dd>Certifikát č. 004042, diplomovaný ekonom.</dd></div>
+      <div><dt>Na jednom místě</dt><dd>Účetnictví, daně i poradenství u jednoho člověka.</dd></div>
+      <div><dt>Blízko</dt><dd>Domanín, místní část Bystřice nad Pernštejnem.</dd></div>
+      <div><dt>Jak začneme</dt><dd>Zavoláte, domluvíme schůzku a probereme, co potřebujete.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section aria-labelledby="ga-h" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="ga-h">Fotky</h2>
+    <p class="lead">Místo pro fotky z vaší práce a kanceláře.</p>
+    <div class="gal">
+      <div class="ph">Sem přijdou fotky vašich zakázek</div>
+      <div class="ph">Sem přijdou fotky vašich zakázek</div>
+      <div class="ph">Sem přijdou fotky vašich zakázek</div>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt" aria-labelledby="ko-h">
+  <div class="wrap ko">
+    <div>
+      <h2 id="ko-h">Kontakt</h2>
+      <p><small>Telefon</small><a href="tel:+420731105995">+420 731 105 995</a></p>
+      <p><small>E-mail</small><a href="mailto:simona.bartova@seznam.cz">simona.bartova@seznam.cz</a></p>
+      <p><small>Adresa</small>Domanín 64<br>593 01 Bystřice nad Pernštejnem</p>
+    </div>
+    <form id="form" novalidate>
+      <label for="jm">Jméno</label><input id="jm" autocomplete="name">
+      <label for="kt">Telefon nebo e-mail</label><input id="kt">
+      <label for="zp">S čím potřebujete pomoct</label><textarea id="zp" rows="5"></textarea>
+      <button class="b p" type="submit">Odeslat</button>
+      <p class="dik" id="dik" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Simona Bártová</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  var zaklad={
+    osvc:{s:'OSVČ',n:'Obálka živnostníka',p:'Doklady pro daňovou evidenci.',l:['Vydané faktury a příjmové doklady','Přijaté faktury a účtenky za nákupy','Výpisy z podnikatelského účtu','Pokladní doklady za hotovost']},
+    sro:{s:'s.r.o.',n:'Obálka firmy',p:'Doklady pro vedení účetnictví.',l:['Vydané a přijaté faktury','Bankovní výpisy ze všech účtů','Pokladní doklady','Smlouvy a změny, které se týkají firmy']},
+    zacinam:{s:'Začátek',n:'První schůzka',p:'Co se hodí mít s sebou na začátek.',l:['Výpis ze živnostenského rejstříku nebo IČO','Číslo podnikatelského účtu','Představu, čím se budete živit','Otázky, které vás trápí']}
+  };
+  var extra={dph:'Podklady k DPH, u faktur s DPH zkontrolovat údaje',mzdy:'Docházka, nemocenské a změny u zaměstnanců',auto:'Kniha jízd a doklady za pohonné hmoty'};
+  var nazvy={dph:'plátce DPH',mzdy:'mám zaměstnance',auto:'auto k podnikání'};
+  function r(){
+    var k=document.querySelector('input[name=kdo]:checked').value,z=zaklad[k];
+    var ex=[].slice.call(document.querySelectorAll('input[name=extra]:checked')).map(function(i){return i.value});
+    document.getElementById('o-stitek').textContent=z.s;
+    document.getElementById('o-nadpis').textContent=z.n;
+    document.getElementById('o-pod').textContent=z.p;
+    var ul=document.getElementById('o-seznam');ul.innerHTML='';
+    z.l.concat(ex.map(function(e){return extra[e]})).forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+    var lab=document.querySelector('input[name=kdo]:checked').parentNode.textContent.trim();
+    document.getElementById('zp').value='Dobrý den, '+lab.toLowerCase()+(ex.length?', '+ex.map(function(e){return nazvy[e]}).join(', '):'')+'. Prosím o kontakt.';
+  }
+  document.querySelectorAll('.vyber input').forEach(function(i){i.addEventListener('change',r)});
+  r();
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('dik').classList.add('on')});
+})();
+</script>
+</body>
+</html>

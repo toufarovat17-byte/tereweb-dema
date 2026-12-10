@@ -1267,5 +1267,102 @@
     "hero": "split na mátové ploše, vlevo bordó patkový nadpis, vpravo SVG bota se šněrováním a špulkou nitě, po podrážce se šije šev a jede jehla",
     "interakce": "zakázkový lístek: výběr věci (dámské a pánské boty, batoh, taška, kufr), závady jako přepínače podle věci, termín; papírový lístek s perforací se vyplňuje a předvyplní formulář",
     "layout": "bílá sekce s volbami vlevo a lístkem vpravo, tmavě modrý pás oprav se stehovou linkou, 3 mátové karty důvodů, čárkovaná galerie"
+  },
+  {
+    "slug": "ing-eduard-holy-hokan-ci",
+    "datum": "2026-12-10",
+    "obor": "projekce a stavby, znalecké posudky",
+    "pisma": [
+      "IBM Plex Sans Condensed",
+      "Martian Mono"
+    ],
+    "paleta": [
+      "#FAFAF7",
+      "#1B2B48",
+      "#2C7DA0",
+      "#D9E4EA",
+      "#F26B1D"
+    ],
+    "hero": "výkresový list s dvojitým rámem na milimetrovém rastru, vlevo nadpis, vpravo SVG výkres domu kreslený čarou s kótami a rohové razítko",
+    "interakce": "sestavení zadání: typ stavby (dům, rekonstrukce, stáj/sklad, průmyslová, odhad) a fáze; mění se SVG silueta stavby, lešení a seznam kroků, zadání se propíše do formuláře",
+    "layout": "tmavě modrá sekce zadání 2 sloupce, služby jako 3x2 tabulka s linkami, dvoupanel proč a postup, galerie 2fr 1fr 1fr, kontakt dl a formulář"
+  },
+  {
+    "slug": "frantisek-hanus",
+    "datum": "2026-12-10",
+    "obor": "elektromontáže a revize",
+    "pisma": [
+      "Oxanium",
+      "Asap"
+    ],
+    "paleta": [
+      "#FFCC00",
+      "#0B3954",
+      "#D9DDE1",
+      "#14212B",
+      "#D7263D",
+      "#2E9E5B"
+    ],
+    "hero": "plná signální žlutá plocha s obří technickou typografií, vpravo SVG zásuvka na kabelu s blikající jiskrou, pod tím černý pás tří faktů",
+    "interakce": "interaktivní rozvaděč: 5 jističů (aria-pressed) se přepínají červená/zelená, v SVG řezu domu se rozsvítí místa práce a vznikne poptávka",
+    "layout": "služby 2x2 s ikonami a linkami, modrý postup 4 kroky se žlutým citátem, galerie 4 sloupce s výstražným pruhovaným rámem, žlutý kontakt"
+  },
+  {
+    "slug": "vladimir-cizek",
+    "datum": "2026-12-10",
+    "obor": "elektroinstalace, revize elektro a hromosvodů",
+    "pisma": [
+      "Alumni Sans",
+      "Radio Canada"
+    ],
+    "paleta": [
+      "#1F2A3A",
+      "#3E4478",
+      "#FFD23F",
+      "#C27C3E",
+      "#EEF1F6"
+    ],
+    "hero": "celoplošná SVG noční bouřková scéna s domem a měděným hromosvodem, blesk udeří a proud steče svodem do země, vlevo úzký verzálkový nadpis",
+    "interakce": "hromosvod ve 3 otázkách: objekt, typ střechy (mění SVG střechu a jímače), stav hromosvodu; tmavý panel s doporučením a ikonou, propis do formuláře",
+    "layout": "bílý průvodce s tmavým panelem, 3 karty s barevnou horní hranou, gradientní postup se seznamem blesků, vodorovně posuvná galerie, kontakt 2 sloupce"
+  },
+  {
+    "slug": "simona-bartova",
+    "datum": "2026-12-10",
+    "obor": "účetní služby",
+    "pisma": [
+      "Hedvig Letters Serif",
+      "Hedvig Letters Sans"
+    ],
+    "paleta": [
+      "#FBFBF8",
+      "#4A2545",
+      "#CFE8E0",
+      "#E2B13C",
+      "#5A7D9A",
+      "#1F1D2B"
+    ],
+    "hero": "asymetrická mřížka: vlevo patkový nadpis a text, vpravo SVG police se šanony (2026, DPH, Mzdy, Banka) které se zasunou, pod tím linkový pás faktů",
+    "interakce": "obálka pro účetní: radio forma podnikání a checkboxy (DPH, zaměstnanci, auto) sestaví seznam dokladů na kartě ve tvaru obálky",
+    "layout": "mátová sekce 2 sloupce s obálkou, služby jako barevné hřbety šanonů různé výšky, citát a dl proč, linkovaná galerie, švestkový kontakt"
+  },
+  {
+    "slug": "rehabilitace-vm",
+    "datum": "2026-12-10",
+    "obor": "rehabilitační ordinace",
+    "pisma": [
+      "Hubot Sans",
+      "Inclusive Sans"
+    ],
+    "paleta": [
+      "#0E7C86",
+      "#E6F4F1",
+      "#FF7A59",
+      "#183642",
+      "#F5F8F7"
+    ],
+    "hero": "velká minuskulová typografie ve třech odsazených řádcích na světle vodové ploše, vpravo SVG páteř z obratlů, která se při scrollu narovná, štítek právě otevřeno",
+    "interakce": "mapa těla: klikací body na SVG postavě a čipy (krk, ramena, záda, kříž, kyčle, kolena, kotníky, po úrazu) sestaví kartu co si vzít a text do formuláře",
+    "layout": "mapa 2 sloupce, tmavá vodorovná osa 4 kroků s čárkovanou linkou, tabulka ordinačních hodin se zvýrazněným dnem, galerie oblouků, vodový kontakt"
   }
 ]
