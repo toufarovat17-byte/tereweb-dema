@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Úklid Pustinovi – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Reddit+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --inkoust:#0B2545;  /* hluboká modř, text */
+  --voda:#1F6AA8;     /* čistá voda */
+  --nebe:#CFE8F5;     /* umyté okno */
+  --mlha:#EEF4F8;     /* orosené sklo */
+  --citron:#F2E25C;   /* citronová svěžest */
+  --bila:#FFFFFF;
+  --sed:#4A5B70;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bila);color:var(--inkoust);font:400 17px/1.65 "Reddit Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Lexend",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--voda);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.pruh{background:var(--inkoust);color:#D5E3F0;font-size:14px;text-align:center;padding:8px 16px}
+.pruh b{color:#fff}
+
+/* navigace */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #E1EAF1}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px "Lexend",sans-serif}
+.logo svg{flex:none}
+.menu{display:flex;gap:26px;font-weight:600;font-size:15px}
+.menu a{text-decoration:none;color:var(--sed)}
+.menu a:hover{color:var(--inkoust)}
+.tel{display:inline-flex;align-items:center;gap:8px;background:var(--inkoust);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.tel:hover{background:var(--voda)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--mlha) 0%,#fff 100%);padding:56px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.2vw,64px);font-weight:800}
+.hero p.lead{font-size:19px;color:var(--sed);max-width:30em;margin:22px 0 28px}
+.akce{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font:600 16px "Reddit Sans",sans-serif;padding:14px 24px;border-radius:999px;text-decoration:none;border:2px solid var(--inkoust);cursor:pointer}
+.btn.plny{background:var(--citron);border-color:var(--citron);color:var(--inkoust)}
+.btn.plny:hover{background:#E8D53C;border-color:#E8D53C}
+.btn.obrys{background:transparent;color:var(--inkoust)}
+.btn.obrys:hover{background:var(--inkoust);color:#fff}
+.mista{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:15px;color:var(--sed)}
+.mista span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--voda);margin-right:8px;vertical-align:middle}
+.okno{width:100%;max-width:480px;justify-self:center;filter:drop-shadow(0 24px 40px rgba(11,37,69,.18))}
+#steraci{offset-path:path("M60 95 L420 95 L80 205 L420 205 L80 315 L420 315");offset-rotate:0deg;animation:jizda 2.6s .4s cubic-bezier(.45,.05,.4,1) forwards;offset-distance:0%}
+#stopa{stroke-dasharray:1400;stroke-dashoffset:1400;animation:otrit 2.6s .4s cubic-bezier(.45,.05,.4,1) forwards}
+@keyframes jizda{to{offset-distance:100%}}
+@keyframes otrit{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){#steraci{animation:none;offset-distance:100%}#stopa{animation:none;stroke-dashoffset:0}}
+
+section{padding:84px 0;scroll-margin-top:68px}
+.nadpis{max-width:640px;margin-bottom:40px}
+.nadpis h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
+.nadpis p{color:var(--sed);margin:14px 0 0}
+
+/* kalkulačka */
+#kalkulacka{background:var(--inkoust);color:#fff}
+#kalkulacka .nadpis p{color:#B9CCE0}
+.kalk{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start}
+.panel{background:#132F55;border-radius:22px;padding:28px}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font:600 15px "Lexend",sans-serif;margin-bottom:12px;color:#D9E6F3}
+.volby{display:flex;flex-wrap:wrap;gap:10px}
+.volby label{position:relative;cursor:pointer}
+.volby input{position:absolute;opacity:0;pointer-events:none}
+.volby span{display:block;padding:11px 16px;border-radius:14px;border:2px solid #2C4C77;font-weight:600;font-size:15px;transition:.15s}
+.volby span small{display:block;font-weight:400;color:#A9BED4;font-size:13px}
+.volby input:checked+span{background:var(--citron);border-color:var(--citron);color:var(--inkoust)}
+.volby input:checked+span small{color:#3B4A2A}
+.volby input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.hodiny{display:flex;align-items:center;gap:14px}
+.hodiny button{width:46px;height:46px;border-radius:50%;border:2px solid #2C4C77;background:transparent;color:#fff;font:700 22px "Lexend",sans-serif;cursor:pointer}
+.hodiny button:hover{border-color:var(--citron)}
+.hodiny output{font:800 34px "Lexend",sans-serif;min-width:90px;text-align:center}
+.pozn{font-size:14px;color:#A9BED4;margin:10px 0 0}
+.listek{background:#fff;color:var(--inkoust);border-radius:22px;padding:28px;position:sticky;top:90px}
+.listek h3{font-size:20px;margin-bottom:16px}
+.listek dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:15px}
+.listek dt{color:var(--sed)}
+.listek dd{margin:0;font-weight:600;text-align:right}
+.cena{border-top:2px dashed #D3DEE8;margin-top:18px;padding-top:16px}
+.cena strong{display:block;font:800 36px "Lexend",sans-serif}
+.cena span{font-size:14px;color:var(--sed)}
+.listek .btn{width:100%;text-align:center;margin-top:18px}
+
+/* služby */
+.sluzby{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid var(--inkoust)}
+.sluzba{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:26px 8px;border-bottom:1px solid #D3DEE8}
+.sluzba:nth-child(odd){padding-right:32px}
+.sluzba h3{font-size:21px;margin-bottom:6px}
+.sluzba p{margin:0;color:var(--sed)}
+.sluzba .ik{width:56px;height:56px;border-radius:16px;background:var(--nebe);display:grid;place-items:center}
+
+/* postup */
+.postup{background:var(--mlha)}
+.kroky{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:k}
+.krok{background:#fff;border-radius:20px;padding:28px;border:1px solid #DCE7F0}
+.krok b{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--inkoust);color:#fff;font:700 16px "Lexend",sans-serif;margin-bottom:16px}
+.krok h3{font-size:20px;margin-bottom:8px}
+.krok p{margin:0;color:var(--sed)}
+.fakta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fakta div{background:var(--citron);border-radius:999px;padding:10px 18px;font-weight:600}
+
+/* recenze */
+.recenze{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+blockquote{margin:0;padding:28px 30px;border-left:6px solid var(--voda);background:#fff;box-shadow:0 1px 0 #D3DEE8}
+blockquote p{font:500 20px/1.45 "Lexend",sans-serif;margin:0 0 14px}
+blockquote cite{font-style:normal;color:var(--sed);font-size:15px}
+
+/* galerie */
+.galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.foto{aspect-ratio:3/4;border-radius:18px;background:repeating-linear-gradient(135deg,var(--nebe) 0 14px,#DDEEF8 14px 28px);display:flex;align-items:flex-end;padding:16px;font-weight:600;font-size:14px;color:var(--inkoust);position:relative;overflow:hidden}
+.foto:nth-child(2){aspect-ratio:3/4;transform:translateY(28px)}
+.foto:nth-child(4){transform:translateY(28px)}
+.foto svg{position:absolute;top:16px;right:16px;opacity:.7}
+
+/* kontakt */
+#kontakt{background:var(--nebe)}
+.kontakt{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.udaje p{margin:0 0 16px}
+.udaje a{font:700 24px "Lexend",sans-serif;text-decoration:none;display:block}
+.udaje small{display:block;color:var(--sed);font-size:14px}
+form{background:#fff;border-radius:22px;padding:28px;display:grid;gap:14px}
+form label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:inherit;padding:12px 14px;border:2px solid #CBD9E6;border-radius:12px;background:#fff;color:var(--inkoust)}
+input:focus,textarea:focus{border-color:var(--voda);outline:none}
+.radek{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hlaska{display:none;background:var(--citron);padding:14px 16px;border-radius:12px;font-weight:600}
+footer{background:var(--inkoust);color:#B9CCE0;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){
+  .menu{display:none}
+  .hero .wrap,.kalk,.kontakt{grid-template-columns:1fr}
+  .okno{max-width:400px}
+  .sluzby{grid-template-columns:1fr}
+  .sluzba:nth-child(odd){padding-right:8px}
+  .kroky,.recenze{grid-template-columns:1fr}
+  .galerie{grid-template-columns:repeat(2,1fr)}
+  .listek{position:static}
+}
+@media (max-width:520px){
+  section{padding:60px 0}
+  .hero{padding:36px 0 50px}
+  .wrap{padding:0 16px}
+  .tel span{display:none}
+  .radek{grid-template-columns:1fr}
+  .panel,.listek,form{padding:22px}
+  .hodiny output{font-size:28px}
+}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Úklid Pustinovi</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Úklid Pustinovi, úvod">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect x="2" y="2" width="34" height="34" rx="11" fill="#0B2545"/><path d="M11 25 C14 14 24 14 27 25" stroke="#F2E25C" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="27" cy="12" r="2.4" fill="#CFE8F5"/><circle cx="22" cy="9" r="1.4" fill="#CFE8F5"/></svg>
+      Úklid Pustinovi
+    </a>
+    <div class="menu">
+      <a href="#kalkulacka">Kalkulačka</a>
+      <a href="#sluzby">Služby</a>
+      <a href="#postup">Jak to probíhá</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a class="tel" href="tel:+420732742439"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>732 742 439</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Uklidíme byt, dům i kancelář v Bystřici a okolí</h1>
+      <p class="lead">Jsme rodinná firma s osobním přístupem. Pravidelný, jednorázový i generální úklid, mytí oken včetně rámů a parapetů. Diskrétně a pečlivě.</p>
+      <div class="akce">
+        <a class="btn plny" href="#kalkulacka">Spočítat cenu úklidu</a>
+        <a class="btn obrys" href="tel:+420732742439">Zavolat 732 742 439</a>
+      </div>
+      <div class="mista"><span>Bystřice nad Pernštejnem</span><span>Nové Město na Moravě</span><span>blízké okolí</span></div>
+    </div>
+    <svg class="okno" viewBox="0 0 480 420" role="img" aria-label="Ilustrace: stěrka otírá orosené okno, za kterým je vidět krajina Vysočiny">
+      <defs>
+        <linearGradient id="obloha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FC6E8"/><stop offset="1" stop-color="#E6F4FB"/></linearGradient>
+        <filter id="zrno"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+        <mask id="otreno">
+          <rect width="480" height="420" fill="#fff"/>
+          <path id="stopa" d="M60 95 L420 95 L80 205 L420 205 L80 315 L420 315" stroke="#000" stroke-width="96" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </mask>
+        <clipPath id="sklo"><rect x="30" y="30" width="420" height="360" rx="6"/></clipPath>
+      </defs>
+      <rect x="10" y="10" width="460" height="400" rx="18" fill="#fff"/>
+      <g clip-path="url(#sklo)">
+        <rect x="30" y="30" width="420" height="360" fill="url(#obloha)"/>
+        <circle cx="370" cy="105" r="34" fill="#F2E25C"/>
+        <path d="M30 300 C110 250 170 270 240 245 C310 222 380 250 450 232 L450 390 L30 390Z" fill="#6FA785"/>
+        <path d="M30 335 C120 300 200 320 280 298 C350 280 410 300 450 290 L450 390 L30 390Z" fill="#4E8A68"/>
+        <g fill="#0B2545" opacity=".85"><rect x="196" y="205" width="16" height="70"/><path d="M196 205 L204 180 L212 205Z"/><rect x="214" y="240" width="46" height="35"/><path d="M212 240 L237 222 L262 240Z"/><rect x="150" y="252" width="40" height="28"/><path d="M148 252 L170 238 L192 252Z"/></g>
+        <g mask="url(#otreno)">
+          <rect x="30" y="30" width="420" height="360" fill="#E9F1F6" opacity=".93"/>
+          <rect x="30" y="30" width="420" height="360" fill="#fff" filter="url(#zrno)" opacity=".7"/>
+        </g>
+      </g>
+      <rect x="236" y="30" width="8" height="360" fill="#fff"/>
+      <rect x="30" y="206" width="420" height="8" fill="#fff"/>
+      <rect x="26" y="26" width="428" height="368" rx="8" fill="none" stroke="#fff" stroke-width="8"/>
+      <rect x="0" y="398" width="480" height="18" rx="6" fill="#DCE7F0"/>
+      <g id="steraci">
+        <g transform="translate(-55 -20)">
+          <rect x="0" y="0" width="110" height="12" rx="6" fill="#0B2545"/>
+          <rect x="4" y="10" width="102" height="6" rx="3" fill="#1F6AA8"/>
+          <rect x="49" y="-46" width="12" height="48" rx="6" fill="#F2E25C"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section id="kalkulacka" aria-labelledby="k-nadpis">
+  <div class="wrap">
+    <div class="nadpis">
+      <h2 id="k-nadpis">Kolik bude stát váš úklid?</h2>
+      <p>Vyberte typ úklidu a počet hodin. Hned uvidíte orientační cenu podle našeho ceníku a poptávku nám pošlete jedním klikem.</p>
+    </div>
+    <div class="kalk">
+      <div class="panel">
+        <fieldset>
+          <legend>Co potřebujete uklidit</legend>
+          <div class="volby" id="typ">
+            <label><input type="radio" name="typ" value="bezny" data-cena="200" data-nazev="Běžný úklid domácnosti" checked><span>Běžný úklid<small>200 Kč / hod.</small></span></label>
+            <label><input type="radio" name="typ" value="hloubkovy" data-cena="240" data-nazev="Hloubkový úklid domácnosti"><span>Hloubkový úklid<small>240 Kč / hod.</small></span></label>
+            <label><input type="radio" name="typ" value="okna" data-cena="240" data-nazev="Mytí oken, rámů a parapetů"><span>Mytí oken<small>240 Kč / hod.</small></span></label>
+            <label><input type="radio" name="typ" value="kancelar" data-cena="0" data-nazev="Úklid kanceláře nebo firmy"><span>Kancelář, firma<small>nabídka na míru</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Jak často</legend>
+          <div class="volby">
+            <label><input type="radio" name="cetnost" value="Jednorázově" checked><span>Jednorázově</span></label>
+            <label><input type="radio" name="cetnost" value="Pravidelně"><span>Pravidelně</span></label>
+            <label><input type="radio" name="cetnost" value="Generální úklid"><span>Generální úklid</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Kde</legend>
+          <div class="volby">
+            <label><input type="radio" name="misto" value="Bystřice nad Pernštejnem" checked><span>Bystřice n. P.</span></label>
+            <label><input type="radio" name="misto" value="Nové Město na Moravě"><span>Nové Město na Moravě</span></label>
+            <label><input type="radio" name="misto" value="okolí"><span>Okolí</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="fs-hodiny">
+          <legend>Počet hodin práce</legend>
+          <div class="hodiny">
+            <button type="button" id="minus" aria-label="Ubrat hodinu">−</button>
+            <output id="hod" aria-live="polite">4 h</output>
+            <button type="button" id="plus" aria-label="Přidat hodinu">+</button>
+          </div>
+          <p class="pozn">Minimální zakázka jsou 4 hodiny práce. Uklízíme od 8 do 18 hodin.</p>
+        </fieldset>
+      </div>
+      <aside class="listek" aria-live="polite">
+        <h3>Vaše poptávka</h3>
+        <dl>
+          <dt>Úklid</dt><dd id="s-typ">Běžný úklid domácnosti</dd>
+          <dt>Četnost</dt><dd id="s-cet">Jednorázově</dd>
+          <dt>Místo</dt><dd id="s-misto">Bystřice nad Pernštejnem</dd>
+          <dt>Rozsah</dt><dd id="s-hod">4 hodiny</dd>
+        </dl>
+        <div class="cena"><strong id="s-cena">800 Kč</strong><span id="s-cena-pozn">orientačně, 4 h × 200 Kč</span></div>
+        <a class="btn plny" href="#kontakt" id="odeslat">Poslat tuto poptávku</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" aria-labelledby="s-nadpis">
+  <div class="wrap">
+    <div class="nadpis">
+      <h2 id="s-nadpis">Co pro vás uklidíme</h2>
+      <p>Byty, rodinné domy, bytové domy i kanceláře. Úklid celé domácnosti podle vašich přání.</p>
+    </div>
+    <div class="sluzby">
+      <div class="sluzba"><div class="ik"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 14 L15 6 L25 14 V25 H5Z" fill="none" stroke="#0B2545" stroke-width="2.4" stroke-linejoin="round"/><rect x="12" y="17" width="6" height="8" fill="#1F6AA8"/></svg></div><div><h3>Běžný úklid domácnosti</h3><p>Úklid celé domácnosti podle toho, co potřebujete. Jednorázově i pravidelně, pravidelné klienty upřednostňujeme v rezervacích.</p></div></div>
+      <div class="sluzba"><div class="ik"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="13" cy="13" r="8" fill="none" stroke="#0B2545" stroke-width="2.4"/><path d="M19 19 L26 26" stroke="#0B2545" stroke-width="2.6" stroke-linecap="round"/><path d="M10 13 h6" stroke="#1F6AA8" stroke-width="2.4" stroke-linecap="round"/></svg></div><div><h3>Hloubkový a generální úklid</h3><p>Důkladný úklid i do míst, kam se běžně nedostane. Hodí se před svátky, po zimě nebo při stěhování.</p></div></div>
+      <div class="sluzba"><div class="ik"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="4" width="20" height="22" rx="2" fill="none" stroke="#0B2545" stroke-width="2.4"/><path d="M15 4 V26 M5 15 H25" stroke="#0B2545" stroke-width="2"/><path d="M8 9 l4 -2" stroke="#1F6AA8" stroke-width="2.4" stroke-linecap="round"/></svg></div><div><h3>Mytí oken</h3><p>Okna včetně rámů a parapetů, podle přání i žaluzie. Samostatně nebo spolu s dalším úklidem.</p></div></div>
+      <div class="sluzba"><div class="ik"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="4" y="8" width="22" height="16" rx="2" fill="none" stroke="#0B2545" stroke-width="2.4"/><path d="M11 8 V5 h8 v3" fill="none" stroke="#0B2545" stroke-width="2.2"/><path d="M4 15 H26" stroke="#1F6AA8" stroke-width="2.2"/></svg></div><div><h3>Úklid kanceláří a firem</h3><p>Kanceláře a nebytové prostory pravidelně, jednorázově i generálně. Uklízíme ručně, cenovou nabídku připravíme po osobní schůzce.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="postup" id="postup" aria-labelledby="p-nadpis">
+  <div class="wrap">
+    <div class="nadpis">
+      <h2 id="p-nadpis">Jak to probíhá</h2>
+      <p>Zakládáme si na přímém kontaktu a osobním přístupu.</p>
+    </div>
+    <div class="kroky">
+      <div class="krok"><b>1</b><h3>Ozvete se nám</h3><p>Zavolejte, napište nebo si vyberte termín. Řekněte nám, co a jak často potřebujete uklidit.</p></div>
+      <div class="krok"><b>2</b><h3>Domluvíme rozsah</h3><p>Když je potřeba, sejdeme se a projdeme spolu rozsah prací a vaše požadavky.</p></div>
+      <div class="krok"><b>3</b><h3>Uklidíme</h3><p>Přijedeme v domluvený čas mezi 8. a 18. hodinou a uklidíme pečlivě a diskrétně.</p></div>
+    </div>
+    <div class="fakta"><div>Rodinná firma</div><div>Maximální diskrétnost</div><div>Minimální zakázka 4 hodiny</div><div>Úklid 8 až 18 hodin</div></div>
+  </div>
+</section>
+
+<section aria-labelledby="r-nadpis">
+  <div class="wrap">
+    <div class="nadpis"><h2 id="r-nadpis">Co o nás píšou zákazníci</h2><p>Hodnocení z Firmy.cz.</p></div>
+    <div class="recenze">
+      <blockquote><p>„Velmi dobrá domluva, rychlost, pečlivost, preciznost. Rozhodně doporučuji!“</p><cite>Iva S., srpen 2024</cite></blockquote>
+      <blockquote><p>„Jsem velmi spokojená, jsou rychlí a pěkná práce!“</p><cite>zákaznice, březen 2024</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px" aria-labelledby="g-nadpis">
+  <div class="wrap">
+    <div class="nadpis"><h2 id="g-nadpis">Před a po</h2><p>Sem přijdou fotky vašich zakázek.</p></div>
+    <div class="galerie">
+      <div class="foto"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#1F6AA8"/></svg>Sem přijdou fotky vašich zakázek</div>
+      <div class="foto"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#1F6AA8"/></svg>Kuchyň po hloubkovém úklidu</div>
+      <div class="foto"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#1F6AA8"/></svg>Umytá okna a parapety</div>
+      <div class="foto"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#1F6AA8"/></svg>Kancelář připravená na pondělí</div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" aria-labelledby="c-nadpis">
+  <div class="wrap kontakt">
+    <div class="udaje">
+      <h2 id="c-nadpis" style="font-size:clamp(30px,3.6vw,44px);margin-bottom:26px">Domluvme termín</h2>
+      <p><small>Telefon</small><a href="tel:+420732742439">732 742 439</a></p>
+      <p><small>E-mail</small><a href="mailto:apartmanpodkastany@gmail.com" style="font-size:19px;word-break:break-all">apartmanpodkastany@gmail.com</a></p>
+      <p><small>Adresa</small><strong>Pod Kaštany 240<br>593 01 Bystřice nad Pernštejnem</strong></p>
+      <p><small>Kde uklízíme</small><strong>Bystřice nad Pernštejnem, Nové Město na Moravě a blízké okolí</strong></p>
+    </div>
+    <form id="formular" novalidate>
+      <div class="radek">
+        <label>Jméno<input name="jmeno" autocomplete="name" required></label>
+        <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>E-mail<input name="email" type="email" autocomplete="email"></label>
+      <label>Co potřebujete uklidit<textarea name="zprava" id="zprava" rows="5" placeholder="Např. byt 3+1 v Bystřici, běžný úklid jednou za 14 dní"></textarea></label>
+      <button class="btn plny" type="submit">Odeslat poptávku</button>
+      <p class="hlaska" id="hlaska" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Úklid Pustinovi</span><span>Návrh připravila Tereweb.cz</span></div>
+</footer>
+
+<script>
+(function(){
+  var hod=4, MIN=4, MAX=12;
+  var $=function(s){return document.querySelector(s)};
+  function vybrane(n){return document.querySelector('input[name="'+n+'"]:checked')}
+  function prepocet(){
+    var t=vybrane('typ'), cena=+t.dataset.cena;
+    $('#hod').textContent=hod+' h';
+    $('#s-typ').textContent=t.dataset.nazev;
+    $('#s-cet').textContent=vybrane('cetnost').value;
+    $('#s-misto').textContent=vybrane('misto').value;
+    var slovo=hod<5?'hodiny':'hodin';
+    $('#s-hod').textContent=cena?hod+' '+slovo:'podle schůzky';
+    $('#fs-hodiny').style.opacity=cena?1:.45;
+    if(cena){
+      $('#s-cena').textContent=(hod*cena).toLocaleString('cs-CZ')+' Kč';
+      $('#s-cena-pozn').textContent='orientačně, '+hod+' h × '+cena+' Kč';
+    }else{
+      $('#s-cena').textContent='Na míru';
+      $('#s-cena-pozn').textContent='nabídku připravíme po osobní schůzce (cena 200 Kč bez DPH)';
+    }
+    $('#minus').disabled=hod<=MIN; $('#plus').disabled=hod>=MAX;
+  }
+  $('#minus').addEventListener('click',function(){if(hod>MIN){hod--;prepocet()}});
+  $('#plus').addEventListener('click',function(){if(hod<MAX){hod++;prepocet()}});
+  document.querySelectorAll('.kalk input').forEach(function(i){i.addEventListener('change',prepocet)});
+  $('#odeslat').addEventListener('click',function(){
+    var t=vybrane('typ');
+    $('#zprava').value='Dobrý den, mám zájem o: '+t.dataset.nazev+'. '+vybrane('cetnost').value+', '+vybrane('misto').value+(+t.dataset.cena?', zhruba '+hod+' h.':'.')+' Prosím o domluvu termínu.';
+  });
+  $('#formular').addEventListener('submit',function(e){e.preventDefault();$('#hlaska').style.display='block'});
+  prepocet();
+})();
+</script>
+</body>
+</html>

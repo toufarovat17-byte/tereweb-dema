@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Michal Macho – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Red+Hat+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grafit:#20262B;   /* skříň regulátoru */
+  --svetla:#F1F2EE;   /* omítka technické místnosti */
+  --led:#0E9F6E;      /* zelená kontrolka */
+  --ledtext:#0A7A54;  /* zelená pro text */
+  --jantar:#F2A900;   /* jantarová kontrolka */
+  --bila:#FFFFFF;
+  --sed:#5A636B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bila);color:var(--grafit);font:400 17px/1.65 "Sora",system-ui,sans-serif}
+h1,h2,h3{font-family:"Sora",sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.03em}
+.mono{font-family:"Red Hat Mono",monospace}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--jantar);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:90px 0;scroll-margin-top:66px}
+.pruh{background:var(--grafit);color:#C9D0D5;font-size:14px;text-align:center;padding:8px 16px}
+.pruh b{color:#fff}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #E2E4DF}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.menu{display:flex;gap:26px;font-size:15px}
+.menu a{text-decoration:none;color:var(--sed)}
+.menu a:hover{color:var(--grafit)}
+.volat{display:inline-flex;align-items:center;gap:8px;background:var(--grafit);color:#fff;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:600;font-size:15px;white-space:nowrap}
+.volat i{width:8px;height:8px;border-radius:50%;background:var(--led);box-shadow:0 0 0 3px rgba(14,159,110,.3)}
+.volat:hover{background:#343C43}
+
+/* hero */
+.hero{background:var(--svetla);padding:70px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.stitek{display:inline-block;font:600 13px "Red Hat Mono",monospace;background:#fff;border:1px solid #D9DCD6;border-radius:8px;padding:5px 10px;margin-bottom:22px;color:var(--ledtext)}
+.hero h1{font-size:clamp(40px,5.6vw,72px)}
+.hero p{font-size:19px;color:var(--sed);max-width:30em;margin:24px 0 32px}
+.btn{display:inline-block;font:600 16px "Sora",sans-serif;padding:14px 22px;border-radius:10px;text-decoration:none;border:2px solid var(--grafit);cursor:pointer}
+.btn.plne{background:var(--grafit);color:#fff}
+.btn.plne:hover{background:#343C43}
+.btn.obrys{background:transparent;margin-left:8px}
+.btn.obrys:hover{background:#fff}
+.regulator{width:100%;max-width:400px;justify-self:center;filter:drop-shadow(0 30px 40px rgba(32,38,43,.18))}
+#oblouk{stroke-dasharray:0 1000;animation:natoc 2.2s .4s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes natoc{to{stroke-dasharray:370 1000}}
+#rucka{transform-origin:200px 200px;transform:rotate(-135deg);animation:rucka 2.2s .4s cubic-bezier(.3,.8,.3,1) forwards}
+@keyframes rucka{to{transform:rotate(30deg)}}
+@media (prefers-reduced-motion:reduce){#oblouk{animation:none;stroke-dasharray:370 1000}#rucka{animation:none;transform:rotate(30deg)}}
+
+.hlava{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.hlava h2{font-size:clamp(32px,4vw,52px)}
+.hlava p{margin:0;color:var(--sed)}
+
+/* dva obory */
+.obory{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.obor{border-radius:22px;padding:34px;border:1px solid #E2E4DF}
+.obor.tmavy{background:var(--grafit);color:#fff;border-color:var(--grafit)}
+.obor h3{font-size:28px;margin:14px 0 14px}
+.obor ul{list-style:none;margin:0;padding:0}
+.obor li{padding:11px 0;border-top:1px solid #E2E4DF;display:flex;gap:12px;align-items:baseline}
+.obor.tmavy li{border-color:#3A434A}
+.obor li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--led);transform:translateY(-2px)}
+.obor.tmavy li::before{background:var(--jantar)}
+
+/* smyčka */
+#smycka{background:var(--grafit);color:#fff}
+#smycka .hlava p{color:#B9C1C7}
+.panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px}
+.sloupce{display:grid;gap:22px}
+.blok{border:0;margin:0;padding:0}
+.blok legend{font:600 14px "Red Hat Mono",monospace;color:var(--jantar);margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+.prepinace{display:flex;flex-wrap:wrap;gap:8px}
+.prepinace label{position:relative;cursor:pointer}
+.prepinace input{position:absolute;opacity:0}
+.prepinace span{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:1px solid #47515A;font-size:15px;font-weight:600}
+.prepinace span::before{content:"";width:9px;height:9px;border-radius:50%;background:#47515A}
+.prepinace input:checked+span{border-color:var(--led);background:#16332B}
+.prepinace input:checked+span::before{background:var(--led);box-shadow:0 0 0 3px rgba(14,159,110,.35)}
+.prepinace input:focus-visible+span{outline:3px solid var(--jantar);outline-offset:2px}
+.schema{background:#181D21;border:1px solid #3A434A;border-radius:22px;padding:22px;display:flex;flex-direction:column}
+.schema svg{width:100%;height:auto}
+.tok{stroke-dasharray:6 8;animation:tok 1s linear infinite}
+@keyframes tok{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.tok{animation:none}}
+.vypis{font:400 14px/1.7 "Red Hat Mono",monospace;color:#C9D0D5;background:#20262B;border-radius:14px;padding:16px 18px;margin:16px 0}
+.vypis b{color:var(--led);font-weight:600}
+.schema .btn{background:var(--jantar);border-color:var(--jantar);color:var(--grafit);text-align:center}
+.schema .btn:hover{background:#FFC233}
+
+/* postup */
+.kroky{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.krok{background:var(--svetla);border-radius:18px;padding:24px}
+.krok .mono{font-size:13px;color:var(--ledtext);font-weight:600}
+.krok h3{font-size:21px;margin:10px 0 8px}
+.krok p{margin:0;color:var(--sed);font-size:15px}
+
+/* galerie */
+.galerie{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.galerie div{border-radius:18px;min-height:240px;padding:18px;display:flex;align-items:flex-end;font-weight:600;font-size:14px;
+  background:radial-gradient(circle at 20px 20px,#C9CEC6 2px,transparent 2.5px) 0 0/24px 24px,var(--svetla);border:1px solid #E2E4DF}
+.galerie div span{background:#fff;border-radius:8px;padding:6px 10px}
+
+/* kontakt */
+#kontakt{background:var(--svetla)}
+.kontakt{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.kontakt h2{font-size:clamp(34px,4vw,54px);margin-bottom:24px}
+.karta{background:var(--grafit);color:#fff;border-radius:22px;padding:28px}
+.karta div{padding:12px 0;border-bottom:1px solid #3A434A}
+.karta div:last-child{border:0}
+.karta small{display:block;font:600 12px "Red Hat Mono",monospace;color:var(--jantar);text-transform:uppercase;letter-spacing:.08em}
+.karta a,.karta strong{font-size:19px;font-weight:600;text-decoration:none;word-break:break-word}
+form{background:#fff;border-radius:22px;padding:28px;display:grid;gap:14px;border:1px solid #E2E4DF}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #CDD2CC;border-radius:10px;color:var(--grafit)}
+input:focus,textarea:focus{border-color:var(--led);outline:none}
+.hlaska{display:none;margin:0;padding:12px 14px;border-radius:10px;background:#E3F4EC;color:var(--ledtext);font-weight:600}
+footer{background:var(--grafit);color:#B9C1C7;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:940px){
+  .menu{display:none}
+  .hero .wrap,.hlava,.obory,.panel,.kontakt{grid-template-columns:1fr}
+  .hlava{gap:14px}
+  .regulator{max-width:320px}
+  .kroky{grid-template-columns:1fr 1fr}
+  .galerie{grid-template-columns:1fr 1fr}
+  .galerie div:first-child{grid-column:span 2}
+}
+@media (max-width:540px){
+  section{padding:62px 0}
+  .wrap{padding:0 16px}
+  .hero{padding:44px 0 56px}
+  .btn.obrys{margin:10px 0 0}
+  .obor,.karta,form{padding:22px}
+  .kroky{grid-template-columns:1fr}
+  .galerie{grid-template-columns:1fr}
+  .galerie div:first-child{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Michal Macho</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Michal Macho, úvod">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#20262B"/><path d="M8 26 V11 L18 21 L28 11 V26" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><circle cx="28" cy="7" r="3" fill="#0E9F6E"/></svg>
+      Michal Macho
+    </a>
+    <div class="menu"><a href="#sluzby">Služby</a><a href="#smycka">Regulace</a><a href="#postup">Postup</a><a href="#kontakt">Kontakt</a></div>
+    <a class="volat" href="tel:+420731917865" aria-label="Zavolat 731 917 865"><i></i><span>731 917 865</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="stitek">elektro · měření · regulace</span>
+      <h1>Elektroinstalace a regulace, která v domě funguje sama</h1>
+      <p>Elektroinstalační práce, měření a regulace v Bystřici nad Pernštejnem a okolí. Od zásuvky po řízení topení, aby všechno spínalo, kdy má.</p>
+      <a class="btn plne" href="#smycka">Navrhnout regulaci</a>
+      <a class="btn obrys" href="tel:+420731917865">Zavolat 731 917 865</a>
+    </div>
+    <svg class="regulator" viewBox="0 0 400 400" role="img" aria-label="Ilustrace: ciferník regulátoru se natočí na nastavenou teplotu">
+      <rect x="20" y="20" width="360" height="360" rx="60" fill="#20262B"/>
+      <circle cx="200" cy="200" r="130" fill="#181D21"/>
+      <g stroke="#47515A" stroke-width="3" stroke-linecap="round">
+        <path d="M108 292 l-10 10"/><path d="M70 200 h-14"/><path d="M108 108 l-10 -10"/><path d="M200 70 v-14"/><path d="M292 108 l10 -10"/><path d="M330 200 h14"/><path d="M292 292 l10 10"/>
+      </g>
+      <path d="M108 292 A130 130 0 1 1 292 292" fill="none" stroke="#2C343A" stroke-width="14" stroke-linecap="round"/>
+      <path id="oblouk" d="M108 292 A130 130 0 1 1 292 292" fill="none" stroke="#0E9F6E" stroke-width="14" stroke-linecap="round"/>
+      <g id="rucka"><circle cx="200" cy="200" r="92" fill="#2A3238"/><rect x="196" y="116" width="8" height="30" rx="4" fill="#F2A900"/></g>
+      <text x="200" y="208" text-anchor="middle" fill="#fff" font-family="Sora" font-weight="800" font-size="52">21,5°</text>
+      <text x="200" y="240" text-anchor="middle" fill="#8E989F" font-family="Red Hat Mono" font-size="15">topení · auto</text>
+      <circle cx="200" cy="330" r="7" fill="#0E9F6E"/>
+    </svg>
+  </div>
+</header>
+
+<section id="sluzby" aria-labelledby="s-h">
+  <div class="wrap">
+    <div class="hlava">
+      <h2 id="s-h">Co pro vás udělám</h2>
+      <p>Dvě věci, které k sobě patří: kvalitní elektroinstalace a měření a regulace, která z ní dělá chytrý celek.</p>
+    </div>
+    <div class="obory">
+      <div class="obor">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" rx="8" fill="none" stroke="#20262B" stroke-width="3"/><circle cx="16" cy="22" r="2.6" fill="#20262B"/><circle cx="28" cy="22" r="2.6" fill="#20262B"/></svg>
+        <h3>Elektroinstalační práce</h3>
+        <ul>
+          <li>Elektroinstalace v novostavbách a při rekonstrukcích</li>
+          <li>Zásuvkové a světelné okruhy, úpravy a rozšíření</li>
+          <li>Zapojení a úpravy rozvaděčů</li>
+          <li>Opravy a hledání závad</li>
+        </ul>
+      </div>
+      <div class="obor tmavy">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="none" stroke="#F2A900" stroke-width="3"/><path d="M22 22 L31 14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="22" r="3" fill="#0E9F6E"/></svg>
+        <h3>Měření a regulace</h3>
+        <ul>
+          <li>Regulace topení a kotelen</li>
+          <li>Čidla teploty a další měření</li>
+          <li>Řízení čerpadel, ventilátorů a spotřebičů</li>
+          <li>Napojení regulace na elektroinstalaci</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="smycka" aria-labelledby="r-h">
+  <div class="wrap">
+    <div class="hlava">
+      <h2 id="r-h">Poskládejte si regulaci</h2>
+      <p>Každá regulace je smyčka: něco měří, něco rozhoduje a něco spíná. Vyberte, co chcete hlídat a řídit, a schéma vám ukáže, jak to bude fungovat.</p>
+    </div>
+    <div class="panel">
+      <div class="sloupce">
+        <fieldset class="blok">
+          <legend>1 · Co měřit</legend>
+          <div class="prepinace">
+            <label><input type="radio" name="mer" value="teplotu v místnosti" data-k="tep" checked><span>Teplotu v místnosti</span></label>
+            <label><input type="radio" name="mer" value="venkovní teplotu" data-k="ven"><span>Venkovní teplotu</span></label>
+            <label><input type="radio" name="mer" value="teplotu vody" data-k="voda"><span>Teplotu vody</span></label>
+            <label><input type="radio" name="mer" value="přítomnost a pohyb" data-k="pohyb"><span>Pohyb</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="blok">
+          <legend>2 · Co řídit</legend>
+          <div class="prepinace">
+            <label><input type="radio" name="ridit" value="kotel" data-k="kotel" checked><span>Kotel</span></label>
+            <label><input type="radio" name="ridit" value="oběhové čerpadlo" data-k="cerp"><span>Čerpadlo</span></label>
+            <label><input type="radio" name="ridit" value="ventilátor" data-k="vent"><span>Ventilátor</span></label>
+            <label><input type="radio" name="ridit" value="osvětlení" data-k="svetlo"><span>Osvětlení</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="blok">
+          <legend>3 · Podle čeho</legend>
+          <div class="prepinace">
+            <label><input type="radio" name="podle" value="nastavené hodnoty" checked><span>Nastavená hodnota</span></label>
+            <label><input type="radio" name="podle" value="časového programu"><span>Časový program</span></label>
+            <label><input type="radio" name="podle" value="nastavené hodnoty i času"><span>Hodnota i čas</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="blok">
+          <legend>4 · K tomu elektro</legend>
+          <div class="prepinace">
+            <label><input type="checkbox" name="el" value="nové rozvody"><span>Nové rozvody</span></label>
+            <label><input type="checkbox" name="el" value="úprava rozvaděče"><span>Úprava rozvaděče</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="schema" aria-live="polite">
+        <svg id="sch" viewBox="0 0 560 260" role="img" aria-label="Schéma regulační smyčky: čidlo, regulátor a spínaný spotřebič"></svg>
+        <div class="vypis" id="vypis"></div>
+        <a class="btn" href="#kontakt" id="poslat">Poslat zadání a domluvit se</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="postup" aria-labelledby="p-h">
+  <div class="wrap">
+    <div class="hlava"><h2 id="p-h">Jak to probíhá</h2><p>Nejdřív si ujasníme, co má zařízení dělat. Teprve pak se tahají kabely.</p></div>
+    <div class="kroky">
+      <div class="krok"><span class="mono">krok 1</span><h3>Zavoláte</h3><p>Popíšete, co potřebujete zapojit nebo řídit.</p></div>
+      <div class="krok"><span class="mono">krok 2</span><h3>Prohlídka</h3><p>Podívám se na místo, rozvaděč i zařízení, která chcete řídit.</p></div>
+      <div class="krok"><span class="mono">krok 3</span><h3>Návrh a cena</h3><p>Domluvíme rozsah, postup a termín.</p></div>
+      <div class="krok"><span class="mono">krok 4</span><h3>Zapojení</h3><p>Zapojím, nastavím a ukážu vám, jak se to ovládá.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-labelledby="g-h">
+  <div class="wrap">
+    <div class="hlava"><h2 id="g-h">Hotové zakázky</h2><p>Sem přijdou fotky vašich zakázek.</p></div>
+    <div class="galerie">
+      <div><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div><span>Rozvaděč</span></div>
+      <div><span>Regulace kotelny</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" aria-labelledby="k-h">
+  <div class="wrap kontakt">
+    <div>
+      <h2 id="k-h">Ozvěte se</h2>
+      <div class="karta">
+        <div><small>Telefon</small><a href="tel:+420731917865">731 917 865</a></div>
+        <div><small>E-mail</small><a href="mailto:m.michalus@seznam.cz">m.michalus@seznam.cz</a></div>
+        <div><small>Adresa</small><strong>Jívová 888, 593 01 Bystřice nad Pernštejnem</strong></div>
+      </div>
+    </div>
+    <form id="formular" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input name="kontakt" autocomplete="email"></label>
+      <label>Co potřebujete<textarea id="zprava" rows="6" placeholder="Např. regulace topení v rodinném domě"></textarea></label>
+      <button class="btn plne" type="submit">Odeslat</button>
+      <p class="hlaska" id="hlaska" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Michal Macho</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  function sel(n){return document.querySelector('input[name="'+n+'"]:checked')}
+  var CIDLO={
+    tep:'<rect x="-22" y="-30" width="44" height="60" rx="10" fill="#fff"/><text x="0" y="6" text-anchor="middle" font-family="Sora" font-weight="800" font-size="16" fill="#20262B">21°</text>',
+    ven:'<circle cx="0" cy="-4" r="16" fill="#F2A900"/><path d="M-26 22 H26" stroke="#fff" stroke-width="4"/><path d="M-20 14 h40" stroke="#8E989F" stroke-width="3"/>',
+    voda:'<rect x="-6" y="-32" width="12" height="46" rx="6" fill="#fff"/><circle cx="0" cy="20" r="13" fill="#2F7DE1"/><rect x="-2.5" y="-10" width="5" height="30" fill="#2F7DE1"/>',
+    pohyb:'<path d="M-26 -6 A26 26 0 0 1 26 -6" stroke="#fff" stroke-width="4" fill="none"/><path d="M-16 0 A16 16 0 0 1 16 0" stroke="#fff" stroke-width="4" fill="none"/><circle cx="0" cy="12" r="7" fill="#F2A900"/>'
+  };
+  var CLEN={
+    kotel:'<rect x="-26" y="-34" width="52" height="68" rx="6" fill="#fff"/><rect x="-14" y="2" width="28" height="18" rx="3" fill="#20262B"/><path d="M0 18 C-6 12 -4 6 0 2 C3 8 6 12 0 18Z" fill="#F2A900"/>',
+    cerp:'<circle cx="0" cy="0" r="28" fill="#fff"/><path d="M-12 -12 L14 0 L-12 12Z" fill="#20262B"/><path d="M-44 0 H-28 M28 0 H44" stroke="#fff" stroke-width="6"/>',
+    vent:'<circle cx="0" cy="0" r="30" fill="#fff"/><g class="vrtule" fill="#20262B"><path d="M0 0 C-4 -16 8 -24 12 -18 C14 -12 6 -6 0 0Z"/><path d="M0 0 C16 -4 24 8 18 12 C12 14 6 6 0 0Z"/><path d="M0 0 C4 16 -8 24 -12 18 C-14 12 -6 6 0 0Z"/><path d="M0 0 C-16 4 -24 -8 -18 -12 C-12 -14 -6 -6 0 0Z"/></g>',
+    svetlo:'<path d="M-16 -8 A16 16 0 1 1 16 -8 C16 4 8 8 8 16 H-8 C-8 8 -16 4 -16 -8Z" fill="#F2A900"/><rect x="-8" y="18" width="16" height="8" rx="2" fill="#fff"/>'
+  };
+  function kresli(){
+    var m=sel('mer'),r=sel('ridit'),p=sel('podle').value;
+    var el=[].map.call(document.querySelectorAll('input[name=el]:checked'),function(i){return i.value});
+    var s='';
+    s+='<path class="tok" d="M120 130 H220" stroke="#0E9F6E" stroke-width="4"/><path class="tok" d="M340 130 H440" stroke="#0E9F6E" stroke-width="4"/>';
+    s+='<path d="M470 170 V225 H90 V170" stroke="#47515A" stroke-width="2" fill="none" stroke-dasharray="4 6"/>';
+    s+='<text x="280" y="245" text-anchor="middle" fill="#8E989F" font-family="Red Hat Mono" font-size="12">zpětná vazba: čidlo hlídá výsledek</text>';
+    s+='<g transform="translate(90 130)"><circle r="54" fill="#20262B" stroke="#3A434A"/>'+CIDLO[m.dataset.k]+'</g>';
+    s+='<g transform="translate(280 130)"><rect x="-58" y="-62" width="116" height="124" rx="16" fill="#20262B" stroke="#0E9F6E" stroke-width="2"/><rect x="-40" y="-42" width="80" height="40" rx="6" fill="#0F2E24"/><text x="0" y="-16" text-anchor="middle" fill="#0E9F6E" font-family="Red Hat Mono" font-weight="600" font-size="15">'+(p.indexOf('čas')>-1&&p.indexOf('hodnot')<0?'06:30':'AUTO')+'</text><circle cx="-22" cy="24" r="7" fill="#0E9F6E"/><circle cx="0" cy="24" r="7" fill="#F2A900"/><circle cx="22" cy="24" r="7" fill="#47515A"/></g>';
+    s+='<g transform="translate(470 130)"><circle r="54" fill="#20262B" stroke="#3A434A"/>'+CLEN[r.dataset.k]+'</g>';
+    s+='<g font-family="Red Hat Mono" font-size="13" fill="#B9C1C7" text-anchor="middle"><text x="90" y="40">MĚŘENÍ</text><text x="280" y="40">REGULÁTOR</text><text x="470" y="40">SPÍNÁ</text></g>';
+    $('#sch').innerHTML=s;
+    var txt='Čidlo měří <b>'+m.value+'</b>, regulátor podle <b>'+p+'</b> spíná <b>'+r.value+'</b>.';
+    if(el.length)txt+='<br>K tomu elektro: <b>'+el.join(', ')+'</b>.';
+    $('#vypis').innerHTML=txt;
+    $('#poslat').dataset.z='Dobrý den, chtěl/a bych regulaci: měřit '+m.value+', podle '+p+' spínat '+r.value+'.'+(el.length?' K tomu elektro: '+el.join(', ')+'.':'')+' Můžeme se domluvit na prohlídce?';
+  }
+  document.querySelectorAll('#smycka input').forEach(function(i){i.addEventListener('change',kresli)});
+  $('#poslat').addEventListener('click',function(){$('#zprava').value=this.dataset.z});
+  $('#formular').addEventListener('submit',function(e){e.preventDefault();$('#hlaska').style.display='block'});
+  kresli();
+})();
+</script>
+</body>
+</html>

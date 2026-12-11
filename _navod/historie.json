@@ -1364,5 +1364,100 @@
     "hero": "velká minuskulová typografie ve třech odsazených řádcích na světle vodové ploše, vpravo SVG páteř z obratlů, která se při scrollu narovná, štítek právě otevřeno",
     "interakce": "mapa těla: klikací body na SVG postavě a čipy (krk, ramena, záda, kříž, kyčle, kolena, kotníky, po úrazu) sestaví kartu co si vzít a text do formuláře",
     "layout": "mapa 2 sloupce, tmavá vodorovná osa 4 kroků s čárkovanou linkou, tabulka ordinačních hodin se zvýrazněným dnem, galerie oblouků, vodový kontakt"
+  },
+  {
+    "slug": "uklid-pustinovi",
+    "datum": "2026-12-11",
+    "obor": "úklid domácností, mytí oken, úklid kanceláří",
+    "pisma": [
+      "Lexend",
+      "Reddit Sans"
+    ],
+    "paleta": [
+      "#0B2545",
+      "#1F6AA8",
+      "#CFE8F5",
+      "#EEF4F8",
+      "#F2E25C"
+    ],
+    "hero": "split na světle mlžné ploše: vlevo tučný Lexend nadpis, vpravo SVG orosené okno s krajinou Vysočiny, které stěrka při načtení cikcak otře (maska podle dráhy, offset-path)",
+    "interakce": "kalkulačka úklidu: typ (běžný, hloubkový, okna se skutečnými cenami za hodinu, kancelář na míru), četnost, místo a stepper hodin od 4; bílý lístek s orientační cenou předvyplní formulář",
+    "layout": "tmavě modrá sekce kalkulačky s panelem a sticky lístkem, služby jako 2 sloupce řádků s ikonami pod tlustou linkou, 3 kroky na mlžné ploše se žlutými štítky faktů, 2 citace s modrou hranou, galerie 4 pruhovaných dlaždic s posunem"
+  },
+  {
+    "slug": "top-kamnarstvi",
+    "datum": "2026-12-11",
+    "obor": "kamnářství, kachlová a akumulační kamna, krby, sporáky",
+    "pisma": [
+      "Fraunces",
+      "Instrument Sans"
+    ],
+    "paleta": [
+      "#1C1B1A",
+      "#1F4E46",
+      "#D9A441",
+      "#E0592A",
+      "#EEF0EE"
+    ],
+    "hero": "tmavá uhlová scéna: vlevo velký patkový Fraunces nadpis s kurzívou, vpravo SVG lahvově zelená kachlová kamna s plápolajícím ohněm, dýchající záře a stoupající vlny tepla, pod tím zelený pás s kosočtverci",
+    "interakce": "poradce topidla: co vytápět (dům, obývák, chata, zahrada), jaké teplo, interval přikládání 8/12/24 h a vaření; zelený panel doporučí kamna, krb, sporák, hypokaust nebo zahradní krb s vlastní SVG ilustrací a předvyplní poptávku",
+    "layout": "poradce jako bílý rám 2 sloupce se zeleným výsledkem, služby jako mřížka kachlí 4x2 se spárami a střídáním zelená/okr/bílá, materiály jako tabulka značek, tmavá časová osa se žhavými kosočtverci, galerie s rastrem kachlí"
+  },
+  {
+    "slug": "rema-kosiky",
+    "datum": "2026-12-11",
+    "obor": "košíkářství, výrobky z pedigu, prodej pedigu",
+    "pisma": [
+      "Bricolage Grotesque",
+      "Literata"
+    ],
+    "paleta": [
+      "#3E2342",
+      "#D8B479",
+      "#8A5F2B",
+      "#B9C8AC",
+      "#F6F4EF"
+    ],
+    "hero": "plná švestková plocha s obří dvouřádkovou groteskou (druhý řádek v barvě pedigu), pod ní celošířkový SVG pletený pás, jehož pruty se při načtení postupně vpletou mezi kolíky",
+    "interakce": "košík na přání: tvar (kulatý, oválná ošatka, box, tác, obal na květináč), velikost, barva výpletu a ucho; šalvějový náhled kreslí SVG košík s pleteným vzorem, souhrn předvyplní poptávku",
+    "layout": "konfigurátor jako bílá karta 2 sloupce se šalvějovým náhledem, výrobky jako 3 sloupce polic s pedigovými linkami a ikonami, švestkový pás prodeje pedigu, 3 kroky s horní linkou, horizontálně posuvná galerie oblouků z pruhů pedigu"
+  },
+  {
+    "slug": "ladislav-rumler-kovovyroba",
+    "datum": "2026-12-11",
+    "obor": "kovovýroba, řezání vodním paprskem, svařování, výroba dílců",
+    "pisma": [
+      "Sofia Sans Extra Condensed",
+      "Sofia Sans"
+    ],
+    "paleta": [
+      "#2B3440",
+      "#1B2129",
+      "#2AB3D6",
+      "#B23A3A",
+      "#DDE3E8"
+    ],
+    "hero": "split na ocelově šedé ploše: vlevo obří verzálková úzká typografie se dvěma řádky v barvě vody, vpravo SVG broušený plech, po kterém jede tryska vodního paprsku s rozstřikem a vyřízne obrys dílu, pak se objeví otvory; pod tím tmavý pás 4 faktů",
+    "interakce": "průvodka zakázky: checkboxy operací, materiál, posuvník tloušťky, kusy a podklady; tmavý lístek s náhodným číslem průvodky kreslí řez plechem v reálné tloušťce s paprskem, svarem a nástrojem, předvyplní poptávku",
+    "layout": "služby jako 4 orámované buňky s první tmavou, světle ocelová sekce průvodky 2 sloupce, 4 kroky s obrysovými číslicemi, galerie 3 tmavých desek s řezy, tmavý kontakt s bílým formulářem a polem pro výkres"
+  },
+  {
+    "slug": "michal-macho",
+    "datum": "2026-12-11",
+    "obor": "elektroinstalace, měření a regulace",
+    "pisma": [
+      "Sora",
+      "Red Hat Mono"
+    ],
+    "paleta": [
+      "#20262B",
+      "#F1F2EE",
+      "#0E9F6E",
+      "#F2A900",
+      "#FFFFFF"
+    ],
+    "hero": "split na světle šedé ploše: vlevo mono štítek a hustý Sora nadpis, vpravo grafitový SVG ciferník regulátoru, jehož zelený oblouk a jantarová ručka se při načtení natočí na nastavenou teplotu",
+    "interakce": "regulační smyčka: volby co měřit, co řídit, podle čeho a elektro navíc; tmavé schéma čidlo, regulátor, spínaný prvek s tekoucím tokem a zpětnou vazbou, mono výpis a předvyplněná poptávka",
+    "layout": "dva obory jako světlá a grafitová karta se seznamy s kontrolkami, grafitová sekce smyčky 2 sloupce, 4 světlé karty kroků s mono štítky, tečkovaná galerie, grafitová kontaktní karta vedle bílého formuláře"
   }
 ]

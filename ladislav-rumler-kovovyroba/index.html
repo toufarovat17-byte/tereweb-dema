@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ladislav Rumler, kovovýroba – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Sofia+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ocel:#2B3440;     /* ocelový plech */
+  --tma:#1B2129;      /* stín dílny */
+  --plech:#DDE3E8;    /* broušený plech */
+  --voda:#2AB3D6;     /* vodní paprsek */
+  --granat:#B23A3A;   /* abrazivní granát */
+  --bila:#F7F9FA;
+  --text:#1B2129;
+  --sed:#556070;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bila);color:var(--text);font:400 17px/1.6 "Sofia Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Sofia Sans Extra Condensed",sans-serif;font-weight:900;text-transform:uppercase;line-height:.92;margin:0;letter-spacing:.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--voda);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:90px 0;scroll-margin-top:66px}
+.pruh{background:#0F1318;color:#B5C0CB;font-size:14px;text-align:center;padding:8px 16px}
+.pruh b{color:#fff}
+
+nav{position:sticky;top:0;z-index:20;background:var(--tma);color:#fff;border-bottom:3px solid var(--voda)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.znacka{display:flex;align-items:center;gap:12px;text-decoration:none}
+.znacka b{font:900 24px "Sofia Sans Extra Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;line-height:1}
+.znacka small{display:block;font-size:12px;color:#94A2B0;letter-spacing:.12em;text-transform:uppercase}
+.menu{display:flex;gap:26px;font-weight:600;font-size:15px}
+.menu a{text-decoration:none;color:#C7D0D9}
+.menu a:hover{color:var(--voda)}
+.volat{background:var(--voda);color:var(--tma);font-weight:600;text-decoration:none;padding:10px 16px;white-space:nowrap}
+.volat:hover{background:#5CC8E3}
+
+/* hero */
+.hero{background:var(--ocel);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:580px;padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(64px,9vw,128px)}
+.hero h1 span{color:var(--voda)}
+.hero p{font-size:19px;color:#C7D0D9;max-width:28em;margin:22px 0 30px}
+.btn{display:inline-block;font:600 16px "Sofia Sans",sans-serif;padding:15px 24px;text-decoration:none;border:2px solid var(--voda);cursor:pointer}
+.btn.plne{background:var(--voda);color:var(--tma)}
+.btn.plne:hover{background:#5CC8E3}
+.btn.obrys{color:#fff;margin-left:10px}
+.btn.obrys:hover{background:#36414F}
+.deska{width:100%;max-width:560px;justify-self:center}
+#rez{stroke-dasharray:1500;stroke-dashoffset:1500;animation:rezat 4.2s .3s linear forwards}
+#tryska{offset-path:path("M120 140 H420 V220 A60 60 0 0 1 420 340 V420 H120 V340 A60 60 0 0 1 120 220Z");offset-rotate:0deg;animation:jet 4.2s .3s linear forwards}
+.diry{opacity:0;animation:obj .4s 4.5s forwards}
+@keyframes rezat{to{stroke-dashoffset:0}}
+@keyframes jet{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes obj{to{opacity:1}}
+.sprej{animation:sprej .25s linear infinite}
+@keyframes sprej{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){#rez{animation:none;stroke-dashoffset:0}#tryska{animation:none;offset-distance:100%}.diry{animation:none;opacity:1}.sprej{animation:none}}
+.fakta{background:var(--tma);color:#C7D0D9}
+.fakta .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fakta div{padding:22px 20px 22px 0;border-right:1px solid #36414F;font-size:15px}
+.fakta div+div{padding-left:20px}
+.fakta div:last-child{border-right:0}
+.fakta b{display:block;font:900 26px "Sofia Sans Extra Condensed",sans-serif;text-transform:uppercase;color:#fff}
+
+.hlava{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.hlava h2{font-size:clamp(48px,6vw,84px)}
+.hlava p{max-width:30em;margin:0;color:var(--sed)}
+
+/* služby */
+.sluzby{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ocel)}
+.sluzba{padding:30px 24px;border-right:2px solid var(--ocel);display:flex;flex-direction:column;gap:14px}
+.sluzba:last-child{border-right:0}
+.sluzba h3{font-size:34px}
+.sluzba p{margin:0;color:var(--sed)}
+.sluzba svg{height:70px;width:auto;align-self:flex-start}
+.sluzba.hl{background:var(--ocel);color:#fff}
+.sluzba.hl p{color:#C7D0D9}
+
+/* průvodka */
+#poptavka{background:var(--plech)}
+.pr{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.formular{background:#fff;padding:30px;border-top:6px solid var(--ocel)}
+.skupina{border:0;padding:0;margin:0 0 24px}
+.skupina legend{font:900 24px "Sofia Sans Extra Condensed",sans-serif;text-transform:uppercase;margin-bottom:10px}
+.tl-mrizka{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tl-mrizka label{position:relative;cursor:pointer}
+.tl-mrizka input{position:absolute;opacity:0}
+.tl-mrizka span{display:block;padding:12px 14px;border:2px solid #C3CCD4;font-weight:600}
+.tl-mrizka input:checked+span{border-color:var(--ocel);background:var(--ocel);color:#fff}
+.tl-mrizka input:focus-visible+span{outline:3px solid var(--voda);outline-offset:2px}
+.radka{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pole{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=number],input[type=text],input[type=email],input[type=tel],textarea{font:inherit;padding:11px 12px;border:2px solid #C3CCD4;color:var(--text);background:#fff;border-radius:0}
+input:focus,textarea:focus{border-color:var(--voda);outline:none}
+input[type=range]{width:100%;accent-color:var(--voda)}
+.tloustka{display:flex;align-items:center;gap:14px}
+.tloustka output{font:900 32px "Sofia Sans Extra Condensed",sans-serif;min-width:80px}
+.listek{background:var(--ocel);color:#fff;position:sticky;top:84px}
+.listek .hlavicka{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px dashed #5B6878}
+.listek .hlavicka b{font:900 26px "Sofia Sans Extra Condensed",sans-serif;text-transform:uppercase}
+.listek .hlavicka span{font-size:13px;color:#94A2B0;font-variant-numeric:tabular-nums}
+.listek svg{display:block;width:100%;height:auto;background:#232B35}
+.listek table{width:100%;border-collapse:collapse;font-size:15px}
+.listek td{padding:9px 22px;border-bottom:1px solid #3A4553;vertical-align:top}
+.listek td:first-child{color:#94A2B0;width:42%}
+.listek td:last-child{font-weight:600}
+.listek .dole{padding:20px 22px}
+.listek .btn{width:100%;text-align:center}
+.listek small{display:block;color:#94A2B0;font-size:13px;margin-top:10px}
+
+/* postup */
+.kroky{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:k}
+.krok{padding:0 24px 0 0;position:relative}
+.krok::before{counter-increment:k;content:counter(k);font:900 80px "Sofia Sans Extra Condensed",sans-serif;color:var(--plech);display:block;line-height:.9;-webkit-text-stroke:2px var(--ocel)}
+.krok h3{font-size:30px;margin:8px 0 8px}
+.krok p{margin:0;color:var(--sed)}
+
+/* galerie */
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.galerie figure{margin:0;background:#3A4553;aspect-ratio:4/3;position:relative;display:flex;align-items:flex-end;padding:16px;color:#fff;font-weight:600;overflow:hidden}
+.galerie figure svg{position:absolute;inset:0;width:100%;height:100%}
+.galerie figure span{position:relative;background:var(--tma);padding:6px 10px;font-size:14px}
+
+/* kontakt */
+#kontakt{background:var(--tma);color:#fff}
+.kontakt{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.kontakt h2{font-size:clamp(48px,6vw,84px);margin-bottom:26px}
+.udaj{padding:14px 0;border-bottom:1px solid #36414F}
+.udaj small{display:block;color:#94A2B0;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+.udaj a,.udaj strong{font-size:21px;font-weight:600;text-decoration:none}
+.kontakt form{background:#fff;color:var(--text);padding:28px;display:grid;gap:14px}
+.hlaska{display:none;margin:0;padding:12px 14px;background:#E3F5FA;border-left:4px solid var(--voda);font-weight:600}
+footer{background:#0F1318;color:#94A2B0;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:980px){
+  .menu{display:none}
+  .hero .wrap,.pr,.kontakt{grid-template-columns:1fr}
+  .hero .wrap{min-height:0}
+  .deska{max-width:440px}
+  .sluzby{grid-template-columns:1fr 1fr}
+  .sluzba:nth-child(2){border-right:0}
+  .sluzba:nth-child(-n+2){border-bottom:2px solid var(--ocel)}
+  .fakta .wrap{grid-template-columns:1fr 1fr}
+  .fakta div:nth-child(2){border-right:0}
+  .fakta div:nth-child(3){padding-left:0}
+  .kroky{grid-template-columns:1fr 1fr;row-gap:30px}
+  .galerie{grid-template-columns:1fr 1fr}
+  .listek{position:static}
+}
+@media (max-width:560px){
+  section{padding:62px 0}
+  .wrap{padding:0 16px}
+  .znacka small{display:none}
+  .znacka b{font-size:21px}
+  .btn.obrys{margin:10px 0 0}
+  .sluzby{grid-template-columns:1fr}
+  .sluzba{border-right:0;border-bottom:2px solid var(--ocel)}
+  .sluzba:last-child{border-bottom:0}
+  .tl-mrizka,.radka{grid-template-columns:1fr}
+  .formular,.kontakt form{padding:22px}
+  .kroky,.galerie{grid-template-columns:1fr}
+  .fakta .wrap{grid-template-columns:1fr}
+  .fakta div,.fakta div+div{border-right:0;padding:14px 0;border-bottom:1px solid #36414F}
+}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Ladislav Rumler, kovovýroba</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a class="znacka" href="#top" aria-label="Ladislav Rumler, kovovýroba, úvod">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#2B3440"/><path d="M8 30 V10 H20 A6 6 0 0 1 20 22 H8 M17 22 L28 30" stroke="#fff" stroke-width="3.4" fill="none"/><circle cx="31" cy="11" r="3" fill="#2AB3D6"/></svg>
+      <span><b>Rumler kovovýroba</b><small>Bystřice nad Pernštejnem</small></span>
+    </a>
+    <div class="menu"><a href="#sluzby">Co děláme</a><a href="#poptavka">Poptávka</a><a href="#postup">Postup</a><a href="#kontakt">Kontakt</a></div>
+    <a class="volat" href="tel:+420563034108">563 034 108</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Řežeme, svařujeme, <span>vyrábíme díly</span></h1>
+      <p>Kovovýroba Ladislava Rumlera z Rovného u Bystřice nad Pernštejnem. Řezání vodním paprskem, svařování, výroba dílců a strojní výroba podle vašeho výkresu.</p>
+      <a class="btn plne" href="#poptavka">Poslat poptávku dílu</a>
+      <a class="btn obrys" href="tel:+420563034108">Zavolat</a>
+    </div>
+    <svg class="deska" viewBox="0 0 540 520" role="img" aria-label="Ilustrace: vodní paprsek vyřezává díl z ocelového plechu">
+      <defs>
+        <pattern id="brus" width="540" height="6" patternUnits="userSpaceOnUse"><rect width="540" height="6" fill="#4A5665"/><rect y="0" width="540" height="1" fill="#56636F"/></pattern>
+        <filter id="zar"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <rect x="40" y="70" width="460" height="420" fill="url(#brus)"/>
+      <rect x="40" y="70" width="460" height="420" fill="none" stroke="#6B7785" stroke-width="2"/>
+      <g stroke="#3A4553" stroke-width="1" opacity=".8">
+        <path d="M40 120 H500 M40 170 H500 M40 220 H500 M40 270 H500 M40 320 H500 M40 370 H500 M40 420 H500 M40 470 H500"/>
+      </g>
+      <path id="rez" d="M120 140 H420 V220 A60 60 0 0 1 420 340 V420 H120 V340 A60 60 0 0 1 120 220Z" fill="none" stroke="#2AB3D6" stroke-width="4" stroke-linejoin="round"/>
+      <g class="diry" fill="#1B2129" stroke="#2AB3D6" stroke-width="2">
+        <circle cx="270" cy="280" r="46"/>
+        <circle cx="170" cy="180" r="12"/><circle cx="370" cy="180" r="12"/><circle cx="170" cy="380" r="12"/><circle cx="370" cy="380" r="12"/>
+      </g>
+      <g id="tryska">
+        <g transform="translate(-22 -150)">
+          <rect x="4" y="0" width="36" height="60" fill="#C7D0D9"/>
+          <rect x="0" y="60" width="44" height="22" fill="#94A2B0"/>
+          <path d="M10 82 H34 L26 128 H18Z" fill="#DDE3E8"/>
+          <rect x="20" y="128" width="4" height="22" fill="#2AB3D6"/>
+          <g class="sprej" fill="#7FD8EE" filter="url(#zar)"><circle cx="22" cy="150" r="10"/></g>
+          <g class="sprej" fill="#2AB3D6"><circle cx="10" cy="156" r="2.5"/><circle cx="34" cy="154" r="2"/><circle cx="16" cy="162" r="1.6"/><circle cx="30" cy="161" r="2.2"/></g>
+        </g>
+      </g>
+    </svg>
+  </div>
+</header>
+<div class="fakta"><div class="wrap">
+  <div><b>Vodní paprsek</b>řezání bez tepelného ovlivnění</div>
+  <div><b>Svařování</b>díly i konstrukce</div>
+  <div><b>Výroba dílců</b>na zakázku podle výkresu</div>
+  <div><b>Od roku 1992</b>živnost v Bystřici n. P.</div>
+</div></div>
+
+<section id="sluzby" aria-labelledby="s-h">
+  <div class="wrap">
+    <div class="hlava">
+      <h2 id="s-h">Co pro vás uděláme</h2>
+      <p>Kovovýroba na zakázku podle vašeho výkresu, náčrtu nebo vzorového kusu.</p>
+    </div>
+    <div class="sluzby">
+      <div class="sluzba hl">
+        <svg viewBox="0 0 80 70" aria-hidden="true"><rect x="30" y="0" width="20" height="26" fill="#C7D0D9"/><path d="M34 26 H46 L42 44 H38Z" fill="#DDE3E8"/><path d="M40 44 V60" stroke="#2AB3D6" stroke-width="3"/><path d="M0 62 H80" stroke="#fff" stroke-width="6"/><path d="M30 62 H50" stroke="#2AB3D6" stroke-width="6"/></svg>
+        <h3>Řezání vodním paprskem</h3><p>Přesné řezání tvarů z plechů a desek podle výkresu.</p>
+      </div>
+      <div class="sluzba">
+        <svg viewBox="0 0 80 70" aria-hidden="true"><path d="M4 54 H38 L42 46 L46 54 H76" stroke="#2B3440" stroke-width="6" fill="none"/><path d="M40 10 L52 40" stroke="#2B3440" stroke-width="6"/><circle cx="42" cy="46" r="6" fill="#B23A3A"/><path d="M30 36 l-6 -6 M56 36 l6 -6 M42 28 v-8" stroke="#B23A3A" stroke-width="2.5"/></svg>
+        <h3>Svařování</h3><p>Svařované díly a sestavy podle výkresu.</p>
+      </div>
+      <div class="sluzba">
+        <svg viewBox="0 0 80 70" aria-hidden="true"><path d="M8 10 H60 V30 H40 V60 H8Z" fill="none" stroke="#2B3440" stroke-width="5"/><circle cx="22" cy="24" r="6" fill="none" stroke="#2AB3D6" stroke-width="4"/><circle cx="24" cy="46" r="5" fill="none" stroke="#2AB3D6" stroke-width="4"/></svg>
+        <h3>Výroba dílců</h3><p>Kovové díly na zakázku podle vašeho zadání.</p>
+      </div>
+      <div class="sluzba">
+        <svg viewBox="0 0 80 70" aria-hidden="true"><circle cx="40" cy="35" r="26" fill="none" stroke="#2B3440" stroke-width="5"/><circle cx="40" cy="35" r="10" fill="#2AB3D6"/><path d="M40 5 V13 M40 57 V65 M10 35 H18 M62 35 H70" stroke="#2B3440" stroke-width="5"/></svg>
+        <h3>Strojní výroba</h3><p>Obrábění a strojní dokončení dílů podle zadání.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="poptavka" aria-labelledby="p-h">
+  <div class="wrap">
+    <div class="hlava">
+      <h2 id="p-h">Průvodka zakázky</h2>
+      <p>Vyplňte, co potřebujete vyrobit. Průvodka se skládá spolu s vámi a po odeslání máme všechno, co potřebujeme k nacenění.</p>
+    </div>
+    <div class="pr">
+      <form class="formular" id="pf" onsubmit="return false">
+        <fieldset class="skupina">
+          <legend>Co potřebujete</legend>
+          <div class="tl-mrizka">
+            <label><input type="checkbox" name="sl" value="Řezání vodním paprskem" checked><span>Řezání vodním paprskem</span></label>
+            <label><input type="checkbox" name="sl" value="Svařování"><span>Svařování</span></label>
+            <label><input type="checkbox" name="sl" value="Výroba dílců"><span>Výroba dílců</span></label>
+            <label><input type="checkbox" name="sl" value="Strojní výroba"><span>Strojní výroba</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="skupina">
+          <legend>Materiál</legend>
+          <div class="tl-mrizka">
+            <label><input type="radio" name="mat" value="Ocel" checked><span>Ocel</span></label>
+            <label><input type="radio" name="mat" value="Nerez"><span>Nerez</span></label>
+            <label><input type="radio" name="mat" value="Hliník"><span>Hliník</span></label>
+            <label><input type="radio" name="mat" value="Jiný materiál"><span>Jiný materiál</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="skupina">
+          <legend>Tloušťka materiálu</legend>
+          <div class="tloustka">
+            <input type="range" id="tl" min="1" max="60" value="8" aria-label="Tloušťka v milimetrech">
+            <output id="tl-o">8 mm</output>
+          </div>
+        </fieldset>
+        <fieldset class="skupina">
+          <legend>Množství a podklady</legend>
+          <div class="radka">
+            <label class="pole">Počet kusů<input type="number" id="ks" min="1" value="10"></label>
+            <label class="pole">Podklady
+              <select id="pod" style="font:inherit;padding:11px 12px;border:2px solid #C3CCD4;background:#fff">
+                <option>Mám výkres (DXF, DWG, PDF)</option>
+                <option>Mám jen náčrt s rozměry</option>
+                <option>Mám vzorový kus</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+      </form>
+      <aside class="listek" aria-live="polite">
+        <div class="hlavicka"><b>Průvodka</b><span id="cislo">RK 2026 / 001</span></div>
+        <svg id="nahled" viewBox="0 0 360 150" aria-hidden="true"></svg>
+        <table>
+          <tr><td>Operace</td><td id="l-sl">Řezání vodním paprskem</td></tr>
+          <tr><td>Materiál</td><td id="l-mat">Ocel, 8 mm</td></tr>
+          <tr><td>Množství</td><td id="l-ks">10 ks</td></tr>
+          <tr><td>Podklady</td><td id="l-pod">Mám výkres (DXF, DWG, PDF)</td></tr>
+        </table>
+        <div class="dole">
+          <a class="btn plne" href="#kontakt" id="predat">Předat průvodku k nacenění</a>
+          <small>Možnosti a tloušťky pro konkrétní materiál vždy ověříme.</small>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="postup" aria-labelledby="po-h">
+  <div class="wrap">
+    <div class="hlava"><h2 id="po-h">Od výkresu k dílu</h2></div>
+    <div class="kroky">
+      <div class="krok"><h3>Zadání</h3><p>Pošlete výkres, náčrt nebo vzorový kus, případně zavolejte.</p></div>
+      <div class="krok"><h3>Nacenění</h3><p>Projdeme materiál, technologii a počet kusů a pošleme cenu a termín.</p></div>
+      <div class="krok"><h3>Výroba</h3><p>Řezání, svařování a strojní dokončení v naší dílně.</p></div>
+      <div class="krok"><h3>Předání</h3><p>Hotové díly si převezmete po domluvě.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-labelledby="g-h">
+  <div class="wrap">
+    <div class="hlava"><h2 id="g-h">Z dílny</h2><p>Sem přijdou fotky vašich zakázek.</p></div>
+    <div class="galerie">
+      <figure><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#3A4553"/><path d="M90 70 H310 V230 H90Z" fill="none" stroke="#2AB3D6" stroke-width="3" stroke-dasharray="10 8"/><circle cx="200" cy="150" r="40" fill="none" stroke="#2AB3D6" stroke-width="3"/></svg><span>Sem přijdou fotky vašich zakázek</span></figure>
+      <figure><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#2B3440"/><path d="M60 220 H340 M100 220 V110 H300 V220" stroke="#C7D0D9" stroke-width="10" fill="none"/><circle cx="100" cy="110" r="9" fill="#B23A3A"/><circle cx="300" cy="110" r="9" fill="#B23A3A"/></svg><span>Svařovaná konstrukce</span></figure>
+      <figure><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#4A5665"/><g fill="none" stroke="#DDE3E8" stroke-width="3"><circle cx="130" cy="150" r="50"/><circle cx="130" cy="150" r="18"/><circle cx="280" cy="150" r="50"/><circle cx="280" cy="150" r="18"/></g></svg><span>Díly řezané vodou</span></figure>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" aria-labelledby="k-h">
+  <div class="wrap kontakt">
+    <div>
+      <h2 id="k-h">Kontakt</h2>
+      <div class="udaj"><small>Telefon</small><a href="tel:+420563034108">563 034 108</a></div>
+      <div class="udaj"><small>E-mail</small><a href="mailto:rumler.kovo@seznam.cz">rumler.kovo@seznam.cz</a></div>
+      <div class="udaj"><small>Dílna</small><strong>Rovné 44, 593 01 Bystřice nad Pernštejnem</strong></div>
+      <div class="udaj"><small>IČO</small><strong>12141429</strong></div>
+    </div>
+    <form id="formular" novalidate>
+      <label class="pole">Jméno nebo firma<input type="text" autocomplete="organization"></label>
+      <div class="radka">
+        <label class="pole">Telefon<input type="tel" autocomplete="tel"></label>
+        <label class="pole">E-mail<input type="email" autocomplete="email"></label>
+      </div>
+      <label class="pole">Zpráva<textarea id="zprava" rows="6" placeholder="Co potřebujete vyrobit, materiál, počet kusů"></textarea></label>
+      <label class="pole">Výkres nebo foto<input type="file" style="font:inherit"></label>
+      <button class="btn plne" type="submit">Odeslat poptávku</button>
+      <p class="hlaska" id="hlaska" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Ladislav Rumler, kovovýroba</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var cislo=String(Math.floor(Math.random()*900)+100);
+  $('#cislo').textContent='RK 2026 / '+cislo;
+  function obnov(){
+    var sl=[].map.call(document.querySelectorAll('input[name=sl]:checked'),function(i){return i.value});
+    var mat=document.querySelector('input[name=mat]:checked').value;
+    var tl=+$('#tl').value, ks=Math.max(1,+$('#ks').value||1), pod=$('#pod').value;
+    $('#tl-o').textContent=tl+' mm';
+    $('#l-sl').textContent=sl.length?sl.join(', '):'vyberte operaci';
+    $('#l-mat').textContent=mat+', '+tl+' mm';
+    $('#l-ks').textContent=ks+' ks';
+    $('#l-pod').textContent=pod;
+    // náhled: řez plechem v reálné tloušťce
+    var h=Math.max(4,Math.min(70,tl*1.2)), y=75-h/2;
+    var barva=mat==='Nerez'?'#AEB8C2':mat==='Hliník'?'#D3D9DE':mat==='Ocel'?'#7D8894':'#9A8F84';
+    var s='<rect width="360" height="150" fill="#232B35"/>';
+    s+='<rect x="30" y="'+y+'" width="300" height="'+h+'" fill="'+barva+'"/>';
+    s+='<path d="M20 '+y+' v'+h+' M14 '+y+' h12 M14 '+(y+h)+' h12" stroke="#2AB3D6" stroke-width="1.5"/>';
+    s+='<text x="10" y="'+(y-8)+'" fill="#2AB3D6" font-family="Sofia Sans" font-size="13">'+tl+' mm</text>';
+    if(sl.indexOf('Řezání vodním paprskem')>-1){s+='<rect x="168" y="'+(y-46)+'" width="24" height="34" fill="#C7D0D9"/><path d="M180 '+(y-12)+' V'+(y+h+14)+'" stroke="#2AB3D6" stroke-width="3"/><rect x="176" y="'+y+'" width="8" height="'+h+'" fill="#232B35"/>'}
+    if(sl.indexOf('Svařování')>-1){s+='<path d="M250 '+y+' l10 -10 l10 10" fill="#B23A3A"/><circle cx="260" cy="'+(y-14)+'" r="4" fill="#F0B35A"/>'}
+    if(sl.indexOf('Strojní výroba')>-1){s+='<circle cx="90" cy="'+(y-24)+'" r="14" fill="none" stroke="#DDE3E8" stroke-width="3"/><path d="M90 '+(y-10)+' V'+y+'" stroke="#DDE3E8" stroke-width="3"/>'}
+    if(sl.indexOf('Výroba dílců')>-1){s+='<text x="300" y="140" fill="#94A2B0" font-family="Sofia Sans" font-size="13" text-anchor="end">'+ks+' ks</text>'}
+    $('#nahled').innerHTML=s;
+    $('#predat').dataset.z='Dobrý den, poptávám: '+(sl.join(', ')||'kovovýrobu')+'. Materiál: '+mat+', tloušťka '+tl+' mm. Počet kusů: '+ks+'. Podklady: '+pod+'. (průvodka RK 2026 / '+cislo+')';
+  }
+  document.querySelectorAll('#pf input,#pf select').forEach(function(i){i.addEventListener('input',obnov);i.addEventListener('change',obnov)});
+  $('#predat').addEventListener('click',function(){$('#zprava').value=this.dataset.z});
+  $('#formular').addEventListener('submit',function(e){e.preventDefault();$('#hlaska').style.display='block'});
+  obnov();
+})();
+</script>
+</body>
+</html>

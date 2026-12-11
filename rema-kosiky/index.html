@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ReMa košíky – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --svestka:#3E2342;   /* švestková */
+  --pedig:#D8B479;     /* přírodní pedig */
+  --orech:#8A5F2B;     /* mořený pedig */
+  --salvej:#B9C8AC;    /* šalvěj */
+  --len:#F6F4EF;       /* lněné plátno */
+  --inkoust:#1E1B18;
+  --sed:#5B544C;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--len);color:var(--inkoust);font:400 17px/1.7 "Literata",Georgia,serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pedig);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:90px 0;scroll-margin-top:70px}
+.pruh{background:var(--inkoust);color:#D9D2C7;font:14px "Bricolage Grotesque",sans-serif;text-align:center;padding:8px 16px}
+.pruh b{color:#fff}
+
+nav{position:sticky;top:0;z-index:20;background:var(--svestka);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px "Bricolage Grotesque",sans-serif}
+.menu{display:flex;gap:26px;font:500 15px "Bricolage Grotesque",sans-serif}
+.menu a{text-decoration:none;color:#E6D9E7}
+.menu a:hover{color:var(--pedig)}
+.tel{font:600 15px "Bricolage Grotesque",sans-serif;background:var(--pedig);color:var(--inkoust);text-decoration:none;padding:10px 18px;border-radius:30px;white-space:nowrap}
+.tel:hover{background:#E6C68E}
+
+/* hero */
+.hero{background:var(--svestka);color:#fff;padding:70px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(52px,10vw,150px);line-height:.88}
+.hero h1 span{display:block;color:var(--pedig)}
+.hero .pod{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-top:36px;padding-bottom:46px}
+.hero p{font-size:20px;color:#E6D9E7;margin:0;max-width:30em}
+.tlacitka{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.btn{display:inline-block;font:600 16px "Bricolage Grotesque",sans-serif;padding:14px 24px;border-radius:30px;text-decoration:none;border:2px solid var(--pedig);cursor:pointer}
+.btn.plne{background:var(--pedig);color:var(--inkoust)}
+.btn.plne:hover{background:#E6C68E}
+.btn.obrys{color:#fff}
+.btn.obrys:hover{background:#55315A}
+.plet{display:block;width:100%;height:150px}
+.plet .prut{transform:scaleX(0);transform-origin:left center;animation:vplest 1.1s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes vplest{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.plet .prut{animation:none;transform:none}}
+
+.hlavicka{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px;flex-wrap:wrap}
+.hlavicka h2{font-size:clamp(36px,5vw,64px);max-width:12em}
+.hlavicka p{max-width:28em;margin:0;color:var(--sed)}
+
+/* konfigurátor */
+.konf{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 1px 0 #E2DDD3}
+.nahled{background:var(--salvej);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;position:relative}
+.nahled svg{width:100%;max-width:420px;height:auto}
+.nahled .popis{font:600 15px "Bricolage Grotesque",sans-serif;background:#fff;border-radius:30px;padding:8px 16px;margin-top:10px}
+.volby{padding:34px}
+.skup{border:0;padding:0;margin:0 0 24px}
+.skup legend{font:800 20px "Bricolage Grotesque",sans-serif;margin-bottom:12px}
+.cipy{display:flex;flex-wrap:wrap;gap:8px}
+.cipy label{cursor:pointer;position:relative}
+.cipy input{position:absolute;opacity:0}
+.cipy span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:30px;border:2px solid #E2DDD3;font:500 15px "Bricolage Grotesque",sans-serif}
+.cipy input:checked+span{background:var(--svestka);border-color:var(--svestka);color:#fff}
+.cipy input:focus-visible+span{outline:3px solid var(--pedig);outline-offset:2px}
+.vzorek{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.souhrn{border-top:2px dotted #D8CFC2;padding-top:18px;margin-top:6px}
+.souhrn p{margin:0 0 14px;font-size:16px}
+.souhrn small{display:block;color:var(--sed);font-size:13px;margin-top:10px}
+
+/* výrobky */
+.vyrobky{background:#fff}
+.police{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.polozka{padding:26px 26px 26px 0;border-bottom:2px solid var(--pedig);display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start}
+.polozka:nth-child(3n+2),.polozka:nth-child(3n){padding-left:26px;border-left:1px solid #EDE7DD}
+.polozka h3{font-size:22px;margin-bottom:6px}
+.polozka p{margin:0;color:var(--sed);font-size:15px}
+.material{margin-top:40px;background:var(--svestka);color:#fff;border-radius:28px;padding:34px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center}
+.material h3{font-size:28px;color:var(--pedig)}
+.material p{margin:0;color:#E6D9E7}
+
+/* postup */
+.kroky{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.krok{border-top:6px solid var(--svestka);padding-top:20px}
+.krok .c{font:800 48px "Bricolage Grotesque",sans-serif;color:var(--pedig);line-height:1}
+.krok h3{font-size:24px;margin:10px 0 8px}
+.krok p{margin:0;color:var(--sed)}
+
+/* galerie */
+.galerie{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.galerie div{flex:0 0 260px;height:320px;border-radius:140px 140px 20px 20px;scroll-snap-align:start;display:flex;align-items:flex-end;padding:22px;font:600 15px "Bricolage Grotesque",sans-serif;
+  background:repeating-linear-gradient(0deg,#D8B479 0 9px,#C79F5E 9px 12px),var(--pedig)}
+.galerie div:nth-child(even){background:repeating-linear-gradient(0deg,#9B6E36 0 9px,#7E5526 9px 12px);color:#fff}
+.galerie div span{background:rgba(255,255,255,.85);color:var(--inkoust);padding:6px 12px;border-radius:20px}
+
+/* kontakt */
+#kontakt{background:var(--salvej)}
+.kontakt{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.kontakt h2{font-size:clamp(36px,5vw,60px);margin-bottom:24px}
+.k dt{font:500 14px "Bricolage Grotesque",sans-serif;color:#46513D;margin-top:16px}
+.k dd{margin:0;font:600 20px "Bricolage Grotesque",sans-serif}
+.k dd a{text-decoration:none}
+form{background:#fff;border-radius:28px;padding:30px;display:grid;gap:14px}
+label.p{display:grid;gap:6px;font:600 15px "Bricolage Grotesque",sans-serif}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border:2px solid #E2DDD3;border-radius:14px;color:var(--inkoust);background:#fff}
+input:focus,textarea:focus{border-color:var(--svestka);outline:none}
+.hlaska{display:none;margin:0;background:var(--len);padding:12px 14px;border-radius:14px;font-weight:600}
+footer{background:var(--inkoust);color:#BDB4A8;font:14px "Bricolage Grotesque",sans-serif;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:920px){
+  .menu{display:none}
+  .hero .pod,.konf,.kontakt{grid-template-columns:1fr}
+  .tlacitka{justify-content:flex-start}
+  .police{grid-template-columns:1fr 1fr}
+  .polozka:nth-child(3n+2),.polozka:nth-child(3n){padding-left:0;border-left:0}
+  .polozka:nth-child(even){padding-left:22px;border-left:1px solid #EDE7DD}
+  .material{grid-template-columns:1fr}
+  .kroky{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  section{padding:64px 0}
+  .wrap{padding:0 16px}
+  .hero{padding-top:46px}
+  .police{grid-template-columns:1fr}
+  .polozka:nth-child(even){padding-left:0;border-left:0}
+  .polozka{padding-right:0}
+  .volby,form,.material{padding:22px}
+  .plet{height:100px}
+}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>ReMa košíky</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ReMa košíky, úvod">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#D8B479"/><path d="M8 14 H28 M7 19 H29 M9 24 H27" stroke="#8A5F2B" stroke-width="2.4" stroke-linecap="round"/><path d="M12 10 V27 M18 9 V28 M24 10 V27" stroke="#3E2342" stroke-width="1.6" stroke-dasharray="3 2.4"/></svg>
+      ReMa košíky
+    </a>
+    <div class="menu">
+      <a href="#navrh">Košík na přání</a>
+      <a href="#vyrobky">Výrobky</a>
+      <a href="#postup">Jak objednat</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a class="tel" href="tel:+420604668960">604 668 960</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Pletené ručně<span>z pedigu</span></h1>
+    <div class="pod">
+      <p>Košíky, ošatky na chleba, misky, tácy, vázy i figurky zvířat. Pletu je v Bystřici nad Pernštejnem a prodávám i pedig pro vlastní tvoření.</p>
+      <div class="tlacitka">
+        <a class="btn plne" href="#navrh">Navrhnout košík na přání</a>
+        <a class="btn obrys" href="tel:+420604668960">Zavolat</a>
+      </div>
+    </div>
+  </div>
+  <svg class="plet" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="1200" height="150" fill="#2E1832"/>
+    <g id="prutyH"></g>
+    <g id="kolky"></g>
+  </svg>
+</header>
+
+<section id="navrh" aria-labelledby="n-h">
+  <div class="wrap">
+    <div class="hlavicka">
+      <h2 id="n-h">Košík přesně podle vás</h2>
+      <p>Vyberte tvar, velikost, barvu výpletu a ucho. Náhled se mění podle vás a návrh mi pak pošlete jedním klikem.</p>
+    </div>
+    <div class="konf">
+      <div class="nahled">
+        <svg id="kos" viewBox="0 0 420 320" role="img" aria-label="Náhled košíku podle zvolených možností"></svg>
+        <span class="popis" id="popis">Kulatý košík, střední, přírodní</span>
+      </div>
+      <div class="volby">
+        <fieldset class="skup">
+          <legend>Tvar</legend>
+          <div class="cipy" data-skup="tvar">
+            <label><input type="radio" name="tvar" value="kulaty" checked><span>Kulatý košík</span></label>
+            <label><input type="radio" name="tvar" value="ovalny"><span>Oválná ošatka</span></label>
+            <label><input type="radio" name="tvar" value="box"><span>Hranatý box</span></label>
+            <label><input type="radio" name="tvar" value="tac"><span>Tác</span></label>
+            <label><input type="radio" name="tvar" value="obal"><span>Obal na květináč</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="skup">
+          <legend>Velikost</legend>
+          <div class="cipy">
+            <label><input type="radio" name="vel" value="malý" checked><span>Malý</span></label>
+            <label><input type="radio" name="vel" value="střední"><span>Střední</span></label>
+            <label><input type="radio" name="vel" value="velký"><span>Velký</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="skup">
+          <legend>Barva výpletu</legend>
+          <div class="cipy">
+            <label><input type="radio" name="barva" value="prirodni" checked><span><i class="vzorek" style="background:#D8B479"></i>Přírodní</span></label>
+            <label><input type="radio" name="barva" value="morena"><span><i class="vzorek" style="background:#8A5F2B"></i>Mořený</span></label>
+            <label><input type="radio" name="barva" value="bila"><span><i class="vzorek" style="background:#F2EEE6"></i>Bílý</span></label>
+            <label><input type="radio" name="barva" value="kombinace"><span><i class="vzorek" style="background:linear-gradient(90deg,#D8B479 50%,#3E2342 50%)"></i>S barevným pruhem</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="skup">
+          <legend>Ucho</legend>
+          <div class="cipy">
+            <label><input type="radio" name="ucho" value="0" checked><span>Bez ucha</span></label>
+            <label><input type="radio" name="ucho" value="1"><span>Jedno přes</span></label>
+            <label><input type="radio" name="ucho" value="2"><span>Dvě po stranách</span></label>
+          </div>
+        </fieldset>
+        <div class="souhrn">
+          <p id="souhrn">Kulatý košík, malý, přírodní pedig, bez ucha.</p>
+          <a class="btn plne" href="#kontakt" id="poslat">Poslat návrh</a>
+          <small>Barvy a tvary jsou orientační, vše doladíme spolu.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vyrobky" id="vyrobky" aria-labelledby="v-h">
+  <div class="wrap">
+    <div class="hlavicka">
+      <h2 id="v-h">Co pletu</h2>
+      <p>Výrobky z pedigu do kuchyně, na stůl, do bytu i jako dárek.</p>
+    </div>
+    <div class="police">
+      <div class="polozka"><svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true"><ellipse cx="25" cy="14" rx="22" ry="7" fill="none" stroke="#3E2342" stroke-width="2.4"/><path d="M3 14 C5 34 45 34 47 14" fill="#D8B479" stroke="#3E2342" stroke-width="2.4"/><path d="M8 22 C18 27 32 27 42 22" stroke="#8A5F2B" stroke-width="2"/></svg><div><h3>Ošatky a košíky</h3><p>Pletené ošatky na chleba, košíky a misky.</p></div></div>
+      <div class="polozka"><svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true"><rect x="5" y="12" width="40" height="26" rx="3" fill="#D8B479" stroke="#3E2342" stroke-width="2.4"/><path d="M5 20 H45 M5 28 H45" stroke="#8A5F2B" stroke-width="2"/><rect x="3" y="8" width="44" height="6" rx="2" fill="#3E2342"/></svg><div><h3>Krabice a boxy</h3><p>Krabice s víkem, boxy na DVD a drobnosti.</p></div></div>
+      <div class="polozka"><svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true"><ellipse cx="25" cy="30" rx="22" ry="8" fill="#D8B479" stroke="#3E2342" stroke-width="2.4"/><ellipse cx="25" cy="28" rx="15" ry="4" fill="none" stroke="#8A5F2B" stroke-width="2"/></svg><div><h3>Tácy</h3><p>Pletené tácy na servírování i dekoraci.</p></div></div>
+      <div class="polozka"><svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true"><path d="M17 40 V14 H33 V40Z" fill="#D8B479" stroke="#3E2342" stroke-width="2.4"/><path d="M20 14 L18 3 M25 14 V2 M30 14 L33 4" stroke="#3E2342" stroke-width="2.2" stroke-linecap="round"/></svg><div><h3>Stojánky na tužky</h3><p>Na psací stůl, do dílny i do kanceláře.</p></div></div>
+      <div class="polozka"><svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true"><path d="M10 18 H40 L36 40 H14Z" fill="#D8B479" stroke="#3E2342" stroke-width="2.4"/><path d="M25 18 C20 10 22 4 28 2 C30 8 30 12 25 18" fill="#B9C8AC" stroke="#3E2342" stroke-width="2"/></svg><div><h3>Sady květináčů a vázy</h3><p>Obaly na květináče v sadách a pletené vázy.</p></div></div>
+      <div class="polozka"><svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true"><path d="M15 42 V8 H35 V42Z" fill="#D8B479" stroke="#3E2342" stroke-width="2.4"/><path d="M25 4 V30 C25 34 30 34 30 30" stroke="#3E2342" stroke-width="2.2" fill="none"/></svg><div><h3>Stojany na deštníky</h3><p>Vysoké pletené stojany do předsíně.</p></div></div>
+      <div class="polozka"><svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true"><path d="M12 34 C12 18 16 8 25 8 C34 8 38 18 38 34Z" fill="#D8B479" stroke="#3E2342" stroke-width="2.4"/><circle cx="25" cy="38" r="3.5" fill="#3E2342"/><path d="M25 8 V3" stroke="#3E2342" stroke-width="2.4"/></svg><div><h3>Zvonky</h3><p>Pletené zvonky jako ozdoba a dárek.</p></div></div>
+      <div class="polozka"><svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true"><ellipse cx="24" cy="28" rx="16" ry="11" fill="#D8B479" stroke="#3E2342" stroke-width="2.4"/><circle cx="38" cy="16" r="7" fill="#D8B479" stroke="#3E2342" stroke-width="2.4"/><circle cx="40" cy="15" r="1.4" fill="#3E2342"/><path d="M14 38 V42 M32 38 V42" stroke="#3E2342" stroke-width="2.4"/></svg><div><h3>Figurky zvířat</h3><p>Pletená zvířátka pro radost i na výzdobu.</p></div></div>
+      <div class="polozka"><svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true"><path d="M6 12 L20 32 L34 8 L44 30" stroke="#3E2342" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="12" r="3" fill="#D8B479"/><circle cx="34" cy="8" r="3" fill="#D8B479"/></svg><div><h3>Dárky na přání</h3><p>Výrobek pro konkrétní místo nebo příležitost.</p></div></div>
+    </div>
+    <div class="material">
+      <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#D8B479" stroke-width="4"/><circle cx="36" cy="36" r="21" fill="none" stroke="#D8B479" stroke-width="4"/><circle cx="36" cy="36" r="12" fill="none" stroke="#D8B479" stroke-width="4"/><path d="M66 36 C70 50 60 62 54 66" stroke="#D8B479" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <div><h3>Pletete sami? Prodávám i pedig</h3><p>Materiál na pletení z pedigu si můžete koupit přímo u mě. Zavolejte a domluvíme se, co potřebujete.</p></div>
+      <a class="btn plne" href="tel:+420604668960">604 668 960</a>
+    </div>
+  </div>
+</section>
+
+<section id="postup" aria-labelledby="p-h">
+  <div class="wrap">
+    <div class="hlavicka"><h2 id="p-h">Jak si objednat</h2></div>
+    <div class="kroky">
+      <div class="krok"><span class="c">1</span><h3>Vyberete</h3><p>Hotový výrobek, nebo návrh košíku na přání z konfigurátoru výše.</p></div>
+      <div class="krok"><span class="c">2</span><h3>Domluvíme se</h3><p>Zavoláme si nebo si napíšeme a doladíme velikost, barvu a termín.</p></div>
+      <div class="krok"><span class="c">3</span><h3>Předám vám ho</h3><p>Hotový výrobek si převezmete po domluvě v Bystřici nad Pernštejnem.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-labelledby="g-h">
+  <div class="wrap">
+    <div class="hlavicka"><h2 id="g-h">Z mé dílny</h2><p>Sem přijdou fotky vašich zakázek.</p></div>
+    <div class="galerie" tabindex="0" aria-label="Galerie, posouvejte do strany">
+      <div><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div><span>Ošatka na chleba</span></div>
+      <div><span>Sada květináčů</span></div>
+      <div><span>Tác</span></div>
+      <div><span>Figurka zvířátka</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" aria-labelledby="k-h">
+  <div class="wrap kontakt">
+    <div>
+      <h2 id="k-h">Napište nebo zavolejte</h2>
+      <dl class="k">
+        <dt>Telefon</dt><dd><a href="tel:+420604668960">604 668 960</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:remakosiky@seznam.cz">remakosiky@seznam.cz</a></dd>
+        <dt>Adresa</dt><dd>Lipová 522<br>593 01 Bystřice nad Pernštejnem</dd>
+        <dt>Pletu</dt><dd>Renata Jarošová</dd>
+      </dl>
+    </div>
+    <form id="formular" novalidate>
+      <label class="p">Jméno<input name="jmeno" autocomplete="name"></label>
+      <label class="p">Telefon nebo e-mail<input name="kontakt" autocomplete="email"></label>
+      <label class="p">Co byste chtěli<textarea id="zprava" rows="5" placeholder="Např. dvě oválné ošatky na chleba, přírodní"></textarea></label>
+      <button class="btn plne" type="submit">Odeslat</button>
+      <p class="hlaska" id="hlaska" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 ReMa košíky</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  // pletený pás v hero
+  var H=document.getElementById('prutyH'),K=document.getElementById('kolky');
+  var barvy=['#D8B479','#C79F5E','#D8B479','#8A5F2B','#D8B479','#C79F5E'];
+  for(var c0=0;c0<40;c0++){var z=document.createElementNS(NS,'rect');z.setAttribute('x',c0*30+11);z.setAttribute('y',0);z.setAttribute('width',8);z.setAttribute('height',150);z.setAttribute('fill','#5E3E18');H.appendChild(z)}
+  for(var r=0;r<6;r++){
+    var g=document.createElementNS(NS,'rect');
+    g.setAttribute('x',0);g.setAttribute('y',8+r*23);g.setAttribute('width',1200);g.setAttribute('height',17);g.setAttribute('rx',8);
+    g.setAttribute('fill',barvy[r]);g.setAttribute('class','prut');g.style.animationDelay=(r*.12)+'s';H.appendChild(g);
+  }
+  for(var c=0;c<40;c++){
+    for(var r2=0;r2<6;r2++){
+      if((c+r2)%2)continue;
+      var s=document.createElementNS(NS,'rect');
+      s.setAttribute('x',c*30+11);s.setAttribute('y',5+r2*23);s.setAttribute('width',8);s.setAttribute('height',23);s.setAttribute('rx',4);
+      s.setAttribute('fill','#B88C4E');K.appendChild(s);
+    }
+  }
+  // konfigurátor
+  var $=function(s){return document.querySelector(s)};
+  function v(n){return document.querySelector('input[name="'+n+'"]:checked')}
+  var BARVY={prirodni:['#D8B479','#B88C4E','přírodní'],morena:['#8A5F2B','#5E3E18','mořený'],bila:['#F2EEE6','#CFC6B6','bílý'],kombinace:['#D8B479','#B88C4E','přírodní s barevným pruhem']};
+  var NAZ={kulaty:'Kulatý košík',ovalny:'Oválná ošatka',box:'Hranatý box',tac:'Tác',obal:'Obal na květináč'};
+  function vypln(id,b){
+    return '<pattern id="'+id+'" width="22" height="14" patternUnits="userSpaceOnUse"><rect width="22" height="14" fill="'+b[0]+'"/><path d="M0 7 Q5.5 1 11 7 T22 7" stroke="'+b[1]+'" stroke-width="2" fill="none"/><path d="M0 13.5 H22" stroke="'+b[1]+'" stroke-width="1"/></pattern>';
+  }
+  function kresli(){
+    var t=v('tvar').value,vel=v('vel').value,b=BARVY[v('barva').value],u=+v('ucho').value;
+    var sc=vel==='malý'?.78:vel==='střední'?.9:1;
+    var tělo='',okraj='',stin='<ellipse cx="210" cy="292" rx="'+(150*sc)+'" ry="14" fill="rgba(30,27,24,.18)"/>';
+    if(t==='kulaty'){tělo='<path d="M70 140 L95 280 Q210 300 325 280 L350 140Z" fill="url(#vz)"/>';okraj='<ellipse cx="210" cy="140" rx="140" ry="34" fill="'+b[1]+'"/><ellipse cx="210" cy="140" rx="124" ry="24" fill="#5E3E18" opacity=".55"/>'}
+    if(t==='ovalny'){tělo='<path d="M40 190 Q55 285 210 285 Q365 285 380 190Z" fill="url(#vz)"/>';okraj='<ellipse cx="210" cy="190" rx="170" ry="38" fill="'+b[1]+'"/><ellipse cx="210" cy="190" rx="152" ry="27" fill="#5E3E18" opacity=".5"/>'}
+    if(t==='box'){tělo='<path d="M80 130 H340 V280 H80Z" fill="url(#vz)"/><path d="M340 130 L370 112 V262 L340 280Z" fill="'+b[1]+'"/>';okraj='<path d="M74 120 H346 V136 H74Z M346 120 L378 102 V118 L346 136Z" fill="'+b[1]+'"/><path d="M74 120 L106 102 H378 L346 120Z" fill="url(#vz)"/>'}
+    if(t==='tac'){tělo='<ellipse cx="210" cy="250" rx="175" ry="42" fill="url(#vz)"/>';okraj='<ellipse cx="210" cy="240" rx="175" ry="42" fill="none" stroke="'+b[1]+'" stroke-width="12"/><ellipse cx="210" cy="244" rx="150" ry="30" fill="url(#vz)"/>'}
+    if(t==='obal'){tělo='<path d="M110 110 L135 280 H285 L310 110Z" fill="url(#vz)"/><path d="M175 110 C150 60 170 20 200 10 C210 50 205 80 195 110" fill="#6E8F5E"/><path d="M215 110 C230 60 270 50 290 40 C280 80 250 100 235 110" fill="#88A876"/>';okraj='<ellipse cx="210" cy="110" rx="100" ry="20" fill="'+b[1]+'"/><ellipse cx="210" cy="110" rx="86" ry="13" fill="#4D3A22"/>'}
+    var pruh=v('barva').value==='kombinace'?'<rect x="0" y="'+(t==='ovalny'?232:t==='tac'?236:205)+'" width="420" height="14" fill="#3E2342" opacity=".9" clip-path="url(#tvarClip)"/>':'';
+    var ucha='';
+    var top=t==='ovalny'?190:t==='kulaty'?140:t==='box'?120:t==='tac'?240:110;
+    if(u===1&&t!=='tac')ucha='<path d="M'+(t==='ovalny'?70:95)+' '+top+' C110 '+(top-200)+' 310 '+(top-200)+' '+(t==='ovalny'?350:325)+' '+top+'" stroke="'+b[1]+'" stroke-width="16" fill="none" stroke-linecap="round"/>';
+    if(u===2||(u===1&&t==='tac')){var y=top+(t==='tac'?0:25);ucha='<path d="M'+(t==='ovalny'?50:t==='tac'?40:76)+' '+(y-15)+' q-34 20 0 40" stroke="'+b[1]+'" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M'+(t==='ovalny'?370:t==='tac'?380:344)+' '+(y-15)+' q34 20 0 40" stroke="'+b[1]+'" stroke-width="12" fill="none" stroke-linecap="round"/>'}
+    var clip='<clipPath id="tvarClip">'+tělo.replace(/fill="[^"]*"/g,'')+'</clipPath>';
+    $('#kos').innerHTML='<defs>'+vypln('vz',b)+clip+'</defs><g transform="translate('+(210*(1-sc))+' '+(300*(1-sc))+') scale('+sc+')">'+stin+(u===1&&t!=='tac'?ucha:'')+tělo+pruh+okraj+(u!==1||t==='tac'?ucha:'')+'</g>';
+    var uchoTxt=u===0?'bez ucha':u===1?(t==='tac'?'s uchy po stranách':'s jedním uchem přes'):'se dvěma uchy po stranách';
+    var txt=NAZ[t]+', '+vel+', '+b[2]+' pedig, '+uchoTxt+'.';
+    $('#souhrn').textContent=txt;
+    $('#popis').textContent=NAZ[t]+', '+vel+', '+b[2];
+    $('#poslat').dataset.z='Dobrý den, mám zájem o výrobek na přání: '+txt+' Můžete mi prosím napsat cenu a termín?';
+  }
+  document.querySelectorAll('.konf input').forEach(function(i){i.addEventListener('change',kresli)});
+  $('#poslat').addEventListener('click',function(){$('#zprava').value=this.dataset.z});
+  $('#formular').addEventListener('submit',function(e){e.preventDefault();$('#hlaska').style.display='block'});
+  kresli();
+})();
+</script>
+</body>
+</html>

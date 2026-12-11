@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TOP Kamnářství – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --uhel:#1C1B1A;     /* saze a litina */
+  --glazura:#1F4E46;  /* lahvově zelená glazura kachle */
+  --okr:#D9A441;      /* okrová glazura */
+  --zhar:#E0592A;     /* žár v topeništi */
+  --sedokam:#EEF0EE;  /* šedý šamotový prach */
+  --bila:#FFFFFF;
+  --text:#1E2321;
+  --sed:#55605C;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bila);color:var(--text);font:400 17px/1.65 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:800;line-height:1.05;margin:0;font-variation-settings:"opsz" 120}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--okr);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:90px 0;scroll-margin-top:70px}
+.pruh{background:#0F0E0D;color:#BDB8B0;font-size:14px;text-align:center;padding:8px 16px}
+.pruh b{color:#fff}
+
+nav{position:sticky;top:0;z-index:20;background:var(--uhel);color:#fff;border-bottom:1px solid #2E2C2A}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.znak{display:flex;align-items:center;gap:12px;text-decoration:none}
+.znak b{font:800 19px "Fraunces",serif;letter-spacing:.02em;white-space:nowrap}
+.znak small{display:block;font-size:12px;color:#A9A39A;letter-spacing:.08em;text-transform:uppercase}
+.menu{display:flex;gap:28px;font-size:15px}
+.menu a{text-decoration:none;color:#D6D1C8}
+.menu a:hover{color:var(--okr)}
+.volat{background:var(--okr);color:var(--uhel);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:4px;white-space:nowrap}
+.volat:hover{background:#E8B65A}
+
+/* hero: scéna s kamny */
+.hero{background:var(--uhel);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:30px;min-height:600px}
+.hero-text{padding:70px 0 80px;align-self:center}
+.hero h1{font-size:clamp(42px,5.6vw,76px)}
+.hero h1 em{font-style:italic;font-weight:600;padding-right:.08em}
+.hero p{color:#CFC9BF;font-size:19px;max-width:28em;margin:24px 0 32px}
+.tl{display:inline-block;padding:15px 26px;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--okr)}
+.tl.plne{background:var(--okr);color:var(--uhel)}
+.tl.plne:hover{background:#E8B65A}
+.tl.obrys{color:#fff;margin-left:10px}
+.tl.obrys:hover{background:#2E2C2A}
+.scena{align-self:end;width:100%;max-width:520px;justify-self:center;display:block}
+.plamen{transform-origin:50% 100%;animation:plapol 1.6s ease-in-out infinite alternate}
+.plamen.b{animation-duration:1.15s;animation-delay:-.4s}
+.plamen.c{animation-duration:1.9s;animation-delay:-.8s}
+@keyframes plapol{0%{transform:scaleY(.86) skewX(-3deg)}100%{transform:scaleY(1.08) skewX(3deg)}}
+.vlna{stroke-dasharray:6 10;animation:stoupa 3s linear infinite}
+@keyframes stoupa{to{stroke-dashoffset:-64}}
+.zar{animation:dych 3s ease-in-out infinite alternate}
+@keyframes dych{from{opacity:.55}to{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.plamen,.vlna,.zar{animation:none}}
+.lista{background:var(--glazura);color:#E7EFEA}
+.lista .wrap{display:flex;flex-wrap:wrap;gap:10px 36px;padding-top:18px;padding-bottom:18px;font-weight:600;font-size:15px}
+.lista span::before{content:"";display:inline-block;width:10px;height:10px;background:var(--okr);margin-right:10px;transform:rotate(45deg)}
+
+.hlava{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:46px}
+.hlava h2{font-size:clamp(34px,4vw,54px)}
+.hlava p{color:var(--sed);margin:0}
+
+/* poradce */
+#poradce{background:var(--sedokam)}
+.poradce{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:#fff;border:1px solid #D9DDDA}
+.otazky{padding:34px}
+.ot{margin:0 0 28px;border:0;padding:0}
+.ot legend{font:600 18px "Fraunces",serif;margin-bottom:12px}
+.ot legend i{font-style:normal;color:var(--glazura);font-family:"Instrument Sans";font-size:14px;margin-right:8px}
+.moz{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.moz label{cursor:pointer;position:relative}
+.moz input{position:absolute;opacity:0}
+.moz span{display:block;border:2px solid #D3D8D5;padding:12px 14px;border-radius:4px;font-weight:600;font-size:15px;height:100%}
+.moz span small{display:block;font-weight:400;color:var(--sed);font-size:13px}
+.moz input:checked+span{border-color:var(--glazura);background:#E3EEEA;box-shadow:inset 4px 0 0 var(--glazura)}
+.moz input:focus-visible+span{outline:3px solid var(--okr);outline-offset:2px}
+.prepinac{display:flex;align-items:center;gap:12px;font-weight:600;cursor:pointer}
+.prepinac input{width:22px;height:22px;accent-color:var(--glazura)}
+.vysledek{background:var(--glazura);color:#fff;padding:34px;display:flex;flex-direction:column}
+.vysledek .stitek{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#BFD6CE}
+.vysledek h3{font-size:34px;margin:10px 0 14px}
+.vysledek p{color:#DCE9E4;margin:0 0 16px}
+.vysledek ul{margin:0 0 22px;padding-left:20px;color:#DCE9E4}
+.vysledek li{margin-bottom:6px}
+.vysledek svg{width:100%;max-width:260px;height:auto;margin:6px auto 22px;display:block}
+.vysledek .tl{margin-top:auto;text-align:center}
+
+/* služby jako kachle */
+.kachle{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#C9CFCB;padding:6px}
+.kachel{background:#fff;padding:28px 24px 30px;position:relative;min-height:230px}
+.kachel::before{content:"";position:absolute;inset:10px;border:1px solid #E3E6E4;pointer-events:none}
+.kachel h3{font-size:22px;margin:16px 0 10px;position:relative}
+.kachel p{margin:0;color:var(--sed);font-size:15px;position:relative}
+.kachel.tmava{background:var(--glazura);color:#fff}
+.kachel.tmava::before{border-color:#3A6A61}
+.kachel.tmava p{color:#D2E2DC}
+.kachel.okrova{background:var(--okr)}
+.kachel.okrova::before{border-color:#E7BD6B}
+.kachel.okrova p{color:#3B2E12}
+
+/* materiály */
+.materialy{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.materialy h2{font-size:clamp(32px,3.6vw,48px);margin-bottom:20px}
+.materialy p{color:var(--sed)}
+.znacky{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--uhel)}
+.znacky div{padding:18px 0;border-bottom:1px solid #D6DAD8}
+.znacky div:nth-child(odd){padding-right:20px}
+.znacky b{display:block;font-family:"Fraunces",serif;font-size:19px}
+.znacky span{color:var(--sed);font-size:15px}
+
+/* postup */
+.postup{background:var(--uhel);color:#fff}
+.postup .hlava p{color:#BDB8B0}
+.cesta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #3A3835}
+.cesta div{padding:28px 24px 0 0;position:relative}
+.cesta div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;background:var(--zhar);transform:rotate(45deg)}
+.cesta h3{font-size:22px;margin-bottom:10px}
+.cesta p{color:#BDB8B0;margin:0;font-size:15px}
+
+/* galerie */
+.galerie{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:220px 220px;gap:6px}
+.galerie div{background:
+  linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px) 0 0/60px 60px,
+  linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px) 0 0/60px 60px,var(--glazura);
+  color:#fff;display:flex;align-items:flex-end;padding:18px;font-weight:600}
+.galerie div:first-child{grid-row:span 2}
+.galerie div:nth-child(3){background-color:#7C5B2A}
+.galerie div:nth-child(4){background-color:#3B3936}
+
+/* kontakt */
+#kontakt{background:var(--sedokam)}
+.kontakt{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.kontakt h2{font-size:clamp(34px,4vw,52px);margin-bottom:24px}
+.radka{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #D3D8D5}
+.radka span{width:90px;flex:none;color:var(--sed);font-size:14px;padding-top:3px}
+.radka a,.radka strong{font-weight:600;text-decoration:none;font-size:18px}
+form{background:#fff;padding:30px;border:1px solid #D9DDDA;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,textarea{font:inherit;padding:12px 14px;border:2px solid #D3D8D5;border-radius:4px;color:var(--text)}
+input:focus,textarea:focus{border-color:var(--glazura);outline:none}
+button.tl{cursor:pointer;font:600 16px "Instrument Sans",sans-serif}
+.hlaska{display:none;background:#E3EEEA;border-left:4px solid var(--glazura);padding:12px 14px;margin:0;font-weight:600}
+footer{background:#0F0E0D;color:#A9A39A;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:960px){
+  .menu{display:none}
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .hero-text{padding:50px 0 10px}
+  .scena{max-width:420px}
+  .hlava,.poradce,.materialy,.kontakt{grid-template-columns:1fr}
+  .hlava{gap:14px}
+  .kachle{grid-template-columns:repeat(2,1fr)}
+  .cesta{grid-template-columns:repeat(2,1fr);row-gap:34px}
+}
+@media (max-width:560px){
+  section{padding:64px 0}
+  .wrap{padding:0 16px}
+  .znak small{display:none}
+  .znak b{font-size:17px}
+  .volat{padding:10px 14px}
+  .tl.obrys{margin:12px 0 0}
+  .moz{grid-template-columns:1fr}
+  .otazky,.vysledek,form{padding:22px}
+  .kachle{grid-template-columns:1fr}
+  .kachel{min-height:0}
+  .cesta{grid-template-columns:1fr}
+  .galerie{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}
+  .galerie div:first-child{grid-column:span 2;grid-row:auto}
+  .znacky{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>TOP Kamnářství</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<nav aria-label="Hlavní navigace">
+  <div class="wrap">
+    <a class="znak" href="#top" aria-label="TOP Kamnářství, úvod">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" fill="#1F4E46"/><rect x="5" y="5" width="32" height="32" fill="none" stroke="#D9A441" stroke-width="1.5"/><path d="M21 30 C14 26 16 19 21 12 C22 18 27 19 25 25 C24 28 22 29 21 30Z" fill="#E0592A"/><path d="M21 30 C18 28 19 24 21 21 C22 24 24 25 21 30Z" fill="#D9A441"/></svg>
+      <span><b>TOP Kamnářství</b><small>Tomáš Podsedník</small></span>
+    </a>
+    <div class="menu">
+      <a href="#poradce">Poradce</a>
+      <a href="#sluzby">Co stavíme</a>
+      <a href="#materialy">Materiály</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a class="volat" href="tel:+420731173774">731 173 774</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>Kachlová kamna a krby, která <em>hřejí dlouho</em> po dohoření</h1>
+      <p>Stavíme a rekonstruujeme sálavá a akumulační kachlová kamna, sporáky, teplovzdušné a teplovodní krby i zahradní krby a grily. Český kamnář z Bystřice nad Pernštejnem, po celé Vysočině.</p>
+      <a class="tl plne" href="#poradce">Jaké topidlo se mi hodí?</a>
+      <a class="tl obrys" href="tel:+420731173774">Zavolat kamnáři</a>
+    </div>
+    <svg class="scena" viewBox="0 0 520 560" role="img" aria-label="Ilustrace: zelená kachlová kamna s hořícím ohněm a stoupajícím teplem">
+      <defs>
+        <radialGradient id="svit" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#E0592A" stop-opacity=".55"/><stop offset="1" stop-color="#E0592A" stop-opacity="0"/></radialGradient>
+        <linearGradient id="kach" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C6A5F"/><stop offset="1" stop-color="#173B35"/></linearGradient>
+        <pattern id="kachle" width="64" height="64" patternUnits="userSpaceOnUse">
+          <rect width="64" height="64" fill="url(#kach)"/>
+          <rect x="1.5" y="1.5" width="61" height="61" fill="none" stroke="#0F2A25" stroke-width="3"/>
+          <rect x="10" y="10" width="44" height="44" rx="3" fill="none" stroke="#3E8072" stroke-width="2"/>
+          <path d="M8 8 L22 8" stroke="#6FB3A3" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+        </pattern>
+      </defs>
+      <ellipse class="zar" cx="260" cy="420" rx="260" ry="180" fill="url(#svit)"/>
+      <g fill="none" stroke="#D9A441" stroke-width="3" stroke-linecap="round" opacity=".55">
+        <path class="vlna" d="M170 70 C150 40 190 20 170 -10"/>
+        <path class="vlna" d="M260 60 C240 30 280 10 260 -20" style="animation-delay:-1s"/>
+        <path class="vlna" d="M350 70 C330 40 370 20 350 -10" style="animation-delay:-2s"/>
+      </g>
+      <rect x="110" y="96" width="300" height="26" fill="#D9A441"/>
+      <rect x="100" y="86" width="320" height="14" fill="#B98628"/>
+      <rect x="122" y="122" width="276" height="396" fill="url(#kachle)"/>
+      <rect x="110" y="518" width="300" height="22" fill="#D9A441"/>
+      <rect x="0" y="540" width="520" height="20" fill="#2E2C2A"/>
+      <rect x="198" y="330" width="124" height="128" rx="6" fill="#121110" stroke="#3B3936" stroke-width="8"/>
+      <g>
+        <rect x="206" y="338" width="108" height="112" fill="#2A120A"/>
+        <path class="plamen" d="M220 450 C212 420 232 404 236 380 C248 400 258 410 252 450Z" fill="#E0592A"/>
+        <path class="plamen b" d="M244 450 C238 410 262 392 262 360 C280 392 292 412 284 450Z" fill="#F08A3C"/>
+        <path class="plamen c" d="M270 450 C268 424 286 412 292 392 C302 414 306 430 300 450Z" fill="#E0592A"/>
+        <path class="plamen b" d="M250 450 C248 430 262 418 266 404 C274 420 280 434 276 450Z" fill="#F7C35C"/>
+        <rect x="214" y="440" width="92" height="10" rx="4" fill="#5A3420"/>
+      </g>
+      <rect x="198" y="330" width="124" height="128" rx="6" fill="none" stroke="#5B5853" stroke-width="3"/>
+      <circle cx="312" cy="394" r="5" fill="#D9A441"/>
+      <rect x="236" y="470" width="48" height="26" rx="3" fill="#121110" stroke="#3B3936" stroke-width="4"/>
+    </svg>
+  </div>
+</header>
+<div class="lista"><div class="wrap"><span>Akumulační kachlová kamna</span><span>Teplovzdušné a teplovodní krby</span><span>Sporáky</span><span>Zahradní krby a grily</span><span>Hypokaust</span></div></div>
+
+<section id="poradce" aria-labelledby="po-h">
+  <div class="wrap">
+    <div class="hlava">
+      <h2 id="po-h">Kamna, krb, nebo sporák?</h2>
+      <p>Odpovězte na tři otázky a ukážeme vám, které topidlo dává pro váš dům smysl. Výsledek nám pak můžete rovnou poslat a domluvíme se na podrobnostech.</p>
+    </div>
+    <div class="poradce">
+      <div class="otazky">
+        <fieldset class="ot">
+          <legend><i>1</i>Co chcete vytápět?</legend>
+          <div class="moz">
+            <label><input type="radio" name="co" value="dum" checked><span>Celý rodinný dům<small>více místností najednou</small></span></label>
+            <label><input type="radio" name="co" value="obyvak"><span>Obývák a okolí<small>otevřený prostor v přízemí</small></span></label>
+            <label><input type="radio" name="co" value="chata"><span>Víkendovou chatu<small>nebo starší dům s masivními zdmi</small></span></label>
+            <label><input type="radio" name="co" value="zahrada"><span>Zahradu a terasu<small>grilování a posezení venku</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="ot" id="ot-teplo">
+          <legend><i>2</i>Jaké teplo máte rádi?</legend>
+          <div class="moz">
+            <label><input type="radio" name="teplo" value="salave" checked><span>Sálavé a dlouhé<small>přiložím a hřeje celý den</small></span></label>
+            <label><input type="radio" name="teplo" value="rychle"><span>Rychlé hned po zátopu<small>teplo za pár minut</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="ot" id="ot-interval">
+          <legend><i>3</i>Jak často chcete přikládat?</legend>
+          <div class="moz">
+            <label><input type="radio" name="interval" value="8"><span>Každých 8 hodin</span></label>
+            <label><input type="radio" name="interval" value="12" checked><span>Každých 12 hodin</span></label>
+            <label><input type="radio" name="interval" value="24"><span>Jednou za den</span></label>
+          </div>
+        </fieldset>
+        <label class="prepinac"><input type="checkbox" id="varit"> Chci na nich i vařit a péct</label>
+      </div>
+      <div class="vysledek" aria-live="polite">
+        <span class="stitek">Doporučujeme</span>
+        <h3 id="v-nazev">Akumulační kachlová kamna</h3>
+        <svg id="v-obr" viewBox="0 0 260 180" aria-hidden="true"></svg>
+        <p id="v-text"></p>
+        <ul id="v-body"></ul>
+        <a class="tl plne" href="#kontakt" id="v-poslat">Poslat a domluvit prohlídku</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" aria-labelledby="sl-h">
+  <div class="wrap">
+    <div class="hlava">
+      <h2 id="sl-h">Co stavíme a opravujeme</h2>
+      <p>Výstavba i rekonstrukce. Každý kus je originál a výkon navrhujeme podle toho, kolik tepla váš prostor potřebuje.</p>
+    </div>
+    <div class="kachle">
+      <div class="kachel tmava"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="4" width="28" height="32" fill="none" stroke="#D9A441" stroke-width="2.5"/><path d="M6 14 H34 M6 24 H34 M20 4 V36" stroke="#D9A441" stroke-width="1.5"/></svg><h3>Akumulační kachlová kamna</h3><p>Šamotové jádro navržené softwarem s garantovanou účinností nejméně 85 %. Přikládání po 8, 12 nebo 24 hodinách.</p></div>
+      <div class="kachel"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="24" fill="none" stroke="#1F4E46" stroke-width="2.5"/><path d="M20 30 C15 27 16 22 20 17 C22 22 25 24 20 30Z" fill="#E0592A"/><path d="M14 6 C12 3 15 2 14 0 M26 6 C24 3 27 2 26 0" stroke="#D9A441" stroke-width="1.8" fill="none"/></svg><h3>Teplovzdušné krby</h3><p>Prosklená krbová vložka v obestavbě, rychlý start. Teplý vzduch lze rozvést i do dalších místností.</p></div>
+      <div class="kachel"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="24" fill="none" stroke="#1F4E46" stroke-width="2.5"/><path d="M32 18 H38 V30" stroke="#2C6FA8" stroke-width="2.5" fill="none"/><path d="M20 30 C15 27 16 22 20 17 C22 22 25 24 20 30Z" fill="#E0592A"/></svg><h3>Teplovodní krby</h3><p>Krb s výměníkem, který ohřívá vodu pro radiátory a pomáhá vytápět celý dům.</p></div>
+      <div class="kachel okrova"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="14" width="32" height="22" fill="none" stroke="#1C1B1A" stroke-width="2.5"/><path d="M4 14 H36" stroke="#1C1B1A" stroke-width="4"/><circle cx="13" cy="10" r="3" fill="none" stroke="#1C1B1A" stroke-width="2"/><rect x="9" y="22" width="10" height="9" fill="#1C1B1A"/></svg><h3>Kachlové sporáky</h3><p>Sporák, na kterém se vaří, peče i topí. Kachle a dvířka podle vzorníku.</p></div>
+      <div class="kachel okrova"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 36 V16 L20 6 L32 16 V36" fill="none" stroke="#1C1B1A" stroke-width="2.5"/><path d="M14 26 H26" stroke="#1C1B1A" stroke-width="2"/><path d="M14 29 H26" stroke="#1C1B1A" stroke-width="2"/></svg><h3>Zahradní krby, grily a udírny</h3><p>Venkovní krb nebo gril na terasu, udírna na domácí uzené.</p></div>
+      <div class="kachel"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 L20 6 L36 20" fill="none" stroke="#1F4E46" stroke-width="2.5"/><path d="M8 34 H32" stroke="#E0592A" stroke-width="3"/><path d="M8 30 C14 27 18 33 24 30 C28 28 30 31 32 30" stroke="#D9A441" stroke-width="1.8" fill="none"/><path d="M8 20 V34 M32 20 V34" stroke="#1F4E46" stroke-width="2.5"/></svg><h3>Hypokaust</h3><p>Vytápění celého domu teplým vzduchem, který proudí stěnami a podlahou.</p></div>
+      <div class="kachel"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 L30 10" stroke="#1F4E46" stroke-width="3" stroke-linecap="round"/><path d="M26 6 L34 14 L30 18 L22 10Z" fill="#D9A441"/><rect x="6" y="28" width="8" height="8" fill="#1F4E46"/></svg><h3>Rekonstrukce kamen a krbů</h3><p>Oprava a přestavba starších kamen a krbů, aby znovu dobře táhly a hřály.</p></div>
+      <div class="kachel tmava"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#D9A441" stroke-width="2.5"/><path d="M20 10 V20 L27 24" stroke="#D9A441" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><h3>Uzavírací automatika</h3><p>Automatická regulace přívodu vzduchu k hoření. Kamna se obsluhují pohodlněji.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="materialy" style="padding-top:20px" aria-labelledby="ma-h">
+  <div class="wrap materialy">
+    <div>
+      <h2 id="ma-h">Kachle a materiály od ověřených výrobců</h2>
+      <p>Používáme materiály českých i zahraničních výrobců. Kachle a typ dvířek si vyberete ze vzorníků, plášť kamen může být z glazovaných kachlí nebo kombinovaný s omítnutými částmi.</p>
+      <p>Pro obklad krbových říms nabízíme i přírodní kámen: pískovec, mramor a žulu.</p>
+    </div>
+    <div class="znacky">
+      <div><b>Brula</b><span>Liaporové desky, akumulační tvarovky</span></div>
+      <div><b>Ortner</b><span>Systém KMS, akumulační spirály</span></div>
+      <div><b>HEIN</b><span>Keramické kachle a tvarovky</span></div>
+      <div><b>MK Profi</b><span>Keramické kachle</span></div>
+      <div><b>Prudký / Hladil Letovice</b><span>Keramické kachle</span></div>
+      <div><b>Silca, Promasil, Superisol</b><span>Izolační desky</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="postup" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="hlava">
+      <h2 id="pr-h">Jak vznikají vaše kamna</h2>
+      <p>Od první prohlídky po první zátop. S dotazy se na nás můžete obrátit kdykoli.</p>
+    </div>
+    <div class="cesta">
+      <div><h3>Prohlídka</h3><p>Podíváme se na místo a probereme, co a jak chcete vytápět.</p></div>
+      <div><h3>Návrh výkonu</h3><p>Výkon navrhneme podle energetické náročnosti prostoru, jádro projektujeme v softwaru.</p></div>
+      <div><h3>Výběr kachlí</h3><p>Ze vzorníků vyberete kachle, dvířka a případně kámen na římsu.</p></div>
+      <div><h3>Stavba</h3><p>Postavíme šamotové jádro i plášť a kamna vám předáme připravená k topení.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="ga-h">
+  <div class="wrap">
+    <div class="hlava"><h2 id="ga-h">Naše práce</h2><p>Sem přijdou fotky vašich zakázek: kamna, krby a sporáky z celé Vysočiny.</p></div>
+    <div class="galerie">
+      <div>Sem přijdou fotky vašich zakázek</div>
+      <div>Kachlová kamna</div>
+      <div>Sporák</div>
+      <div>Zahradní krb</div>
+      <div>Teplovzdušný krb</div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" aria-labelledby="ko-h">
+  <div class="wrap kontakt">
+    <div>
+      <h2 id="ko-h">Domluvme si prohlídku</h2>
+      <div class="radka"><span>Telefon</span><a href="tel:+420731173774">731 173 774</a></div>
+      <div class="radka"><span>E-mail</span><a href="mailto:topkamnarstvi@seznam.cz">topkamnarstvi@seznam.cz</a></div>
+      <div class="radka"><span>Adresa</span><strong>Na Příkopech 306<br>593 01 Bystřice nad Pernštejnem</strong></div>
+      <div class="radka"><span>Působíme</span><strong>Vysočina</strong></div>
+    </div>
+    <form id="formular" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input name="kontakt" autocomplete="email"></label>
+      <label>Co plánujete<textarea id="zprava" name="zprava" rows="6" placeholder="Např. akumulační kamna do obýváku v rodinném domě"></textarea></label>
+      <button class="tl plne" type="submit">Odeslat poptávku</button>
+      <p class="hlaska" id="hlaska" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 TOP Kamnářství, Tomáš Podsedník</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  function val(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}
+  var OBR={
+    kamna:'<rect x="80" y="20" width="100" height="150" fill="#2C6A5F" stroke="#D9A441" stroke-width="3"/><path d="M80 57 H180 M80 95 H180 M80 132 H180 M130 20 V170" stroke="#173B35" stroke-width="3"/><rect x="108" y="104" width="44" height="40" fill="#121110"/><path d="M122 144 C118 132 128 124 130 114 C136 124 142 132 138 144Z" fill="#E0592A"/>',
+    krb:'<rect x="60" y="40" width="140" height="130" fill="#D9A441"/><rect x="85" y="70" width="90" height="80" fill="#121110" stroke="#3B3936" stroke-width="5"/><path d="M110 150 C102 130 118 118 122 100 C134 118 146 130 140 150Z" fill="#E0592A"/><path d="M130 40 V0" stroke="#D9A441" stroke-width="16"/><path d="M200 70 C220 60 230 80 250 70" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="6 6"/>',
+    sporak:'<rect x="40" y="60" width="180" height="110" fill="#2C6A5F" stroke="#D9A441" stroke-width="3"/><rect x="34" y="52" width="192" height="12" fill="#3B3936"/><circle cx="90" cy="58" r="14" fill="none" stroke="#D9A441" stroke-width="3"/><circle cx="150" cy="58" r="10" fill="none" stroke="#D9A441" stroke-width="3"/><rect x="60" y="92" width="50" height="44" fill="#121110"/><rect x="130" y="92" width="70" height="44" fill="#173B35" stroke="#D9A441" stroke-width="2"/><path d="M80 136 C76 126 84 118 86 110 C92 118 96 126 92 136Z" fill="#E0592A"/>',
+    zahrada:'<path d="M70 170 V70 L130 20 L190 70 V170" fill="#B98628"/><rect x="96" y="96" width="68" height="50" fill="#121110"/><path d="M104 120 H156 M104 128 H156" stroke="#9A9893" stroke-width="3"/><path d="M118 146 C114 136 122 128 124 120 C130 130 134 136 130 146Z" fill="#E0592A"/><rect x="40" y="166" width="180" height="8" fill="#6FA785"/>',
+    hypokaust:'<path d="M40 80 L130 20 L220 80 V170 H40Z" fill="none" stroke="#D9A441" stroke-width="4"/><rect x="110" y="110" width="40" height="60" fill="#2C6A5F"/><path d="M50 160 C90 150 110 168 150 158 C180 150 200 160 210 156" stroke="#E0592A" stroke-width="3" fill="none"/><path d="M50 100 V160 M210 100 V160" stroke="#E0592A" stroke-width="3" stroke-dasharray="6 6"/>'
+  };
+  function vypocet(){
+    var co=val('co'),teplo=val('teplo'),interval=val('interval'),varit=$('#varit').checked,r;
+    var venku=co==='zahrada';
+    $('#ot-teplo').style.display=venku?'none':'';
+    $('#ot-interval').style.display=(venku||teplo==='rychle'||co==='chata')?'none':'';
+    if(venku){
+      r={k:'zahrada',n:'Zahradní krb nebo gril',t:'Postavíme vám venkovní krb, gril nebo udírnu, kolem kterého se dá posedět i v chladnějších večerech.',b:['krb, gril i udírna podle místa na zahradě','obklad z přírodního kamene, například pískovce','zděná konstrukce na roky']};
+    }else if(varit){
+      r={k:'sporak',n:'Kachlový sporák',t:'Sporák, na kterém se vaří i peče a který zároveň vytopí kuchyň a okolní prostor.',b:['vaření, pečení i topení v jednom','kachle a dvířka podle vzorníku','výkon navržený podle místnosti']};
+    }else if(co==='chata'||teplo==='rychle'){
+      r={k:'krb',n:'Teplovzdušný krb',t:'Prosklená krbová vložka v obestavbě má rychlý start. Hodí se na víkendové chaty nebo jako příležitostné topení do starších domů s masivními zdmi.',b:['teplo hned po zátopu','teplý vzduch lze rozvést rozvody i do dalších místností','pro celý dům i varianta s teplovodním výměníkem']};
+    }else if(co==='dum'){
+      r={k:'hypokaust',n:'Akumulační kamna nebo hypokaust',t:'Akumulační kamna lze umístit centrálně mezi pokoje, každá část pak vytápí jednu místnost. Pro sálavé teplo v celém domě stavíme i hypokaust.',b:['přikládání zhruba po '+interval+' hodinách','účinnost jádra nejméně 85 %','dvířka do obýváku kvůli ohni, nebo do chodby kvůli přikládání']};
+    }else{
+      r={k:'kamna',n:'Akumulační kachlová kamna',t:'Kachlová akumulační kamna jsou zdrojem levného a příjemného tepla. Nejlépe se hodí do otevřených obytných prostor v přízemí.',b:['přikládání zhruba po '+interval+' hodinách','šamotové jádro navržené softwarem, účinnost nejméně 85 %','plná nebo prosklená dvířka, kachle podle vzorníku']};
+    }
+    $('#v-nazev').textContent=r.n; $('#v-text').textContent=r.t;
+    $('#v-body').innerHTML=r.b.map(function(x){return '<li>'+x+'</li>'}).join('');
+    $('#v-obr').innerHTML=OBR[r.k];
+    $('#v-poslat').dataset.zprava='Dobrý den, zajímá mě: '+r.n+'. Chci vytápět: '+document.querySelector('input[name="co"]:checked').parentNode.querySelector('span').firstChild.textContent+'.'+(varit?' Chtěl/a bych na nich i vařit.':'')+' Prosím o domluvu prohlídky.';
+  }
+  document.querySelectorAll('.poradce input').forEach(function(i){i.addEventListener('change',vypocet)});
+  $('#v-poslat').addEventListener('click',function(){$('#zprava').value=this.dataset.zprava});
+  $('#formular').addEventListener('submit',function(e){e.preventDefault();$('#hlaska').style.display='block'});
+  vypocet();
+})();
+</script>
+</body>
+</html>
