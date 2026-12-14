@@ -1459,5 +1459,101 @@
     "hero": "split na světle šedé ploše: vlevo mono štítek a hustý Sora nadpis, vpravo grafitový SVG ciferník regulátoru, jehož zelený oblouk a jantarová ručka se při načtení natočí na nastavenou teplotu",
     "interakce": "regulační smyčka: volby co měřit, co řídit, podle čeho a elektro navíc; tmavé schéma čidlo, regulátor, spínaný prvek s tekoucím tokem a zpětnou vazbou, mono výpis a předvyplněná poptávka",
     "layout": "dva obory jako světlá a grafitová karta se seznamy s kontrolkami, grafitová sekce smyčky 2 sloupce, 4 světlé karty kroků s mono štítky, tečkovaná galerie, grafitová kontaktní karta vedle bílého formuláře"
+  },
+  {
+    "slug": "hucar",
+    "datum": "2026-12-14",
+    "obor": "autoservis, pneuservis, klimaservis, geometrie, myčka, příprava na STK",
+    "pisma": [
+      "Archivo",
+      "Figtree"
+    ],
+    "paleta": [
+      "#13233F",
+      "#D4232B",
+      "#2F6FD1",
+      "#F1F4F8",
+      "#F6B83C"
+    ],
+    "hero": "námořnicky modrá plocha: vlevo široký verzálkový Archivo nadpis, vpravo SVG servisní box s autem na zvedáku, který vyjede nahoru a přejede ho žlutý diagnostický paprsek; pod tím červený pás 4 faktů",
+    "interakce": "zakázkový list: přepínač osobní auto/dodávka mění SVG vůz, 8 číslovaných bodů na voze a čipů (motor, brzdy, pneu, klima, sklo, geometrie, STK, mytí) plní tmavý lístek s číslem, výběr termínu, přenos do formuláře",
+    "layout": "zakázka 2 sloupce se sticky lístkem, služby jako mřížka 4x2 s linkami pod tlustou hranou, modrý pás s citací pravidla a fakty, čárkovaná osa 4 kroků STK, galerie s velkou dlaždicí, tmavá kontaktní karta vedle formuláře"
+  },
+  {
+    "slug": "miroslav-vesely",
+    "datum": "2026-12-14",
+    "obor": "geologické práce, hydrogeologické a inženýrsko-geologické posudky",
+    "pisma": [
+      "Spectral",
+      "Manrope"
+    ],
+    "paleta": [
+      "#1F2B24",
+      "#2F7FB8",
+      "#C68A2E",
+      "#8B6B4A",
+      "#E6D5AE",
+      "#F3F5F2"
+    ],
+    "hero": "velký patkový nadpis s kurzívou na nebi, pod ním celošířkový SVG geologický řez s vrstvami, vlnící se hladinou podzemní vody a vrtnou tyčí, která sjede do podloží; tmavá legenda vrstev",
+    "interakce": "poradce posudku: radiogroup 5 účelů (vrtaná, kopaná studna, ČOV, dešťovka, základy) přepíná SVG řez pozemkem se studnou, ČOV, nádrží nebo základy a panel s typem posudku a podklady, předvyplní poptávku",
+    "layout": "poradce jako bílý rám se svislým menu, SVG a panelem, postup jako vrtné jádro s hloubkovými kótami vedle tmavého boxu proč, galerie jako vrtná jádra s oblým vrchem, šedozelený kontakt 2 sloupce"
+  },
+  {
+    "slug": "cukrarnicka",
+    "datum": "2026-12-14",
+    "obor": "cukrárna s posezením, dorty a svatební cukroví na zakázku",
+    "pisma": [
+      "Fredoka",
+      "Lora"
+    ],
+    "paleta": [
+      "#B0124F",
+      "#B5CF8E",
+      "#3B2418",
+      "#FCE6EE",
+      "#E9437A"
+    ],
+    "hero": "plná malinová plocha: vlevo obří zaoblený Fredoka nadpis s pistáciovým druhým řádkem, vpravo SVG vitrína s policemi, kde zákusky jeden po druhém vyskočí; spodní vroubkovaný okraj",
+    "interakce": "dort na přání: tvar (kulatý, hranatý, srdce), posuvník pater 1 až 3, barva polevy, ozdoba (ovoce, nápis, svíčky) a příležitost kreslí živý SVG dort a souhrn, přenos do formuláře",
+    "layout": "pás otevírací doby se zvýrazněným dneškem, konfigurátor 2 sloupce s růžovou kartou náhledu, čokoládová sekce 3 oblých karet nabídky, 3 kroky s tečkovanou horní linkou, galerie kulatých talířů, růžový kontakt s bílými kartami"
+  },
+  {
+    "slug": "dewa-ink-lash-studio",
+    "datum": "2026-12-14",
+    "obor": "tetování, péče o řasy, obočí a pleť",
+    "pisma": [
+      "Cormorant Garamond",
+      "Outfit"
+    ],
+    "paleta": [
+      "#1E1A2E",
+      "#F2C6C2",
+      "#7A4E6E",
+      "#F5F3F8",
+      "#A27B4E"
+    ],
+    "hero": "inkoustově tmavá plocha s obří kurzivní typografií Ink & Lash a růžovým ampersandem, vpravo fine-line SVG kresba stonku s listy, okem a řasami, která se postupně dokreslí jako tah jehlou",
+    "interakce": "plánovač tetování: SVG figurína s 9 klikacími místy a čipy, posuvník velikosti 2 až 25 cm, typ motivu a doplňky řasy, obočí, pleť; tmavá karta s miniaturou motivu ve zvolené velikosti, přenos do formuláře",
+    "layout": "4 služby jako sloupce oddělené tenkými linkami, bílý plánovač 2 sloupce, citát vedle číslovaného seznamu s kurzivními číslicemi, galerie 3 vysokých rámů s posunutým středem, tmavý kontakt s bílým formulářem"
+  },
+  {
+    "slug": "iva-dobiasova",
+    "datum": "2026-12-14",
+    "obor": "jeřábnické práce",
+    "pisma": [
+      "Big Shoulders Display",
+      "Barlow"
+    ],
+    "paleta": [
+      "#1B2A41",
+      "#F28C28",
+      "#CFE3F0",
+      "#D9D6D0",
+      "#2D3138"
+    ],
+    "hero": "nebeská SVG scéna s věžovým jeřábem přes celou šířku, hák spustí panel a výložník se lehce houpe, obří úzký verzálkový nadpis vlevo dole, pod hero výstražný pruhovaný pás",
+    "interakce": "zadání zdvihu: co se zvedá, posuvník hmotnosti a vzdálenosti, příjezd na místo; tmavé schéma s autojeřábem, výložníkem, nákladem a kótou vzdálenosti, bílý lístek a přenos do poptávky",
+    "layout": "tmavá sekce zadání 2 sloupce, 5 typů zakázek jako orámovaný pás buněk, schodovitě rostoucí karty 4 kroků na betonové ploše, galerie s jeřábovou mřížkou nahoře, oranžová kontaktní karta vedle orámovaného formuláře"
   }
 ]

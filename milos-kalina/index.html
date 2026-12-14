@@ -229,5 +229,6 @@ drawSym();
 document.getElementById('send').onclick=function(){var m=document.getElementById('msg'),l=lines();m.value='Dobrý den, potřebuji servis:\n'+(l.length?l.map(function(x){return '• '+x}).join('\n'):'')+'\n';document.getElementById('kontakt').scrollIntoView();setTimeout(function(){m.focus()},400)};
 document.getElementById('f').onsubmit=function(e){e.preventDefault();document.getElementById('ok').classList.add('show')};
 </script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=milos-kalina&t='+Date.now();}catch(e){}})();</script>
 </body>
 </html>

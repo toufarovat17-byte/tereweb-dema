@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dewa Ink &amp; Lash studio – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--ink:#1E1A2E;--ink2:#2B2541;--blush:#F2C6C2;--mauve:#7A4E6E;--porc:#F5F3F8;--bronze:#A27B4E;--text:#221E30;--muted:#5D5670}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Outfit",system-ui,sans-serif;font-weight:300;color:var(--text);background:var(--porc);line-height:1.7;font-size:17px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.02;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.demo{background:var(--blush);color:var(--ink);font-size:14px;text-align:center;padding:8px 14px;font-weight:400}
+.nav{background:var(--ink);color:#EDE8F3;border-bottom:1px solid #3A3354}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:74px;gap:14px}
+.mono{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mono b{font-family:"Cormorant Garamond";font-style:italic;font-size:26px;font-weight:500}
+.nav nav{display:flex;gap:28px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
+.nav nav a{text-decoration:none;opacity:.8}.nav nav a:hover{opacity:1}
+.btn{display:inline-block;text-decoration:none;font:500 15px "Outfit";letter-spacing:.06em;padding:13px 24px;border-radius:0;border:1px solid currentColor;cursor:pointer;background:transparent;color:inherit}
+.btn.fill{background:var(--blush);color:var(--ink);border-color:var(--blush)}
+.btn.fill:hover{background:#F7D9D6}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* hero */
+.hero{background:var(--ink);color:#EDE8F3;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;min-height:560px;gap:20px;padding-top:30px;padding-bottom:30px}
+.hero h1{font-size:clamp(70px,11vw,150px);font-style:italic;font-weight:500;letter-spacing:-.02em}
+.hero h1 .amp{color:var(--blush);font-style:normal;font-weight:500}
+.hero .sub{font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:var(--blush);margin:0 0 18px;font-weight:400}
+.hero p.lead{max-width:470px;font-size:19px;color:#CFC8DD;margin:22px 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.lines svg{width:100%;height:auto;display:block}
+.draw path{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:draw 2.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* services */
+section{padding:90px 0}
+.eyebrow{font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--mauve);margin:0 0 12px;font-weight:500}
+h2{font-size:clamp(40px,5vw,64px);color:var(--ink)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);margin-top:44px;border-left:1px solid #D8D2E3}
+.four article{padding:6px 26px 10px;border-right:1px solid #D8D2E3}
+.four svg{width:56px;height:56px;margin-bottom:12px}
+.four h3{font-size:30px;color:var(--ink);margin-bottom:8px}
+.four p{margin:0;color:var(--muted);font-size:16px}
+/* planner */
+.plan{background:#fff}
+.pgrid{display:grid;grid-template-columns:360px 1fr;gap:50px;align-items:start;margin-top:40px}
+.body-wrap{background:var(--porc);padding:20px;text-align:center}
+.body-wrap svg{width:100%;max-width:300px;height:auto}
+.spot{cursor:pointer}
+.spot circle{fill:#fff;stroke:var(--mauve);stroke-width:2.5;transition:all .2s}
+.spot[aria-pressed="true"] circle{fill:var(--mauve);r:11}
+.spot:focus{outline:none}.spot:focus-visible circle{stroke:var(--bronze);stroke-width:5}
+.ctrl h3{font-size:30px;margin:0 0 6px}
+.ctrl .lbl{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mauve);margin:22px 0 10px;font-weight:500;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1px solid #CFC7DC;background:#fff;padding:8px 16px;font:400 15px "Outfit";cursor:pointer;color:var(--text)}
+.tag[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--mauve)}
+.card{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;background:var(--ink);color:#EDE8F3;padding:22px;margin-top:26px}
+.card svg{width:150px;height:150px;background:#2B2541}
+.card p{margin:0 0 14px}
+.card .big{font-family:"Cormorant Garamond";font-size:26px;font-style:italic;color:var(--blush);line-height:1.2;display:block;margin-bottom:6px}
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.why blockquote{margin:0;font-family:"Cormorant Garamond";font-style:italic;font-size:clamp(28px,3.2vw,40px);line-height:1.25;color:var(--ink)}
+.why ol{list-style:none;padding:0;margin:0;counter-reset:s}
+.why li{padding:18px 0 18px 64px;border-bottom:1px solid #D8D2E3;position:relative;counter-increment:s}
+.why li:before{content:counter(s);position:absolute;left:0;top:10px;font-family:"Cormorant Garamond";font-size:44px;color:var(--bronze);font-style:italic}
+.why li b{font-weight:500;display:block}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.frame{aspect-ratio:3/4;background:var(--ink2);display:flex;align-items:flex-end;padding:20px;color:#EDE8F3;font-size:15px;position:relative;overflow:hidden}
+.frame:nth-child(2){background:var(--mauve);transform:translateY(30px)}
+.frame:nth-child(3){background:#C9A5A6;color:var(--ink)}
+.frame svg{position:absolute;inset:14% 14% auto;width:72%;opacity:.35}
+.frame span{position:relative}
+/* contact */
+.contact{background:var(--ink);color:#EDE8F3}
+.contact h2{color:#fff}
+.cg{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;margin-top:36px}
+.cg dl{margin:0}.cg dt{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--blush);margin-top:20px}.cg dd{margin:4px 0 0;font-size:20px}
+.cg dd a{text-decoration:none;border-bottom:1px solid var(--blush)}
+form{background:#fff;color:var(--text);padding:30px}
+form label{display:block;font-size:14px;font-weight:500;margin:12px 0 5px}
+form input,form textarea{width:100%;padding:11px 12px;border:1px solid #CFC7DC;font:inherit;font-size:16px;background:#fff;border-radius:0}
+textarea{min-height:130px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{display:none;margin-top:14px;background:var(--porc);border-left:3px solid var(--mauve);padding:12px 14px}
+footer{background:#15121F;color:#A9A1BB;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:940px){.hero .wrap,.pgrid,.why,.cg{grid-template-columns:1fr}.four{grid-template-columns:1fr 1fr;border-left:0}.four article{border-right:0;border-top:1px solid #D8D2E3;padding:22px 0}.nav nav{display:none}.lines{max-width:420px}.hero .wrap{min-height:0}}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 16px}.four{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.frame:nth-child(2){transform:none}.frame:nth-child(3){grid-column:span 2;aspect-ratio:3/2}.card{grid-template-columns:1fr}.card svg{width:120px;height:120px}.two{grid-template-columns:1fr}section{padding:64px 0}}
+@media (prefers-reduced-motion:reduce){.draw path{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Návrh nového webu pro <b>Dewa Ink &amp; Lash studio</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="nav"><div class="wrap">
+  <a class="mono" href="#top" aria-label="Dewa Ink & Lash studio, úvod">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="#F2C6C2" stroke-width="1.2"/><path d="M9 22 q11 -12 22 0" fill="none" stroke="#EDE8F3" stroke-width="1.4"/><path d="M12 22 l-2 4 M16 19 l-1 5 M20 18 v5 M24 19 l1 5 M28 22 l2 4" stroke="#EDE8F3" stroke-width="1.2"/></svg>
+    <b>Dewa</b>
+  </a>
+  <nav><a href="#sluzby">Služby</a><a href="#tetovani">Plánovač tetování</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="btn fill" href="tel:+420722020913">Zavolat</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <p class="sub">Bystřice nad Pernštejnem</p>
+      <h1>Ink <span class="amp">&amp;</span> Lash</h1>
+      <p class="lead">Kosmetické studio, které zvýrazňuje přirozenou krásu. Tetování, profesionální péče o řasy, obočí a pleť, s individuálním přístupem ke každé klientce.</p>
+      <div class="cta"><a class="btn fill" href="#tetovani">Naplánovat tetování</a><a class="btn" href="#kontakt">Objednat se</a></div>
+    </div>
+    <div class="lines" aria-hidden="true">
+      <svg viewBox="0 0 420 460" class="draw" fill="none" stroke-linecap="round">
+        <path style="--l:900" d="M210 440 C206 360 214 300 208 220 C204 160 214 110 210 40" stroke="#EDE8F3" stroke-width="1.6"/>
+        <path style="--l:400" d="M208 300 C170 290 132 262 118 214 C150 222 190 250 208 300" stroke="#F2C6C2" stroke-width="1.4"/>
+        <path style="--l:400" d="M210 250 C248 236 284 204 296 160 C262 170 226 200 210 250" stroke="#F2C6C2" stroke-width="1.4"/>
+        <path style="--l:400" d="M208 360 C240 352 270 330 282 296 C254 302 224 326 208 360" stroke="#EDE8F3" stroke-width="1.2"/>
+        <path style="--l:500" d="M210 40 C186 48 172 70 178 92 C190 82 204 80 210 92 C216 80 230 82 242 92 C248 70 234 48 210 40Z" stroke="#F2C6C2" stroke-width="1.6"/>
+        <path style="--l:300" d="M176 104 q34 18 68 0" stroke="#A27B4E" stroke-width="1.4"/>
+        <path style="--l:200" d="M60 140 q60 -40 120 0 M68 140 l-6 10 M84 132 l-4 11 M100 128 l-2 12 M116 128 l1 12 M132 130 l3 11 M148 134 l5 10 M164 140 l7 9" stroke="#EDE8F3" stroke-width="1.1"/>
+        <circle cx="330" cy="380" r="3" fill="#A27B4E" stroke="none"/><circle cx="96" cy="350" r="2" fill="#F2C6C2" stroke="none"/><circle cx="340" cy="90" r="2" fill="#F2C6C2" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby">
+  <div class="wrap">
+    <p class="eyebrow">Co ve studiu děláme</p>
+    <h2>Čtyři druhy péče pod jednou střechou</h2>
+    <div class="four">
+      <article><svg viewBox="0 0 56 56" fill="none" stroke="#7A4E6E" stroke-width="1.6" aria-hidden="true"><path d="M10 46 L38 18 M38 18 l6 -6 l2 2 l-6 6 M14 42 l-4 8 l8 -4"/></svg><h3>Tetování</h3><p>Motiv, velikost i umístění spolu doladíme na konzultaci.</p></article>
+      <article><svg viewBox="0 0 56 56" fill="none" stroke="#7A4E6E" stroke-width="1.6" aria-hidden="true"><path d="M8 32 q20 -18 40 0"/><path d="M12 30 l-3 7 M19 25 l-2 8 M28 23 v8 M37 25 l2 8 M44 30 l3 7"/></svg><h3>Řasy</h3><p>Profesionální péče o řasy, aby pohled vynikl a zůstal přirozený.</p></article>
+      <article><svg viewBox="0 0 56 56" fill="none" stroke="#7A4E6E" stroke-width="1.6" aria-hidden="true"><path d="M8 30 q14 -14 40 -6"/><path d="M12 28 l2 -4 M18 24 l2 -4 M24 22 l2 -4 M30 21 l2 -4 M36 21 l2 -4"/></svg><h3>Obočí</h3><p>Úprava a péče o obočí s ohledem na tvar obličeje.</p></article>
+      <article><svg viewBox="0 0 56 56" fill="none" stroke="#7A4E6E" stroke-width="1.6" aria-hidden="true"><ellipse cx="28" cy="28" rx="15" ry="19"/><path d="M22 24 q2 -2 4 0 M30 24 q2 -2 4 0 M24 36 q4 3 8 0"/></svg><h3>Pleť</h3><p>Péče o pleť, která podpoří její přirozený vzhled.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="tetovani">
+  <div class="wrap">
+    <p class="eyebrow">Plánovač tetování</p>
+    <h2>Kam a jak velké?</h2>
+    <p style="max-width:620px;color:var(--muted);margin:14px 0 0">Klikněte na místo na těle, nastavte přibližnou velikost a typ motivu. Shrnutí nám pošlete a na konzultaci vše doladíme.</p>
+    <div class="pgrid">
+      <div class="body-wrap">
+        <svg viewBox="0 0 300 520" id="bodysvg" role="group" aria-label="Postava, místa pro tetování">
+          <g stroke-linecap="round" fill="none"><path d="M102 128 Q80 190 72 250 Q64 290 58 322 M198 128 Q220 190 228 250 Q236 290 242 322 M128 270 Q122 380 131 492 M172 270 Q178 380 169 492" stroke="#7A4E6E" stroke-width="30"/><path d="M102 128 Q80 190 72 250 Q64 290 58 322 M198 128 Q220 190 228 250 Q236 290 242 322 M128 270 Q122 380 131 492 M172 270 Q178 380 169 492" stroke="#E8E2EE" stroke-width="27"/></g><g fill="#E8E2EE" stroke="#7A4E6E" stroke-width="1.5"><rect x="137" y="78" width="26" height="34" rx="10"/><path d="M98 120 C120 106 180 106 202 120 C212 160 198 200 194 230 C200 248 208 262 208 280 L92 280 C92 262 100 248 106 230 C102 200 88 160 98 120Z"/><ellipse cx="150" cy="52" rx="28" ry="33"/></g><path d="M108 280 h84" stroke="#E8E2EE" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="ctrl">
+        <h3 id="placeH">Vyberte místo</h3>
+        <span class="lbl">Místa</span>
+        <div class="tags" id="placeTags"></div>
+        <span class="lbl" id="szl">Přibližná velikost: 8 cm</span>
+        <input type="range" id="size" min="2" max="25" value="8" aria-labelledby="szl">
+        <span class="lbl">Motiv</span>
+        <div class="tags" id="motif">
+          <button type="button" class="tag" data-m="květina" aria-pressed="true">Květina</button>
+          <button type="button" class="tag" data-m="nápis" aria-pressed="false">Nápis</button>
+          <button type="button" class="tag" data-m="drobný symbol" aria-pressed="false">Drobný symbol</button>
+          <button type="button" class="tag" data-m="vlastní návrh" aria-pressed="false">Vlastní návrh</button>
+        </div>
+        <span class="lbl">K tomu bych ráda i</span>
+        <div class="tags" id="extra">
+          <button type="button" class="tag" data-x="řasy" aria-pressed="false">Řasy</button>
+          <button type="button" class="tag" data-x="obočí" aria-pressed="false">Obočí</button>
+          <button type="button" class="tag" data-x="pleť" aria-pressed="false">Pleť</button>
+        </div>
+        <div class="card" aria-live="polite">
+          <svg viewBox="0 0 150 150" id="mini" aria-hidden="true"></svg>
+          <div><span class="big" id="sumH">Květina, 8 cm</span><p id="sumT">Místo zatím nevybráno.</p><button class="btn fill" type="button" id="toForm">Poslat do studia</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap why">
+    <blockquote>Zvýraznit to, co už ve vás je. Ne přemalovat, ale podtrhnout.</blockquote>
+    <ol>
+      <li><b>Konzultace</b>Probereme vaši představu, místo, velikost a co od výsledku čekáte.</li>
+      <li><b>Podoba a termín</b>Domluvíme výslednou podobu a termín, který vám sedí.</li>
+      <li><b>Péče ve studiu</b>V klidu a bez spěchu, s důrazem na individuální přístup.</li>
+      <li><b>Péče doma</b>Poradíme, jak o výsledek pečovat, aby vydržel co nejdéle krásný.</li>
+    </ol>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio</p>
+    <h2 style="margin-bottom:34px">Naše práce</h2>
+    <div class="gal">
+      <div class="frame"><svg viewBox="0 0 100 100" fill="none" stroke="#F2C6C2" stroke-width="1"><path d="M50 95 C48 70 52 50 50 10 M50 60 C38 56 30 46 28 36 C38 40 46 48 50 60 M50 45 C62 40 70 32 72 22 C62 26 54 34 50 45"/></svg><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="frame"><svg viewBox="0 0 100 100" fill="none" stroke="#F2C6C2" stroke-width="1"><path d="M15 55 q35 -30 70 0 M22 52 l-4 8 M34 44 l-2 9 M50 41 v9 M66 44 l2 9 M78 52 l4 8"/></svg><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="frame"><svg viewBox="0 0 100 100" fill="none" stroke="#1E1A2E" stroke-width="1"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="18"/></svg><span>Sem přijdou fotky vašich zakázek</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" style="margin-top:40px">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--blush)">Kontakt</p>
+    <h2>Domluvme se na termínu</h2>
+    <div class="cg">
+      <dl>
+        <dt>Studio</dt><dd>Masarykovo náměstí 50<br>593 01 Bystřice nad Pernštejnem</dd>
+        <dt>Telefon</dt><dd><a href="tel:+420722020913">+420 722 020 913</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:stejskalovadendy@seznam.cz">stejskalovadendy@seznam.cz</a></dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/dewa.tattoo.lashes" rel="noopener">@dewa.tattoo.lashes</a></dd>
+      </dl>
+      <form id="f" novalidate>
+        <div class="two"><div><label for="n">Jméno</label><input id="n" autocomplete="name"></div><div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div></div>
+        <label for="e">E-mail</label><input id="e" type="email" autocomplete="email">
+        <label for="m">Zpráva</label><textarea id="m"></textarea>
+        <p style="margin:16px 0 0"><button class="btn dark" type="submit">Odeslat</button></p>
+        <div class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Dewa Ink &amp; Lash studio</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var P=[["šíje",150,104],["klíční kost",118,124],["rameno",206,130],["předloktí",70,250],["zápěstí",56,316],["žebra",186,200],["kyčel",112,262],["lýtko",170,420],["kotník",132,488]];
+  var NS="http://www.w3.org/2000/svg",svg=document.getElementById('bodysvg'),tagsBox=document.getElementById('placeTags');
+  var st={place:null,size:8,motif:"květina",extra:{}},spots={},tags={};
+  P.forEach(function(p){
+    var g=document.createElementNS(NS,'g');g.setAttribute('class','spot');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-pressed','false');g.setAttribute('aria-label',p[0]);
+    var c=document.createElementNS(NS,'circle');c.setAttribute('cx',p[1]);c.setAttribute('cy',p[2]);c.setAttribute('r','8');
+    var t=document.createElementNS(NS,'title');t.textContent=p[0];g.appendChild(t);g.appendChild(c);svg.appendChild(g);spots[p[0]]=g;
+    g.addEventListener('click',function(){pick(p[0])});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(p[0])}});
+    var b=document.createElement('button');b.type='button';b.className='tag';b.textContent=p[0];b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){pick(p[0])});tagsBox.appendChild(b);tags[p[0]]=b;
+  });
+  function pick(n){st.place=n;render()}
+  document.getElementById('size').addEventListener('input',function(e){st.size=+e.target.value;render()});
+  document.querySelectorAll('#motif .tag').forEach(function(b){b.addEventListener('click',function(){st.motif=b.dataset.m;document.querySelectorAll('#motif .tag').forEach(function(x){x.setAttribute('aria-pressed',x===b)});render()})});
+  document.querySelectorAll('#extra .tag').forEach(function(b){b.addEventListener('click',function(){st.extra[b.dataset.x]=!st.extra[b.dataset.x];b.setAttribute('aria-pressed',!!st.extra[b.dataset.x]);render()})});
+  function mini(){
+    var m=document.getElementById('mini'),s=0.35+st.size/25*0.65,o='';
+    var tr='translate(75 75) scale('+s+') translate(-75 -75)';
+    if(st.motif==='květina')o='<path d="M75 135 C73 100 77 70 75 20 M75 95 C58 90 46 76 44 62 C58 66 70 78 75 95 M75 72 C92 66 104 54 106 40 C92 44 80 56 75 72" />';
+    else if(st.motif==='nápis')o='<text x="75" y="84" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="30" fill="#F2C6C2" stroke="none">Amor fati</text>';
+    else if(st.motif==='drobný symbol')o='<circle cx="75" cy="75" r="24"/><path d="M75 40 v-14 M75 110 v14 M40 75 h-14 M110 75 h14"/>';
+    else o='<path d="M40 110 Q60 30 110 50" stroke-dasharray="4 5"/><circle cx="110" cy="50" r="5"/>';
+    m.innerHTML='<g transform="'+tr+'" fill="none" stroke="#F2C6C2" stroke-width="'+(1.6/s)+'" stroke-linecap="round">'+o+'</g>';
+  }
+  function render(){
+    P.forEach(function(p){var on=st.place===p[0];spots[p[0]].setAttribute('aria-pressed',on);tags[p[0]].setAttribute('aria-pressed',on)});
+    document.getElementById('szl').textContent='Přibližná velikost: '+st.size+' cm';
+    document.getElementById('placeH').textContent=st.place?('Místo: '+st.place):'Vyberte místo';
+    var ex=Object.keys(st.extra).filter(function(k){return st.extra[k]});
+    document.getElementById('sumH').textContent=st.motif.charAt(0).toUpperCase()+st.motif.slice(1)+', '+st.size+' cm';
+    document.getElementById('sumT').textContent=(st.place?'Umístění: '+st.place+'.':'Místo zatím nevybráno.')+(ex.length?' K tomu: '+ex.join(', ')+'.':'');
+    mini();
+  }
+  document.getElementById('toForm').addEventListener('click',function(){
+    var ex=Object.keys(st.extra).filter(function(k){return st.extra[k]});
+    document.getElementById('m').value='Dobrý den, mám zájem o tetování.\nMotiv: '+st.motif+'\nPřibližná velikost: '+st.size+' cm\nUmístění: '+(st.place||'zatím nevím')+(ex.length?'\nK tomu: '+ex.join(', '):'');
+    document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('n').focus({preventScroll:true})},500)});
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').style.display='block'});
+  render();
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=dewa-ink-lash-studio&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

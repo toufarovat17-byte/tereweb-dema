@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ing. Iva Dobiášová, jeřábnické práce – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--sky:#CFE3F0;--sky2:#E8F2F8;--navy:#1B2A41;--orange:#F28C28;--orange2:#C96A10;--conc:#D9D6D0;--char:#2D3138;--white:#fff;--muted:#4E5866}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Barlow",system-ui,sans-serif;color:var(--char);background:var(--white);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Big Shoulders Display",sans-serif;font-weight:800;line-height:.95;margin:0;text-transform:uppercase}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.demo{background:var(--navy);color:#E3ECF3;font-size:14px;text-align:center;padding:8px 14px}
+.nav{background:#fff;border-bottom:3px solid var(--navy)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:"Big Shoulders Display";font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:.02em;line-height:1}
+.logo small{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.nav nav{display:flex;gap:26px;font-weight:600;font-size:15px}
+.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--orange2)}
+.btn{display:inline-block;font:700 16px "Barlow";text-decoration:none;padding:13px 22px;border:0;cursor:pointer;background:var(--orange);color:var(--navy);clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%)}
+.btn:hover{background:#FFA247}
+.btn.navy{background:var(--navy);color:#fff}
+/* hero */
+.hero{background:linear-gradient(var(--sky2),var(--sky));position:relative;overflow:hidden}
+.hero svg.scene{display:block;width:100%;height:auto}
+.hook{animation:lower 2.4s cubic-bezier(.45,0,.2,1) .3s both}
+@keyframes lower{from{transform:translateY(-150px)}to{transform:translateY(0)}}
+.sway{transform-origin:770px 70px;animation:sway 4s ease-in-out 2.7s infinite alternate}
+@keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+.hero .txt{position:absolute;left:0;right:0;bottom:0;padding-bottom:44px}
+.hero h1{font-size:clamp(52px,9vw,132px);color:var(--navy);letter-spacing:-.01em}
+.hero h1 span{color:var(--orange2)}
+.hero .row{display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between;margin-top:18px}
+.hero p{max-width:520px;font-size:19px;margin:0;color:#24364F;font-weight:500}
+.hazard{height:16px;background:repeating-linear-gradient(-45deg,var(--navy) 0 16px,var(--orange) 16px 32px)}
+section{padding:86px 0}
+h2{font-size:clamp(40px,5.4vw,70px);color:var(--navy)}
+.sub{max-width:600px;color:var(--muted);margin:14px 0 36px;font-size:18px}
+/* planner */
+.planner{background:var(--navy);color:#E3ECF3}
+.planner h2{color:#fff}
+.planner .sub{color:#B8C7D6}
+.pg{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:start}
+.q{margin-bottom:24px}
+.q > span{display:block;font-family:"Big Shoulders Display";font-weight:700;font-size:24px;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.o{background:transparent;border:2px solid #4A5D79;color:#E3ECF3;font:600 15px "Barlow";padding:9px 14px;cursor:pointer}
+.o[aria-checked="true"]{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.val{font-weight:700;color:#fff}
+.chart{background:#22344F;border:2px solid #4A5D79;padding:16px}
+.chart svg{width:100%;height:auto;display:block}
+.slip{background:#fff;color:var(--char);padding:18px 20px;margin-top:14px;border-left:8px solid var(--orange)}
+.slip dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:15px}
+.slip dt{font-weight:700;color:var(--navy)}
+.slip dd{margin:0}
+.note{font-size:14px;color:#B8C7D6;margin-top:10px}
+/* jobs */
+.jobs{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:2px solid var(--navy)}
+.jobs div{padding:22px 18px;border-right:2px solid var(--navy);background:#fff}
+.jobs div:last-child{border-right:0}
+.jobs div:nth-child(odd){background:var(--sky2)}
+.jobs svg{width:54px;height:54px;margin-bottom:10px}
+.jobs h3{font-size:24px;color:var(--navy);margin-bottom:6px}
+.jobs p{margin:0;font-size:15px;color:var(--muted)}
+/* steps */
+.steps{background:var(--conc)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:end}
+.st div{background:#fff;padding:20px;border-top:8px solid var(--navy)}
+.st div:nth-child(1){min-height:170px}.st div:nth-child(2){min-height:200px}.st div:nth-child(3){min-height:230px}.st div:nth-child(4){min-height:260px;border-top-color:var(--orange)}
+.st b{font-family:"Big Shoulders Display";font-size:44px;color:var(--orange2);display:block;line-height:1}
+.st h3{font-size:24px;color:var(--navy);margin:6px 0}
+.st p{margin:0;font-size:15px;color:var(--muted)}
+/* gallery */
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
+.ph{height:240px;background:var(--sky);position:relative;display:flex;align-items:flex-end;padding:16px;font-weight:600;color:var(--navy);overflow:hidden}
+.ph:before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:repeating-linear-gradient(90deg,var(--navy) 0 3px,transparent 3px 24px),linear-gradient(transparent 13px,var(--navy) 13px 17px,transparent 17px)}
+.ph:nth-child(2){background:var(--conc)}.ph:nth-child(3){background:var(--orange)}
+.ph span{position:relative;background:#fff;padding:6px 10px}
+/* contact */
+.cg{display:grid;grid-template-columns:1fr 1.2fr;gap:30px}
+.cc{background:var(--orange);padding:30px;color:var(--navy)}
+.cc dt{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin-top:16px}
+.cc dd{margin:2px 0 0;font-size:21px;font-weight:600}
+.cc a{text-decoration:none;border-bottom:2px solid var(--navy)}
+form{border:2px solid var(--navy);padding:28px}
+form label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+form input,form textarea{width:100%;padding:11px 12px;border:2px solid #AEB7C2;font:inherit;font-size:16px;background:#fff;border-radius:0}
+textarea{min-height:130px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{display:none;margin-top:14px;background:var(--sky2);border-left:5px solid var(--navy);padding:12px 14px}
+footer{background:var(--navy);color:#B8C7D6;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:960px){.pg,.cg{grid-template-columns:1fr}.jobs{grid-template-columns:1fr 1fr}.jobs div{border-bottom:2px solid var(--navy)}.st{grid-template-columns:1fr 1fr}.st div{min-height:0!important}.nav nav{display:none}.hero .txt{position:static;padding:24px 22px 36px}.gal{grid-template-columns:1fr 1fr}.ph:first-child{grid-column:span 2}}
+@media (max-width:560px){body{font-size:16px}.wrap{padding:0 16px}.hero .txt{padding:20px 16px 30px}.jobs,.st,.two{grid-template-columns:1fr}.jobs div{border-right:0}.logo small{display:none}.logo b{font-size:22px}section{padding:60px 0}.gal{grid-template-columns:1fr}.ph:first-child{grid-column:auto}.ph{height:170px}}
+@media (prefers-reduced-motion:reduce){.hook,.sway{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Návrh nového webu pro <b>Ing. Iva Dobiášová, jeřábnické práce</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Iva Dobiášová, jeřábnické práce, úvod">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#1B2A41"/><path d="M8 38 V10 H38 M8 10 L18 4 M14 10 L8 16 M20 10 L14 16 M26 10 L20 16" stroke="#F28C28" stroke-width="3" fill="none"/><path d="M34 10 v12" stroke="#fff" stroke-width="2"/><rect x="29" y="22" width="10" height="7" fill="#fff"/></svg>
+    <span><b>Iva Dobiášová</b><small>jeřábnické práce · Bystřice n. P.</small></span>
+  </a>
+  <nav><a href="#zadani">Zadání zdvihu</a><a href="#prace">Práce</a><a href="#postup">Postup</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="btn" href="tel:+420603838292">Zavolat</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <svg class="scene" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <g fill="#fff" opacity=".7"><ellipse cx="240" cy="120" rx="90" ry="22"/><ellipse cx="300" cy="104" rx="60" ry="20"/><ellipse cx="1180" cy="150" rx="80" ry="18"/></g>
+    <g class="sway">
+      <rect x="1180" y="60" width="26" height="580" fill="#1B2A41"/>
+      <g stroke="#1B2A41" stroke-width="3"><path d="M1180 120 l26 30 M1206 120 l-26 30 M1180 180 l26 30 M1206 180 l-26 30 M1180 240 l26 30 M1206 240 l-26 30 M1180 300 l26 30 M1206 300 l-26 30"/></g>
+      <rect x="380" y="60" width="980" height="22" fill="#F28C28"/>
+      <g stroke="#C96A10" stroke-width="3"><path d="M400 60 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22 l20 -22"/></g>
+      <path d="M1193 60 L1193 10 L380 60 M1193 10 L1360 60" stroke="#1B2A41" stroke-width="3" fill="none"/>
+      <rect x="1300" y="82" width="60" height="44" fill="#2D3138"/>
+      <rect x="740" y="82" width="60" height="14" fill="#1B2A41"/>
+      <g class="hook">
+        <path d="M770 96 V300" stroke="#2D3138" stroke-width="3"/>
+        <path d="M770 300 q0 18 -14 18" stroke="#2D3138" stroke-width="5" fill="none"/>
+        <path d="M760 318 L690 360 M780 318 L850 360" stroke="#2D3138" stroke-width="2.5"/>
+        <rect x="660" y="360" width="220" height="40" fill="#D9D6D0" stroke="#1B2A41" stroke-width="3"/>
+        <g stroke="#1B2A41" stroke-width="2"><path d="M680 360 v40 M720 360 v40 M760 360 v40 M800 360 v40 M840 360 v40"/></g>
+      </g>
+    </g>
+    <rect x="0" y="600" width="1440" height="40" fill="#D9D6D0"/>
+  </svg>
+  <div class="txt"><div class="wrap">
+    <h1>Jeřábnické<br><span>práce</span></h1>
+    <div class="row"><p>Jeřábnické práce z Bystřice nad Pernštejnem pro stavby i soukromé zakázky v okolí. Termín domluvíme po telefonu.</p><a class="btn navy" href="#zadani">Popsat zakázku</a></div>
+  </div></div>
+</section>
+<div class="hazard" aria-hidden="true"></div>
+
+<section class="planner" id="zadani">
+  <div class="wrap">
+    <h2>Zadání zdvihu</h2>
+    <p class="sub">Čtyři otázky a máte poptávku. Podle odpovědí se nakreslí schéma zdvihu. Konkrétní možnosti jeřábu a termín ověříme spolu po telefonu.</p>
+    <div class="pg">
+      <div>
+        <div class="q"><span>Co budeme zvedat</span><div class="opts" role="radiogroup" data-g="co">
+          <button type="button" class="o" role="radio" aria-checked="true" data-v="vazníky a krov">Vazníky, krov</button>
+          <button type="button" class="o" role="radio" aria-checked="false" data-v="materiál na palety">Materiál na paletách</button>
+          <button type="button" class="o" role="radio" aria-checked="false" data-v="panely a prefabrikáty">Panely, prefabrikáty</button>
+          <button type="button" class="o" role="radio" aria-checked="false" data-v="stroj nebo technologie">Stroj, technologie</button>
+          <button type="button" class="o" role="radio" aria-checked="false" data-v="něco jiného">Něco jiného</button>
+        </div></div>
+        <div class="q"><span>Odhad hmotnosti: <span class="val" id="wv">1,0 t</span></span><input type="range" id="w" min="1" max="100" value="10" aria-label="Odhad hmotnosti v tunách"></div>
+        <div class="q"><span>Vzdálenost od jeřábu: <span class="val" id="dv">10 m</span></span><input type="range" id="d" min="2" max="30" value="10" aria-label="Vzdálenost místa uložení od jeřábu v metrech"></div>
+        <div class="q"><span>Příjezd na místo</span><div class="opts" role="radiogroup" data-g="pristup">
+          <button type="button" class="o" role="radio" aria-checked="true" data-v="zpevněný příjezd">Zpevněný příjezd</button>
+          <button type="button" class="o" role="radio" aria-checked="false" data-v="úzká ulice">Úzká ulice</button>
+          <button type="button" class="o" role="radio" aria-checked="false" data-v="nezpevněný terén">Nezpevněný terén</button>
+          <button type="button" class="o" role="radio" aria-checked="false" data-v="nevím">Nevím</button>
+        </div></div>
+      </div>
+      <div>
+        <div class="chart"><svg viewBox="0 0 520 300" id="ch" role="img" aria-label="Schéma zdvihu"></svg></div>
+        <div class="slip" aria-live="polite">
+          <dl id="slip"></dl>
+          <button class="btn navy" type="button" id="toForm">Přenést do poptávky</button>
+        </div>
+        <p class="note">Schéma je jen orientační. Zda zdvih půjde a jak, posoudíme podle místa a nákladu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prace">
+  <div class="wrap">
+    <h2>S čím pomůže jeřáb</h2>
+    <p class="sub">Typické zakázky, se kterými se lidé na jeřábnické práce obracejí. Jestli zvládneme i tu vaši, rádi probereme po telefonu.</p>
+    <div class="jobs">
+      <div><svg viewBox="0 0 54 54" fill="none" stroke="#1B2A41" stroke-width="2.5" aria-hidden="true"><path d="M4 44 L27 14 L50 44 Z M15 44 L27 28 L39 44"/></svg><h3>Krovy a vazníky</h3><p>Usazení dřevěných prvků střechy na stavbu.</p></div>
+      <div><svg viewBox="0 0 54 54" fill="none" stroke="#1B2A41" stroke-width="2.5" aria-hidden="true"><rect x="8" y="22" width="38" height="20"/><path d="M8 46 h38 M14 42 v4 M40 42 v4 M8 30 h38"/></svg><h3>Materiál</h3><p>Palety s cihlami, taškami nebo izolací na lešení či střechu.</p></div>
+      <div><svg viewBox="0 0 54 54" fill="none" stroke="#1B2A41" stroke-width="2.5" aria-hidden="true"><rect x="6" y="16" width="42" height="26"/><path d="M18 16 v26 M30 16 v26"/></svg><h3>Prefabrikáty</h3><p>Panely, stropní dílce a jiné betonové prvky.</p></div>
+      <div><svg viewBox="0 0 54 54" fill="none" stroke="#1B2A41" stroke-width="2.5" aria-hidden="true"><rect x="8" y="18" width="30" height="24"/><circle cx="23" cy="30" r="7"/><path d="M38 24 h8 v12 h-8"/></svg><h3>Technologie</h3><p>Stroje a zařízení, která je potřeba přesunout nebo usadit.</p></div>
+      <div><svg viewBox="0 0 54 54" fill="none" stroke="#1B2A41" stroke-width="2.5" aria-hidden="true"><path d="M27 6 v20 M27 26 q0 8 -6 8"/><path d="M12 42 h30" stroke="#F28C28" stroke-width="4"/></svg><h3>Na zakázku</h3><p>Jiný zdvih? Popište, co a kam potřebujete dostat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="postup">
+  <div class="wrap">
+    <h2 style="margin-bottom:36px">Jak to probíhá</h2>
+    <div class="st">
+      <div><b>1</b><h3>Zavoláte</h3><p>Nebo pošlete zadání zdvihu z formuláře.</p></div>
+      <div><b>2</b><h3>Upřesníme</h3><p>Co se zvedá, kolik to váží, kam to má jít a jak se na místo dostaneme.</p></div>
+      <div><b>3</b><h3>Domluvíme termín</h3><p>Den a čas, kdy jeřáb přijede na místo.</p></div>
+      <div><b>4</b><h3>Zdvih</h3><p>Náklad bezpečně přesuneme tam, kam potřebujete.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 style="margin-bottom:30px">Ze stavenišť</h2>
+    <div class="gal">
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:30px">Kontakt</h2>
+    <div class="cg">
+      <div class="cc">
+        <h3 style="font-size:34px">Ing. Iva Dobiášová</h3>
+        <dl>
+          <dt>Mobil</dt><dd><a href="tel:+420603838292">+420 603 838 292</a></dd>
+          <dt>E-mail</dt><dd><a href="mailto:iva.dobiasova@seznam.cz">iva.dobiasova@seznam.cz</a></dd>
+          <dt>Adresa</dt><dd>Ant. Štourače 708<br>593 01 Bystřice nad Pernštejnem</dd>
+        </dl>
+      </div>
+      <form id="f" novalidate>
+        <div class="two"><div><label for="n">Jméno</label><input id="n" autocomplete="name"></div><div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div></div>
+        <label for="e">E-mail</label><input id="e" type="email" autocomplete="email">
+        <label for="pl">Místo zakázky</label><input id="pl" placeholder="obec, ulice">
+        <label for="m">Zadání</label><textarea id="m"></textarea>
+        <p style="margin:16px 0 0"><button class="btn navy" type="submit">Odeslat poptávku</button></p>
+        <div class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Ing. Iva Dobiášová</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var st={co:"vazníky a krov",pristup:"zpevněný příjezd"};
+  document.querySelectorAll('[role=radiogroup]').forEach(function(g){
+    var bs=[].slice.call(g.querySelectorAll('.o'));
+    function sel(b,f){bs.forEach(function(x){x.setAttribute('aria-checked',x===b);x.tabIndex=x===b?0:-1});st[g.dataset.g]=b.dataset.v;if(f)b.focus();draw()}
+    bs.forEach(function(b,i){b.tabIndex=i?-1:0;b.addEventListener('click',function(){sel(b)});
+      b.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();sel(bs[(i+1)%bs.length],1)}if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();sel(bs[(i+bs.length-1)%bs.length],1)}})});
+  });
+  var w=document.getElementById('w'),d=document.getElementById('d');
+  w.addEventListener('input',draw);d.addEventListener('input',draw);
+  function t(){return (w.value/10).toFixed(1).replace('.',',')+' t'}
+  function draw(){
+    var dist=+d.value,wt=w.value/10;document.getElementById('wv').textContent=t();document.getElementById('dv').textContent=dist+' m';
+    var x0=70,x=x0+dist*13,ang=Math.atan2(150,x-x0),bx=x0+Math.cos(ang)*0,lx=x,ly=230-Math.min(170,60+dist*2);
+    var load='';
+    if(st.co==='vazníky a krov')load='<path d="M'+(x-40)+' 232 L'+x+' 206 L'+(x+40)+' 232 Z" fill="none" stroke="#F28C28" stroke-width="4"/>';
+    else if(st.co==='materiál na palety')load='<rect x="'+(x-22)+'" y="208" width="44" height="22" fill="#D9D6D0"/><rect x="'+(x-24)+'" y="230" width="48" height="5" fill="#F28C28"/>';
+    else if(st.co==='panely a prefabrikáty')load='<rect x="'+(x-44)+'" y="216" width="88" height="16" fill="#D9D6D0" stroke="#F28C28" stroke-width="2"/>';
+    else if(st.co==='stroj nebo technologie')load='<rect x="'+(x-24)+'" y="200" width="48" height="32" fill="#2D3138" stroke="#F28C28" stroke-width="3"/><circle cx="'+x+'" cy="216" r="8" fill="none" stroke="#F28C28" stroke-width="3"/>';
+    else load='<text x="'+x+'" y="228" text-anchor="middle" font-family="Big Shoulders Display" font-weight="800" font-size="30" fill="#F28C28">?</text>';
+    var ground=st.pristup==='nezpevněný terén'?'<path d="M0 262 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#8C7A5B" stroke-width="4" fill="none"/>':(st.pristup==='úzká ulice'?'<rect x="0" y="246" width="16" height="18" fill="#4A5D79"/><rect x="128" y="246" width="16" height="18" fill="#4A5D79"/>':'');
+    var s='<rect width="520" height="300" fill="#22344F"/>'+
+      '<g stroke="#34496A" stroke-width="1">'+[1,2,3,4,5,6,7,8,9].map(function(i){return '<line x1="'+(x0+i*39)+'" y1="20" x2="'+(x0+i*39)+'" y2="262"/>'}).join('')+'</g>'+
+      '<rect x="0" y="262" width="520" height="38" fill="#2D3138"/>'+ground+
+      '<rect x="30" y="232" width="84" height="30" fill="#F28C28"/><circle cx="48" cy="264" r="9" fill="#1B2A41"/><circle cx="96" cy="264" r="9" fill="#1B2A41"/>'+
+      '<line x1="'+x0+'" y1="232" x2="'+(lx+20)+'" y2="'+(ly-10)+'" stroke="#F28C28" stroke-width="8" stroke-linecap="round"/>'+
+      '<line x1="'+(lx)+'" y1="'+(ly-4)+'" x2="'+lx+'" y2="200" stroke="#E3ECF3" stroke-width="2"/>'+load+
+      '<line x1="'+x0+'" y1="282" x2="'+x+'" y2="282" stroke="#E3ECF3" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>'+
+      '<text x="'+((x0+x)/2)+'" y="296" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="14" fill="#E3ECF3">'+dist+' m</text>'+
+      '<text x="'+(x+50>500?x-50:x+50)+'" y="196" text-anchor="middle" font-family="Barlow" font-weight="700" font-size="15" fill="#fff">'+t()+'</text>'+
+      '<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#E3ECF3"/></marker></defs>';
+    document.getElementById('ch').innerHTML=s;
+    document.getElementById('slip').innerHTML='<dt>Náklad</dt><dd>'+st.co+'</dd><dt>Hmotnost</dt><dd>asi '+t()+'</dd><dt>Vzdálenost</dt><dd>asi '+dist+' m od místa jeřábu</dd><dt>Příjezd</dt><dd>'+st.pristup+'</dd>';
+  }
+  document.getElementById('toForm').addEventListener('click',function(){
+    document.getElementById('m').value='Dobrý den, poptávám jeřábnické práce.\nNáklad: '+st.co+'\nHmotnost: asi '+t()+'\nVzdálenost: asi '+d.value+' m\nPříjezd: '+st.pristup;
+    document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});setTimeout(function(){document.getElementById('n').focus({preventScroll:true})},500)});
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').style.display='block'});
+  draw();
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=iva-dobiasova&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

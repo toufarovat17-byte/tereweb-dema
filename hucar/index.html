@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HUCAR s.r.o. – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Figtree:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --navy:#13233F; --navy2:#1C3157; --red:#D4232B; --blue:#2F6FD1; --sky:#DCE8F8;
+  --paper:#F1F4F8; --white:#FFFFFF; --amber:#F6B83C; --ink:#16202E; --muted:#4D5B70;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Figtree",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Archivo",sans-serif;font-stretch:125%;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.demo{background:var(--amber);color:var(--navy);font-size:14px;text-align:center;padding:8px 14px}
+header.nav{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:4px solid var(--red)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{font-family:"Archivo";font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:.02em}
+.brand small{display:block;font-size:12px;opacity:.75;letter-spacing:.04em}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.85}.nav ul a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:6px;padding:12px 18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:#B51C23}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+/* hero */
+.hero{background:var(--navy);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:0}
+.hero h1{font-size:clamp(34px,4.6vw,60px);font-weight:800;text-transform:uppercase}
+.hero h1 span{display:block;color:var(--sky);font-weight:700;font-size:.5em;margin-top:12px;letter-spacing:.02em}
+.hero p.lead{font-size:19px;max-width:520px;color:#D6E0EE;margin:22px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+.bay{position:relative;align-self:end}
+.bay svg{width:100%;height:auto;display:block}
+.lift{animation:lift 1.6s cubic-bezier(.4,.0,.2,1) .3s both}
+@keyframes lift{from{transform:translateY(46px)}to{transform:translateY(0)}}
+.scan{animation:scan 2.4s ease-in-out 1.9s 2 both}
+@keyframes scan{0%{transform:translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateX(420px);opacity:0}}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:var(--red);color:#fff}
+.strip div{padding:16px 18px;border-right:1px solid rgba(255,255,255,.25);font-weight:600;font-size:15px}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-family:"Archivo";font-stretch:125%;font-size:19px}
+/* order */
+section{padding:84px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;color:var(--navy);text-transform:uppercase;max-width:720px}
+.sec-h p{max-width:420px;color:var(--muted);margin:0}
+.order{background:var(--paper)}
+.order-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+.car-card{background:#fff;border:1px solid #D3DBE6;border-radius:10px;padding:18px}
+.car-card svg{width:100%;height:auto;display:block}
+.hot{cursor:pointer}
+.hot circle.ring{fill:#fff;stroke:var(--blue);stroke-width:3;transition:fill .2s}
+.hot text{font:700 15px "Figtree";fill:var(--blue);pointer-events:none}
+.hot[aria-pressed="true"] circle.ring{fill:var(--red);stroke:var(--red)}
+.hot[aria-pressed="true"] text{fill:#fff}
+.hot:focus{outline:none}.hot:focus-visible circle.ring{stroke:var(--amber);stroke-width:5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:2px solid #C5D1E2;background:#fff;border-radius:999px;padding:7px 14px;font:600 14px "Figtree";color:var(--navy);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:8px;overflow:hidden;margin:4px 0 12px}
+.seg button{border:0;background:#fff;padding:8px 14px;font:600 14px "Figtree";color:var(--navy);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.ticket{background:var(--navy);color:#fff;border-radius:10px;padding:24px;position:sticky;top:90px}
+.ticket h3{font-size:22px;text-transform:uppercase;border-bottom:2px dashed rgba(255,255,255,.3);padding-bottom:12px;margin-bottom:12px}
+.ticket .no{font-size:13px;color:var(--amber);letter-spacing:.08em;font-weight:700}
+.ticket ul{list-style:none;margin:0 0 14px;padding:0;min-height:60px}
+.ticket li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.ticket li b{display:block;font-size:16px}
+.ticket li span{color:#B9C7DB;font-size:14px}
+.ticket .empty{color:#9FB0C8;font-style:italic}
+.ticket .row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}
+.ticket label{font-size:14px;color:#C9D5E6}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--navy)}
+.svc article{padding:24px 20px 26px;border-right:1px solid #D9E0EA;border-bottom:1px solid #D9E0EA}
+.svc article:nth-child(4n){border-right:0}
+.svc svg{width:42px;height:42px;margin-bottom:12px}
+.svc h3{font-size:18px;text-transform:uppercase;color:var(--navy);margin-bottom:8px}
+.svc p{margin:0;font-size:15px;color:var(--muted)}
+/* rule */
+.rule{background:var(--blue);color:#fff;padding:70px 0}
+.rule .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center}
+.rule blockquote{margin:0;font-family:"Archivo";font-stretch:125%;font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.25}
+.rule h2{font-size:16px;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.facts div{background:rgba(255,255,255,.12);border-radius:8px;padding:14px 16px;font-size:15px}
+/* stk */
+.stk-line{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:10px}
+.stk-line:before{content:"";position:absolute;left:4%;right:4%;top:27px;height:4px;background:repeating-linear-gradient(90deg,var(--navy) 0 18px,transparent 18px 28px)}
+.step{position:relative;padding:0 14px}
+.step i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;border:4px solid var(--navy);font-style:normal;font-family:"Archivo";font-weight:800;color:var(--red);font-size:20px;position:relative;margin-bottom:14px}
+.step h3{font-size:17px;text-transform:uppercase;color:var(--navy);margin-bottom:6px}
+.step p{margin:0;font-size:15px;color:var(--muted)}
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:180px 180px;gap:12px}
+.ph{border-radius:8px;display:flex;align-items:end;padding:14px;color:#fff;font-weight:600;font-size:14px;background:var(--navy2);position:relative;overflow:hidden}
+.ph:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px)}
+.ph span{position:relative}
+.ph.big{grid-row:span 2;background:var(--red)}
+.ph.b{background:var(--blue)}
+/* contact */
+.contact{background:var(--paper)}
+.c-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}
+.c-card{background:var(--navy);color:#fff;border-radius:10px;padding:28px}
+.c-card dl{margin:0}
+.c-card dt{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9FB4D3;margin-top:16px}
+.c-card dd{margin:2px 0 0;font-size:18px;font-weight:600}
+.c-card a{text-decoration:none}.c-card a:hover{text-decoration:underline}
+form{background:#fff;border-radius:10px;padding:26px;border:1px solid #D3DBE6}
+form label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px;color:var(--navy)}
+input,textarea,select{width:100%;padding:11px 12px;border:2px solid #C9D3E1;border-radius:6px;font:inherit;font-size:16px;background:#fff}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{margin-top:14px;padding:12px 14px;background:#E6F0FC;border-left:4px solid var(--blue);border-radius:4px;display:none}
+footer{background:var(--navy);color:#B9C7DB;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:920px){
+  .nav ul{display:none}
+  .hero .wrap,.order-grid,.rule .wrap,.c-grid{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr 1fr}.svc article:nth-child(2n){border-right:0}
+  .strip{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:0}
+  .stk-line{grid-template-columns:1fr 1fr;gap:26px}.stk-line:before{display:none}
+  .gal{grid-template-columns:1fr 1fr;grid-template-rows:150px 150px 150px}.ph.big{grid-column:span 2;grid-row:auto}
+  .ticket{position:static}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .svc{grid-template-columns:1fr}.svc article{border-right:0}
+  .facts,.two{grid-template-columns:1fr}
+  .brand small{display:none}
+  .nav .btn{padding:10px 12px;font-size:14px}
+  section{padding:60px 0}
+}
+@media (prefers-reduced-motion:reduce){.lift,.scan{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo">Návrh nového webu pro <b>HUCAR s.r.o.</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="HUCAR, úvod">
+      <svg width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><path d="M3 24 C6 13 14 8 24 8 C33 8 39 13 43 20" fill="none" stroke="#D4232B" stroke-width="3.5" stroke-linecap="round"/><circle cx="12" cy="26" r="5" fill="none" stroke="#fff" stroke-width="3"/><circle cx="34" cy="26" r="5" fill="none" stroke="#fff" stroke-width="3"/><path d="M17 26h12" stroke="#fff" stroke-width="3"/></svg>
+      <span><b>HUCAR</b><small>Autoservis · Bystřice n. P.</small></span>
+    </a>
+    <ul>
+      <li><a href="#zakazka">Zakázkový list</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#stk">STK</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn btn-red" href="tel:+420566520705">Zavolat</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1>Autoservis, pneu a myčka <span>Bystřice nad Pernštejnem, Nádražní 85</span></h1>
+      <p class="lead">Servis osobních aut i dodávek všech značek. Diagnostika, brzdy, geometrie, klimatizace, autoskla, příprava na STK a ruční mytí, všechno na jednom místě na Nádražní ulici.</p>
+      <div class="cta">
+        <a class="btn btn-red" href="#zakazka">Sestavit zakázku</a>
+        <a class="btn btn-ghost" href="tel:+420605146970">Mobil 605 146 970</a>
+      </div>
+    </div>
+    <div class="bay" aria-hidden="true">
+      <svg viewBox="0 0 520 330">
+        <rect x="0" y="0" width="520" height="330" fill="#1C3157"/>
+        <g opacity=".5"><rect x="30" y="34" width="120" height="90" fill="#13233F"/><rect x="370" y="34" width="120" height="90" fill="#13233F"/><rect x="190" y="20" width="140" height="10" fill="#D4232B"/></g>
+        <g stroke="#2E4670" stroke-width="2"><line x1="40" y1="52" x2="140" y2="52"/><line x1="40" y1="72" x2="140" y2="72"/><line x1="40" y1="92" x2="140" y2="92"/><line x1="380" y1="52" x2="480" y2="52"/><line x1="380" y1="72" x2="480" y2="72"/><line x1="380" y1="92" x2="480" y2="92"/></g>
+        <rect x="70" y="140" width="16" height="170" fill="#3A5584"/><rect x="434" y="140" width="16" height="170" fill="#3A5584"/>
+        <rect x="0" y="306" width="520" height="24" fill="#0E1A30"/>
+        <g class="lift">
+          <rect x="86" y="230" width="348" height="10" fill="#F6B83C"/>
+          <g transform="translate(96,128)">
+            <path d="M10 92 L10 66 Q12 50 40 46 L96 40 Q128 10 170 8 L236 8 Q268 10 290 40 L318 46 Q330 50 330 66 L330 92 Z" fill="#fff"/>
+            <path d="M108 40 Q134 18 170 16 L200 16 L200 40 Z M208 16 L236 16 Q260 18 278 40 L208 40 Z" fill="#9CC0F0"/>
+            <rect x="10" y="62" width="320" height="6" fill="#D4232B"/>
+            <circle cx="80" cy="94" r="26" fill="#13233F"/><circle cx="80" cy="94" r="11" fill="#C9D3E1"/>
+            <circle cx="262" cy="94" r="26" fill="#13233F"/><circle cx="262" cy="94" r="11" fill="#C9D3E1"/>
+            <rect x="316" y="52" width="12" height="8" rx="2" fill="#F6B83C"/>
+          </g>
+        </g>
+        <rect class="scan" x="60" y="110" width="6" height="140" fill="#F6B83C" opacity=".85"/>
+      </svg>
+    </div>
+  </div>
+  <div class="strip">
+    <div><b>Po až Pá</b>8.00 až 16.00</div>
+    <div><b>Mimo dobu</b>po předchozí domluvě</div>
+    <div><b>Osobní i dodávky</b>všechny značky</div>
+    <div><b>Plátci DPH</b>servis i pro firemní flotily</div>
+  </div>
+</section>
+
+<section class="order" id="zakazka">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Co má vaše auto za sebou?</h2>
+      <p>Klikněte na místa na voze nebo vyberte služby níže. Zakázkový list vpravo se sestaví sám a jedním tlačítkem ho pošlete do poptávky.</p>
+    </div>
+    <div class="order-grid">
+      <div class="car-card">
+        <div class="seg" role="group" aria-label="Typ vozu">
+          <button type="button" data-veh="Osobní auto" aria-pressed="true">Osobní auto</button>
+          <button type="button" data-veh="Dodávka" aria-pressed="false">Dodávka</button>
+        </div>
+        <svg id="carsvg" viewBox="0 0 640 300" role="img" aria-label="Schéma vozu s místy servisu">
+          <g id="body-car">
+            <path d="M40 200 L40 160 Q44 138 90 132 L170 122 Q216 72 290 68 L390 68 Q440 72 480 122 L560 134 Q600 140 600 166 L600 200 Z" fill="#E3EAF4" stroke="#13233F" stroke-width="3"/>
+            <path d="M186 122 Q226 86 290 82 L330 82 L330 122 Z M342 82 L390 82 Q430 86 460 122 L342 122 Z" fill="#B7D0F2" stroke="#13233F" stroke-width="2"/>
+          </g>
+          <g id="body-van" style="display:none">
+            <path d="M40 200 L40 150 Q42 130 70 124 L150 112 L190 60 Q198 50 214 50 L590 50 Q604 50 604 64 L604 200 Z" fill="#E3EAF4" stroke="#13233F" stroke-width="3"/>
+            <path d="M162 112 L196 66 Q200 62 210 62 L260 62 L260 112 Z" fill="#B7D0F2" stroke="#13233F" stroke-width="2"/>
+            <line x1="420" y1="56" x2="420" y2="196" stroke="#13233F" stroke-width="2"/>
+          </g>
+          <circle cx="140" cy="204" r="40" fill="#13233F"/><circle cx="140" cy="204" r="17" fill="#C9D3E1"/>
+          <circle cx="500" cy="204" r="40" fill="#13233F"/><circle cx="500" cy="204" r="17" fill="#C9D3E1"/>
+          <line x1="20" y1="246" x2="620" y2="246" stroke="#9AA9BF" stroke-width="2" stroke-dasharray="8 8"/>
+        </svg>
+        <div class="chips" id="chips" role="group" aria-label="Služby"></div>
+      </div>
+      <aside class="ticket" aria-live="polite">
+        <div class="no" id="tno">ZAKÁZKOVÝ LIST</div>
+        <h3>Váš vůz: <span id="tveh">Osobní auto</span></h3>
+        <ul id="tlist"><li class="empty">Zatím nic nevybráno. Klikněte na vůz nebo na služby.</li></ul>
+        <label for="when">Kdy by se vám to hodilo?</label>
+        <select id="when">
+          <option>Co nejdříve</option><option>Tento týden</option><option>Příští týden</option><option>Mimo pracovní dobu, po domluvě</option>
+        </select>
+        <p style="margin:16px 0 0"><button class="btn btn-red" type="button" id="toForm" style="width:100%;justify-content:center">Přenést do poptávky</button></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Osm stanovišť jedné dílny</h2>
+      <p>Na jednom místě opravíme prakticky kteroukoliv část vozu, přezujeme, seřídíme a předáme ručně umytý.</p>
+    </div>
+    <div class="svc">
+      <article><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="4" y="12" width="26" height="18" fill="none" stroke="#2F6FD1" stroke-width="3"/><path d="M30 17h6v8h-6M10 12V7h12v5" fill="none" stroke="#2F6FD1" stroke-width="3"/></svg><h3>Autoservis</h3><p>Servisní a garanční prohlídky, olej a kapaliny, rozvody, spojky a diagnostika Bosch.</p></article>
+      <article><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="16" fill="none" stroke="#2F6FD1" stroke-width="3"/><circle cx="21" cy="21" r="6" fill="none" stroke="#2F6FD1" stroke-width="3"/></svg><h3>Pneuservis</h3><p>Přezutí, vyvážení, opravy defektů, TPMS senzory, prodej pneu a disků i uskladnění.</p></article>
+      <article><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 4v34M6 12l30 18M6 30l30-18" stroke="#2F6FD1" stroke-width="3"/></svg><h3>Klimaservis</h3><p>Plnění a výměna náplně, proplach systému, hledání úniků, odstranění plísní a zápachu.</p></article>
+      <article><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M4 30h34M10 30V14M32 30V14M10 14l22 0" fill="none" stroke="#2F6FD1" stroke-width="3"/><circle cx="21" cy="14" r="3" fill="#D4232B"/></svg><h3>Geometrie</h3><p>Diagnostika a seřízení přední i zadní nápravy na zařízení Bosch s 8 CCD kamerami.</p></article>
+      <article><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M6 32 L10 10 L32 10 L36 32 Z" fill="none" stroke="#2F6FD1" stroke-width="3"/><path d="M14 16l6 8" stroke="#D4232B" stroke-width="3"/></svg><h3>Autoskloservis</h3><p>Výměna a montáž všech oken na voze. Pojištění čelního skla vyřídíme za vás.</p></article>
+      <article><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15" fill="none" stroke="#2F6FD1" stroke-width="3"/><path d="M8 14a16 16 0 0 1 10-8" stroke="#D4232B" stroke-width="5" fill="none"/></svg><h3>Brzdové centrum</h3><p>Segmenty, kotouče, bubny, lanovody i hydraulika. Kontrola na brzdové stolici s protokolem.</p></article>
+      <article><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 6 C14 16 12 20 12 25 a9 9 0 0 0 18 0 C30 20 28 16 21 6Z" fill="none" stroke="#2F6FD1" stroke-width="3"/></svg><h3>Myčka</h3><p>Exteriér i interiér. Vysokotlaký čistič s párou, extraktor a technologie Kärcher.</p></article>
+      <article><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="7" y="6" width="28" height="30" rx="3" fill="none" stroke="#2F6FD1" stroke-width="3"/><path d="M13 21l6 6 10-12" fill="none" stroke="#D4232B" stroke-width="3"/></svg><h3>Příprava na STK</h3><p>Prohlédneme, připravíme a vůz na STK odvezeme. Vrátíme ho s platnou technickou.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="rule">
+  <div class="wrap">
+    <div>
+      <h2>Naše pravidlo</h2>
+      <blockquote>„Zákazník, který si k nám přijede vyměnit žárovku, dostane stejně kvalitní služby jako velká firma s celým vozovým parkem.“</blockquote>
+    </div>
+    <div>
+      <p style="margin:0;font-size:18px">Starat se umíme o jedno rodinné auto i o kompletní údržbu firemní flotily. Ke každé zakázce přistupujeme individuálně a k brzdám zvlášť odpovědně, protože auto, které nebrzdí, ohrožuje všechny.</p>
+      <div class="facts">
+        <div>Diagnostika závad zařízením Bosch</div>
+        <div>Brzdová stolice a protokol o měření</div>
+        <div>Uskladnění sezónních pneu a disků</div>
+        <div>Recyklaci starých pneu při koupi nových zajistíme</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stk">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>STK bez starostí</h2>
+      <p>Blíží se termín technické? Nemusíte nikam jezdit ani stát ve frontě.</p>
+    </div>
+    <div class="stk-line">
+      <div class="step"><i>1</i><h3>Zavoláte</h3><p>Domluvíme termín, kdy vůz přivezete.</p></div>
+      <div class="step"><i>2</i><h3>Přivezete auto</h3><p>Na Nádražní 85, vjezd do areálu je z ulice Bratrská.</p></div>
+      <div class="step"><i>3</i><h3>Připravíme a odvezeme</h3><p>Auto prohlédneme, připravíme a na STK ho odvezeme my.</p></div>
+      <div class="step"><i>4</i><h3>Vyzvednete</h3><p>Vůz vrátíme se vším potřebným a s platnou STK.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><h2>Z dílny</h2><p>Místo pro fotky haly, zvedáků, geometrie a hotových aut.</p></div>
+    <div class="gal">
+      <div class="ph big"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph b"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph b"><span>Sem přijdou fotky vašich zakázek</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="sec-h"><h2>Kontakt a poptávka</h2><p>Zavolejte, napište, nebo pošlete zakázkový list formulářem.</p></div>
+    <div class="c-grid">
+      <div class="c-card">
+        <h3 style="font-size:24px;text-transform:uppercase">HUCAR s.r.o.</h3>
+        <dl>
+          <dt>Adresa</dt><dd>Nádražní 85<br>593 01 Bystřice nad Pernštejnem</dd>
+          <dt>Vjezd</dt><dd style="font-weight:500;font-size:16px">do areálu z ulice Bratrská</dd>
+          <dt>Telefon</dt><dd><a href="tel:+420566520705">+420 566 520 705</a></dd>
+          <dt>Mobil</dt><dd><a href="tel:+420605146970">+420 605 146 970</a></dd>
+          <dt>E-mail</dt><dd><a href="mailto:hucar@email.cz">hucar@email.cz</a></dd>
+          <dt>Provozní doba</dt><dd style="font-weight:500;font-size:16px">Pondělí až pátek 8.00 až 16.00<br>mimo pracovní dobu po předchozí domluvě</dd>
+        </dl>
+      </div>
+      <form id="f" novalidate>
+        <div class="two">
+          <div><label for="n">Jméno</label><input id="n" autocomplete="name"></div>
+          <div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
+        </div>
+        <label for="e">E-mail</label><input id="e" type="email" autocomplete="email">
+        <label for="car">Značka a model vozu</label><input id="car" placeholder="např. Škoda Octavia, 2016">
+        <label for="m">Co potřebujete</label><textarea id="m"></textarea>
+        <p style="margin:16px 0 0"><button class="btn btn-red" type="submit">Odeslat poptávku</button></p>
+        <div class="msg" id="msg" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 HUCAR s.r.o.</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var S=[
+    {k:"motor",n:"Motor a olej",d:"prohlídka, olej a kapaliny, diagnostika",x:{car:[530,150],van:[80,165]}},
+    {k:"brzdy",n:"Brzdy",d:"kotouče, destičky, kapalina, brzdová stolice",x:{car:[140,204],van:[140,204]}},
+    {k:"pneu",n:"Pneu a kola",d:"přezutí, vyvážení, defekt, uskladnění",x:{car:[500,262],van:[500,262]}},
+    {k:"klima",n:"Klimatizace",d:"náplň, proplach, zápach",x:{car:[300,104],van:[230,90]}},
+    {k:"sklo",n:"Autosklo",d:"výměna skla, vyřízení pojistky",x:{car:[400,104],van:[180,96]}},
+    {k:"geo",n:"Geometrie",d:"seřízení přední a zadní nápravy",x:{car:[140,262],van:[140,262]}},
+    {k:"stk",n:"Příprava na STK",d:"prohlídka a odvoz na STK",x:{car:[320,170],van:[350,130]}},
+    {k:"myti",n:"Mytí",d:"exteriér a interiér",x:{car:[580,180],van:[520,100]}}
+  ];
+  var sel={},veh="Osobní auto",svg=document.getElementById('carsvg'),chips=document.getElementById('chips');
+  var NS="http://www.w3.org/2000/svg",hots={};
+  S.forEach(function(s,i){
+    var g=document.createElementNS(NS,'g');g.setAttribute('class','hot');g.setAttribute('tabindex','0');g.setAttribute('role','button');
+    g.setAttribute('aria-pressed','false');g.setAttribute('aria-label',s.n);
+    var c=document.createElementNS(NS,'circle');c.setAttribute('class','ring');c.setAttribute('r','17');
+    var t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('dy','5');t.textContent=i+1;
+    var ti=document.createElementNS(NS,'title');ti.textContent=s.n;
+    g.appendChild(ti);g.appendChild(c);g.appendChild(t);svg.appendChild(g);hots[s.k]=g;
+    g.addEventListener('click',function(){tog(s.k)});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(s.k)}});
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=(i+1)+' · '+s.n;b.setAttribute('aria-pressed','false');b.dataset.k=s.k;
+    b.addEventListener('click',function(){tog(s.k)});chips.appendChild(b);
+  });
+  function place(){S.forEach(function(s){var p=veh==="Dodávka"?s.x.van:s.x.car;hots[s.k].setAttribute('transform','translate('+p[0]+','+p[1]+')')})}
+  function tog(k){sel[k]=!sel[k];render()}
+  function render(){
+    var ul=document.getElementById('tlist');ul.innerHTML='';var any=false;
+    S.forEach(function(s){
+      var on=!!sel[s.k];hots[s.k].setAttribute('aria-pressed',on);
+      chips.querySelector('[data-k="'+s.k+'"]').setAttribute('aria-pressed',on);
+      if(on){any=true;var li=document.createElement('li');li.innerHTML='<b>'+s.n+'</b><span>'+s.d+'</span>';ul.appendChild(li)}
+    });
+    if(!any)ul.innerHTML='<li class="empty">Zatím nic nevybráno. Klikněte na vůz nebo na služby.</li>';
+    document.getElementById('tveh').textContent=veh;
+  }
+  document.querySelectorAll('[data-veh]').forEach(function(b){b.addEventListener('click',function(){
+    veh=b.dataset.veh;document.querySelectorAll('[data-veh]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    document.getElementById('body-car').style.display=veh==="Dodávka"?'none':'';document.getElementById('body-van').style.display=veh==="Dodávka"?'':'none';
+    place();render();})});
+  document.getElementById('tno').textContent='ZAKÁZKOVÝ LIST Č. '+(100+Math.floor(Math.random()*900));
+  document.getElementById('toForm').addEventListener('click',function(){
+    var items=S.filter(function(s){return sel[s.k]}).map(function(s){return '- '+s.n});
+    var txt='Vůz: '+veh+'\nTermín: '+document.getElementById('when').value+'\n'+(items.length?'Potřebuji:\n'+items.join('\n'):'Potřebuji poradit, co autu je.');
+    document.getElementById('m').value=txt;document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){document.getElementById('n').focus({preventScroll:true})},500);
+  });
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('msg').style.display='block'});
+  place();render();
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=hucar&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>
