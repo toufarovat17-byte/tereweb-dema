@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ing. Aleš Horák – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,500..900&family=Public+Sans:wght@400;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --kapusta:#1D3B2A;
+  --list:#3E7D45;
+  --mrkev:#F47C20;
+  --repa:#9B1D4A;
+  --krida:#F4F7F1;
+  --bila:#FFFFFF;
+  --text:#18271E;
+  --muted:#4A5B50;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bila);color:var(--text);font-family:"Public Sans",system-ui,sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:"Anybody",sans-serif;font-stretch:72%;font-weight:800;line-height:1;margin:0 0 .4em;text-transform:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mrkev);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.pruh{background:var(--kapusta);color:#e7f0e9;text-align:center;font-size:14px;padding:8px 16px}
+.pruh b{color:#FFB27A}
+header{border-bottom:2px solid var(--kapusta);background:var(--bila)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;max-width:1180px;margin:0 auto}
+.znak{display:flex;gap:10px;align-items:center;text-decoration:none;font-family:"Anybody",sans-serif;font-stretch:80%;font-weight:800;font-size:22px;color:var(--kapusta)}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--list);text-decoration:underline}
+.btn{display:inline-block;background:var(--mrkev);color:#1a0f05;font:700 16px "Public Sans",sans-serif;padding:12px 22px;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff9446}
+.btn.tmave{background:var(--kapusta);color:#fff}
+.btn.tmave:hover{background:#2c5a40}
+@media (max-width:820px){.nav ul{display:none}}
+
+/* HERO */
+.hero{padding:54px 0 0;background:var(--krida)}
+.hero h1{font-size:clamp(48px,10vw,150px);color:var(--kapusta);font-stretch:58%;letter-spacing:-.01em;max-width:11ch}
+.hero-radek{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-end}
+.hero p{max-width:40ch;font-size:19px;color:var(--muted);margin:0 0 14px}
+.hero .misto{font-weight:700;color:var(--repa)}
+.zahony{display:block;width:100%;height:auto;margin-top:30px}
+.rost{transform-box:fill-box;transform-origin:50% 100%;animation:rust .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rust{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.rost{animation:none}}
+@media (max-width:700px){.zahony{height:170px}}
+
+section{padding:84px 0}
+h2{font-size:clamp(38px,5.4vw,68px);color:var(--kapusta)}
+.perex{max-width:60ch;color:var(--muted);margin:0 0 30px}
+
+/* Sezóna */
+.sezona{background:var(--kapusta);color:#e7f0e9}
+.sezona h2{color:#fff}
+.sezona .perex{color:#c4d6c9}
+.mesice{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-bottom:22px}
+.mesice button{font:700 14px "Public Sans",sans-serif;padding:12px 0;border:0;border-radius:3px;background:#2c5a40;color:#e7f0e9;cursor:pointer}
+.mesice button[aria-pressed=true]{background:var(--mrkev);color:#1a0f05}
+.mesice button:hover{background:#3d7353}
+.mesice button[aria-pressed=true]:hover{background:#ff9446}
+.zelenina{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.zel{position:relative}
+.zel input{position:absolute;opacity:0}
+.zel label{display:flex;align-items:center;gap:10px;background:#244a35;border:2px solid transparent;border-radius:6px;padding:10px;cursor:pointer;font-weight:600;font-size:15px;min-height:60px;transition:opacity .2s}
+.zel.mimo label{opacity:.38}
+.zel input:checked+label{border-color:var(--mrkev);background:#2f5c43}
+.zel input:focus-visible+label{outline:3px solid var(--mrkev);outline-offset:2px}
+.zel svg{flex:0 0 34px}
+.souhrn{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid #3d6a4f;padding-top:18px}
+.souhrn p{margin:0;font-size:15px;color:#c4d6c9;max-width:60ch}
+@media (max-width:640px){.mesice{grid-template-columns:repeat(6,1fr)}}
+
+/* Co pěstujeme */
+.radky{border-top:2px solid var(--kapusta)}
+.radek{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid #d5ded8;align-items:baseline}
+.radek h3{font-size:30px;color:var(--list)}
+.radek p{margin:0;font-size:18px}
+@media (max-width:700px){.radek{grid-template-columns:1fr;gap:4px}}
+
+/* Proč */
+.proc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.citat{font-family:"Anybody",sans-serif;font-stretch:65%;font-weight:700;font-size:clamp(30px,4vw,48px);line-height:1.05;color:var(--repa);margin:0}
+.body{list-style:none;padding:0;margin:0}
+.body li{padding:14px 0 14px 40px;border-bottom:1px dashed #b9c7bd;position:relative}
+.body li::before{content:"";position:absolute;left:6px;top:20px;width:18px;height:10px;border-radius:0 0 18px 18px;background:var(--list)}
+@media (max-width:760px){.proc{grid-template-columns:1fr}}
+
+/* Galerie */
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:20px;font-weight:600;color:var(--kapusta);
+  background:repeating-linear-gradient(170deg,#e4ecdf 0 22px,#d3e0cc 22px 26px)}
+.ph:nth-child(2){background:repeating-linear-gradient(170deg,#f7e3d2 0 22px,#efd0b6 22px 26px)}
+.ph:nth-child(3){background:repeating-linear-gradient(170deg,#efdbe3 0 22px,#e2c3d0 22px 26px)}
+.ph span{background:var(--bila);padding:8px 12px}
+@media (max-width:760px){.galerie{grid-template-columns:1fr}}
+
+/* Kontakt */
+.kontakt-sekce{background:var(--krida)}
+.kontakt{display:grid;grid-template-columns:1fr 1.15fr;gap:34px}
+.vizitka{border:2px solid var(--kapusta);padding:26px;background:var(--bila)}
+.vizitka h3{font-size:34px;color:var(--kapusta)}
+.vizitka p{margin:0 0 14px}
+.vizitka a{font-weight:700;font-size:20px;text-decoration:none}
+.vizitka a:hover{text-decoration:underline}
+.vizitka small{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--repa);font-weight:700}
+form{display:grid;gap:14px;background:var(--bila);padding:26px;border:2px solid var(--kapusta)}
+form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+form input,form textarea{font:16px "Public Sans",sans-serif;padding:11px;border:1.5px solid #a9b8ad;border-radius:4px;width:100%}
+form textarea{min-height:130px}
+.ok{display:none;margin:0;background:#e9f4ec;border-left:4px solid var(--list);padding:12px}
+.ok.vid{display:block}
+@media (max-width:820px){.kontakt{grid-template-columns:1fr}}
+footer{background:var(--kapusta);color:#c4d6c9;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Ing. Aleš Horák</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <nav class="nav" aria-label="Hlavní navigace">
+    <a class="znak" href="#top">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#1D3B2A"/><path d="M19 30V17" stroke="#F4F7F1" stroke-width="2.5"/><path d="M19 19c-6 0-9-4-9-9 6 0 9 4 9 9zM19 17c0-5 3-8 9-8 0 6-3 8-9 8z" fill="#3E7D45" stroke="#F4F7F1" stroke-width="1.2"/><path d="M14 30h10" stroke="#F47C20" stroke-width="3"/></svg>
+      <span>Ing. Aleš Horák<small style="display:block;font:600 12px 'Public Sans',sans-serif;color:#4A5B50">ekologická farma Lesoňovice</small></span>
+    </a>
+    <ul>
+      <li><a href="#sezona">Sezóna</a></li>
+      <li><a href="#pestujeme">Co pěstujeme</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn tmave" href="tel:+420775045957">Zavolat</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-radek">
+      <h1 id="h1">Biozelenina z&nbsp;Lesoňovic</h1>
+      <div>
+        <p>Ekologická farma Ing. Aleše Horáka. Pěstujeme zeleninu, bylinky i jahody, kousek od Bystřice nad Pernštejnem.</p>
+        <p class="misto">Lesoňovice 5, Bystřice nad Pernštejnem</p>
+        <a class="btn" href="#sezona">Co teď roste</a>
+      </div>
+    </div>
+  </div>
+  <svg class="zahony" viewBox="0 0 1440 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustrace záhonů se zeleninou">
+    <rect y="150" width="1440" height="100" fill="#5B4636"/>
+    <g fill="#6E5644"><rect y="164" width="1440" height="14"/><rect y="196" width="1440" height="14"/><rect y="228" width="1440" height="14"/></g>
+    <g id="rostliny"></g>
+  </svg>
+</section>
+
+<section class="sezona" id="sezona" aria-labelledby="h-sez">
+  <div class="wrap">
+    <h2 id="h-sez">Co teď roste?</h2>
+    <p class="perex">Vyberte měsíc a uvidíte, co z naší zeleniny má obvykle sezónu. Klikněte na to, o co máte zájem, a pošlete nám poptávku. Co je zrovna k mání, vám řekneme po telefonu.</p>
+    <div class="mesice" id="mesice" role="group" aria-label="Měsíc"></div>
+    <div class="zelenina" id="zelenina"></div>
+    <div class="souhrn">
+      <p id="vybrano" aria-live="polite">Zatím nic nevybráno.</p>
+      <button class="btn" type="button" id="prenest">Poslat zájem</button>
+    </div>
+  </div>
+</section>
+
+<section id="pestujeme" aria-labelledby="h-pes">
+  <div class="wrap">
+    <h2 id="h-pes">Co pěstujeme</h2>
+    <p class="perex">Všechno roste na naší ekologické farmě v Lesoňovicích.</p>
+    <div class="radky">
+      <div class="radek"><h3>Košťáloviny</h3><p>Brokolice, brukev, kapusta, kapusta růžičková a kadeřávek.</p></div>
+      <div class="radek"><h3>Kořenová</h3><p>Mrkev, celer, pastinák, ředkev a ředkvičky.</p></div>
+      <div class="radek"><h3>Plodová</h3><p>Rajčata, papriky, okurky, cukety a dýně hokaido.</p></div>
+      <div class="radek"><h3>Cibulová a listová</h3><p>Cibule, pórek a endivie.</p></div>
+      <div class="radek"><h3>Luštěniny a bylinky</h3><p>Fazole, hrách a kopr.</p></div>
+      <div class="radek"><h3>Ovoce</h3><p>Jahody.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-proc" style="padding-top:0">
+  <div class="wrap proc">
+    <p class="citat" id="h-proc">Zelenina z pole za humny, ne z druhého konce Evropy.</p>
+    <ul class="body">
+      <li>Ekologické pěstování na vlastní farmě.</li>
+      <li>Široký výběr zeleniny během celé sezóny.</li>
+      <li>Farma přímo u Bystřice nad Pernštejnem.</li>
+      <li>Domluva osobně, po telefonu nebo e-mailem.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="h-gal" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="h-gal">Z farmy</h2>
+    <div class="galerie">
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt-sekce" id="kontakt" aria-labelledby="h-kon">
+  <div class="wrap">
+    <h2 id="h-kon">Ozvěte se</h2>
+    <div class="kontakt">
+      <div class="vizitka">
+        <h3>Ing. Aleš Horák</h3>
+        <p><small>Telefon</small><a href="tel:+420775045957">+420 775 045 957</a></p>
+        <p><small>E-mail</small><a href="mailto:ekofarma@atlas.cz">ekofarma@atlas.cz</a></p>
+        <p><small>Farma</small>Lesoňovice 5<br>593 01 Bystřice nad Pernštejnem</p>
+      </div>
+      <form id="form" novalidate>
+        <label>Jméno<input name="jmeno" autocomplete="name"></label>
+        <label>Telefon nebo e-mail<input name="kontakt"></label>
+        <label>O co máte zájem<textarea id="zprava" name="zprava" placeholder="Např. mrkev, pórek, dýně hokaido"></textarea></label>
+        <button class="btn tmave" type="submit">Odeslat</button>
+        <p class="ok" id="ok" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Ing. Aleš Horák</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var B={zel:'#3E7D45',tm:'#1D3B2A',mr:'#F47C20',re:'#9B1D4A',zl:'#E8C547',bi:'#F4F7F1',ce:'#D7263D'};
+  function ik(t){
+    var m={
+      list:'<path d="M17 32V14" stroke="'+B.tm+'" stroke-width="2"/><ellipse cx="11" cy="14" rx="7" ry="10" fill="'+B.zel+'"/><ellipse cx="23" cy="13" rx="7" ry="10" fill="#5FA066"/>',
+      kul:'<circle cx="17" cy="20" r="11" fill="'+B.zel+'"/><circle cx="13" cy="17" r="4" fill="#5FA066"/><circle cx="21" cy="22" r="4" fill="#5FA066"/>',
+      koren:'<path d="M12 10h10l-4 22z" fill="'+B.mr+'"/><path d="M15 10l-4-8M18 10l1-9M20 10l5-7" stroke="'+B.zel+'" stroke-width="2.5"/>',
+      bila:'<path d="M12 10h10l-4 22z" fill="#EFE7D2" stroke="#BFB28E"/><path d="M15 10l-4-8M18 10l1-9M20 10l5-7" stroke="'+B.zel+'" stroke-width="2.5"/>',
+      cervena:'<circle cx="17" cy="22" r="9" fill="'+B.ce+'"/><path d="M17 13l-3-9M17 13l4-9" stroke="'+B.zel+'" stroke-width="2.5"/>',
+      plod:'<circle cx="17" cy="20" r="11" fill="'+B.ce+'"/><path d="M12 10l5 3 5-3-5-2z" fill="'+B.zel+'"/>',
+      paprika:'<path d="M10 14q7-6 14 0l-2 16q-5 4-10 0z" fill="'+B.mr+'"/><path d="M17 9v-5" stroke="'+B.zel+'" stroke-width="3"/>',
+      dlouha:'<rect x="5" y="14" width="24" height="10" rx="5" fill="'+B.zel+'"/><path d="M8 19h18" stroke="#7BBF7E" stroke-dasharray="2 3"/>',
+      dyne:'<ellipse cx="17" cy="21" rx="13" ry="10" fill="'+B.mr+'"/><path d="M17 11v20M10 13q-3 8 0 16M24 13q3 8 0 16" stroke="#C85E10" stroke-width="1.5" fill="none"/><path d="M17 11l2-6" stroke="'+B.tm+'" stroke-width="3"/>',
+      cibule:'<path d="M17 6q10 12 0 26q-10-14 0-26z" fill="#C98A3D"/><path d="M17 6V1" stroke="'+B.zel+'" stroke-width="2"/>',
+      porek:'<rect x="14" y="14" width="6" height="18" fill="'+B.bi+'" stroke="#BFC8B9"/><path d="M17 14L9 2M17 14l2-13M17 14l8-11" stroke="'+B.zel+'" stroke-width="3"/>',
+      lusk:'<path d="M6 26q12-20 24-18q-6 22-24 18z" fill="'+B.zel+'"/><circle cx="14" cy="21" r="2.5" fill="#7BBF7E"/><circle cx="19" cy="17" r="2.5" fill="#7BBF7E"/><circle cx="24" cy="13" r="2.5" fill="#7BBF7E"/>',
+      kopr:'<path d="M17 32V8M17 14l-8-6M17 14l8-6M17 20l-9-4M17 20l9-4" stroke="'+B.zel+'" stroke-width="1.6"/><circle cx="17" cy="7" r="3" fill="'+B.zl+'"/>',
+      jahoda:'<path d="M8 13q9-4 18 0q0 12-9 19q-9-7-9-19z" fill="'+B.ce+'"/><path d="M11 12l6-6 6 6" fill="'+B.zel+'"/><g fill="#FFE29A"><circle cx="13" cy="18" r="1"/><circle cx="20" cy="18" r="1"/><circle cx="17" cy="24" r="1"/></g>'
+    };
+    return '<svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">'+m[t]+'</svg>';
+  }
+  var Z=[
+    ['Ředkvičky','cervena',[4,5,6,9]],['Hrách','lusk',[6,7]],['Jahody','jahoda',[6,7]],['Kopr','kopr',[6,7,8,9]],
+    ['Brokolice','kul',[6,7,8,9,10]],['Brukev','kul',[5,6,7,8,9,10]],['Kapusta','list',[6,7,8,9,10,11]],
+    ['Cuketa','dlouha',[7,8,9]],['Okurky','dlouha',[7,8,9]],['Fazole','lusk',[7,8,9]],['Rajčata','plod',[7,8,9,10]],
+    ['Papriky','paprika',[8,9,10]],['Mrkev','koren',[6,7,8,9,10,11]],['Cibule','cibule',[7,8,9,10]],['Ředkev','bila',[7,8,9,10]],
+    ['Endivie','list',[8,9,10,11]],['Pórek','porek',[8,9,10,11,12]],['Celer','bila',[9,10,11]],['Dýně hokaido','dyne',[9,10,11]],
+    ['Pastinák','bila',[9,10,11,12]],['Kadeřávek','list',[9,10,11,12]],['Kapusta růžičková','kul',[10,11,12]]
+  ];
+  // Hero záhony
+  var g=document.getElementById('rostliny'),s='',typy=['kul','koren','list','dyne','porek','plod','kopr','paprika','lusk','cibule'];
+  for(var i=0;i<26;i++){
+    var t=typy[i%typy.length],x=20+i*55,y=100+(i%3)*18;
+    s+='<g class="rost" style="animation-delay:'+(i*0.05).toFixed(2)+'s"><g transform="translate('+x+' '+y+') scale(1.6)">'+ik(t).replace(/<\/?svg[^>]*>/g,'')+'</g></g>';
+  }
+  g.innerHTML=s;
+
+  var M=['led','úno','bře','dub','kvě','čer','čvc','srp','zář','říj','lis','pro'];
+  var ML=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
+  var mesBox=document.getElementById('mesice'),zelBox=document.getElementById('zelenina');
+  var akt=new Date().getMonth()+1;
+  M.forEach(function(m,i){
+    var b=document.createElement('button');b.type='button';b.textContent=m;b.setAttribute('aria-label',ML[i]);b.dataset.m=i+1;
+    b.setAttribute('aria-pressed',String(i+1===akt));mesBox.appendChild(b);
+  });
+  Z.forEach(function(z,i){
+    var d=document.createElement('div');d.className='zel';d.dataset.m=z[2].join(',');
+    d.innerHTML='<input type="checkbox" id="z'+i+'" value="'+z[0]+'"><label for="z'+i+'">'+ik(z[1])+'<span>'+z[0]+'</span></label>';
+    zelBox.appendChild(d);
+  });
+  function filtr(m){
+    [].forEach.call(mesBox.children,function(b){b.setAttribute('aria-pressed',String(+b.dataset.m===m))});
+    var kusy=[].slice.call(zelBox.children);
+    kusy.sort(function(a,b){var ia=a.dataset.m.split(',').indexOf(String(m))>-1,ib=b.dataset.m.split(',').indexOf(String(m))>-1;return ib-ia;});
+    kusy.forEach(function(k){var v=k.dataset.m.split(',').indexOf(String(m))>-1;k.classList.toggle('mimo',!v);zelBox.appendChild(k);});
+  }
+  mesBox.addEventListener('click',function(e){var b=e.target.closest('button');if(b)filtr(+b.dataset.m);});
+  filtr(akt);
+  var vyb=document.getElementById('vybrano');
+  function seznam(){return [].map.call(zelBox.querySelectorAll('input:checked'),function(i){return i.value});}
+  zelBox.addEventListener('change',function(){var s=seznam();vyb.textContent=s.length?'Máte zájem o: '+s.join(', ')+'.':'Zatím nic nevybráno.';});
+  document.getElementById('prenest').onclick=function(){
+    var s=seznam(),m=mesBox.querySelector('[aria-pressed=true]');
+    var z=document.getElementById('zprava');
+    z.value=(s.length?'Mám zájem o: '+s.join(', '):'Zajímá mě, co máte zrovna k mání')+'\nKdy: '+(m?m.getAttribute('aria-label'):'');
+    document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){z.focus({preventScroll:true})},500);
+  };
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();var o=document.getElementById('ok');
+    o.textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.';o.classList.add('vid');
+  });
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=ing-ales-horak&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>
