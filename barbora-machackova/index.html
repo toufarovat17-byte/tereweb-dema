@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rodinný fotograf Barbora Macháčková – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Karla:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --navy:#2F3A4A; --mist:#E9EEF2; --peach:#F3C9B6; --sage:#8FA89B; --white:#FFFFFF; --deep:#1F2731; --soft:#5E6A78;
+  --serif:'Bodoni Moda',Georgia,serif; --sans:'Karla',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--navy);font-family:var(--sans);font-size:17px;line-height:1.65}
+a{color:var(--navy)}
+:focus-visible{outline:3px solid #D9825F;outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.strip{background:var(--mist);font-size:14px;text-align:center;padding:8px 16px;color:var(--soft)}
+.strip b{color:var(--navy)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0}
+.mono{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mono span{font-family:var(--serif);font-size:20px;line-height:1.1}
+.mono small{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:500}
+nav ul a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:999px;padding:11px 22px;font:700 15.5px var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--deep)}
+.btn.line{background:transparent;color:var(--navy)}
+.btn.line:hover{background:var(--navy);color:#fff}
+@media(max-width:820px){nav ul{display:none}}
+
+/* HERO: kontaktní arch / filmový pás */
+.hero{padding:40px 0 70px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,7.4vw,104px);line-height:.98;letter-spacing:-.02em;margin:10px 0 26px;max-width:12ch}
+.hero h1 em{font-style:italic}
+.hero .sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+.hero .sub p{max-width:42ch;margin:0;color:var(--soft);font-size:18.5px}
+.film{margin-top:56px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.frame{aspect-ratio:3/4;border-radius:2px;position:relative;overflow:hidden;transform:translateY(24px);opacity:0;animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.frame:nth-child(2){animation-delay:.12s;aspect-ratio:3/4.4;margin-top:-30px}
+.frame:nth-child(3){animation-delay:.24s}
+.frame:nth-child(4){animation-delay:.36s;margin-top:40px}
+.frame:nth-child(5){animation-delay:.48s}
+.frame svg{width:100%;height:100%;display:block}
+.frame figcaption{position:absolute;left:10px;bottom:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.25)}
+@keyframes up{to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.frame{animation:none;opacity:1;transform:none}}
+@media(max-width:760px){.film{grid-template-columns:repeat(3,minmax(0,1fr))}.frame:nth-child(n+4){display:none}.frame:nth-child(2),.frame:nth-child(4){margin-top:0}}
+
+section{padding:90px 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:0 0 16px;letter-spacing:-.015em}
+.lede{max-width:56ch;color:var(--soft);margin:0 0 40px}
+
+/* PLANNER */
+#planovac{background:var(--mist)}
+.planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font-family:var(--serif);font-size:22px;margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.opts input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.opts label{border:1.5px solid var(--navy);border-radius:999px;padding:9px 18px;cursor:pointer;font-weight:500;background:#fff;transition:background .2s,color .2s}
+.opts input:checked+label{background:var(--navy);color:#fff}
+.opts input:focus-visible+label{outline:3px solid #D9825F;outline-offset:3px}
+.preview{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(31,39,49,.55);position:sticky;top:20px}
+.preview svg{display:block;width:100%;height:auto}
+.preview .txt{padding:24px 26px 28px}
+.preview h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:0 0 6px}
+.preview p{margin:0 0 16px;color:var(--soft)}
+.preview .sum{border-top:1px solid var(--mist);padding-top:14px;margin-bottom:18px;font-size:15.5px}
+.sky,.ground,.sun,.figs{transition:fill .6s, cy .6s, opacity .6s, transform .6s}
+@media(max-width:900px){.planner{grid-template-columns:1fr}.preview{position:static}}
+
+/* SERVICES */
+.types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--navy)}
+.types article{padding:28px 22px 10px 0}
+.types article+article{border-left:1px solid #D4DCE3;padding-left:22px}
+.types h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:12px 0 8px}
+.types p{margin:0;color:var(--soft);font-size:16px}
+.extra{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:var(--soft)}
+.extra b{color:var(--navy)}
+@media(max-width:900px){.types{grid-template-columns:1fr 1fr}.types article:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:520px){.types{grid-template-columns:1fr}.types article+article{border-left:0;padding-left:0;border-top:1px solid #D4DCE3}}
+
+/* PROCESS */
+.process{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:50px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 28px 64px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-4px;width:42px;height:42px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-family:var(--serif);font-size:20px}
+.steps li::after{content:"";position:absolute;left:20px;top:42px;bottom:4px;width:1.5px;background:#D4DCE3}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:18px}
+@media(max-width:900px){.process{grid-template-columns:1fr;gap:20px}}
+
+/* GALLERY */
+#galerie{background:var(--navy);color:#fff}
+#galerie .lede{color:#C9D3DD}
+.wall{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:12px;grid-auto-flow:dense}
+.wall div{border-radius:2px;display:flex;align-items:flex-end;padding:12px;font-size:13px;letter-spacing:.06em;color:var(--navy)}
+.wall .a{grid-column:span 3;grid-row:span 3;background:linear-gradient(160deg,#F7DCCD,#E3B8A6)}
+.wall .b{grid-column:span 3;grid-row:span 2;background:linear-gradient(160deg,#CFDCD3,#8FA89B)}
+.wall .c{grid-column:span 2;grid-row:span 3;background:linear-gradient(160deg,#E9EEF2,#C2CCD6)}
+.wall .d{grid-column:span 1;grid-row:span 3;background:#F3C9B6}
+.wall .e{grid-column:span 3;grid-row:span 2;background:linear-gradient(160deg,#DCE5DF,#A9BDB1)}
+.wall .f{grid-column:span 6;grid-row:span 2;background:linear-gradient(160deg,#F5E3DA,#F3C9B6)}
+@media(max-width:700px){.wall{grid-template-columns:1fr 1fr;grid-auto-rows:110px}.wall>div{grid-column:span 1!important;grid-row:span 2!important}.wall .d{display:none}}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:50px}
+.big a{display:block;font-family:var(--serif);font-size:clamp(24px,3vw,34px);text-decoration:none;margin:4px 0;word-break:break-word}
+.big a:hover{text-decoration:underline}
+form label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px var(--sans);padding:12px 14px;border:1.5px solid #B9C4CF;border-radius:6px;margin-bottom:16px;background:#fff;color:var(--navy)}
+textarea{min-height:120px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;margin-top:14px;background:#EEF4F0;border-radius:6px;padding:12px 14px;font-size:15px}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--mist);padding:28px 0;font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Rodinný fotograf Barbora Macháčková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<div class="wrap">
+  <nav aria-label="Hlavní navigace">
+    <a class="mono" href="#top">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21.5" fill="none" stroke="#2F3A4A" stroke-width="1.5"/><circle cx="23" cy="23" r="15" fill="#F3C9B6"/><text x="23" y="29" text-anchor="middle" font-family="Bodoni Moda, serif" font-size="17" fill="#2F3A4A">BM</text></svg>
+      <span>Barbora Macháčková<small>rodinná fotografka</small></span>
+    </a>
+    <ul>
+      <li><a href="#planovac">Naplánovat focení</a></li>
+      <li><a href="#foceni">Focení</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420773998248">Zavolat</a>
+  </nav>
+</div>
+
+<main id="top">
+<header class="hero">
+  <div class="wrap">
+    <h1>Rodina, bříško, <em>první dny</em> miminka.</h1>
+    <div class="sub">
+      <p>Jsem rodinná fotografka z Vysočiny. Fotím hlavně rodiny, těhotné maminky a novorozence, venku v přírodě i v ateliéru v Bystřici nad Pernštejnem.</p>
+      <a class="btn" href="#planovac">Naplánovat focení</a>
+    </div>
+    <div class="film" aria-hidden="true">
+      <figure class="frame" style="margin:0"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#F3C9B6"/><circle cx="220" cy="90" r="40" fill="#FBE3D6"/><path d="M0 300 Q150 250 300 300 V400 H0Z" fill="#8FA89B"/><circle cx="120" cy="230" r="22" fill="#2F3A4A"/><path d="M90 340 Q120 250 150 340Z" fill="#2F3A4A"/><circle cx="175" cy="255" r="15" fill="#2F3A4A"/><path d="M155 340 Q175 275 195 340Z" fill="#2F3A4A"/></svg><figcaption>rodina</figcaption></figure>
+      <figure class="frame" style="margin:0"><svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMid slice"><rect width="300" height="440" fill="#E9EEF2"/><path d="M150 90 a24 24 0 1 1 0.1 0Z" fill="#2F3A4A"/><path d="M128 140 Q150 128 172 140 L180 240 Q215 260 190 300 L178 420 H122 L118 300 Q110 230 128 140Z" fill="#2F3A4A"/><circle cx="196" cy="265" r="34" fill="#2F3A4A"/></svg><figcaption>těhotenské</figcaption></figure>
+      <figure class="frame" style="margin:0"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#FBF6F3"/><ellipse cx="150" cy="250" rx="120" ry="70" fill="#E9EEF2"/><path d="M80 245 Q150 180 220 245 Q150 290 80 245Z" fill="#F3C9B6"/><circle cx="210" cy="232" r="22" fill="#F3C9B6"/><path d="M196 222 q14 -12 28 0" stroke="#2F3A4A" stroke-width="2" fill="none"/></svg><figcaption>newborn</figcaption></figure>
+      <figure class="frame" style="margin:0"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#2F3A4A"/><g fill="#F3C9B6"><circle cx="60" cy="60" r="4"/><circle cx="240" cy="90" r="5"/><circle cx="150" cy="40" r="3"/><circle cx="90" cy="150" r="3"/><circle cx="220" cy="190" r="4"/></g><path d="M150 120 L210 300 H90Z" fill="#8FA89B"/><rect x="140" y="300" width="20" height="30" fill="#F3C9B6"/></svg><figcaption>vánoční</figcaption></figure>
+      <figure class="frame" style="margin:0"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice"><rect width="300" height="400" fill="#8FA89B"/><rect x="40" y="60" width="220" height="280" fill="#fff"/><rect x="58" y="78" width="184" height="244" fill="#F3C9B6"/><circle cx="150" cy="190" r="40" fill="#fff" opacity=".6"/></svg><figcaption>fotoplátno</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<section id="planovac">
+  <div class="wrap">
+    <h2>Naplánujte si focení</h2>
+    <p class="lede">Vyberte, co chcete fotit, kde a kdy. Vpravo uvidíte, jak by focení mohlo vypadat, a souhrn mi pošlete jedním klikem.</p>
+    <div class="planner">
+      <form id="plan" onsubmit="return false">
+        <fieldset>
+          <legend>Co budeme fotit?</legend>
+          <div class="opts">
+            <input type="radio" name="typ" id="t1" value="rodinne" checked><label for="t1">Rodinné</label>
+            <input type="radio" name="typ" id="t2" value="tehotenske"><label for="t2">Těhotenské</label>
+            <input type="radio" name="typ" id="t3" value="newborn"><label for="t3">Newborn</label>
+            <input type="radio" name="typ" id="t4" value="vanocni"><label for="t4">Vánoční</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Kde?</legend>
+          <div class="opts">
+            <input type="radio" name="kde" id="k1" value="venku" checked><label for="k1">Venku v přírodě</label>
+            <input type="radio" name="kde" id="k2" value="atelier"><label for="k2">V ateliéru</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Kdy přibližně?</legend>
+          <div class="opts">
+            <input type="radio" name="kdy" id="s1" value="jaro"><label for="s1">Jaro</label>
+            <input type="radio" name="kdy" id="s2" value="leto" checked><label for="s2">Léto</label>
+            <input type="radio" name="kdy" id="s3" value="podzim"><label for="s3">Podzim</label>
+            <input type="radio" name="kdy" id="s4" value="zima"><label for="s4">Zima</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Fotoplátno k fotkám?</legend>
+          <div class="opts">
+            <input type="radio" name="platno" id="p1" value="ne" checked><label for="p1">Zatím ne</label>
+            <input type="radio" name="platno" id="p2" value="ano"><label for="p2">Ano, mám zájem</label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="preview" aria-live="polite">
+        <svg viewBox="0 0 600 340" role="img" aria-label="Ilustrace vybraného focení">
+          <rect class="sky" id="sky" width="600" height="340" fill="#F7DCCD"/>
+          <circle class="sun" id="sun" cx="470" cy="90" r="46" fill="#FFF3EA"/>
+          <g id="room" opacity="0"><rect x="60" y="40" width="480" height="230" fill="#FFFFFF"/><rect x="380" y="70" width="120" height="150" fill="#E9EEF2"/><line x1="440" y1="70" x2="440" y2="220" stroke="#fff" stroke-width="4"/></g>
+          <path class="ground" id="ground" d="M0 260 Q300 210 600 260 V340 H0Z" fill="#8FA89B"/>
+          <g id="snow" opacity="0" fill="#fff"><circle cx="80" cy="60" r="4"/><circle cx="160" cy="120" r="3"/><circle cx="260" cy="50" r="4"/><circle cx="350" cy="140" r="3"/><circle cx="520" cy="200" r="4"/><circle cx="420" cy="40" r="3"/></g>
+          <g id="figs" fill="#2F3A4A"></g>
+        </svg>
+        <div class="txt">
+          <h3 id="pt">Rodinné focení venku</h3>
+          <p id="pd"></p>
+          <div class="sum" id="sum"></div>
+          <a class="btn" href="#kontakt" id="send">Poslat poptávku</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="foceni">
+  <div class="wrap">
+    <h2>Co fotím</h2>
+    <p class="lede">Focení probíhá hlavně v exteriéru, ale můžeme využít i ateliér.</p>
+    <div class="types">
+      <article><svg width="40" height="40" aria-hidden="true"><circle cx="14" cy="14" r="7" fill="#2F3A4A"/><circle cx="28" cy="18" r="5" fill="#8FA89B"/><path d="M4 38 Q14 18 24 38Z" fill="#2F3A4A"/><path d="M20 38 Q28 24 36 38Z" fill="#8FA89B"/></svg><h3>Rodinné focení</h3><p>Rodiče, děti, sourozenci i prarodiče pohromadě.</p></article>
+      <article><svg width="40" height="40" aria-hidden="true"><circle cx="20" cy="22" r="14" fill="#F3C9B6"/><circle cx="20" cy="22" r="5" fill="#2F3A4A"/></svg><h3>Těhotenské focení</h3><p>Památka na čekání na miminko.</p></article>
+      <article><svg width="40" height="40" aria-hidden="true"><ellipse cx="20" cy="24" rx="16" ry="9" fill="#E9EEF2" stroke="#2F3A4A"/><circle cx="29" cy="21" r="5" fill="#F3C9B6"/></svg><h3>Newborn</h3><p>Novorozenecké focení v prvních dnech života.</p></article>
+      <article><svg width="40" height="40" aria-hidden="true"><path d="M20 4 L32 34 H8Z" fill="#8FA89B"/><circle cx="20" cy="4" r="3" fill="#F3C9B6"/></svg><h3>Vánoční focení</h3><p>Sváteční fotky pro rodinu i na přání.</p></article>
+    </div>
+    <p class="extra"><b>K fotkám:</b> vybrané snímky vám mohu připravit i jako fotoplátno.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap process">
+    <div>
+      <h2>Jak focení probíhá</h2>
+      <p class="lede">Bez stresu a v klidu, aby se děti i rodiče cítili dobře.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Ozvete se mi</b>Zavolejte nebo napište, co a kdy chcete fotit.</li>
+      <li><b>Domluvíme detaily</b>Vybereme místo venku nebo ateliér, termín a oblečení.</li>
+      <li><b>Focení</b>Užijeme si společný čas a já zachytím přirozené chvíle.</li>
+      <li><b>Hotové fotky</b>Upravené fotky vám předám, na přání i jako fotoplátno.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <h2>Galerie</h2>
+    <p class="lede">Sem přijdou fotky vašich zakázek: rodiny v přírodě, bříška, miminka i vánoční momentky.</p>
+    <div class="wall" aria-label="Místa pro fotografie">
+      <div class="a">Sem přijdou fotky vašich zakázek</div><div class="b">rodinné</div><div class="c">newborn</div><div class="d"></div><div class="e">těhotenské</div><div class="f">vánoční</div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <h2>Ozvěte se mi</h2>
+      <p class="lede" style="margin-bottom:20px">Ráda s vámi proberu, jaké focení by vám udělalo radost.</p>
+      <div class="big">
+        <a href="tel:+420773998248">+420 773 998 248</a>
+        <a href="mailto:b.m.photogra@gmail.com">b.m.photogra@gmail.com</a>
+      </div>
+      <p>Masarykovo náměstí 53<br>593 01 Bystřice nad Pernštejnem</p>
+    </div>
+    <form id="cf" novalidate>
+      <div class="two">
+        <div><label for="n">Jméno</label><input id="n" autocomplete="name"></div>
+        <div><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel"></div>
+      </div>
+      <label for="e">E-mail</label><input id="e" type="email" autocomplete="email">
+      <label for="m">Zpráva</label><textarea id="m" placeholder="Co a kdy byste chtěli fotit?"></textarea>
+      <button class="btn" type="submit">Odeslat</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Rodinný fotograf Barbora Macháčková</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  var T={rodinne:'Rodinné focení',tehotenske:'Těhotenské focení',newborn:'Newborn focení',vanocni:'Vánoční focení'};
+  var D={rodinne:'Přirozené fotky celé rodiny, klidně i s babičkou a dědou.',tehotenske:'Jemné fotky bříška, sama nebo s partnerem.',newborn:'Fotky miminka v prvních dnech, v klidu a teple.',vanocni:'Sváteční atmosféra a fotky na přání pro blízké.'};
+  var K={venku:'venku v přírodě',atelier:'v ateliéru'};
+  var S={jaro:'na jaře',leto:'v létě',podzim:'na podzim',zima:'v zimě'};
+  var sky={jaro:'#E4EFE6',leto:'#F7DCCD',podzim:'#F2D3B5',zima:'#DDE5EC'},gr={jaro:'#A8C49A',leto:'#8FA89B',podzim:'#C79A6B',zima:'#F4F7F9'};
+  var figs={
+    rodinne:'<circle cx="250" cy="200" r="16"/><path d="M228 280 Q250 210 272 280Z"/><circle cx="300" cy="194" r="17"/><path d="M277 280 Q300 205 323 280Z"/><circle cx="276" cy="232" r="10"/><path d="M262 282 Q276 244 290 282Z"/>',
+    tehotenske:'<circle cx="300" cy="150" r="17"/><path d="M285 175 Q300 168 315 175 L320 230 Q350 245 328 268 L322 300 H280 L278 260 Q272 220 285 175Z"/><circle cx="330" cy="250" r="22"/>',
+    newborn:'<ellipse cx="300" cy="262" rx="110" ry="30" fill="#E9EEF2"/><path d="M240 258 Q300 220 350 258 Q300 285 240 258Z" fill="#F3C9B6"/><circle cx="350" cy="248" r="16" fill="#F3C9B6"/>',
+    vanocni:'<path d="M200 270 L240 150 L280 270Z" fill="#5F7D6E"/><circle cx="240" cy="150" r="6" fill="#F3C9B6"/><circle cx="330" cy="200" r="15"/><path d="M310 280 Q330 212 350 280Z"/><circle cx="370" cy="230" r="10"/><path d="M357 282 Q370 244 383 282Z"/>'
+  };
+  var f=document.getElementById('plan');
+  function v(n){return f.querySelector('input[name="'+n+'"]:checked').value}
+  function upd(){
+    var t=v('typ'),k=v('kde'),s=v('kdy'),p=v('platno');
+    var inside=k==='atelier';
+    document.getElementById('sky').setAttribute('fill',inside?'#EFE9E4':sky[s]);
+    document.getElementById('ground').setAttribute('fill',inside?'#D8CFC7':gr[s]);
+    document.getElementById('sun').style.opacity=inside?0:1;
+    document.getElementById('room').style.opacity=inside?1:0;
+    document.getElementById('snow').style.opacity=(!inside&&s==='zima')?1:0;
+    document.getElementById('figs').innerHTML=figs[t];
+    document.getElementById('pt').textContent=T[t]+' '+K[k];
+    document.getElementById('pd').textContent=D[t];
+    var sum='<b>Souhrn:</b> '+T[t].toLowerCase()+', '+K[k]+', '+S[s]+(p==='ano'?', zájem o fotoplátno':'')+'.';
+    document.getElementById('sum').innerHTML=sum;
+  }
+  f.addEventListener('change',upd);upd();
+  document.getElementById('send').addEventListener('click',function(){
+    var t=v('typ'),k=v('kde'),s=v('kdy'),p=v('platno');
+    document.getElementById('m').value='Dobrý den, mám zájem o '+T[t].toLowerCase()+' '+K[k]+' '+S[s]+(p==='ano'?' a o fotoplátno':'')+'.';
+  });
+  document.getElementById('cf').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block'});
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=barbora-machackova&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

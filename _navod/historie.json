@@ -1651,5 +1651,104 @@
   "hero": "asymetrický split na šalvějové ploše: vlevo antikvový nadpis, vpravo SVG věnec, jehož kruh se nakreslí tahem a pak se objeví lístky, bobule a stuha",
   "interakce": "kolo roku: SVG prstenec 6 období (jaro, svatby, dušičky, advent, rozloučení, pro radost) ovladatelný klávesnicí, panel s položkami vazby jako přepínací čipy, výběr a přenos do poptávky",
   "layout": "tmavě zelená nabídka 3x2 s jemnou mřížkou, jak to probíhá jako velký citát vedle seznamu s ikonami, galerie kulatých věnců, šalvějový kontakt s bílým formulářem"
+ },
+ {
+  "slug": "geodezie-bystrice-nad-pernstejnem",
+  "datum": "2026-12-16",
+  "obor": "geodetická kancelář (geometrické plány, vytyčení, inženýrská geodezie, pozemkové úpravy)",
+  "pisma": [
+   "Hanken Grotesk",
+   "JetBrains Mono"
+  ],
+  "paleta": [
+   "#FAFBF7",
+   "#14202B",
+   "#1E4E8C",
+   "#C8233A",
+   "#6E9650",
+   "#DCE6EE"
+  ],
+  "hero": "celoplošná SVG katastrální mapa s mřížkou, parcelními čísly a červeně dokreslovanou hranicí parcely, vlevo tučný grotesk nadpis se souřadnicemi v mono písmu, vpravo bílá karta údajů s modrým odsazeným stínem",
+  "interakce": "co potřebujete vyřešit: 5 situací (dělení pozemku, stavba, hranice, věcné břemeno, projekt) překreslí SVG náčrt parcely, ukáže typ práce, co si připravit a přenese výběr do poptávky",
+  "layout": "tmavá sekce plánovače 2 sloupce s bílým listem, služby jako mapová legenda ve 3 sloupcích s linkami, razítko oprávnění vedle seznamu s kroužky, galerie 2fr 1fr 1fr, kontakt se seznamem geodetů a formulářem s katastrálním územím"
+ },
+ {
+  "slug": "barbora-machackova",
+  "datum": "2026-12-16",
+  "obor": "rodinná, těhotenská a newborn fotografka",
+  "pisma": [
+   "Bodoni Moda",
+   "Karla"
+  ],
+  "paleta": [
+   "#2F3A4A",
+   "#E9EEF2",
+   "#F3C9B6",
+   "#8FA89B",
+   "#FFFFFF"
+  ],
+  "hero": "obří kontrastní Bodoni typografie s kurzívou na bílé ploše, pod ní filmový pás 5 ilustrovaných SVG políček (rodina, bříško, newborn, Vánoce, plátno), která postupně vyjedou",
+  "interakce": "naplánujte focení: pilulky typ, venku/ateliér, roční období, fotoplátno; SVG scéna mění oblohu, zem, sníh, interiér a postavy, souhrn a přenos do formuláře",
+  "layout": "mlžně šedá sekce plánovače se sticky náhledem, typy focení jako 4 sloupce s tenkými linkami, postup jako svislá osa s broskvovými kruhy, tmavě modrá galerie mozaika, kontakt s velkým patkovým telefonem a e-mailem"
+ },
+ {
+  "slug": "taxi-jiri-elckner",
+  "datum": "2026-12-16",
+  "obor": "taxi služba",
+  "pisma": [
+   "Saira Condensed",
+   "Inter Tight"
+  ],
+  "paleta": [
+   "#16181D",
+   "#23262E",
+   "#FFC820",
+   "#FFFFFF",
+   "#E63946",
+   "#F4F4F1"
+  ],
+  "hero": "noční asfaltová plocha s obří žlutou svítící střešní cedulí TAXI uprostřed, verzálkový nadpis, velké žluté telefonní číslo, pod tím celošířková silnice s ubíhajícími středovými čarami",
+  "interakce": "objednávka jízdy: kdy, odkud, kam, datum, stepper osob, zavazadla; tmavý lístek se souhrnem a tlačítka zavolat, poslat SMS nebo e-mail s předvyplněným textem",
+  "layout": "bílý panel s černým rámem vedle sticky tmavého lístku, žlutá sekce 4 situací s linkami, postup jako trasa s přerušovanou čarou a 3 piny, tmavá galerie s pruhovanými plochami, kontakt se žlutou levou linkou"
+ },
+ {
+  "slug": "autoskola-vetesnik",
+  "datum": "2026-12-16",
+  "obor": "autoškola (skupiny A, B, E)",
+  "pisma": [
+   "Overpass",
+   "Libre Franklin"
+  ],
+  "paleta": [
+   "#1D5FA8",
+   "#D42A2A",
+   "#F7C600",
+   "#FFFFFF",
+   "#262A30",
+   "#F1F4F8"
+  ],
+  "hero": "split na světle modré ploše: vlevo hutná Overpass typografie s modrým druhým řádkem, vpravo tři dopravní značky (hlavní silnice, zákaz vjezdu, STOP), které postupně vyskočí",
+  "interakce": "výběr skupiny jako tablist (B, A, E) s SVG vozidlem na silnici a popisem; navíc kvíz Poznáte značku se 3 otázkami, skóre a přenos skupiny do přihlášky",
+  "layout": "karty skupin vlevo a tmavé jeviště vpravo, žlutá sekce kvízu s bílou kartou, postup jako silnice s přerušovanou čarou a štítky START/CÍL, galerie 4 barevné čtverce, modrá kontaktní karta jako dopravní tabule"
+ },
+ {
+  "slug": "aerobic-team-jitky-exlove",
+  "datum": "2026-12-16",
+  "obor": "aerobik, cvičení na bosu a trampolínách",
+  "pisma": [
+   "Unbounded",
+   "Mulish"
+  ],
+  "paleta": [
+   "#3A1C71",
+   "#FF4F79",
+   "#FFD23F",
+   "#F6F3FF",
+   "#14101F",
+   "#8E6CFF"
+  ],
+  "hero": "plná fialová plocha s obřím širokým Unbounded nadpisem, ve spodní části celošířkový pás rytmicky pulzujících barevných sloupců jako ekvalizér",
+  "interakce": "která lekce vám sedne: posuvník energie a volba cíle doporučí aerobik, bosu nebo trampolíny; animovaná SVG postavička (krok, náklon, skok), přenos do formuláře",
+  "layout": "bílá karta otázek vedle tmavé karty výsledku, lekce jako 3 celošířkové barevné řádky s ikonou a tlačítkem, jak začít 3 sloupce s fialovou horní linkou, galerie 2fr mozaika s kruhy, fialová kontaktní karta"
  }
 ]

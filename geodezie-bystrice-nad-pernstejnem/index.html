@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Geodezie Bystřice nad Pernštejnem – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAFBF7; --ink:#14202B; --blue:#1E4E8C; --red:#C8233A; --green:#6E9650; --grid:#DCE6EE; --mute:#56636F;
+  --sans:'Hanken Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.strip{background:var(--ink);color:#E7EDF2;font-size:14px;text-align:center;padding:8px 16px}
+.strip b{color:#fff}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(250,251,247,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--grid)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand strong{display:block;font-weight:800;font-size:18px;line-height:1.1}
+.brand small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:.02em}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink);text-decoration:none;font-weight:500}
+.nav ul a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 16px var(--sans);border:2px solid var(--blue);background:var(--blue);color:#fff;padding:11px 20px;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#163C6E;border-color:#163C6E}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue);color:#fff}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* HERO: katastrální mapa */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--grid)}
+.hero svg.map{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;padding-top:90px;padding-bottom:90px;align-items:end}
+.coords{font-family:var(--mono);font-size:13px;color:var(--blue);margin:0 0 18px}
+.hero h1{font-size:clamp(40px,6.3vw,80px);line-height:.98;margin:0 0 24px;font-weight:800;letter-spacing:-.025em;max-width:11ch}
+.hero p.lead{font-size:19px;max-width:34ch;margin:0 0 30px;color:#26333F}
+.hero .card{background:#fff;border:1px solid var(--ink);padding:24px 26px;font-family:var(--mono);font-size:14px;box-shadow:8px 8px 0 var(--blue)}
+.card h2{font:800 19px var(--sans);margin:0 0 12px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.card dt{color:var(--mute)}
+.card dd{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.parcel-line{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s ease-out .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.parcel-line{animation:none;stroke-dashoffset:0}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:56px}.hero svg.map{opacity:.28}}
+
+section{padding:88px 0}
+h2.sec{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
+p.intro{max-width:60ch;color:#2A3742;margin:0 0 40px}
+
+/* PLANNER */
+#planovac{background:var(--ink);color:#EEF3F6}
+#planovac h2.sec{color:#fff}
+#planovac p.intro{color:#C5D0D9}
+.planner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
+.choices{display:grid;gap:10px}
+.choice{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:transparent;color:#EEF3F6;border:1px solid #3A4A58;border-radius:4px;padding:14px 16px;font:500 16px var(--sans);cursor:pointer}
+.choice:hover{border-color:#8FB2DA}
+.choice[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.choice .k{font-family:var(--mono);font-size:12px;border:1px solid currentColor;border-radius:3px;padding:2px 6px;flex:none;margin-top:2px}
+.choice strong{display:block;font-weight:700}
+.choice span.s{display:block;font-size:14px;opacity:.8}
+.sheet{background:var(--paper);color:var(--ink);border-radius:4px;overflow:hidden}
+.sheet svg{display:block;width:100%;height:auto;background:#fff;border-bottom:1px solid var(--grid)}
+.sheet .body{padding:22px 24px}
+.sheet h3{margin:0 0 6px;font-size:22px}
+.sheet .tag{font-family:var(--mono);font-size:12.5px;color:var(--blue);margin:0 0 10px}
+.sheet ul{margin:8px 0 18px;padding-left:20px}
+.sheet .row{display:flex;flex-wrap:wrap;gap:10px}
+.fade{transition:opacity .35s}
+@media(max-width:900px){.planner{grid-template-columns:1fr}}
+
+/* SERVICES as legend */
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.legend article{padding:28px 26px 30px 0;border-right:1px solid var(--grid)}
+.legend article+article{padding-left:26px}
+.legend article:last-child{border-right:0}
+.legend h3{display:flex;align-items:center;gap:12px;font-size:22px;margin:0 0 12px}
+.legend ul{margin:0;padding-left:18px;color:#2A3742}
+.legend li{margin:4px 0}
+@media(max-width:900px){.legend{grid-template-columns:1fr}.legend article,.legend article+article{padding:24px 0;border-right:0;border-bottom:1px solid var(--grid)}}
+
+/* WHY */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.stamp{border:2px solid var(--blue);color:var(--blue);padding:26px 28px;font-family:var(--mono);font-size:14.5px;line-height:1.7;position:relative;background:#fff}
+.stamp b{font-family:var(--sans);font-size:20px;display:block;margin-bottom:6px;color:var(--ink)}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px dashed #B8C7D3}
+.facts li:first-child{padding-top:0}
+@media(max-width:900px){.why{grid-template-columns:1fr}}
+
+/* GALLERY */
+#ukazky{background:#EEF3F6}
+.sheets{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.ph{background:#fff;border:1px solid #C9D6E0;position:relative;min-height:240px;display:flex;align-items:flex-end;padding:16px;overflow:hidden}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph span{position:relative;background:var(--ink);color:#fff;font-family:var(--mono);font-size:12.5px;padding:5px 9px}
+@media(max-width:860px){.sheets{grid-template-columns:1fr 1fr}.sheets .ph:first-child{grid-column:1/-1}}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px}
+.people{list-style:none;padding:0;margin:20px 0 0;font-family:var(--mono);font-size:14.5px}
+.people li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--grid)}
+.people a{text-decoration:none;font-weight:600}
+form{background:#fff;border:1px solid var(--ink);padding:26px}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+input,select,textarea{width:100%;font:16px var(--sans);padding:11px 12px;border:1px solid #9AABB9;border-radius:3px;background:#fff;color:var(--ink);margin-bottom:16px}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{display:none;background:#E5F0E0;border-left:4px solid var(--green);padding:12px 14px;margin-top:14px;font-size:15px}
+@media(max-width:900px){.contact{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#B9C6D1;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Geodezie Bystřice nad Pernštejnem</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Geodezie Bystřice nad Pernštejnem, úvod">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect x="1" y="1" width="40" height="40" fill="#fff" stroke="#14202B" stroke-width="2"/><path d="M21 6v30M6 21h30" stroke="#1E4E8C" stroke-width="2"/><circle cx="21" cy="21" r="8" fill="none" stroke="#C8233A" stroke-width="2.5"/><circle cx="21" cy="21" r="2" fill="#C8233A"/></svg>
+      <span><strong>Geodezie Bystřice</strong><small>nad Pernštejnem</small></span>
+    </a>
+    <ul>
+      <li><a href="#planovac">Co potřebujete</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#o-nas">O nás</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420566550203">Zavolat</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <svg class="map" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="g" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#DCE6EE" stroke-width="1"/></pattern>
+      <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#C7D6C0" stroke-width="2"/></pattern>
+    </defs>
+    <rect width="1400" height="700" fill="#FAFBF7"/>
+    <rect width="1400" height="700" fill="url(#g)"/>
+    <g fill="none" stroke="#9FB3C4" stroke-width="1.4">
+      <path d="M760 0 L820 140 L760 330 L840 520 L800 700"/>
+      <path d="M820 140 L1080 110 L1400 160"/>
+      <path d="M760 330 L1010 300 L1130 420 L1400 400"/>
+      <path d="M840 520 L1100 560 L1400 540"/>
+      <path d="M1080 110 L1010 300"/>
+      <path d="M1130 420 L1100 560"/>
+      <path d="M1250 140 L1260 405"/>
+    </g>
+    <path d="M1010 300 L1130 420 L1100 560 L840 520 L760 330 Z" fill="url(#hatch)" opacity=".7"/>
+    <path class="parcel-line" d="M820 140 L1080 110 L1010 300 L760 330 Z" fill="none" stroke="#C8233A" stroke-width="3"/>
+    <rect x="880" y="190" width="70" height="50" fill="#fff" stroke="#14202B" stroke-width="2"/>
+    <g fill="#C8233A"><circle cx="820" cy="140" r="6"/><circle cx="1080" cy="110" r="6"/><circle cx="1010" cy="300" r="6"/><circle cx="760" cy="330" r="6"/></g>
+    <g font-family="JetBrains Mono, monospace" font-size="15" fill="#1E4E8C">
+      <text x="890" y="275">1427/3</text><text x="1180" y="250">1428</text><text x="930" y="450">1431/1</text><text x="1210" y="490">1433</text>
+    </g>
+    <path d="M0 610 C200 590 380 640 560 600 S900 620 1400 610" stroke="#8FB2DA" stroke-width="10" fill="none" opacity=".5"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="coords">49°31'28.8" N · 16°15'31.4" E · Masarykovo náměstí 15</p>
+      <h1>Zaměříme, vytyčíme, zakreslíme.</h1>
+      <p class="lead">Geodetická kancelář v Bystřici nad Pernštejnem. Geometrické plány, vytyčení hranic, zaměření staveb a pozemkové úpravy pro občany, firmy i úřady.</p>
+      <div class="actions">
+        <a class="btn" href="#planovac">Co potřebuji změřit?</a>
+        <a class="btn ghost" href="tel:+420566550203">566 550 203</a>
+      </div>
+    </div>
+    <aside class="card" aria-label="Základní údaje">
+      <h2>Geodetická kancelář</h2>
+      <dl>
+        <dt>Adresa</dt><dd>Masarykovo náměstí 15, Bystřice n. P.</dd>
+        <dt>Kancelář</dt><dd><a href="tel:+420566550203">566 550 203</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:info@geodeziebystrice.cz">info@geodeziebystrice.cz</a></dd>
+        <dt>Od roku</dt><dd>2001</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section id="planovac">
+  <div class="wrap">
+    <h2 class="sec">Co potřebujete vyřešit?</h2>
+    <p class="intro">Vyberte situaci a uvidíte, jakou geodetickou práci budete nejspíš potřebovat a co si připravit. Na závěr nám rovnou pošlete poptávku.</p>
+    <div class="planner">
+      <div class="choices" role="group" aria-label="Vyberte situaci">
+        <button class="choice" aria-pressed="true" data-k="deleni"><span class="k">A</span><span><strong>Dělím nebo prodávám část pozemku</strong><span class="s">oddělení parcely</span></span></button>
+        <button class="choice" aria-pressed="false" data-k="stavba"><span class="k">B</span><span><strong>Stavím dům nebo garáž</strong><span class="s">vytyčení a zaměření stavby</span></span></button>
+        <button class="choice" aria-pressed="false" data-k="hranice"><span class="k">C</span><span><strong>Nevím, kudy vede hranice</strong><span class="s">vytýčení vlastnických hranic</span></span></button>
+        <button class="choice" aria-pressed="false" data-k="bremeno"><span class="k">D</span><span><strong>Přes pozemek vede přípojka nebo cesta</strong><span class="s">věcné břemeno na části pozemku</span></span></button>
+        <button class="choice" aria-pressed="false" data-k="site"><span class="k">E</span><span><strong>Projektuji stavbu nebo síť</strong><span class="s">podklady a inženýrská geodezie</span></span></button>
+      </div>
+      <div class="sheet" aria-live="polite">
+        <svg id="plan" viewBox="0 0 600 300" role="img" aria-label="Náčrt situace na pozemku"></svg>
+        <div class="body fade" id="out"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby">
+  <div class="wrap">
+    <h2 class="sec">Co děláme</h2>
+    <p class="intro">Kompletní geodetický a poradenský servis. Všechny výstupy připravujeme v digitální podobě.</p>
+    <div class="legend">
+      <article>
+        <h3><svg width="30" height="20" aria-hidden="true"><rect x="2" y="2" width="26" height="16" fill="none" stroke="#C8233A" stroke-width="3"/></svg>Katastr nemovitostí</h3>
+        <ul>
+          <li>geometrické plány: oddělení parcely, vyznačení budovy, věcné břemeno</li>
+          <li>vytýčení vlastnických hranic pozemků</li>
+          <li>zaměření novostaveb</li>
+          <li>obnovení parcel z dřívější evidence</li>
+          <li>digitální katastrální mapa</li>
+          <li>poradenství k majetkoprávním vztahům</li>
+        </ul>
+      </article>
+      <article>
+        <h3><svg width="30" height="20" aria-hidden="true"><path d="M2 18L15 2L28 18" fill="none" stroke="#1E4E8C" stroke-width="3"/></svg>Inženýrská geodezie</h3>
+        <ul>
+          <li>vytyčování rodinných domů, budov a liniových staveb</li>
+          <li>podkladní měření pro projekty</li>
+          <li>zaměření inženýrských sítí</li>
+          <li>dokumentace skutečného provedení stavby</li>
+          <li>sledování deformací, svislostí a posunů</li>
+          <li>budování vytyčovacích sítí</li>
+        </ul>
+      </article>
+      <article>
+        <h3><svg width="30" height="20" aria-hidden="true"><rect x="2" y="2" width="12" height="16" fill="#6E9650"/><rect x="16" y="2" width="12" height="16" fill="none" stroke="#6E9650" stroke-width="3"/></svg>Pozemkové úpravy</h3>
+        <ul>
+          <li>uspořádání vlastnických práv k pozemkům</li>
+          <li>odstranění chyb a nesouladů v katastru</li>
+          <li>zpřístupnění pozemků a vyrovnání hranic</li>
+          <li>sladění zájmů vlastníků, obcí a uživatelů</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="o-nas" style="padding-top:0">
+  <div class="wrap why">
+    <div class="stamp">
+      <b>Úřední oprávnění</b>
+      Geodetické práce jsou garantovány úředním oprávněním pro ověřování výsledků zeměměřických činností podle zákona č. 200/1994 Sb., § 13 odst. 1 písm. a), b), c).
+    </div>
+    <div>
+      <h2 class="sec">Proč za námi do kanceláře na náměstí</h2>
+      <ul class="facts">
+        <li><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="#C8233A" stroke-width="3"/></svg><span>Kancelář založili v roce 2001 pracovníci bývalého střediska Geodezie Brno s dlouholetou praxí v katastru a inženýrské geodezii.</span></li>
+        <li><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="#C8233A" stroke-width="3"/></svg><span>Pracujeme pro občany, firmy i státní úřady.</span></li>
+        <li><svg width="22" height="22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="#C8233A" stroke-width="3"/></svg><span>Cenu domluvíme po telefonu: po upřesnění zakázky vám sdělíme přibližnou a většinou i maximální konečnou cenu.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ukazky">
+  <div class="wrap">
+    <h2 class="sec">Ukázky zakázek</h2>
+    <p class="intro">Sem přijdou fotky vašich zakázek: měření v terénu, vytyčené stavby a ukázky plánů.</p>
+    <div class="sheets">
+      <div class="ph"><svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="240" fill="#fff"/><path d="M0 200 Q100 150 200 170 T400 140" fill="none" stroke="#DCE6EE" stroke-width="2"/><path d="M0 170 Q100 120 200 140 T400 110" fill="none" stroke="#DCE6EE" stroke-width="2"/><path d="M0 140 Q100 90 200 110 T400 80" fill="none" stroke="#DCE6EE" stroke-width="2"/><g stroke="#14202B" stroke-width="3"><line x1="300" y1="70" x2="270" y2="200"/><line x1="300" y1="70" x2="330" y2="200"/><line x1="300" y1="70" x2="300" y2="205"/></g><rect x="285" y="45" width="30" height="26" fill="#FFC145" stroke="#14202B" stroke-width="2"/></svg><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="240" fill="#fff"/><path d="M30 40 L170 60 L150 200 L40 180 Z" fill="none" stroke="#C8233A" stroke-width="3" stroke-dasharray="8 6"/><rect x="70" y="90" width="60" height="50" fill="none" stroke="#14202B" stroke-width="2"/></svg><span>Vytyčení stavby</span></div>
+      <div class="ph"><svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="240" fill="#fff"/><g stroke="#1E4E8C" stroke-width="2" fill="none"><path d="M0 120 H200"/><path d="M100 0 V240"/><circle cx="100" cy="120" r="40"/></g><text x="108" y="112" font-family="JetBrains Mono" font-size="11" fill="#1E4E8C">bod 4012</text></svg><span>Geometrický plán</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <h2 class="sec">Kontakt</h2>
+      <p>Geodetická kancelář Bystřice nad Pernštejnem<br>Masarykovo náměstí 15, 593 01 Bystřice nad Pernštejnem</p>
+      <p>Kancelář (telefon i fax): <a href="tel:+420566550203"><b>566 550 203</b></a><br>E-mail: <a href="mailto:info@geodeziebystrice.cz">info@geodeziebystrice.cz</a></p>
+      <ul class="people">
+        <li><span>Zdeněk Kolář</span><a href="tel:+420728079115">728 079 115</a></li>
+        <li><span>Petr Chudoba</span><a href="tel:+420723885645">723 885 645</a></li>
+        <li><span>Jaroslav Maršálek</span><a href="tel:+420775658678">775 658 678</a></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <div><label for="f-name">Jméno</label><input id="f-name" name="name" autocomplete="name"></div>
+        <div><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="two">
+        <div><label for="f-type">Typ práce</label>
+          <select id="f-type" name="type">
+            <option>Oddělení parcely</option><option>Vytyčení a zaměření stavby</option><option>Vytýčení hranic</option><option>Věcné břemeno</option><option>Inženýrská geodezie</option><option>Jiné</option>
+          </select></div>
+        <div><label for="f-ku">Katastrální území / obec</label><input id="f-ku" name="ku" placeholder="např. Bystřice nad Pernštejnem"></div>
+      </div>
+      <label for="f-msg">Zpráva</label>
+      <textarea id="f-msg" name="msg" placeholder="Číslo parcely, co potřebujete a do kdy"></textarea>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="note" id="note" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Geodezie Bystřice nad Pernštejnem</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div>
+</footer>
+
+<script>
+(function(){
+  var data={
+    deleni:{t:'Geometrický plán pro oddělení parcely',tag:'katastr nemovitostí',type:'Oddělení parcely',
+      li:['Na místě zaměříme pozemek a novou hranici.','Vyhotovíme geometrický plán a necháme ho ověřit.','Plán slouží jako podklad ke smlouvě a zápisu do katastru.'],
+      prep:'Připravte si číslo parcely a představu, kudy má nová hranice vést.',
+      svg:'<path d="M60 60 L540 40 L560 260 L40 270 Z" fill="#F3F7FA" stroke="#14202B" stroke-width="2"/><path class="cut" d="M300 50 L300 266" stroke="#C8233A" stroke-width="4" stroke-dasharray="10 8"/><text x="150" y="170" font-family="JetBrains Mono" font-size="18" fill="#1E4E8C">1427/3</text><text x="390" y="170" font-family="JetBrains Mono" font-size="18" fill="#C8233A">1427/5</text>'},
+    stavba:{t:'Vytyčení a zaměření stavby',tag:'inženýrská geodezie',type:'Vytyčení a zaměření stavby',
+      li:['Před stavbou vytyčíme polohu domu podle projektu.','Po dokončení stavbu zaměříme.','Vyhotovíme geometrický plán pro vyznačení budovy.'],
+      prep:'Připravte si projektovou dokumentaci a číslo parcely.',
+      svg:'<path d="M60 60 L540 40 L560 260 L40 270 Z" fill="#F3F7FA" stroke="#14202B" stroke-width="2"/><rect x="210" y="100" width="180" height="110" fill="#fff" stroke="#14202B" stroke-width="3"/><g fill="#C8233A"><circle cx="210" cy="100" r="7"/><circle cx="390" cy="100" r="7"/><circle cx="390" cy="210" r="7"/><circle cx="210" cy="210" r="7"/></g><path d="M210 236 H390" stroke="#1E4E8C" stroke-width="2"/><text x="270" y="256" font-family="JetBrains Mono" font-size="15" fill="#1E4E8C">dle projektu</text>'},
+    hranice:{t:'Vytýčení vlastnických hranic',tag:'katastr nemovitostí',type:'Vytýčení hranic',
+      li:['Podle katastru dohledáme a vytyčíme lomové body hranice.','Body na místě označíme.','Pomůže to při stavbě plotu i při sporech se sousedy.'],
+      prep:'Připravte si číslo parcely a dejte vědět sousedům, že budeme měřit.',
+      svg:'<path d="M60 60 L540 40 L560 260 L40 270 Z" fill="#F3F7FA" stroke="#9FB3C4" stroke-width="2" stroke-dasharray="6 6"/><path d="M60 60 L540 40 L560 260 L40 270 Z" fill="none" stroke="#C8233A" stroke-width="4"/><g fill="#fff" stroke="#C8233A" stroke-width="4"><circle cx="60" cy="60" r="10"/><circle cx="540" cy="40" r="10"/><circle cx="560" cy="260" r="10"/><circle cx="40" cy="270" r="10"/></g>'},
+    bremeno:{t:'Geometrický plán pro věcné břemeno',tag:'katastr nemovitostí',type:'Věcné břemeno',
+      li:['Zaměříme přípojku, cestu nebo vedení na pozemku.','Vyznačíme rozsah břemene na části pozemku.','Geometrický plán je podkladem pro smlouvu o věcném břemeni.'],
+      prep:'Připravte si číslo parcely a informace o vedení nebo cestě.',
+      svg:'<path d="M60 60 L540 40 L560 260 L40 270 Z" fill="#F3F7FA" stroke="#14202B" stroke-width="2"/><path d="M50 160 L550 140 L552 172 L48 192 Z" fill="#C8233A" opacity=".18"/><path d="M50 176 L550 156" stroke="#C8233A" stroke-width="4"/><text x="200" y="130" font-family="JetBrains Mono" font-size="15" fill="#C8233A">rozsah břemene</text>'},
+    site:{t:'Podklady pro projekt a zaměření sítí',tag:'inženýrská geodezie',type:'Inženýrská geodezie',
+      li:['Podkladní měření (polohopis a výškopis) pro projektanta.','Zaměření inženýrských sítí a dokumentace skutečného provedení.','Výstupy v digitální podobě.'],
+      prep:'Připravte si rozsah území a termín, kdy podklady potřebujete.',
+      svg:'<rect x="40" y="40" width="520" height="220" fill="#F3F7FA" stroke="#14202B" stroke-width="2"/><g fill="none" stroke="#9FB3C4" stroke-width="2"><path d="M40 220 Q200 170 330 200 T560 170"/><path d="M40 180 Q200 130 330 160 T560 130"/><path d="M40 140 Q200 90 330 120 T560 90"/></g><path d="M80 250 L80 70 L520 70" stroke="#1E4E8C" stroke-width="4" fill="none"/><path d="M80 160 L520 160" stroke="#6E9650" stroke-width="4" stroke-dasharray="14 6" fill="none"/><text x="96" y="60" font-family="JetBrains Mono" font-size="14" fill="#1E4E8C">vodovod</text><text x="420" y="152" font-family="JetBrains Mono" font-size="14" fill="#6E9650">kabel</text>'}
+  };
+  var btns=document.querySelectorAll('.choice'),plan=document.getElementById('plan'),out=document.getElementById('out'),cur='deleni';
+  function render(k){
+    cur=k;var d=data[k];
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});
+    plan.innerHTML='<defs><pattern id="pg" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#E6EDF2"/></pattern></defs><rect width="600" height="300" fill="url(#pg)"/>'+d.svg;
+    out.style.opacity=0;
+    setTimeout(function(){
+      out.innerHTML='<p class="tag">'+d.tag+'</p><h3>'+d.t+'</h3><ul>'+d.li.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p><b>Co si připravit:</b> '+d.prep+'</p><div class="row"><a class="btn" href="#kontakt" id="go">Poptat tuto práci</a><a class="btn ghost" href="tel:+420566550203">Zavolat 566 550 203</a></div>';
+      out.style.opacity=1;
+      document.getElementById('go').addEventListener('click',function(){
+        var s=document.getElementById('f-type');
+        for(var i=0;i<s.options.length;i++){if(s.options[i].text===d.type){s.selectedIndex=i}}
+        var m=document.getElementById('f-msg');m.value='Dobrý den, potřebuji: '+d.t.toLowerCase()+'. ';
+      });
+    },150);
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){render(b.dataset.k)})});
+  render(cur);
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('note').style.display='block'});
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=geodezie-bystrice-nad-pernstejnem&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aerobic Team Jitky Exlové – Bystřice nad Pernštejnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Mulish:wght@400;600;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --violet:#3A1C71; --coral:#FF4F79; --sun:#FFD23F; --lilac:#F6F3FF; --ink:#14101F; --mute:#5A5470;
+  --h:'Unbounded',system-ui,sans-serif; --b:'Mulish',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lilac);color:var(--ink);font-family:var(--b);font-size:17px;line-height:1.6}
+a{color:var(--violet)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 6px var(--violet)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.strip{background:var(--ink);color:#DCD6EA;font-size:14px;text-align:center;padding:8px 16px}
+.strip b{color:#fff}
+.nav{background:var(--violet);color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.logo b{font:800 17px/1.05 var(--h)}
+.logo small{display:block;font:600 12.5px var(--b);color:#CFC3EE}
+.nav nav{display:flex;gap:26px}
+.nav nav a{color:#fff;text-decoration:none;font-weight:600}
+.nav nav a:hover{color:var(--sun)}
+.btn{display:inline-block;font:800 15px var(--h);background:var(--coral);color:#fff;border:0;border-radius:999px;padding:12px 22px;text-decoration:none;cursor:pointer;letter-spacing:.01em}
+.btn:hover{background:#FF6B8E}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn.sun:hover{background:#FFDD66}
+@media(max-width:840px){.nav nav{display:none}}
+
+/* HERO: plná fialová plocha, rytmické sloupce */
+.hero{background:var(--violet);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{position:relative;z-index:2;padding-top:70px;padding-bottom:190px}
+.hero h1{font:800 clamp(38px,7vw,92px)/1.02 var(--h);margin:0 0 24px;letter-spacing:-.02em;max-width:13ch}
+.hero p{font-size:19.5px;max-width:42ch;color:#E2DAF6;margin:0 0 30px}
+.beat{position:absolute;left:0;right:0;bottom:0;height:170px;display:flex;align-items:flex-end;gap:6px;padding:0 6px}
+.beat i{flex:1;background:var(--coral);border-radius:8px 8px 0 0;height:30%;transform-origin:bottom;animation:pulse 1.1s ease-in-out infinite}
+.beat i:nth-child(3n){background:var(--sun)}
+.beat i:nth-child(4n){background:#8E6CFF}
+@keyframes pulse{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.beat i{animation:none}}
+
+section{padding:88px 0}
+h2{font:800 clamp(28px,4.2vw,48px)/1.08 var(--h);margin:0 0 14px;letter-spacing:-.015em}
+.lede{max-width:56ch;color:var(--mute);margin:0 0 38px}
+
+/* FINDER */
+.finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.q{background:#fff;border-radius:22px;padding:26px;box-shadow:0 2px 0 #E1DAF5}
+.q h3{font:800 18px var(--h);margin:0 0 12px}
+.slider{width:100%;accent-color:var(--coral);margin:4px 0 6px}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips button{font:600 15.5px var(--b);background:var(--lilac);border:2px solid transparent;border-radius:999px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed="true"]{border-color:var(--violet);background:#fff;color:var(--violet)}
+.result{background:var(--ink);color:#fff;border-radius:22px;overflow:hidden}
+.result svg{display:block;width:100%;height:auto;background:#221A38}
+.result .in{padding:24px 26px 28px}
+.result .tag{display:inline-block;font:800 12px var(--h);background:var(--sun);color:var(--ink);border-radius:999px;padding:5px 12px;margin-bottom:10px}
+.result h3{font:800 26px/1.15 var(--h);margin:0 0 8px}
+.result p{color:#CFC8E2;margin:0 0 18px}
+.fig{transform-origin:300px 200px}
+.jump .fig{animation:jump .7s ease-in-out infinite alternate}
+.tilt .fig{animation:tilt 1.4s ease-in-out infinite alternate}
+.step .fig{animation:stepx .6s ease-in-out infinite alternate}
+@keyframes jump{to{transform:translateY(-34px)}}
+@keyframes tilt{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes stepx{to{transform:translateX(18px)}}
+@media (prefers-reduced-motion:reduce){.fig{animation:none!important}}
+@media(max-width:900px){.finder{grid-template-columns:1fr}}
+
+/* CLASSES: tři velké barevné řádky */
+.classes{display:grid;gap:14px}
+.cl{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;border-radius:22px;padding:24px 28px}
+.cl:nth-child(1){background:var(--coral);color:#fff}
+.cl:nth-child(2){background:var(--sun)}
+.cl:nth-child(3){background:#8E6CFF;color:#fff}
+.cl h3{font:800 clamp(22px,3vw,32px) var(--h);margin:0 0 4px}
+.cl p{margin:0;font-size:16.5px}
+.cl svg{width:100px;height:80px}
+.cl a{font:800 14px var(--h);color:inherit;text-decoration:none;border:2px solid currentColor;border-radius:999px;padding:9px 16px;white-space:nowrap}
+@media(max-width:700px){.cl{grid-template-columns:1fr;gap:10px}.cl a{justify-self:start}.cl svg{width:80px;height:60px}}
+
+/* HOW */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.how div{border-top:4px solid var(--violet);padding-top:18px}
+.how b{display:block;font:800 19px var(--h);margin-bottom:6px}
+.how p{margin:0;color:var(--mute)}
+@media(max-width:800px){.how{grid-template-columns:1fr}}
+
+/* GALLERY */
+#fotky{background:#fff}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:180px 180px;gap:14px}
+.gal div{border-radius:22px;display:flex;align-items:flex-end;padding:16px;font:800 13px var(--h);background:var(--lilac);color:var(--violet);background-image:radial-gradient(circle at 80% 20%,rgba(255,79,121,.35) 0 40px,transparent 41px),radial-gradient(circle at 20% 90%,rgba(255,210,63,.5) 0 60px,transparent 61px)}
+.gal div:first-child{grid-row:span 2;background-color:#EDE6FF}
+.gal div:last-child{grid-column:span 2}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:150px}.gal div:first-child{grid-column:span 2;grid-row:span 1}}
+
+/* CONTACT */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
+.ccard{background:var(--violet);color:#fff;border-radius:22px;padding:28px}
+.ccard a{color:var(--sun);font-weight:800}
+.ccard .ph{display:block;font:800 clamp(24px,3vw,32px) var(--h);text-decoration:none;color:#fff;margin:6px 0 10px}
+form{background:#fff;border-radius:22px;padding:26px}
+label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px var(--b);padding:11px 14px;border:2px solid #E1DAF5;border-radius:12px;margin-bottom:16px;background:#fff;color:var(--ink)}
+textarea{min-height:110px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note{display:none;margin:14px 0 0;background:#FFF6D6;border-radius:12px;padding:12px 14px;font-size:15px}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#B4ACC9;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Aerobic Team Jitky Exlové</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Aerobic Team Jitky Exlové, úvod">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#FF4F79"/><circle cx="22" cy="12" r="4" fill="#fff"/><path d="M13 18 L22 21 L31 15 M22 21 L21 29 L14 36 M21 29 L29 35" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span><b>Aerobic Team</b><small>Jitky Exlové</small></span>
+    </a>
+    <nav aria-label="Hlavní navigace"><a href="#lekce">Lekce</a><a href="#vyber">Co mi sedne?</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="btn" href="tel:+420736773621">Zavolat</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <h1>Cvičení, které má rytmus.</h1>
+    <p>Hodiny aerobiku, cvičení na bosu a na trampolínách v Bystřici nad Pernštejnem. Přijďte si zacvičit s Jitkou Exlovou.</p>
+    <a class="btn sun" href="#vyber">Najít svou lekci</a>
+  </div>
+  <div class="beat" aria-hidden="true" id="beat"></div>
+</section>
+
+<section id="vyber">
+  <div class="wrap">
+    <h2>Která lekce vám sedne?</h2>
+    <p class="lede">Dvě rychlé otázky a doporučíme vám, čím začít. Pak se rovnou ozvěte.</p>
+    <div class="finder">
+      <div class="q">
+        <h3><label for="en" style="font:inherit;margin:0">Kolik energie chcete vydat?</label></h3>
+        <input class="slider" type="range" id="en" min="1" max="3" step="1" value="2" aria-valuetext="středně">
+        <div class="scale"><span>v klidu</span><span>středně</span><span>naplno</span></div>
+        <h3 id="l-goal">Na čem vám nejvíc záleží?</h3>
+        <div class="chips" role="group" aria-labelledby="l-goal">
+          <button type="button" aria-pressed="true" data-g="kondice">Kondice</button>
+          <button type="button" aria-pressed="false" data-g="stabilita">Rovnováha a střed těla</button>
+          <button type="button" aria-pressed="false" data-g="zabava">Zábava a skákání</button>
+        </div>
+      </div>
+      <div class="result" id="res" aria-live="polite">
+        <svg viewBox="0 0 600 260" aria-hidden="true" id="scene"></svg>
+        <div class="in">
+          <span class="tag">Doporučujeme</span>
+          <h3 id="r-t"></h3>
+          <p id="r-p"></p>
+          <a class="btn" href="#kontakt" id="r-go">Chci na lekci</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lekce" style="padding-top:0">
+  <div class="wrap">
+    <h2>Naše lekce</h2>
+    <p class="lede">Nabízíme hodiny aerobiku, cvičení na bosu a na trampolínách.</p>
+    <div class="classes">
+      <article class="cl"><svg viewBox="0 0 100 80" aria-hidden="true"><circle cx="50" cy="14" r="8" fill="#fff"/><path d="M30 26 L50 32 L72 20 M50 32 L48 50 L32 70 M48 50 L66 68" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg><div><h3>Aerobik</h3><p>Pohyb do rytmu hudby pro kondici a dobrou náladu.</p></div><a href="#kontakt" data-pick="Aerobik">Přihlásit se</a></article>
+      <article class="cl"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M14 70 Q50 30 86 70Z" fill="#14101F"/><rect x="12" y="68" width="76" height="6" rx="3" fill="#14101F"/><circle cx="50" cy="20" r="7" fill="#14101F"/><path d="M50 27 L50 46 M36 36 L64 36" stroke="#14101F" stroke-width="5" stroke-linecap="round"/></svg><div><h3>Cvičení na bosu</h3><p>Balanční cvičení na nestabilní podložce, posiluje střed těla.</p></div><a href="#kontakt" data-pick="Bosu">Přihlásit se</a></article>
+      <article class="cl"><svg viewBox="0 0 100 80" aria-hidden="true"><ellipse cx="50" cy="62" rx="36" ry="8" fill="none" stroke="#fff" stroke-width="5"/><path d="M20 64 L16 78 M80 64 L84 78" stroke="#fff" stroke-width="5"/><circle cx="50" cy="10" r="7" fill="#fff"/><path d="M50 17 L50 34 L40 46 M50 34 L60 46 M38 22 L62 22" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg><div><h3>Trampolíny</h3><p>Skákání na trampolínách, které zabaví a pořádně rozproudí.</p></div><a href="#kontakt" data-pick="Trampolíny">Přihlásit se</a></article>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Jak začít</h2>
+    <p class="lede">Nemusíte nic umět, stačí chuť se hýbat.</p>
+    <div class="how">
+      <div><b>Ozvěte se</b><p>Zavolejte nebo napište, o kterou lekci máte zájem.</p></div>
+      <div><b>Domluvíme termín</b><p>Řekneme vám, kdy a kde cvičíme a co si vzít s sebou.</p></div>
+      <div><b>Přijďte cvičit</b><p>Pohodlné oblečení, pití a jde se na to.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fotky">
+  <div class="wrap">
+    <h2>Z našich hodin</h2>
+    <p class="lede">Sem přijdou fotky vašich zakázek: momentky z hodin aerobiku, z bosu a z trampolín.</p>
+    <div class="gal"><div>Sem přijdou fotky vašich zakázek</div><div>Aerobik</div><div>Bosu</div><div>Trampolíny</div></div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <h2>Kontakt</h2>
+      <div class="ccard">
+        <p style="margin:0 0 8px"><b>Aerobic Team Jitky Exlové</b><br>Na Příkopech 136<br>593 01 Bystřice nad Pernštejnem</p>
+        <a class="ph" href="tel:+420736773621">736 773 621</a>
+        <a href="mailto:exlova@tiscali.cz">exlova@tiscali.cz</a>
+      </div>
+    </div>
+    <form id="cf" novalidate>
+      <div class="two">
+        <div><label for="fn">Jméno</label><input id="fn" autocomplete="name"></div>
+        <div><label for="ft">Telefon</label><input id="ft" type="tel" autocomplete="tel"></div>
+      </div>
+      <label for="fl">Lekce</label>
+      <select id="fl"><option>Aerobik</option><option>Bosu</option><option>Trampolíny</option><option>Ještě nevím</option></select>
+      <label for="fm">Zpráva</label><textarea id="fm" placeholder="Na co se chcete zeptat?"></textarea>
+      <button class="btn" type="submit">Odeslat</button>
+      <p class="note" id="note" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Aerobic Team Jitky Exlové</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  function $(i){return document.getElementById(i)}
+  var beat=$('beat');for(var i=0;i<28;i++){var el=document.createElement('i');el.style.animationDelay=(-(i*0.13)%1.1).toFixed(2)+'s';el.style.height=(35+((i*37)%60))+'%';beat.appendChild(el)}
+  var L={
+    Aerobik:{t:'Aerobik',p:'Pohyb do rytmu hudby. Zlepší kondici a vyčistí hlavu.',cls:'step',
+      s:'<g class="fig"><circle cx="300" cy="80" r="18" fill="#FFD23F"/><path d="M260 118 L300 126 L344 102 M300 126 L296 170 L262 210 M296 170 L334 208" stroke="#FFD23F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><rect x="120" y="214" width="360" height="8" rx="4" fill="#3A2C5C"/>'},
+    Bosu:{t:'Cvičení na bosu',p:'Rovnováha, zpevnění středu těla a klidnější tempo.',cls:'tilt',
+      s:'<g class="fig"><path d="M220 214 Q300 140 380 214Z" fill="#8E6CFF"/><circle cx="300" cy="90" r="18" fill="#FFD23F"/><path d="M300 108 L300 150 M260 120 L340 120 M300 150 L284 176 M300 150 L316 176" stroke="#FFD23F" stroke-width="12" stroke-linecap="round" fill="none"/></g><rect x="200" y="212" width="200" height="10" rx="5" fill="#3A2C5C"/>'},
+    'Trampolíny':{t:'Trampolíny',p:'Skákání, které baví a pořádně rozproudí krev.',cls:'jump',
+      s:'<ellipse cx="300" cy="214" rx="130" ry="16" fill="none" stroke="#FF4F79" stroke-width="8"/><path d="M190 222 L180 250 M410 222 L420 250" stroke="#FF4F79" stroke-width="8"/><g class="fig"><circle cx="300" cy="66" r="18" fill="#FFD23F"/><path d="M300 84 L300 130 L280 160 M300 130 L320 160 M268 92 L300 100 L332 92" stroke="#FFD23F" stroke-width="12" stroke-linecap="round" fill="none"/></g>'}
+  };
+  var goal='kondice';
+  function pick(){
+    var e=+$('en').value;$('en').setAttribute('aria-valuetext',['v klidu','středně','naplno'][e-1]);
+    var k;
+    if(goal==='stabilita')k='Bosu';else if(goal==='zabava')k=e===1?'Bosu':'Trampolíny';else k=e===3?'Trampolíny':(e===1?'Bosu':'Aerobik');
+    return k;
+  }
+  var cur;
+  function upd(){cur=pick();var d=L[cur];$('scene').innerHTML=d.s;$('res').className='result '+d.cls;$('r-t').textContent=d.t;$('r-p').textContent=d.p}
+  $('en').addEventListener('input',upd);
+  document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){goal=b.dataset.g;document.querySelectorAll('.chips button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});upd()})});
+  upd();
+  function choose(v){$('fl').value=v;$('fm').value='Dobrý den, mám zájem o lekci: '+v+'.'}
+  $('r-go').addEventListener('click',function(){choose(cur)});
+  document.querySelectorAll('[data-pick]').forEach(function(a){a.addEventListener('click',function(){choose(a.dataset.pick)})});
+  $('cf').addEventListener('submit',function(e){e.preventDefault();$('note').style.display='block'});
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=aerobic-team-jitky-exlove&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>
