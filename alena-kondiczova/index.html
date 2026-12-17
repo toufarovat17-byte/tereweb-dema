@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Čalounictví Alena Kondiczová – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#0F4C5C;   /* sametový petrolej */
+  --horcice:#D9A21B;  /* hořčicový samet */
+  --pudr:#F4D9D0;     /* pudrová podšívka */
+  --inkoust:#1C1C28;  /* nit */
+  --bila:#FFFFFF;
+  --len:#EEF1F0;      /* lněné plátno */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;color:var(--inkoust);background:var(--bila);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.08;font-weight:800}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--horcice);outline-offset:3px}
+.strip{background:var(--inkoust);color:#E6E6EE;font-size:14px;text-align:center;padding:9px 16px}
+.strip b{color:#fff}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+header{background:var(--bila);border-bottom:2px dashed var(--petrol)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:74px;gap:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo b{font:800 19px/1.05 'Fraunces',serif;display:block}
+.logo small{font-size:13px;color:#566}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover{color:var(--petrol)}
+.call{background:var(--petrol);color:#fff!important;padding:11px 18px;border-radius:8px;font-weight:600;white-space:nowrap}
+@media(max-width:420px){.logo small{display:none}.logo b{font-size:17px}.call{padding:10px 14px}}
+.call:hover{background:#0A3946}
+@media(max-width:780px){nav .n{display:none}}
+
+/* HERO: celoplošná látka se štítkem */
+.hero{position:relative;padding:80px 0 96px;background-color:var(--petrol);
+  background-image:
+   repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px),
+   repeating-linear-gradient(-45deg,rgba(0,0,0,.12) 0 6px,transparent 6px 12px);}
+.stitek{position:relative;background:var(--pudr);max-width:640px;padding:44px 44px 40px;border-radius:6px;
+  box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.stitek:before{content:"";position:absolute;inset:12px;border:2px dashed var(--petrol);border-radius:4px;pointer-events:none}
+.stitek h1{font-size:clamp(38px,5.4vw,66px);margin-bottom:18px;color:var(--inkoust)}
+.stitek p{font-size:19px;max-width:42ch;margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+.btn{display:inline-block;background:var(--inkoust);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:8px;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.btn:hover{background:var(--petrol)}
+.btn.h{background:var(--horcice);color:var(--inkoust)}
+.btn.h:hover{background:#C48E0E}
+.jehla{position:absolute;right:-40px;top:-60px;width:220px;height:auto}
+.nit{stroke-dasharray:600;stroke-dashoffset:600;animation:sit 2.4s .4s ease forwards}
+@keyframes sit{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.nit{animation:none;stroke-dashoffset:0}}
+@media(max-width:760px){.stitek{padding:34px 26px}.jehla{display:none}.hero{padding:44px 0 56px}}
+
+/* VZORNIK */
+.vzornik{padding:96px 0;background:var(--len)}
+.vzornik h2,.co h2,.jak h2,.gal h2,.kontakt h2{font-size:clamp(30px,4vw,48px);margin-bottom:12px}
+.vzornik .sub{max-width:60ch;margin-bottom:36px}
+.vgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.scena{background:#fff;border-radius:14px;padding:24px;box-shadow:0 1px 0 #D7DDDB}
+.scena svg{width:100%;height:auto;display:block}
+.sumar{margin-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.sumar p{font-size:15px;max-width:40ch}
+.krok{margin-bottom:24px}
+.krok h3{font-family:'Work Sans';font-size:15px;font-weight:600;margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{font:500 15px 'Work Sans';background:#fff;border:2px solid #CBD3D1;border-radius:8px;padding:9px 14px;cursor:pointer;color:var(--inkoust)}
+.tab[aria-checked="true"]{border-color:var(--inkoust);background:var(--inkoust);color:#fff}
+.vzorky{display:flex;flex-wrap:wrap;gap:10px}
+.vz{width:52px;height:52px;border-radius:8px;border:3px solid #fff;box-shadow:0 0 0 2px #CBD3D1;cursor:pointer;position:relative}
+.vz[aria-checked="true"]{box-shadow:0 0 0 3px var(--inkoust)}
+.vz span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
+
+/* CO DELAM */
+.co{padding:96px 0}
+.cogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.karta{border-top:6px solid var(--horcice);padding:24px 4px 0}
+.karta:nth-child(2){border-color:var(--petrol)}
+.karta:nth-child(3){border-color:#C97A6B}
+.karta svg{width:60px;height:60px;margin-bottom:12px}
+.karta h3{font-size:25px;margin-bottom:6px}
+@media(max-width:800px){.cogrid{grid-template-columns:1fr}}
+
+/* JAK */
+.jak{background:var(--horcice);padding:90px 0}
+.steh{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;position:relative}
+.steh:before{content:"";position:absolute;left:0;right:0;top:22px;border-top:3px dashed var(--inkoust)}
+.steh div{position:relative;padding-right:20px}
+.steh i{display:block;width:46px;height:46px;border-radius:50%;background:var(--inkoust);margin-bottom:16px;position:relative}
+.steh i:after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--horcice)}
+.steh h3{font-size:21px;margin-bottom:4px}
+@media(max-width:800px){.steh{grid-template-columns:1fr 1fr;gap:26px}.steh:before{display:none}}
+
+/* GALERIE */
+.gal{padding:96px 0}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:220px;gap:14px;margin-top:28px}
+.ggrid div{border-radius:10px;display:flex;align-items:flex-end;padding:14px;position:relative}
+.ggrid div:nth-child(1){grid-column:span 2;background:repeating-linear-gradient(45deg,#0F4C5C 0 8px,#13596B 8px 16px)}
+.ggrid div:nth-child(2){background:radial-gradient(circle at 6px 6px,#C48E0E 2px,transparent 2.5px) 0 0/14px 14px,#D9A21B}
+.ggrid div:nth-child(3){background:repeating-linear-gradient(0deg,#F4D9D0 0 10px,#EBC8BD 10px 12px)}
+.ggrid div:nth-child(4){grid-column:span 2;background:repeating-linear-gradient(90deg,#1C1C28 0 18px,#2A2A3A 18px 36px)}
+.ggrid span{background:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px}
+@media(max-width:700px){.ggrid{grid-template-columns:1fr 1fr}.ggrid div:nth-child(1),.ggrid div:nth-child(4){grid-column:span 2}}
+
+/* KONTAKT */
+.kontakt{background:var(--pudr);padding:96px 0}
+.kg{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+.udaje{margin-top:22px;display:grid;gap:16px}
+.udaje div{background:#fff;border-radius:10px;padding:14px 18px;border-left:6px solid var(--petrol)}
+.udaje small{display:block;font-size:13px;color:#566;font-weight:600}
+.udaje a,.udaje b{font:800 22px/1.25 'Fraunces',serif;text-decoration:none}
+form{background:#fff;border-radius:14px;padding:28px;display:grid;gap:14px;position:relative}
+form:before{content:"";position:absolute;inset:10px;border:2px dashed #E3C2B8;border-radius:10px;pointer-events:none}
+label{font-size:14px;font-weight:600;display:grid;gap:6px;position:relative}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border:2px solid #DCE2E0;border-radius:8px;width:100%;color:var(--inkoust);background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--petrol)}
+form .btn{position:relative}
+.ok{display:none;position:relative;background:#E6F0F2;border-radius:8px;padding:12px 14px;font-size:15px;color:var(--petrol)}
+@media(max-width:820px){.kg{grid-template-columns:1fr}}
+footer{background:var(--inkoust);color:#A9A9BC;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Alena Kondiczová</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#0F4C5C"/><text x="22" y="29" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="19" fill="#F4D9D0">AK</text><circle cx="22" cy="22" r="16" fill="none" stroke="#D9A21B" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+      <span><b>Alena Kondiczová</b><small>čalounictví a šití na míru</small></span>
+    </a>
+    <nav>
+      <a class="n" href="#vzornik">Vzorník</a>
+      <a class="n" href="#sluzby">Služby</a>
+      <a class="n" href="#kontakt">Kontakt</a>
+      <a class="call" href="tel:+420737447259">737 447 259</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="stitek">
+      <svg class="jehla" viewBox="0 0 220 160" aria-hidden="true"><path class="nit" d="M10 150 C60 60 120 150 160 70 S200 30 210 20" fill="none" stroke="#D9A21B" stroke-width="3"/><g transform="rotate(-38 190 40)"><rect x="150" y="37" width="70" height="6" rx="3" fill="#E6E6EE"/><ellipse cx="210" cy="40" rx="5" ry="2" fill="#0F4C5C"/></g></svg>
+      <h1>Nové čalounění pro váš oblíbený nábytek</h1>
+      <p>Čalounické služby a šití na míru v Bystřici pod Hostýnem. Vdechnu křeslům, židlím i sedačkám druhý život.</p>
+      <div class="btns">
+        <a class="btn" href="#vzornik">Vyzkoušet látky</a>
+        <a class="btn h" href="tel:+420737447259">Zavolat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vzornik" id="vzornik">
+  <div class="wrap">
+    <h2>Vyzkoušejte si látku</h2>
+    <p class="sub">Vyberte kus nábytku, druh látky a barvu. Uvidíte, jak by mohl vypadat, a výběr pošlete jednou kliknutím. Konkrétní látku pak vybereme spolu.</p>
+    <div class="vgrid">
+      <div class="scena">
+        <svg id="kus" viewBox="0 0 400 300" role="img" aria-label="Náhled nábytku ve zvolené látce"></svg>
+        <div class="sumar"><p id="vyber">Křeslo, samet, petrolejová.</p><a class="btn" href="#kontakt" id="poslat">Poslat výběr</a></div>
+      </div>
+      <div>
+        <div class="krok">
+          <h3 id="k1">Co chcete přečalounit</h3>
+          <div class="tabs" role="radiogroup" aria-labelledby="k1" data-g="kus">
+            <button type="button" class="tab" role="radio" aria-checked="true" data-v="kreslo">Křeslo</button>
+            <button type="button" class="tab" role="radio" aria-checked="false" data-v="zidle">Židle</button>
+            <button type="button" class="tab" role="radio" aria-checked="false" data-v="sedacka">Sedačka</button>
+            <button type="button" class="tab" role="radio" aria-checked="false" data-v="lavice">Lavice</button>
+          </div>
+        </div>
+        <div class="krok">
+          <h3 id="k2">Druh látky</h3>
+          <div class="tabs" role="radiogroup" aria-labelledby="k2" data-g="latka">
+            <button type="button" class="tab" role="radio" aria-checked="true" data-v="samet">Samet</button>
+            <button type="button" class="tab" role="radio" aria-checked="false" data-v="len">Len</button>
+            <button type="button" class="tab" role="radio" aria-checked="false" data-v="koženka">Koženka</button>
+            <button type="button" class="tab" role="radio" aria-checked="false" data-v="kostka">Kostka</button>
+          </div>
+        </div>
+        <div class="krok">
+          <h3 id="k3">Barva</h3>
+          <div class="vzorky" role="radiogroup" aria-labelledby="k3" data-g="barva">
+            <button type="button" class="vz" role="radio" aria-checked="true" data-v="petrolejová" style="background:#0F4C5C"><span>petrolejová</span></button>
+            <button type="button" class="vz" role="radio" aria-checked="false" data-v="hořčicová" style="background:#D9A21B"><span>hořčicová</span></button>
+            <button type="button" class="vz" role="radio" aria-checked="false" data-v="pudrová" style="background:#E8BFB2"><span>pudrová</span></button>
+            <button type="button" class="vz" role="radio" aria-checked="false" data-v="lahvově zelená" style="background:#2E5E3F"><span>lahvově zelená</span></button>
+            <button type="button" class="vz" role="radio" aria-checked="false" data-v="šedá" style="background:#8A8F96"><span>šedá</span></button>
+            <button type="button" class="vz" role="radio" aria-checked="false" data-v="vínová" style="background:#6E1F33"><span>vínová</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="co" id="sluzby">
+  <div class="wrap">
+    <h2>S čím vám pomůžu</h2>
+    <div class="cogrid">
+      <div class="karta">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 30V16a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v14" fill="#D9A21B" stroke="#1C1C28" stroke-width="3"/><rect x="6" y="28" width="48" height="16" rx="5" fill="#D9A21B" stroke="#1C1C28" stroke-width="3"/><path d="M12 44v8M48 44v8" stroke="#1C1C28" stroke-width="4"/></svg>
+        <h3>Čalounění</h3>
+        <p>Nové čalounění křesel, židlí, sedaček a dalšího sedacího nábytku.</p>
+      </div>
+      <div class="karta">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 50 L50 8" stroke="#0F4C5C" stroke-width="4"/><circle cx="46" cy="12" r="3" fill="none" stroke="#1C1C28" stroke-width="2"/><path d="M8 50 C18 40 10 30 22 26 S34 30 40 22" fill="none" stroke="#D9A21B" stroke-width="2.5" stroke-dasharray="4 3"/></svg>
+        <h3>Šití na míru</h3>
+        <p>Ušiju podle vašich rozměrů a přání.</p>
+      </div>
+      <div class="karta">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="12" width="20" height="36" rx="3" fill="#0F4C5C"/><rect x="22" y="12" width="20" height="36" rx="3" fill="#D9A21B"/><rect x="36" y="12" width="16" height="36" rx="3" fill="#E8BFB2"/></svg>
+        <h3>Poradenství s látkou</h3>
+        <p>Pomůžu vybrat látku, která vydrží a bude ladit s interiérem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jak">
+  <div class="wrap">
+    <h2>Jak to probíhá</h2>
+    <div class="steh">
+      <div><i></i><h3>Ozvete se</h3><p>Zavoláte nebo pošlete fotku nábytku.</p></div>
+      <div><i></i><h3>Domluvíme se</h3><p>Probereme, co je potřeba, a vybereme látku.</p></div>
+      <div><i></i><h3>Čalounění</h3><p>Nábytek přečalouním nebo ušiju na míru.</p></div>
+      <div><i></i><h3>Předání</h3><p>Vyzvednete si hotový kus jako nový.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gal">
+  <div class="wrap">
+    <h2>Ukázky práce</h2>
+    <div class="ggrid">
+      <div><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div><span>Křesla</span></div>
+      <div><span>Židle</span></div>
+      <div><span>Šití na míru</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <div class="wrap kg">
+    <div>
+      <h2>Napište nebo zavolejte</h2>
+      <p>Nejlépe pošlete fotku nábytku, ráda vám poradím.</p>
+      <div class="udaje">
+        <div><small>Telefon</small><a href="tel:+420737447259">737 447 259</a></div>
+        <div><small>E-mail</small><a href="mailto:ak@seznam.cz">ak@seznam.cz</a></div>
+        <div><small>Adresa</small><b>Táborského 393, 768 61 Bystřice pod Hostýnem</b></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input name="kontakt"></label>
+      <label>Co potřebujete<textarea name="zprava" id="zprava" rows="6"></textarea></label>
+      <button class="btn" type="submit">Odeslat</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Alena Kondiczová</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var st={kus:'kreslo',latka:'samet',barva:'petrolejová'};
+  var hex={'petrolejová':'#0F4C5C','hořčicová':'#D9A21B','pudrová':'#E8BFB2','lahvově zelená':'#2E5E3F','šedá':'#8A8F96','vínová':'#6E1F33'};
+  var jm={kreslo:'Křeslo',zidle:'Židle',sedacka:'Sedačka',lavice:'Lavice',samet:'samet',len:'len','koženka':'koženka',kostka:'látka s kostkou'};
+  var svg=document.getElementById('kus');
+  function shade(h,a){var n=parseInt(h.slice(1),16),r=(n>>16)+a,g=(n>>8&255)+a,b=(n&255)+a;function c(x){return Math.max(0,Math.min(255,x))}return 'rgb('+c(r)+','+c(g)+','+c(b)+')';}
+  function draw(){
+    var c=hex[st.barva], d=shade(c,-28), l=shade(c,30), wood='#6B4A2E';
+    var defs='<defs><pattern id="p" width="16" height="16" patternUnits="userSpaceOnUse">';
+    if(st.latka==='samet') defs+='<rect width="16" height="16" fill="'+c+'"/><path d="M0 16L16 0" stroke="'+l+'" stroke-width="1" opacity=".35"/>';
+    else if(st.latka==='len') defs+='<rect width="16" height="16" fill="'+c+'"/><path d="M0 4h16M0 12h16M4 0v16M12 0v16" stroke="'+l+'" stroke-width="1" opacity=".4"/>';
+    else if(st.latka==='koženka') defs+='<rect width="16" height="16" fill="'+c+'"/><circle cx="8" cy="8" r="1.2" fill="'+d+'" opacity=".5"/>';
+    else defs+='<rect width="16" height="16" fill="'+c+'"/><rect width="8" height="8" fill="'+l+'" opacity=".45"/><rect x="8" y="8" width="8" height="8" fill="'+d+'" opacity=".45"/>';
+    defs+='</pattern><linearGradient id="lesk" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="'+(st.latka==='koženka'?'.25':'.08')+'"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+    var g=defs+'<ellipse cx="200" cy="280" rx="170" ry="12" fill="#000" opacity=".08"/>';
+    var S='#1C1C28';
+    if(st.kus==='kreslo'){
+      g+='<path d="M110 150V80q0-34 34-34h112q34 0 34 34v70z" fill="url(#p)" stroke="'+S+'" stroke-width="3"/>';
+      g+='<rect x="70" y="130" width="60" height="110" rx="26" fill="url(#p)" stroke="'+S+'" stroke-width="3"/><rect x="270" y="130" width="60" height="110" rx="26" fill="url(#p)" stroke="'+S+'" stroke-width="3"/>';
+      g+='<rect x="118" y="160" width="164" height="70" rx="16" fill="url(#p)" stroke="'+S+'" stroke-width="3"/>';
+      g+='<path d="M95 240l-8 34M305 240l8 34" stroke="'+wood+'" stroke-width="9" stroke-linecap="round"/>';
+    }else if(st.kus==='zidle'){
+      g+='<path d="M150 40h100v120H150z" fill="'+wood+'" stroke="'+S+'" stroke-width="3"/><rect x="164" y="54" width="72" height="92" rx="10" fill="url(#p)" stroke="'+S+'" stroke-width="3"/>';
+      g+='<rect x="130" y="160" width="140" height="34" rx="12" fill="url(#p)" stroke="'+S+'" stroke-width="3"/>';
+      g+='<path d="M145 194l-8 80M255 194l8 80M170 194l-3 70M230 194l3 70" stroke="'+wood+'" stroke-width="8" stroke-linecap="round"/>';
+    }else if(st.kus==='sedacka'){
+      g+='<rect x="50" y="70" width="300" height="100" rx="26" fill="url(#p)" stroke="'+S+'" stroke-width="3"/>';
+      g+='<rect x="30" y="130" width="54" height="120" rx="22" fill="url(#p)" stroke="'+S+'" stroke-width="3"/><rect x="316" y="130" width="54" height="120" rx="22" fill="url(#p)" stroke="'+S+'" stroke-width="3"/>';
+      g+='<rect x="82" y="165" width="118" height="70" rx="14" fill="url(#p)" stroke="'+S+'" stroke-width="3"/><rect x="200" y="165" width="118" height="70" rx="14" fill="url(#p)" stroke="'+S+'" stroke-width="3"/>';
+      g+='<path d="M60 250v20M340 250v20" stroke="'+wood+'" stroke-width="9" stroke-linecap="round"/>';
+    }else{
+      g+='<rect x="40" y="150" width="320" height="50" rx="14" fill="url(#p)" stroke="'+S+'" stroke-width="3"/>';
+      for(var i=0;i<5;i++) g+='<circle cx="'+(80+i*60)+'" cy="175" r="4" fill="'+d+'" stroke="'+S+'" stroke-width="1.5"/>';
+      g+='<rect x="46" y="198" width="308" height="14" fill="'+wood+'" stroke="'+S+'" stroke-width="2"/><path d="M70 212v60M330 212v60" stroke="'+wood+'" stroke-width="10" stroke-linecap="round"/>';
+    }
+    g+='<rect x="0" y="0" width="400" height="300" fill="url(#lesk)" pointer-events="none"/>';
+    svg.innerHTML=g;
+    document.getElementById('vyber').textContent=jm[st.kus]+', '+jm[st.latka]+', barva '+st.barva+'.';
+  }
+  document.querySelectorAll('[role=radiogroup]').forEach(function(gr){
+    var o=[].slice.call(gr.querySelectorAll('[role=radio]'));
+    function sel(b){o.forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false');x.tabIndex=x===b?0:-1});st[gr.dataset.g]=b.dataset.v;draw();}
+    o.forEach(function(x,i){x.tabIndex=x.getAttribute('aria-checked')==='true'?0:-1;x.addEventListener('click',function(){sel(x)});
+      x.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=o[(i+1)%o.length];if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=o[(i-1+o.length)%o.length];if(n){e.preventDefault();n.focus();sel(n);}});});
+  });
+  document.getElementById('poslat').addEventListener('click',function(){document.getElementById('zprava').value='Dobrý den, mám zájem o čalounění: '+document.getElementById('vyber').textContent+' ';});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+  draw();
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=alena-kondiczova&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Erik Vyoral – Obkladačské práce – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Lexend:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --petrol:#0D3B4F;   /* hluboká koupelnová modř */
+  --sparovka:#D5D9DC; /* šedá spárovací hmota */
+  --korala:#E85D4A;   /* teplý akcent dlaždice */
+  --salvej:#9CB8A5;   /* zelená obkladačka */
+  --bila:#FFFFFF;
+  --mlha:#F4F6F7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lexend',system-ui,sans-serif;color:var(--petrol);background:var(--bila);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:'Sora',sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--korala);outline-offset:3px}
+.strip{background:var(--petrol);color:#DCE6EB;font-size:14px;text-align:center;padding:9px 16px}
+.strip b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:76px;gap:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 18px/1.1 'Sora'}
+.logo small{display:block;font:400 13px 'Lexend';color:#5B7482}
+nav{display:flex;align-items:center;gap:26px}
+nav a{text-decoration:none;font-size:15px}
+nav a:hover{color:var(--korala)}
+.tel{background:var(--korala);color:#fff!important;padding:11px 18px;font-weight:500}
+.tel:hover{background:#CF4936}
+@media(max-width:780px){nav .n{display:none}}
+
+/* HERO: dlaždice se pokládají */
+.hero{padding:30px 0 80px}
+.mriz{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(92px,auto);gap:8px;background:var(--sparovka);padding:8px}
+.d{background:var(--bila);opacity:0;transform:scale(.85);animation:poloz .45s ease forwards}
+@keyframes poloz{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.d{animation:none;opacity:1;transform:none}}
+.d.t{grid-column:span 4;grid-row:span 3;padding:40px 36px;display:flex;flex-direction:column;justify-content:center}
+.d.t h1{font-size:clamp(36px,5.6vw,74px);font-weight:800;margin-bottom:16px}
+.d.t p{font-size:18px;max-width:44ch;margin-bottom:24px;color:#33576A}
+.d.p{background:var(--petrol)}
+.d.k{background:var(--korala)}
+.d.s{background:var(--salvej)}
+.d.m{background:conic-gradient(var(--petrol) 25%,#fff 0 50%,var(--petrol) 0 75%,#fff 0) 0 0/24px 24px}
+.d.r{background:repeating-linear-gradient(45deg,var(--salvej) 0 10px,#B6CDBE 10px 20px)}
+.d.w{grid-column:span 2}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--petrol);color:#fff;text-decoration:none;font:600 16px 'Sora';padding:14px 22px;border:0;cursor:pointer}
+.btn:hover{background:#082A39}
+.btn.o{background:#fff;color:var(--petrol);box-shadow:inset 0 0 0 2px var(--petrol)}
+.btn.o:hover{background:var(--petrol);color:#fff}
+@media(max-width:760px){.mriz{grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(56px,auto)}.d.t{grid-column:span 4;grid-row:auto;padding:28px 22px}.d.w{grid-column:span 2}}
+
+/* PLANOVAC */
+.plan{background:var(--mlha);padding:90px 0}
+.plan h2,.sl h2,.proc h2,.gal h2,.kon h2{font-size:clamp(30px,4vw,48px);font-weight:800;margin-bottom:12px}
+.plan .sub{max-width:62ch;margin-bottom:34px;color:#33576A}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.panel{background:#fff;padding:26px;border:1px solid #DFE4E7}
+.panel h3{font:600 15px 'Sora';margin:0 0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.seg button{font:500 14px 'Lexend';background:#fff;color:var(--petrol);border:2px solid var(--petrol);padding:9px 14px;cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--petrol);color:#fff}
+.rozm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
+.rozm label{font-size:14px;display:grid;gap:6px}
+.vys{background:var(--petrol);color:#fff;padding:26px}
+.vys svg{width:100%;height:auto;display:block;background:var(--sparovka);margin-bottom:18px}
+.cisla{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.cisla div{border-top:2px solid var(--salvej);padding-top:8px}
+.cisla b{display:block;font:800 26px 'Sora'}
+.cisla small{font-size:13px;color:#B9CCD6}
+.vys p.note{font-size:13px;color:#B9CCD6;margin-bottom:16px}
+.vys .btn{background:var(--korala)}
+.vys .btn:hover{background:#CF4936}
+@media(max-width:880px){.pgrid{grid-template-columns:1fr}}
+
+/* SLUZBY */
+.sl{padding:90px 0}
+.slgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--sparovka);padding:8px;margin-top:30px}
+.slgrid div{background:#fff;padding:26px 22px;min-height:200px}
+.slgrid div:nth-child(2){background:var(--salvej)}
+.slgrid div:nth-child(3){background:var(--petrol);color:#fff}
+.slgrid svg{width:44px;height:44px;margin-bottom:12px}
+.slgrid h3{font-size:20px;margin-bottom:6px}
+.slgrid p{font-size:15px}
+@media(max-width:860px){.slgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.slgrid{grid-template-columns:1fr}}
+
+/* PROC */
+.proc{padding:0 0 90px}
+.prow{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.proc ul{list-style:none;display:grid;gap:0}
+.proc li{display:grid;grid-template-columns:28px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid #E3E8EB}
+.proc li i{width:28px;height:28px;background:var(--korala);display:block;margin-top:2px}
+.proc li:nth-child(2) i{background:var(--salvej)}
+.proc li:nth-child(3) i{background:var(--petrol)}
+.proc li b{font-family:'Sora';display:block}
+@media(max-width:800px){.prow{grid-template-columns:1fr}}
+
+/* GALERIE */
+.gal{background:var(--petrol);color:#fff;padding:90px 0}
+.gg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+.gg div{aspect-ratio:1;display:flex;align-items:flex-end;padding:12px}
+.gg div:nth-child(1){background:conic-gradient(#fff 25%,#E9EDEF 0 50%,#fff 0 75%,#E9EDEF 0) 0 0/40px 40px}
+.gg div:nth-child(2){background:repeating-linear-gradient(90deg,var(--salvej) 0 38px,#7FA08A 38px 40px)}
+.gg div:nth-child(3){background:repeating-linear-gradient(0deg,#F2D7C9 0 28px,#D5D9DC 28px 30px),#F2D7C9}
+.gg div:nth-child(4){background:conic-gradient(var(--korala) 25%,#F7B7AC 0 50%,var(--korala) 0 75%,#F7B7AC 0) 0 0/30px 30px}
+.gg span{background:#fff;color:var(--petrol);font-size:13px;padding:5px 9px}
+@media(max-width:760px){.gg{grid-template-columns:1fr 1fr}}
+
+/* KONTAKT */
+.kon{padding:90px 0}
+.kgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px}
+.kont{margin-top:20px;border:8px solid var(--sparovka)}
+.kont div{padding:16px 20px;border-bottom:8px solid var(--sparovka)}
+.kont div:last-child{border-bottom:0}
+.kont small{display:block;font-size:13px;color:#5B7482}
+.kont a,.kont b{font:800 22px/1.3 'Sora';text-decoration:none}
+form{display:grid;gap:14px;background:var(--mlha);padding:28px}
+label{font-size:14px;display:grid;gap:6px}
+input,textarea,select{font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--sparovka);background:#fff;color:var(--petrol);width:100%;border-radius:0}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--petrol)}
+.ok{display:none;background:#E5EFE8;padding:12px 14px;font-size:15px}
+@media(max-width:820px){.kgrid{grid-template-columns:1fr}}
+footer{background:#082A39;color:#9DB3BF;padding:24px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+nav a{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Erik Vyoral - Obkladačské práce</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#D5D9DC"/><rect x="2" y="2" width="17" height="17" fill="#0D3B4F"/><rect x="21" y="2" width="17" height="17" fill="#fff"/><rect x="2" y="21" width="17" height="17" fill="#fff"/><rect x="21" y="21" width="17" height="17" fill="#E85D4A"/></svg>
+      <span>Erik Vyoral<small>obkladačské práce</small></span>
+    </a>
+    <nav>
+      <a class="n" href="#planovac">Kolik obkladu</a>
+      <a class="n" href="#sluzby">Služby</a>
+      <a class="n" href="#kontakt">Kontakt</a>
+      <a class="tel" href="tel:+420604595005">604 595 005</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="mriz">
+      <div class="d t" style="animation-delay:.05s">
+        <h1>Obklady a dlažby položené rovně a čistě</h1>
+        <p>Obkladačské práce v Bystřici pod Hostýnem a okolí. Koupelny, kuchyně, WC i chodby.</p>
+        <div class="btns"><a class="btn" href="#planovac">Spočítat obklad</a><a class="btn o" href="tel:+420604595005">Zavolat</a></div>
+      </div>
+      <div class="d p" style="animation-delay:.25s"></div>
+      <div class="d" style="animation-delay:.35s"></div>
+      <div class="d m" style="animation-delay:.45s"></div>
+      <div class="d k" style="animation-delay:.55s"></div>
+      <div class="d s" style="animation-delay:.65s"></div>
+      <div class="d r" style="animation-delay:.75s"></div>
+      <div class="d w" style="animation-delay:.85s"></div>
+      <div class="d p" style="animation-delay:.95s"></div>
+      <div class="d s" style="animation-delay:1.05s"></div>
+      <div class="d k" style="animation-delay:1.15s"></div>
+      <div class="d m" style="animation-delay:1.25s"></div>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="planovac">
+  <div class="wrap">
+    <h2>Kolik obkladu budete potřebovat?</h2>
+    <p class="sub">Zadejte rozměry plochy, vyberte formát a způsob pokládky. Uvidíte náhled a orientační počet dlaždic i s rezervou na řezy. Výsledek pošlete jedním klikem.</p>
+    <div class="pgrid">
+      <div class="panel">
+        <h3 id="g1">Místnost</h3>
+        <div class="seg" role="radiogroup" aria-labelledby="g1" data-g="misto">
+          <button type="button" role="radio" aria-checked="true" data-v="Koupelna">Koupelna</button>
+          <button type="button" role="radio" aria-checked="false" data-v="Kuchyň">Kuchyň</button>
+          <button type="button" role="radio" aria-checked="false" data-v="WC">WC</button>
+          <button type="button" role="radio" aria-checked="false" data-v="Chodba">Chodba</button>
+        </div>
+        <h3 id="g2">Formát dlaždice</h3>
+        <div class="seg" role="radiogroup" aria-labelledby="g2" data-g="format">
+          <button type="button" role="radio" aria-checked="false" data-v="30x30">30 × 30</button>
+          <button type="button" role="radio" aria-checked="true" data-v="30x60">30 × 60</button>
+          <button type="button" role="radio" aria-checked="false" data-v="60x60">60 × 60</button>
+          <button type="button" role="radio" aria-checked="false" data-v="60x120">60 × 120</button>
+        </div>
+        <h3 id="g3">Pokládka</h3>
+        <div class="seg" role="radiogroup" aria-labelledby="g3" data-g="vazba">
+          <button type="button" role="radio" aria-checked="true" data-v="strih">Na střih</button>
+          <button type="button" role="radio" aria-checked="false" data-v="vazba">Na vazbu</button>
+        </div>
+        <h3>Rozměry plochy</h3>
+        <div class="rozm">
+          <label>Šířka (m)<input type="number" id="w" min="0.5" max="20" step="0.1" value="2.4" inputmode="decimal"></label>
+          <label>Výška / délka (m)<input type="number" id="h" min="0.5" max="20" step="0.1" value="2.6" inputmode="decimal"></label>
+        </div>
+      </div>
+      <div class="vys">
+        <svg id="stena" viewBox="0 0 400 260" role="img" aria-label="Náhled pokládky dlaždic"></svg>
+        <div class="cisla">
+          <div><b id="plocha">6,2</b><small>m² plochy</small></div>
+          <div><b id="kusy">0</b><small>dlaždic</small></div>
+          <div><b id="rez">10 %</b><small>rezerva</small></div>
+        </div>
+        <p class="note">Jde jen o orientační výpočet. Přesné množství spočítáme při zaměření.</p>
+        <a class="btn" href="#kontakt" id="poslat">Poslat do poptávky</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sl" id="sluzby">
+  <div class="wrap">
+    <h2>Co pro vás udělám</h2>
+    <div class="slgrid">
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 30h32v8H6z" fill="#0D3B4F"/><path d="M10 30V14a6 6 0 0 1 12 0" fill="none" stroke="#0D3B4F" stroke-width="3"/><circle cx="22" cy="20" r="2" fill="#E85D4A"/></svg><h3>Koupelny</h3><p>Obklady stěn a dlažba v koupelně.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="22" width="36" height="18" fill="#fff"/><path d="M4 10h36v8H4z" fill="#0D3B4F"/><path d="M16 22v18M28 22v18" stroke="#0D3B4F" stroke-width="2"/></svg><h3>Kuchyně</h3><p>Obklad za kuchyňskou linkou.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 8h16v12a8 8 0 0 1-16 0z" fill="#fff"/><path d="M18 28h8l2 10H16z" fill="#9CB8A5"/></svg><h3>WC</h3><p>Malé prostory, kde rozhoduje přesnost.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 36 L20 20 L40 20 L24 36z" fill="#9CB8A5" stroke="#0D3B4F" stroke-width="2"/><path d="M12 28h20" stroke="#0D3B4F" stroke-width="2"/></svg><h3>Dlažby</h3><p>Pokládka dlažby na chodbě, v zádveří i v dalších místnostech.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proc">
+  <div class="wrap prow">
+    <h2>Proč se obrátit přímo na mě</h2>
+    <ul>
+      <li><i></i><div><b>Pracuji sám za sebe</b>Domlouváte se přímo s tím, kdo obklad položí.</div></li>
+      <li><i></i><div><b>Poradím s formátem i pokládkou</b>Než začneme, probereme, co se na vaši plochu hodí.</div></li>
+      <li><i></i><div><b>Bystřice pod Hostýnem a okolí</b>Jsem z Bystřice, takže to mám k vám blízko.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="gal">
+  <div class="wrap">
+    <h2>Hotové práce</h2>
+    <div class="gg">
+      <div><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div><span>Koupelna</span></div>
+      <div><span>Kuchyň</span></div>
+      <div><span>Dlažba</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="kon" id="kontakt">
+  <div class="wrap kgrid">
+    <div>
+      <h2>Domluvme se na obkladu</h2>
+      <p>Zavolejte nebo napište, co chystáte. Fotka místnosti pomůže.</p>
+      <div class="kont">
+        <div><small>Telefon</small><a href="tel:+420604595005">604 595 005</a></div>
+        <div><small>E-mail</small><a href="mailto:vyoral-modos@seznam.cz">vyoral-modos@seznam.cz</a></div>
+        <div><small>Adresa</small><b>Přerovská 37, 768 61 Bystřice pod Hostýnem</b></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input name="kontakt"></label>
+      <label>Zpráva<textarea id="zprava" name="zprava" rows="6"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Erik Vyoral - Obkladačské práce</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var st={misto:'Koupelna',format:'30x60',vazba:'strih'};
+  var barvy={Koupelna:'#FFFFFF','Kuchyň':'#9CB8A5',WC:'#F2D7C9',Chodba:'#B9C3C9'};
+  var svg=document.getElementById('stena');
+  function cz(n,d){return n.toFixed(d).replace('.',',');}
+  function calc(){
+    var W=Math.max(.5,parseFloat(document.getElementById('w').value)||0),H=Math.max(.5,parseFloat(document.getElementById('h').value)||0);
+    var f=st.format.split('x').map(Number), tw=f[1]/100, th=f[0]/100; // dlaždice naležato
+    var area=W*H, res=st.vazba==='vazba'?0.12:0.10;
+    var ks=Math.ceil(area/(tw*th)*(1+res));
+    document.getElementById('plocha').textContent=cz(area,1);
+    document.getElementById('kusy').textContent=ks;
+    document.getElementById('rez').textContent=Math.round(res*100)+' %';
+    // náhled
+    var sc=Math.min(380/W,240/H), pw=W*sc, ph=H*sc, x0=(400-pw)/2, y0=(260-ph)/2;
+    var dw=tw*sc, dh=th*sc, g='<rect x="'+x0+'" y="'+y0+'" width="'+pw+'" height="'+ph+'" fill="#D5D9DC"/>';
+    var c=barvy[st.misto], gap=Math.max(1,Math.min(2,dw/30)), row=0;
+    for(var y=0;y<ph;y+=dh,row++){
+      var off=(st.vazba==='vazba'&&row%2)?-dw/2:0;
+      for(var x=off;x<pw;x+=dw){
+        var rx=Math.max(x,0), rw=Math.min(x+dw,pw)-rx-gap, rh=Math.min(dh,ph-y)-gap;
+        if(rw>0&&rh>0) g+='<rect x="'+(x0+rx+gap/2)+'" y="'+(y0+y+gap/2)+'" width="'+rw+'" height="'+rh+'" fill="'+c+'"/>';
+      }
+    }
+    g+='<rect x="'+x0+'" y="'+y0+'" width="'+pw+'" height="'+ph+'" fill="none" stroke="#0D3B4F" stroke-width="2"/>';
+    svg.innerHTML=g;
+    st.text=st.misto+', plocha '+cz(W,1)+' × '+cz(H,1)+' m ('+cz(area,1)+' m²), dlaždice '+st.format.replace('x',' × ')+' cm, pokládka '+(st.vazba==='vazba'?'na vazbu':'na střih')+', orientačně '+ks+' ks.';
+  }
+  document.querySelectorAll('[role=radiogroup]').forEach(function(gr){
+    var o=[].slice.call(gr.querySelectorAll('[role=radio]'));
+    function sel(b){o.forEach(function(x){x.setAttribute('aria-checked',x===b?'true':'false');x.tabIndex=x===b?0:-1});st[gr.dataset.g]=b.dataset.v;calc();}
+    o.forEach(function(x,i){x.tabIndex=x.getAttribute('aria-checked')==='true'?0:-1;x.addEventListener('click',function(){sel(x)});
+      x.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=o[(i+1)%o.length];if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=o[(i-1+o.length)%o.length];if(n){e.preventDefault();n.focus();sel(n);}});});
+  });
+  ['w','h'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+  document.getElementById('poslat').addEventListener('click',function(){document.getElementById('zprava').value='Dobrý den, poptávám obklad: '+st.text+' ';});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+  calc();
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=erik-vyoral-obkladacske-prace&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>
