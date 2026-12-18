@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Miroslav Dostál – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --wall:#F6F6F1; --ink:#1A1F36; --blue:#2A62C9; --mint:#9ED9C3; --sun:#F5B700; --line:#D9DAD2; --white:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',sans-serif;background:var(--wall);color:var(--ink);line-height:1.6;font-size:17px}
+img,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:'Big Shoulders Display',sans-serif;line-height:.95;letter-spacing:.01em}
+h2{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;margin-bottom:18px}
+.topbar{background:var(--ink);color:#E8EAF2;font-size:.85rem;text-align:center;padding:8px 16px}
+.topbar b{color:#fff}
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:44px;height:44px}
+.brand-name{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:1.6rem;line-height:1}
+.brand-sub{font-size:.78rem;color:#555B70;display:block;font-family:'Figtree',sans-serif;font-weight:500}
+.nav ul{display:flex;gap:26px;list-style:none;font-weight:500}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:6px;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{background:#1F4FA8}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* HERO: roller paints a stripe */
+.hero{position:relative;overflow:hidden;background:var(--wall);padding:70px 0 0}
+.hero h1{font-size:clamp(3.4rem,10vw,8.6rem);font-weight:900;text-transform:uppercase;max-width:11ch;position:relative;z-index:2}
+.hero .lead{max-width:540px;font-size:1.15rem;margin:22px 0 28px;position:relative;z-index:2}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.stripe-zone{position:relative;height:190px;margin-top:56px}
+.stripe{position:absolute;left:0;top:30px;height:130px;width:100%;background:var(--blue);transform-origin:left;animation:paint 2.4s cubic-bezier(.6,.1,.3,1) .3s both}
+.stripe::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 3px,transparent 3px 14px)}
+.stripe-text{position:absolute;left:0;right:0;top:30px;height:130px;display:flex;align-items:center;gap:40px;padding-left:20px;color:#fff;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(1.4rem,3vw,2.2rem);text-transform:uppercase;white-space:nowrap;overflow:hidden;animation:show .6s 2.4s both;z-index:1}
+.roller{position:absolute;top:0;left:0;width:120px;height:190px;animation:roll 2.4s cubic-bezier(.6,.1,.3,1) .3s both;z-index:3}
+@keyframes paint{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes roll{from{left:-60px}to{left:calc(100% - 110px)}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.stripe,.roller,.stripe-text{animation:none}.roller{left:calc(100% - 120px)}}
+
+section{padding:90px 0}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.intro p{font-size:1.1rem;margin-bottom:14px}
+.facts{display:grid;gap:14px}
+.fact{background:var(--white);border-left:8px solid var(--mint);padding:18px 20px}
+.fact:nth-child(2){border-color:var(--sun)}
+.fact:nth-child(3){border-color:var(--blue)}
+.fact strong{display:block;font-family:'Big Shoulders Display',sans-serif;font-size:1.5rem;font-weight:800;line-height:1.1;margin-bottom:4px}
+
+/* Color tool */
+.tool{background:var(--ink);color:#EEF0F6}
+.tool h2{color:#fff}
+.tool .sub{max-width:620px;margin-bottom:36px;color:#C9CDDB}
+.tool-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.scene{background:#262C49;border-radius:10px;padding:16px}
+.scene svg{width:100%;height:auto}
+.panel fieldset{border:0;margin-bottom:24px}
+.panel legend{font-weight:700;margin-bottom:10px;font-size:1.05rem;color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-block;padding:9px 16px;border:2px solid #4A5275;border-radius:40px;font-weight:500}
+.seg input:checked+span{background:#fff;color:var(--ink);border-color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw{position:relative;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{display:block;border-radius:6px;height:62px;border:3px solid transparent;position:relative}
+.sw em{display:block;font-style:normal;font-size:.8rem;margin-top:5px;color:#C9CDDB}
+.sw input:checked+span{border-color:#fff;box-shadow:0 0 0 2px var(--sun)}
+.sw input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.range-row{display:flex;align-items:center;gap:14px}
+.range-row input{flex:1;accent-color:var(--sun)}
+.range-row output{font-weight:700;min-width:84px;text-align:right;color:#fff}
+.summary{background:#262C49;border-radius:8px;padding:16px 18px;margin:6px 0 18px;font-size:.98rem}
+.summary b{color:#fff}
+
+/* services: paint chips */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.chip{background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column}
+.chip .c{height:84px;display:flex;align-items:flex-end;padding:10px 14px;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.chip .b{padding:18px 18px 22px}
+.chip h3{font-size:1.7rem;font-weight:800;margin-bottom:8px}
+
+/* own paints */
+.own{background:var(--mint)}
+.own-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.own p{font-size:1.1rem;margin-bottom:12px}
+.own ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+.own li{padding-left:30px;position:relative;font-weight:500}
+.own li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:36px;border-top:4px solid var(--ink)}
+.step{padding:24px 20px 0 0}
+.step .n{font-family:'Big Shoulders Display',sans-serif;font-size:3rem;font-weight:900;color:var(--blue);line-height:1}
+.step h3{font-size:1.5rem;margin:6px 0 8px}
+
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:14px;margin-top:30px}
+.ph{position:relative;display:flex;align-items:flex-end;padding:16px;color:var(--ink);font-weight:700;overflow:hidden}
+.ph:first-child{grid-row:span 2}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph span{position:relative;background:rgba(255,255,255,.88);padding:6px 10px;border-radius:4px;font-size:.92rem}
+
+.contact{background:var(--white);border-top:1px solid var(--line)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px}
+.big-phone{font-family:'Big Shoulders Display',sans-serif;font-size:clamp(2.6rem,6vw,4.2rem);font-weight:900;text-decoration:none;display:block;line-height:1;margin:16px 0}
+.cinfo{list-style:none;display:grid;gap:10px;margin-top:20px}
+.cinfo li span{display:block;font-size:.85rem;color:#555B70}
+form{display:grid;gap:14px}
+label.f{display:grid;gap:6px;font-weight:500}
+input[type=text],input[type=tel],input[type=email],textarea{font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:var(--wall);color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--blue);outline:none}
+textarea{min-height:130px;resize:vertical}
+.note{display:none;background:var(--mint);padding:14px 16px;border-radius:6px;font-weight:500}
+.note.show{display:block}
+footer{background:var(--ink);color:#C9CDDB;padding:30px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a{color:#fff}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .intro,.tool-grid,.own-grid,.contact-grid{grid-template-columns:1fr;gap:34px}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:10px 20px}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 150px 150px}
+  .ph:first-child{grid-column:span 2;grid-row:auto}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  section{padding:64px 0}
+  .services-grid{grid-template-columns:1fr}
+  .swatches{grid-template-columns:repeat(4,1fr);gap:8px}
+  .sw span{height:48px}
+  .brand-sub{display:none}
+  .nav .btn{padding:10px 14px}
+  .stripe-zone{height:150px}
+  .stripe,.stripe-text{height:96px}
+  .roller{width:90px;height:150px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">Návrh nového webu pro <b>Miroslav Dostál</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Miroslav Dostál, malířské práce">
+      <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="6" fill="#1A1F36"/><rect x="8" y="9" width="24" height="10" rx="2" fill="#2A62C9"/><rect x="30" y="12" width="6" height="4" fill="#F5B700"/><path d="M34 16v8H22v11" stroke="#F6F6F1" stroke-width="3" fill="none"/></svg>
+      <span><span class="brand-name">Miroslav Dostál</span><span class="brand-sub">malíř a natěrač, Bystřice pod Hostýnem</span></span>
+    </a>
+    <ul>
+      <li><a href="#barvy">Vyzkoušet barvu</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#postup">Postup</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420777078660">Zavolat</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Úvod">
+  <div class="wrap">
+    <h1>Malujeme byty, domy i fasády</h1>
+    <p class="lead">Malířské a natěračské práce v Bystřici pod Hostýnem a okolí. Vodou ředitelné barvy z vlastní výroby a vysokotlaké stříkání Wagner i na velké plochy.</p>
+    <div class="actions">
+      <a class="btn" href="#barvy">Vyzkoušet barvu stěny</a>
+      <a class="btn ghost" href="tel:+420777078660">777 078 660</a>
+    </div>
+  </div>
+  <div class="stripe-zone" aria-hidden="true">
+    <div class="stripe"></div>
+    <div class="stripe-text"><span>Interiéry</span><span>Fasády</span><span>Nátěry</span><span>Velké plochy</span><span>Vlastní barvy</span><span>Interiéry</span><span>Fasády</span></div>
+    <svg class="roller" viewBox="0 0 120 190">
+      <rect x="16" y="30" width="34" height="130" rx="10" fill="#2A62C9" stroke="#1A1F36" stroke-width="3"/>
+      <rect x="22" y="36" width="8" height="118" rx="4" fill="#fff" opacity=".25"/>
+      <path d="M50 95h22V14h28v30" fill="none" stroke="#1A1F36" stroke-width="5" stroke-linejoin="round"/>
+      <rect x="88" y="40" width="22" height="70" rx="8" fill="#F5B700" stroke="#1A1F36" stroke-width="3"/>
+    </svg>
+  </div>
+</section>
+
+<section aria-labelledby="o-mne">
+  <div class="wrap intro">
+    <div>
+      <h2 id="o-mne">Čistá práce od stěny po fasádu</h2>
+      <p>Vymalujeme pokoj, celý byt i dům. Natíráme okna, dveře, zábradlí a další dřevěné či kovové prvky a pustíme se i do fasád a velkých ploch.</p>
+      <p>Barvy do interiéru i na fasády si sami vyrábíme. Vodou ředitelné barvy namícháme přesně v odstínu, který chcete.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><strong>Vlastní výroba barev</strong>Vodou ředitelné barvy do interiéru i na fasády.</div>
+      <div class="fact"><strong>Stříkání Wagner</strong>Moderní vysokotlaké zařízení pro rychlé a rovnoměrné pokrytí.</div>
+      <div class="fact"><strong>I velké plochy</strong>Byty, domy, fasády i větší prostory.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="barvy" aria-labelledby="t-barvy">
+  <div class="wrap">
+    <h2 id="t-barvy">Vyzkoušejte si barvu stěny</h2>
+    <p class="sub">Vyberte, co chcete malovat, a klikněte na odstín. Výběr pak jedním tlačítkem pošlete do poptávky a domluvíme se na detailech.</p>
+    <div class="tool-grid">
+      <div class="scene">
+        <svg id="room" viewBox="0 0 520 360" role="img" aria-label="Náhled místnosti s vybranou barvou stěny">
+          <rect width="520" height="360" fill="#262C49"/>
+          <polygon id="wallBack" points="110,40 410,40 410,260 110,260" fill="#DDE7F3"/>
+          <polygon id="wallSide" points="0,0 110,40 110,260 0,320" fill="#C6D3E2"/>
+          <polygon points="410,40 520,0 520,320 410,260" fill="#E9E6DE"/>
+          <polygon points="0,320 110,260 410,260 520,320 520,360 0,360" fill="#B89A72"/>
+          <g stroke="#9F8160" stroke-width="2"><line x1="60" y1="360" x2="170" y2="260"/><line x1="200" y1="360" x2="240" y2="260"/><line x1="330" y1="360" x2="300" y2="260"/><line x1="460" y1="360" x2="360" y2="260"/></g>
+          <rect x="300" y="78" width="80" height="100" fill="#BFE0F5" stroke="#fff" stroke-width="6"/>
+          <line x1="340" y1="78" x2="340" y2="178" stroke="#fff" stroke-width="4"/>
+          <rect x="140" y="186" width="150" height="56" rx="10" fill="#2F3A5C"/>
+          <rect x="132" y="168" width="30" height="74" rx="8" fill="#3A4670"/>
+          <rect x="268" y="168" width="30" height="74" rx="8" fill="#3A4670"/>
+          <rect x="160" y="170" width="54" height="30" rx="6" fill="#F5B700"/>
+          <rect x="150" y="80" width="90" height="62" fill="#fff" stroke="#1A1F36" stroke-width="3"/>
+          <path d="M158 134l22-26 18 18 12-12 22 20z" fill="#9ED9C3"/>
+          <g id="ladder"><line x1="440" y1="330" x2="470" y2="150" stroke="#E8E8E8" stroke-width="6"/><line x1="490" y1="330" x2="500" y2="150" stroke="#E8E8E8" stroke-width="6"/><g stroke="#E8E8E8" stroke-width="4"><line x1="445" y1="300" x2="487" y2="300"/><line x1="451" y1="260" x2="490" y2="260"/><line x1="458" y1="220" x2="494" y2="220"/><line x1="464" y1="180" x2="497" y2="180"/></g></g>
+        </svg>
+        <svg id="house" viewBox="0 0 520 360" role="img" aria-label="Náhled fasády domu s vybranou barvou" hidden>
+          <rect width="520" height="360" fill="#BFE0F5"/>
+          <rect y="300" width="520" height="60" fill="#7FB77E"/>
+          <polygon points="110,140 260,40 410,140" fill="#8E3B2F"/>
+          <rect id="facade" x="125" y="140" width="270" height="165" fill="#DDE7F3"/>
+          <rect x="125" y="285" width="270" height="20" fill="#7C7F88"/>
+          <rect x="150" y="170" width="60" height="60" fill="#fff" stroke="#1A1F36" stroke-width="4"/><line x1="180" y1="170" x2="180" y2="230" stroke="#1A1F36" stroke-width="3"/>
+          <rect x="310" y="170" width="60" height="60" fill="#fff" stroke="#1A1F36" stroke-width="4"/><line x1="340" y1="170" x2="340" y2="230" stroke="#1A1F36" stroke-width="3"/>
+          <rect x="235" y="215" width="50" height="90" fill="#1A1F36"/><circle cx="276" cy="262" r="3" fill="#F5B700"/>
+          <rect x="300" y="60" width="26" height="50" fill="#6C2D24"/>
+        </svg>
+      </div>
+      <div class="panel">
+        <fieldset>
+          <legend>Co budeme malovat?</legend>
+          <div class="seg" id="kde">
+            <label><input type="radio" name="kde" value="Obývací pokoj" checked><span>Obývák</span></label>
+            <label><input type="radio" name="kde" value="Ložnice"><span>Ložnice</span></label>
+            <label><input type="radio" name="kde" value="Kuchyně"><span>Kuchyně</span></label>
+            <label><input type="radio" name="kde" value="Fasáda domu"><span>Fasáda</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Odstín</legend>
+          <div class="swatches" id="sw"></div>
+        </fieldset>
+        <fieldset>
+          <legend><label for="plocha">Přibližná plocha</label></legend>
+          <div class="range-row"><input type="range" id="plocha" min="10" max="400" step="10" value="60"><output id="plochaOut" for="plocha">60 m²</output></div>
+        </fieldset>
+        <div class="summary" id="sum" aria-live="polite"></div>
+        <button class="btn" type="button" id="toForm">Poslat výběr do poptávky</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" aria-labelledby="t-sluzby">
+  <div class="wrap">
+    <h2 id="t-sluzby">Co pro vás uděláme</h2>
+    <div class="services-grid">
+      <article class="chip"><div class="c" style="background:#DDE7F3">Interiér</div><div class="b"><h3>Malířské práce</h3><p>Výmalba pokojů, bytů a domů. Pomůžeme vybrat odstín a připravíme stěny.</p></div></article>
+      <article class="chip"><div class="c" style="background:#F5B700">Dřevo a kov</div><div class="b"><h3>Natěračské práce</h3><p>Nátěry oken, dveří, zábradlí, plotů a dalších prvků.</p></div></article>
+      <article class="chip"><div class="c" style="background:#9ED9C3">Exteriér</div><div class="b"><h3>Fasády</h3><p>Nátěry fasád rodinných domů i větších budov.</p></div></article>
+      <article class="chip"><div class="c" style="background:#2A62C9;color:#fff">Stříkání</div><div class="b"><h3>Velké plochy</h3><p>Vysokotlaké stříkací zařízení Wagner zvládne velké plochy rychle a rovnoměrně.</p></div></article>
+      <article class="chip"><div class="c" style="background:#E9E6DE">Výroba</div><div class="b"><h3>Barvy na míru</h3><p>Vodou ředitelné barvy do interiéru i na fasády z vlastní výroby.</p></div></article>
+      <article class="chip"><div class="c" style="background:#1A1F36;color:#fff">Poradenství</div><div class="b"><h3>Výběr odstínu</h3><p>Poradíme, jaká barva a jaký postup se hodí pro vaši stěnu nebo fasádu.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="own" aria-labelledby="t-own">
+  <div class="wrap own-grid">
+    <svg viewBox="0 0 360 300" role="img" aria-label="Plechovky barev z vlastní výroby">
+      <ellipse cx="180" cy="278" rx="160" ry="14" fill="#1A1F36" opacity=".15"/>
+      <g><rect x="30" y="120" width="120" height="150" rx="8" fill="#fff" stroke="#1A1F36" stroke-width="4"/><ellipse cx="90" cy="120" rx="60" ry="14" fill="#2A62C9" stroke="#1A1F36" stroke-width="4"/><rect x="48" y="170" width="84" height="50" fill="#2A62C9"/><path d="M40 118c20 30 10 60 26 74" stroke="#2A62C9" stroke-width="10" fill="none" stroke-linecap="round"/></g>
+      <g><rect x="170" y="80" width="140" height="190" rx="8" fill="#fff" stroke="#1A1F36" stroke-width="4"/><ellipse cx="240" cy="80" rx="70" ry="16" fill="#F5B700" stroke="#1A1F36" stroke-width="4"/><rect x="190" y="140" width="100" height="60" fill="#F5B700"/><path d="M200 214h80M200 232h56" stroke="#1A1F36" stroke-width="4"/></g>
+      <path d="M150 40c0-14 22-14 22 0s-11 26-11 26-11-12-11-26z" fill="#2A62C9"/>
+    </svg>
+    <div>
+      <h2 id="t-own">Barvu si sami namícháme</h2>
+      <p>Vodou ředitelné barvy do interiéru i na fasády vyrábíme sami. Odstín tak nemusíte hledat ve vzornících obchodů, namícháme ho podle vás.</p>
+      <ul>
+        <li>barvy do interiéru</li>
+        <li>barvy na fasády</li>
+        <li>vodou ředitelné</li>
+        <li>nanášení válečkem i vysokotlakým stříkáním</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="postup" aria-labelledby="t-postup">
+  <div class="wrap">
+    <h2 id="t-postup">Jak to probíhá</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Zavoláte</h3><p>Řeknete, co je potřeba vymalovat nebo natřít.</p></div>
+      <div class="step"><div class="n">2</div><h3>Prohlídka</h3><p>Přijedeme se podívat a vybereme spolu odstín.</p></div>
+      <div class="step"><div class="n">3</div><h3>Malování</h3><p>Zakryjeme, co je potřeba, a pustíme se do práce.</p></div>
+      <div class="step"><div class="n">4</div><h3>Předání</h3><p>Projdeme spolu hotovou práci.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-galerie" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-galerie">Naše práce</h2>
+    <div class="gallery">
+      <div class="ph"><svg viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="400" fill="#DDE7F3"/><path d="M0 260 C120 220 260 300 400 240 V400 H0z" fill="#2A62C9"/></svg><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><svg viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><rect width="200" height="200" fill="#F5B700"/><rect x="0" y="120" width="200" height="80" fill="#fff" opacity=".4"/></svg><span>Fasáda</span></div>
+      <div class="ph"><svg viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><rect width="200" height="200" fill="#9ED9C3"/><path d="M0 0h200L0 200z" fill="#fff" opacity=".35"/></svg><span>Interiér</span></div>
+      <div class="ph"><svg viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><rect width="200" height="200" fill="#E9E6DE"/><g fill="#1A1F36" opacity=".12"><rect x="20" y="20" width="30" height="160"/><rect x="80" y="20" width="30" height="160"/><rect x="140" y="20" width="30" height="160"/></g></svg><span>Nátěry</span></div>
+      <div class="ph"><svg viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true"><rect width="200" height="200" fill="#1A1F36"/><circle cx="150" cy="60" r="40" fill="#2A62C9"/></svg><span>Velké plochy</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="t-kontakt">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="t-kontakt">Domluvme se</h2>
+      <p>Zavolejte nebo napište, co potřebujete vymalovat. Ozveme se a domluvíme termín prohlídky.</p>
+      <a class="big-phone" href="tel:+420777078660">777 078 660</a>
+      <ul class="cinfo">
+        <li><span>E-mail</span><a href="mailto:malir.dostal@seznam.cz">malir.dostal@seznam.cz</a></li>
+        <li><span>Adresa</span>Meziříčská 177, 768 61 Bystřice pod Hostýnem</li>
+      </ul>
+    </div>
+    <form id="f" novalidate>
+      <label class="f">Jméno<input type="text" name="jmeno" autocomplete="name"></label>
+      <label class="f">Telefon<input type="tel" name="tel" autocomplete="tel"></label>
+      <label class="f">E-mail<input type="email" name="email" autocomplete="email"></label>
+      <label class="f">Co potřebujete<textarea name="zprava" id="msg" placeholder="Např. výmalba bytu 3+1, světle šedá"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="note" id="note" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Miroslav Dostál</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div>
+</footer>
+
+<script>
+(function(){
+  var colors=[["Lněná bílá","#F1EEE6"],["Ledová modrá","#DDE7F3"],["Šalvějová","#C9D8C0"],["Holubí šedá","#C4C7CC"],["Pískovcová","#E6D3B3"],["Meruňková","#F6C9A8"],["Mátová","#BFE5D6"],["Nebeská","#9FC4EA"]];
+  var sw=document.getElementById('sw'),wallB=document.getElementById('wallBack'),wallS=document.getElementById('wallSide'),fac=document.getElementById('facade');
+  var room=document.getElementById('room'),house=document.getElementById('house');
+  var plocha=document.getElementById('plocha'),out=document.getElementById('plochaOut'),sum=document.getElementById('sum');
+  colors.forEach(function(c,i){
+    var l=document.createElement('label');l.className='sw';
+    l.innerHTML='<input type="radio" name="barva" value="'+c[0]+'"'+(i===1?' checked':'')+'><span style="background:'+c[1]+'"></span><em>'+c[0]+'</em>';
+    sw.appendChild(l);
+  });
+  function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return 'rgb('+Math.round(r*f)+','+Math.round(g*f)+','+Math.round(b*f)+')';}
+  function state(){
+    var kde=document.querySelector('input[name=kde]:checked').value;
+    var b=document.querySelector('input[name=barva]:checked').value;
+    var hex=colors.filter(function(c){return c[0]===b})[0][1];
+    return {kde:kde,barva:b,hex:hex,plocha:plocha.value};
+  }
+  function render(){
+    var s=state();
+    var isF=s.kde==='Fasáda domu';
+    room.hidden=isF;house.hidden=!isF;
+    wallB.setAttribute('fill',s.hex);wallS.setAttribute('fill',shade(s.hex,.88));fac.setAttribute('fill',s.hex);
+    out.textContent=s.plocha+' m²';
+    sum.innerHTML='Malujeme: <b>'+s.kde+'</b><br>Odstín: <b>'+s.barva+'</b><br>Plocha zhruba: <b>'+s.plocha+' m²</b>';
+  }
+  document.querySelectorAll('input[name=kde]').forEach(function(i){i.addEventListener('change',render)});
+  sw.addEventListener('change',render);
+  plocha.addEventListener('input',render);
+  render();
+  document.getElementById('toForm').addEventListener('click',function(){
+    var s=state();
+    document.getElementById('msg').value='Dobrý den, mám zájem o malování: '+s.kde.toLowerCase()+', odstín '+s.barva.toLowerCase()+', plocha zhruba '+s.plocha+' m². Prosím o ozvání.';
+    document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){document.getElementById('msg').focus({preventScroll:true})},500);
+  });
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('note').classList.add('show');});
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=miroslav-dostal&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

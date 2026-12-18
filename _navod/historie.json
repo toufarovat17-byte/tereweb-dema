@@ -1849,5 +1849,100 @@
     "hero": "tmavá břidlicová plocha s obřím nadpisem vlevo a perexem vpravo, pod ní celošířkový horizontální pás prken, která se zleva postupně pokládají",
     "interakce": "posuvník před a po renovaci parket (klávesnicí ovladatelný) a tablist typů podlah s SVG vzorem, popisem a přenosem do poptávky",
     "layout": "jasanová sekce s velkým porovnávačem, typy podlah jako svislý seznam vedle panelu, zelená sekce 3 karet s dubovou spodní linkou, galerie jako souvislý pás 5 vzorů, tmavý kontakt s velkým telefonem"
+  },
+  {
+    "slug": "miroslav-dostal",
+    "datum": "2026-12-18",
+    "obor": "malířské a natěračské práce, fasády, výroba vodou ředitelných barev",
+    "pisma": [
+      "Big Shoulders Display",
+      "Figtree"
+    ],
+    "paleta": [
+      "#F6F6F1",
+      "#1A1F36",
+      "#2A62C9",
+      "#9ED9C3",
+      "#F5B700"
+    ],
+    "hero": "obří zúžený verzálkový nadpis na bílé stěně, pod ním SVG váleček, který zleva doprava natře celošířkový modrý pruh s výčtem služeb",
+    "interakce": "vyzkoušejte barvu stěny: volba obývák/ložnice/kuchyně/fasáda, 8 pojmenovaných odstínů přebarví SVG místnost nebo dům, posuvník plochy, přenos do poptávky",
+    "layout": "intro 2 sloupce s kartami s barevnou levou hranou, tmavý nástroj scéna + panel, služby jako vzorníkové barevné čipy 3x2, mátová sekce s plechovkami, postup 4 kroky pod silnou linkou, galerie 2fr mozaika, bílý kontakt s obřím telefonem"
+  },
+  {
+    "slug": "pedikura-hana",
+    "datum": "2026-12-18",
+    "obor": "pedikúra (suchá, mokrá, pro diabetiky, návštěvy doma)",
+    "pisma": [
+      "Lora",
+      "Urbanist"
+    ],
+    "paleta": [
+      "#E4F1EE",
+      "#1F4E4A",
+      "#F4B9A0",
+      "#D9D1F2",
+      "#1E2B2A"
+    ],
+    "hero": "centrovaná patková typografie s kurzívou na mátové ploše, přes plochu se postupně objevují SVG stopy chodidel",
+    "interakce": "průvodce 3 otázkami (studio/doma, mokrá/suchá, diabetik) s tečkovým postupem v tmavém bočním panelu, výsledná karta doporučení a přenos do objednávky",
+    "layout": "služby jako 4 buňky v jednom zaobleném rámu, levandulová sekce s kartou průvodce, ilustrace křesla vedle seznamu s broskvovými ikonami, galerie 3 oblouky, tmavozelená kontaktní karta vedle formuláře"
+  },
+  {
+    "slug": "autoservis-hostalek",
+    "datum": "2026-12-18",
+    "obor": "autoservis, pneuservis, 3D geometrie, klimatizace, diagnostika",
+    "pisma": [
+      "Archivo",
+      "Atkinson Hyperlegible"
+    ],
+    "paleta": [
+      "#15181D",
+      "#EEEFEA",
+      "#FF6A13",
+      "#5A7684",
+      "#FFFFFF"
+    ],
+    "hero": "grafitový split: vlevo rozšířený Archivo verzálkový nadpis s úzkým nadtitulkem, vpravo obrazovka měření geometrie s autem shora, kola se srovnají a objeví se hodnoty 0°00′; pod tím pás služeb",
+    "interakce": "co se s autem děje: 6 tlačítek příznaků, SVG auto z boku zvýrazní oranžově díl (motor, kola, klima), název služby a popis, pole značka auta, přenos do poptávky",
+    "layout": "nástroj v černém rámu 2x3 tlačítka + panel, služby jako řádky ikona/název/popis, otevírací doba v tmavém boxu vedle postupu se čtverci, galerie pás 4 šrafovaných dlaždic, tmavý kontakt s oranžovým telefonem"
+  },
+  {
+    "slug": "karel-dvornik-elektroinstalacni-prace",
+    "datum": "2026-12-18",
+    "obor": "slaboproudé elektroinstalace (EZS, kamery, EPS, docházka, videotelefony)",
+    "pisma": [
+      "Manrope",
+      "Fragment Mono"
+    ],
+    "paleta": [
+      "#F3F6F8",
+      "#0E2A3F",
+      "#2F8BD8",
+      "#FFB000",
+      "#5B6B78"
+    ],
+    "hero": "námořnicky modrý split: vlevo nadpis s mono nadtitulkem, vpravo technický půdorys domu na mřížce, z čidel se k ústředně kreslí modré kabely a blikají jantarové LED",
+    "interakce": "naplánujte zabezpečení: volba objektu (dům, byt, firma, provozovna) mění popisky místností, přepínače 6 systémů zobrazují zařízení na půdorysu, mono specifikace a přenos do poptávky",
+    "layout": "montáž/servis/revize jako 3 buňky v bílém rámu, plánovač ovládání vlevo a tmavý půdorys vpravo, systémy jako tabulka se zkratkami, galerie z mřížkových dlaždic, tmavý kontakt s jantarovým telefonem"
+  },
+  {
+    "slug": "lenka-zabojnikova",
+    "datum": "2026-12-18",
+    "obor": "masáže (havajská, sportovní, lávové kameny, lymfatická), přístrojové hubnutí, solárium",
+    "pisma": [
+      "Cormorant",
+      "Plus Jakarta Sans"
+    ],
+    "paleta": [
+      "#2A2433",
+      "#2F7F86",
+      "#8C7B6B",
+      "#F1EEF4",
+      "#E8B86B"
+    ],
+    "hero": "plná švestkově tmavá plocha, centrovaný jemný Cormorant nadpis s kurzívou, pod ním mohyla kamenů, které postupně dopadnou na sebe, s vlnícími se kruhy",
+    "interakce": "jaká masáž je pro vás: čipy potřeby a místa, zaškrtnutí dárkového poukazu, tyrkysová karta doporučení se mění, přenos do objednávky",
+    "layout": "bílá karta otázek vedle tyrkysové karty výsledku, masáže jako řádky s ikonou a velkým patkovým názvem, pilulky doplňkových služeb, citát vedle postupu, galerie z oblázkových tvarů, tmavý kontakt"
   }
 ]

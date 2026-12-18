@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Autoservis Hošťálek – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --graphite:#15181D; --panel:#22272F; --concrete:#EEEFEA; --orange:#FF6A13; --steel:#5A7684; --white:#FFFFFF; --muted:#AEB6BF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Atkinson Hyperlegible',sans-serif;background:var(--concrete);color:var(--graphite);font-size:17px;line-height:1.6}
+svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:800;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4.2vw,3.2rem);margin-bottom:18px}
+.topbar{background:var(--orange);color:var(--graphite);text-align:center;font-size:.85rem;padding:8px 16px}
+header{background:var(--graphite);color:#fff;position:sticky;top:0;z-index:30}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:46px;height:46px}
+.brand b{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:1.15rem;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-size:.75rem;color:var(--muted);font-weight:400;letter-spacing:.04em}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav ul a{text-decoration:none;color:#DDE2E7}
+.nav ul a:hover{color:var(--orange)}
+.btn{display:inline-block;font:inherit;font-weight:700;border:0;cursor:pointer;text-decoration:none;background:var(--orange);color:var(--graphite);padding:13px 22px;border-radius:3px}
+.btn:hover{background:#FF8440}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.btn.line:hover{background:#fff;color:var(--graphite)}
+
+/* HERO */
+.hero{background:var(--graphite);color:#fff;padding:70px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3.5rem)}
+.hero h1 span{display:block;font-stretch:62%;font-weight:600;color:var(--muted);font-size:.5em;letter-spacing:.06em;margin-bottom:10px}
+.hero p{color:#CDD3D9;font-size:1.12rem;max-width:520px;margin:20px 0 28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.screen{background:#0E1013;border:2px solid #333A44;border-radius:10px;padding:16px;position:relative}
+.screen .lab{display:flex;justify-content:space-between;font-family:'Archivo',sans-serif;font-stretch:62%;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-size:.85rem;margin-bottom:8px}
+.screen .lab b{color:#56D37C;font-weight:700}
+.beam{stroke:var(--orange);stroke-width:3;stroke-dasharray:6 6}
+.wheel{transform-box:fill-box;transform-origin:center;animation:align 2.6s ease-in-out .4s both}
+.w2{animation-delay:.6s}.w3{animation-delay:.8s}.w4{animation-delay:1s}
+@keyframes align{0%{transform:rotate(9deg)}55%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+.val{font-family:'Archivo',sans-serif;font-stretch:62%;font-size:15px;fill:#56D37C}
+.ok{opacity:0;animation:fade .5s 3s forwards}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.wheel,.ok{animation:none;opacity:1}}
+.ticker{margin-top:60px;border-top:1px solid #2E343D;display:grid;grid-template-columns:repeat(5,1fr)}
+.ticker div{padding:18px 12px;border-right:1px solid #2E343D;font-family:'Archivo',sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#DDE2E7}
+.ticker div:last-child{border-right:0}
+.ticker i{display:inline-block;width:8px;height:8px;background:var(--orange);margin-right:10px;font-style:normal}
+
+/* symptom tool */
+.tool{padding:90px 0}
+.tool-head{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:30px}
+.tool-box{display:grid;grid-template-columns:1fr 1.05fr;background:var(--white);border:2px solid var(--graphite)}
+.symptoms{display:grid;grid-template-columns:1fr 1fr;border-right:2px solid var(--graphite)}
+.sym{background:var(--white);border:0;border-bottom:1px solid #D7D9D2;border-right:1px solid #D7D9D2;padding:20px 18px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:118px}
+.sym:nth-child(2n){border-right:0}
+.sym b{font-family:'Archivo',sans-serif;font-stretch:100%;font-size:1.05rem;line-height:1.2}
+.sym small{color:#56606B;font-size:.88rem}
+.sym:hover{background:#F7F7F3}
+.sym[aria-pressed=true]{background:var(--graphite);color:#fff}
+.sym[aria-pressed=true] small{color:var(--muted)}
+.sym .ico{width:30px;height:30px}
+.diag{padding:24px;display:flex;flex-direction:column;gap:16px}
+.diag svg{width:100%}
+.part{transition:fill .3s,opacity .3s}
+.diag h3{font-size:1.35rem}
+.diag .svc-name{display:inline-block;background:var(--orange);padding:4px 10px;font-weight:700;font-size:.9rem;margin-bottom:8px}
+.diag label{display:grid;gap:6px;font-weight:700}
+.diag input{font:inherit;padding:11px 14px;border:2px solid #C9CCC4;border-radius:3px}
+.diag input:focus{border-color:var(--graphite);outline:none}
+
+/* services list */
+.svc{background:var(--white);padding:90px 0}
+.rows{border-top:2px solid var(--graphite);margin-top:20px}
+.row{display:grid;grid-template-columns:70px 1fr 1.4fr;gap:20px;padding:24px 0;border-bottom:1px solid #D7D9D2;align-items:center}
+.row svg{width:52px;height:52px}
+.row h3{font-size:1.35rem}
+
+/* hours & process */
+.info{padding:90px 0}
+.info-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.hours{background:var(--graphite);color:#fff;padding:30px;align-self:start}
+.hours h3{font-size:1.25rem;margin-bottom:14px}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:9px 0;border-bottom:1px solid #2E343D}
+.hours td:last-child{text-align:right;font-weight:700}
+.hours .off td:last-child{color:var(--muted);font-weight:400}
+.proc{display:grid;gap:0}
+.proc li{list-style:none;display:grid;grid-template-columns:56px 1fr;gap:18px;padding:18px 0;border-bottom:1px dashed #B9BDB4}
+.proc .k{width:56px;height:56px;border:2px solid var(--graphite);display:grid;place-items:center;font-family:'Archivo',sans-serif;font-weight:900;font-size:1.4rem}
+.proc h3{font-size:1.1rem;margin-bottom:4px}
+
+.gal{padding:0 0 90px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.ph{aspect-ratio:3/4;background:var(--panel);position:relative;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:700;overflow:hidden}
+.ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,106,19,.14) 0 14px,transparent 14px 28px)}
+.ph span{position:relative;background:var(--graphite);padding:6px 10px;font-size:.88rem}
+
+.contact{background:var(--graphite);color:#fff;padding:90px 0}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.c-tel{display:block;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(2.2rem,5vw,3.6rem);color:var(--orange);text-decoration:none;margin:14px 0 22px;line-height:1}
+.c-list{list-style:none;display:grid;gap:12px;color:#DDE2E7}
+.c-list span{display:block;color:var(--muted);font-size:.85rem}
+form{display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:700}
+form input,form textarea{font:inherit;font-weight:400;padding:12px 14px;border:2px solid #3A414B;background:var(--panel);color:#fff;border-radius:3px}
+form input:focus,form textarea:focus{border-color:var(--orange);outline:none}
+textarea{min-height:120px;resize:vertical}
+.note{display:none;background:var(--orange);color:var(--graphite);padding:14px 16px;font-weight:700}
+.note.show{display:block}
+footer{background:#0E1013;color:var(--muted);padding:26px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .nav ul{display:none}
+  .hero-grid,.tool-head,.tool-box,.info-grid,.c-grid{grid-template-columns:1fr}
+  .symptoms{border-right:0;border-bottom:2px solid var(--graphite)}
+  .ticker{grid-template-columns:repeat(3,1fr)}
+  .ticker div:nth-child(3){border-right:0}
+  .ticker div:nth-child(n+4){border-top:1px solid #2E343D}
+  .strip{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .tool,.svc,.info,.contact{padding:64px 0}
+  .ticker{grid-template-columns:1fr 1fr}
+  .ticker div{border-right:1px solid #2E343D!important;border-top:1px solid #2E343D}
+  .ticker div:nth-child(2n){border-right:0!important}
+  .row{grid-template-columns:52px 1fr;gap:6px 14px}
+  .row p{grid-column:2}
+  .sym{min-height:104px;padding:16px 14px}
+  .brand small{display:none}
+  .brand b{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<div class="topbar">Návrh nového webu pro <b>Autoservis Hošťálek</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Autoservis Hošťálek">
+      <svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="4" fill="#FF6A13"/><circle cx="23" cy="23" r="13" fill="none" stroke="#15181D" stroke-width="4"/><circle cx="23" cy="23" r="4" fill="#15181D"/><path d="M23 10v6M23 30v6M10 23h6M30 23h6" stroke="#15181D" stroke-width="3"/></svg>
+      <span><b>Autoservis Hošťálek</b><small>Bystřice pod Hostýnem</small></span>
+    </a>
+    <ul>
+      <li><a href="#zavada">Co autu je</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#hodiny">Otevírací doba</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420605711659">Zavolat</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Úvod">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span>Meziříčská 1614, Bystřice pod Hostýnem</span>Servis, pneu, geometrie a klimatizace na jednom místě</h1>
+      <p>Opravy a údržba osobních aut, diagnostika, 3D geometrie, přezutí i servis klimatizace. Popište nám, co auto dělá, a domluvíme termín.</p>
+      <div class="acts">
+        <a class="btn" href="#zavada">Co se s autem děje?</a>
+        <a class="btn line" href="tel:+420605711659">605 711 659</a>
+      </div>
+    </div>
+    <div class="screen" aria-label="Ilustrace měření 3D geometrie" role="img">
+      <div class="lab"><span>3D geometrie</span><b class="ok">Seřízeno</b></div>
+      <svg viewBox="0 0 440 330" aria-hidden="true">
+        <g stroke="#2A3038" stroke-width="1">
+          <path d="M0 55H440M0 110H440M0 165H440M0 220H440M0 275H440M73 0V330M146 0V330M220 0V330M293 0V330M366 0V330"/>
+        </g>
+        <line class="beam" x1="120" y1="20" x2="120" y2="310"/>
+        <line class="beam" x1="320" y1="20" x2="320" y2="310"/>
+        <path d="M160 40h120c20 0 30 18 30 40v170c0 22-10 40-30 40H160c-20 0-30-18-30-40V80c0-22 10-40 30-40z" fill="#2A3038" stroke="#5A7684" stroke-width="3"/>
+        <path d="M165 95h110l-12 40H177z" fill="#3E4A57"/>
+        <path d="M177 220h86l12 34H165z" fill="#3E4A57"/>
+        <rect class="wheel w1" x="108" y="70" width="24" height="56" rx="6" fill="#0E1013" stroke="#FF6A13" stroke-width="3"/>
+        <rect class="wheel w2" x="308" y="70" width="24" height="56" rx="6" fill="#0E1013" stroke="#FF6A13" stroke-width="3"/>
+        <rect class="wheel w3" x="108" y="210" width="24" height="56" rx="6" fill="#0E1013" stroke="#FF6A13" stroke-width="3"/>
+        <rect class="wheel w4" x="308" y="210" width="24" height="56" rx="6" fill="#0E1013" stroke="#FF6A13" stroke-width="3"/>
+        <text class="val ok" x="20" y="102">0°00′</text><text class="val ok" x="370" y="102">0°00′</text>
+        <text class="val ok" x="20" y="242">0°00′</text><text class="val ok" x="370" y="242">0°00′</text>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap ticker" aria-label="Hlavní služby">
+    <div><i></i>Autoservis</div><div><i></i>Pneuservis</div><div><i></i>3D geometrie</div><div><i></i>Klimatizace</div><div><i></i>Diagnostika</div>
+  </div>
+</section>
+
+<section class="tool" id="zavada" aria-labelledby="t-tool">
+  <div class="wrap">
+    <div class="tool-head">
+      <h2 id="t-tool">Co se s autem děje?</h2>
+      <p>Vyberte, co vás trápí. Ukážeme, kterou službu potřebujete, a objednávku pak pošlete jedním klikem.</p>
+    </div>
+    <div class="tool-box">
+      <div class="symptoms" role="group" aria-label="Vyberte potíž">
+        <button class="sym" type="button" data-k="diag" aria-pressed="true"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 20h20v-6l-4-4H9l-4 4z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="15" cy="16" r="2.5" fill="#FF6A13"/></svg><b>Svítí kontrolka</b><small>Motor nebo jiná výstraha na palubní desce</small></button>
+        <button class="sym" type="button" data-k="geo" aria-pressed="false"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 15h22M20 9l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><b>Táhne do strany</b><small>Nerovně ojeté pneumatiky, křivý volant</small></button>
+        <button class="sym" type="button" data-k="klima" aria-pressed="false"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4v22M6 9l18 12M24 9 6 21" stroke="currentColor" stroke-width="2.4"/></svg><b>Klimatizace nechladí</b><small>Slabý výkon, zápach z větrání</small></button>
+        <button class="sym" type="button" data-k="pneu" aria-pressed="false"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="15" cy="15" r="4" fill="currentColor"/></svg><b>Přezutí nebo defekt</b><small>Sezónní přezutí, oprava pneumatiky</small></button>
+        <button class="sym" type="button" data-k="servis" aria-pressed="false"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><path d="M20 4a6 6 0 0 0-5 8L5 22l3 3 10-10a6 6 0 0 0 8-5l-4 2-3-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><b>Pravidelný servis</b><small>Údržba, výměna provozních kapalin</small></button>
+        <button class="sym" type="button" data-k="jine" aria-pressed="false"><svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 12a3 3 0 1 1 4 3c-1 .5-1 1-1 2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="15" cy="21" r="1.4" fill="currentColor"/></svg><b>Něco jiného</b><small>Zvuky, vibrace, cokoli neobvyklého</small></button>
+      </div>
+      <div class="diag">
+        <svg viewBox="0 0 420 170" role="img" aria-label="Schéma auta se zvýrazněnou částí">
+          <path class="part" id="p-body" d="M30 118c0-14 8-22 22-24l60-8 46-36c8-6 18-9 28-9h92c12 0 22 5 30 13l34 32 40 6c14 2 22 10 22 24v18H30z" fill="#D7D9D2"/>
+          <path d="M168 56h60v32h-92zM240 56h44c6 0 12 3 16 8l22 24h-82z" fill="#FFFFFF" opacity=".8"/>
+          <rect class="part" id="p-engine" x="40" y="96" width="74" height="30" rx="4" fill="#C4C7BF"/>
+          <rect class="part" id="p-dash" x="150" y="86" width="36" height="14" rx="3" fill="#C4C7BF"/>
+          <g class="part" id="p-wheels" fill="#15181D"><circle cx="100" cy="136" r="24"/><circle cx="320" cy="136" r="24"/></g>
+          <circle cx="100" cy="136" r="9" fill="#AEB6BF"/><circle cx="320" cy="136" r="9" fill="#AEB6BF"/>
+          <path class="part" id="p-klima" d="M196 70c6-8 14-8 20 0s14 8 20 0" stroke="#C4C7BF" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <line x1="0" y1="161" x2="420" y2="161" stroke="#15181D" stroke-width="3"/>
+        </svg>
+        <div aria-live="polite">
+          <span class="svc-name" id="svcName">Diagnostika vozidla</span>
+          <h3 id="dTitle">Načteme chyby a zjistíme příčinu</h3>
+          <p id="dText">Auto připojíme k diagnostice, přečteme chybové kódy a domluvíme, co je potřeba opravit.</p>
+        </div>
+        <label>Značka a model auta (nepovinné)<input id="car" type="text" placeholder="např. Škoda Octavia 2015"></label>
+        <button class="btn" type="button" id="order">Objednat termín</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="sluzby" aria-labelledby="t-svc">
+  <div class="wrap">
+    <h2 id="t-svc">Služby</h2>
+    <div class="rows">
+      <div class="row"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" fill="#15181D"/><path d="M34 12a8 8 0 0 0-7 11L14 36l3 3 13-13a8 8 0 0 0 11-7l-5 3-4-4z" fill="#FF6A13"/></svg><h3>Autoservis</h3><p>Opravy a pravidelná údržba osobních aut.</p></div>
+      <div class="row"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" fill="#15181D"/><circle cx="26" cy="26" r="15" fill="none" stroke="#FF6A13" stroke-width="5"/><circle cx="26" cy="26" r="5" fill="#FF6A13"/></svg><h3>Pneuservis</h3><p>Přezutí, výměna a oprava pneumatik.</p></div>
+      <div class="row"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" fill="#15181D"/><path d="M16 10v32M36 10v32" stroke="#FF6A13" stroke-width="3" stroke-dasharray="4 4"/><rect x="11" y="18" width="10" height="16" fill="#FF6A13"/><rect x="31" y="18" width="10" height="16" fill="#FF6A13"/></svg><h3>3D geometrie</h3><p>Měření a seřízení geometrie kol, aby auto jelo rovně a pneumatiky se nesjížděly nerovnoměrně.</p></div>
+      <div class="row"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" fill="#15181D"/><path d="M26 10v32M13 18l26 16M39 18 13 34" stroke="#FF6A13" stroke-width="4"/></svg><h3>Opravy klimatizací</h3><p>Kontrola a opravy autoklimatizace.</p></div>
+      <div class="row"><svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" fill="#15181D"/><rect x="12" y="14" width="28" height="20" rx="2" fill="none" stroke="#FF6A13" stroke-width="3"/><path d="M16 28l5-6 4 4 6-8" stroke="#FF6A13" stroke-width="3" fill="none"/><path d="M20 40h12" stroke="#FF6A13" stroke-width="3"/></svg><h3>Diagnostika vozidel</h3><p>Načtení chybových kódů a hledání příčiny závady.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="hodiny" aria-labelledby="t-info">
+  <div class="wrap info-grid">
+    <div class="hours">
+      <h3>Otevírací doba</h3>
+      <table>
+        <tr><td>Pondělí až pátek</td><td>8:00–17:00</td></tr>
+        <tr class="off"><td>Sobota a neděle</td><td>zavřeno</td></tr>
+      </table>
+      <p style="margin-top:16px;color:#AEB6BF;font-size:.92rem">Meziříčská 1614, Bystřice pod Hostýnem</p>
+    </div>
+    <div>
+      <h2 id="t-info">Jak to u nás chodí</h2>
+      <ol class="proc">
+        <li><span class="k">1</span><div><h3>Zavoláte nebo napíšete</h3><p>Popíšete, co auto dělá, a domluvíme termín.</p></div></li>
+        <li><span class="k">2</span><div><h3>Přivezete auto</h3><p>Podíváme se na něj a řekneme vám, co je potřeba udělat.</p></div></li>
+        <li><span class="k">3</span><div><h3>Oprava a předání</h3><p>Po opravě vám auto předáme a vysvětlíme, co jsme dělali.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="gal" aria-labelledby="t-gal">
+  <div class="wrap">
+    <h2 id="t-gal">Z dílny</h2>
+    <div class="strip">
+      <div class="ph"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="ph"><span>Dílna</span></div>
+      <div class="ph"><span>Geometrie</span></div>
+      <div class="ph"><span>Pneuservis</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="t-k">
+  <div class="wrap c-grid">
+    <div>
+      <h2 id="t-k">Objednejte auto do servisu</h2>
+      <a class="c-tel" href="tel:+420605711659">605 711 659</a>
+      <ul class="c-list">
+        <li><span>E-mail</span><a href="mailto:Hostalek.lukas@email.cz">Hostalek.lukas@email.cz</a></li>
+        <li><span>Adresa</span>Meziříčská 1614, 768 61 Bystřice pod Hostýnem</li>
+        <li><span>Otevřeno</span>Po–Pá 8:00–17:00</li>
+      </ul>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input type="text" name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input type="tel" name="tel" autocomplete="tel"></label>
+      <label>Co potřebujete<textarea id="msg" name="zprava" placeholder="Značka auta a co se děje"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="note" id="note" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Autoservis Hošťálek</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  var data={
+    diag:{s:'Diagnostika vozidla',t:'Načteme chyby a zjistíme příčinu',d:'Auto připojíme k diagnostice, přečteme chybové kódy a domluvíme, co je potřeba opravit.',p:['p-engine','p-dash'],m:'svítí mi kontrolka, potřebuji diagnostiku'},
+    geo:{s:'3D geometrie',t:'Změříme a seřídíme geometrii',d:'Když auto táhne do strany nebo se pneumatiky ojíždějí nerovnoměrně, pomůže změření a seřízení geometrie kol.',p:['p-wheels'],m:'auto táhne do strany, chtěl(a) bych změřit geometrii'},
+    klima:{s:'Opravy klimatizací',t:'Podíváme se na klimatizaci',d:'Zkontrolujeme klimatizaci a zjistíme, proč nechladí, jak má.',p:['p-klima','p-engine'],m:'nechladí mi klimatizace'},
+    pneu:{s:'Pneuservis',t:'Přezujeme nebo opravíme pneu',d:'Sezónní přezutí, výměna nebo oprava pneumatiky.',p:['p-wheels'],m:'potřebuji přezout / opravit pneumatiku'},
+    servis:{s:'Autoservis',t:'Pravidelná údržba auta',d:'Servisní prohlídka a údržba, aby auto spolehlivě jezdilo.',p:['p-body'],m:'potřebuji pravidelný servis'},
+    jine:{s:'Autoservis',t:'Popište nám, co se děje',d:'Zavolejte nebo napište, co auto dělá. Podíváme se na něj a poradíme.',p:['p-body'],m:'auto dělá něco neobvyklého'}
+  };
+  var cur='diag',btns=document.querySelectorAll('.sym');
+  function paint(){
+    ['p-body','p-engine','p-dash','p-wheels'].forEach(function(id){var e=document.getElementById(id);e.setAttribute('fill',id==='p-wheels'?'#15181D':(id==='p-body'?'#D7D9D2':'#C4C7BF'));});
+    document.getElementById('p-klima').setAttribute('stroke','#C4C7BF');
+    data[cur].p.forEach(function(id){var e=document.getElementById(id);if(id==='p-klima')e.setAttribute('stroke','#FF6A13');else e.setAttribute('fill','#FF6A13');});
+    document.getElementById('svcName').textContent=data[cur].s;
+    document.getElementById('dTitle').textContent=data[cur].t;
+    document.getElementById('dText').textContent=data[cur].d;
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');cur=b.dataset.k;paint();});});
+  paint();
+  document.getElementById('order').addEventListener('click',function(){
+    var car=document.getElementById('car').value.trim();
+    document.getElementById('msg').value='Dobrý den, '+data[cur].m+(car?' ('+car+')':'')+'. Kdy můžu auto přivézt?';
+    document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){document.getElementById('msg').focus({preventScroll:true})},500);
+  });
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('note').classList.add('show');});
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=autoservis-hostalek&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

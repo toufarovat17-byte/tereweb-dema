@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lenka Zábojníková – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --night:#2A2433; --plum:#3A3147; --teal:#2F7F86; --stone:#8C7B6B; --mist:#F1EEF4; --glow:#E8B86B; --white:#FFFFFF; --text:#26212D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--mist);color:var(--text);font-size:17px;line-height:1.65}
+svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:'Cormorant',serif;font-weight:600;line-height:1.05}
+h2{font-size:clamp(2.3rem,5vw,3.6rem);margin-bottom:14px}
+.topbar{background:#1D1924;color:#D9D2E2;text-align:center;font-size:.85rem;padding:8px 16px}
+.topbar b{color:#fff}
+header{background:var(--night);color:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid #3F3650}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:42px;height:42px}
+.brand b{font-family:'Cormorant',serif;font-size:1.55rem;font-weight:600;line-height:1}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:.95rem}
+.nav ul a{text-decoration:none;color:#D9D2E2}
+.nav ul a:hover{color:var(--glow)}
+.btn{display:inline-block;font:inherit;font-weight:700;cursor:pointer;border:0;text-decoration:none;background:var(--glow);color:var(--night);padding:12px 24px;border-radius:40px}
+.btn:hover{background:#F0C885}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.teal:hover{background:#26696F}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+
+/* HERO */
+.hero{background:var(--night);color:#fff;text-align:center;padding:76px 0 0;overflow:hidden;position:relative}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);font-weight:500;max-width:13ch;margin:0 auto}
+.hero h1 em{font-style:italic}
+.hero p{color:#CFC6DA;max-width:540px;margin:20px auto 28px;font-size:1.1rem}
+.acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.cairn{width:min(680px,100%);margin:30px auto 0}
+.stone{transform-box:fill-box;transform-origin:center;opacity:0;animation:drop .8s cubic-bezier(.3,1.4,.5,1) forwards}
+.s2{animation-delay:.35s}.s3{animation-delay:.7s}.s4{animation-delay:1.05s}
+@keyframes drop{from{opacity:0;transform:translateY(-40px)}to{opacity:1;transform:none}}
+.ripple{fill:none;stroke:#5B5070;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:rip 4s ease-out 1.6s infinite;opacity:0}
+.r2{animation-delay:2.9s}
+@keyframes rip{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(1.4)}}
+@media (prefers-reduced-motion:reduce){.stone{animation:none;opacity:1}.ripple{animation:none;opacity:.5}}
+
+/* finder */
+.finder{padding:90px 0}
+.f-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:28px;align-items:stretch}
+.q-card{background:var(--white);border-radius:28px;padding:32px}
+.q-card h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:10px 18px;border-radius:40px;background:var(--mist);border:1.5px solid transparent;font-weight:500}
+.chips input:checked+span{background:var(--night);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--glow);outline-offset:2px}
+.gift{display:flex;gap:12px;align-items:center;font-weight:500;cursor:pointer}
+.gift input{width:20px;height:20px;accent-color:var(--teal)}
+.rec{background:var(--teal);color:#fff;border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.rec small{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;opacity:.8}
+.rec h3{font-size:2.6rem;font-weight:600}
+.rec .pebbles{position:absolute;right:-30px;bottom:-30px;width:190px;opacity:.25}
+.rec .btn{align-self:flex-start;margin-top:auto}
+.rec p{max-width:36ch}
+
+/* massages */
+.mass{background:var(--white);padding:90px 0}
+.m-list{margin-top:26px}
+.m-row{display:grid;grid-template-columns:90px 1fr 1.3fr;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid #E4DFEA}
+.m-row:first-child{border-top:1px solid #E4DFEA}
+.m-row svg{width:70px;height:56px}
+.m-row h3{font-size:2rem}
+.extras{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
+.extras b{margin-right:6px}
+.extras span{background:var(--mist);padding:10px 18px;border-radius:40px;font-weight:500}
+
+.about{padding:90px 0}
+.a-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.a-grid ul{list-style:none;display:grid;gap:18px;margin-top:10px}
+.a-grid li{display:grid;grid-template-columns:24px 1fr;gap:14px}
+.a-grid li::before{content:"";width:20px;height:14px;border-radius:50%;background:var(--stone);margin-top:7px}
+.quote{font-family:'Cormorant',serif;font-style:italic;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.2;color:var(--plum)}
+
+.gal{padding:0 0 90px}
+.pebs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+.peb{height:220px;display:flex;align-items:flex-end;justify-content:center;padding:16px;text-align:center}
+.peb:nth-child(1){background:#CFC6DA;border-radius:60% 40% 55% 45%/55% 50% 50% 45%}
+.peb:nth-child(2){background:#8C7B6B;border-radius:45% 55% 40% 60%/50% 45% 55% 50%}
+.peb:nth-child(3){background:#2F7F86;border-radius:55% 45% 60% 40%/45% 55% 45% 55%}
+.peb:nth-child(4){background:#E8B86B;border-radius:40% 60% 45% 55%/55% 45% 55% 45%}
+.peb span{background:rgba(255,255,255,.9);border-radius:30px;padding:6px 12px;font-size:.85rem;font-weight:500}
+
+.contact{background:var(--night);color:#fff;padding:90px 0}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.c-tel{display:block;font-family:'Cormorant',serif;font-size:clamp(2.6rem,6vw,3.8rem);font-weight:600;color:var(--glow);text-decoration:none;margin:12px 0 18px}
+.c-list{list-style:none;display:grid;gap:12px;color:#D9D2E2}
+.c-list span{display:block;font-size:.8rem;color:#A79CB6;text-transform:uppercase;letter-spacing:.1em}
+form{display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:500}
+form input,form textarea{font:inherit;padding:12px 16px;border:1.5px solid #4A405A;background:var(--plum);color:#fff;border-radius:14px}
+form input:focus,form textarea:focus{border-color:var(--glow);outline:none}
+textarea{min-height:130px;resize:vertical}
+.note{display:none;background:var(--glow);color:var(--night);border-radius:14px;padding:14px 16px;font-weight:500}
+.note.show{display:block}
+footer{background:#1D1924;color:#A79CB6;padding:26px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .nav ul{display:none}
+  .f-grid,.a-grid,.c-grid{grid-template-columns:1fr}
+  .m-row{grid-template-columns:70px 1fr;gap:8px 18px}
+  .m-row p{grid-column:2}
+  .pebs{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .finder,.mass,.about,.contact{padding:64px 0}
+  .q-card,.rec{padding:24px;border-radius:22px}
+  .peb{height:160px}
+  .brand b{font-size:1.25rem}
+}
+</style>
+</head>
+<body>
+<div class="topbar">Návrh nového webu pro <b>Lenka Zábojníková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Lenka Zábojníková, masáže">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><ellipse cx="21" cy="33" rx="15" ry="6" fill="#8C7B6B"/><ellipse cx="21" cy="23" rx="11" ry="5" fill="#E8B86B"/><ellipse cx="21" cy="14" rx="7" ry="4" fill="#2F7F86"/></svg>
+      <b>Lenka Zábojníková</b>
+    </a>
+    <ul>
+      <li><a href="#vyber">Vybrat masáž</a></li>
+      <li><a href="#masaze">Masáže</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420777967353">Zavolat</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Úvod">
+  <div class="wrap">
+    <h1>Chvíle, kdy se tělo <em>konečně uvolní</em></h1>
+    <p>Havajské, sportovní a lymfatické masáže i masáž lávovými kameny v Bystřici pod Hostýnem. Termín si domluvíte telefonicky.</p>
+    <div class="acts">
+      <a class="btn" href="#vyber">Jaká masáž je pro mě</a>
+      <a class="btn ghost" href="tel:+420777967353">777 967 353</a>
+    </div>
+    <svg class="cairn" viewBox="0 0 560 250" aria-hidden="true">
+      <ellipse class="ripple" cx="280" cy="222" rx="250" ry="26"/>
+      <ellipse class="ripple r2" cx="280" cy="222" rx="250" ry="26"/>
+      <ellipse cx="280" cy="226" rx="170" ry="14" fill="#1D1924"/>
+      <g class="stone"><ellipse cx="280" cy="196" rx="120" ry="34" fill="#675A75"/><ellipse cx="258" cy="186" rx="60" ry="10" fill="#85779A"/></g>
+      <g class="stone s2"><ellipse cx="284" cy="146" rx="90" ry="26" fill="#5A4E68"/><ellipse cx="268" cy="138" rx="40" ry="8" fill="#73668A"/></g>
+      <g class="stone s3"><ellipse cx="276" cy="104" rx="64" ry="22" fill="#6E6080"/><ellipse cx="262" cy="97" rx="28" ry="6" fill="#85779A"/></g>
+      <g class="stone s4"><ellipse cx="282" cy="70" rx="40" ry="16" fill="#E8B86B"/><ellipse cx="272" cy="64" rx="16" ry="4" fill="#F3D39E"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="finder" id="vyber" aria-labelledby="t-f">
+  <div class="wrap">
+    <h2 id="t-f">Jaká masáž je pro vás?</h2>
+    <p>Vyberte, co potřebujete, a ukážeme vám, která masáž se hodí. Objednávku pak pošlete jedním klikem.</p>
+    <div class="f-grid">
+      <div class="q-card">
+        <h3>Co potřebujete?</h3>
+        <div class="chips" id="need">
+          <label><input type="radio" name="need" value="relax" checked><span>Odpočinout si</span></label>
+          <label><input type="radio" name="need" value="sport"><span>Po sportu, ztuhlé svaly</span></label>
+          <label><input type="radio" name="need" value="lymfa"><span>Těžké a oteklé nohy</span></label>
+          <label><input type="radio" name="need" value="teplo"><span>Prohřát a zklidnit</span></label>
+        </div>
+        <h3>Kde to cítíte nejvíc?</h3>
+        <div class="chips" id="where">
+          <label><input type="radio" name="where" value="celé tělo" checked><span>Celé tělo</span></label>
+          <label><input type="radio" name="where" value="záda a šíje"><span>Záda a šíje</span></label>
+          <label><input type="radio" name="where" value="nohy"><span>Nohy</span></label>
+        </div>
+        <label class="gift"><input type="checkbox" id="gift"> Chci masáž darovat jako dárkový poukaz</label>
+      </div>
+      <div class="rec" aria-live="polite">
+        <svg class="pebbles" viewBox="0 0 190 190" aria-hidden="true"><ellipse cx="95" cy="150" rx="80" ry="26" fill="#fff"/><ellipse cx="95" cy="100" rx="56" ry="20" fill="#fff"/><ellipse cx="95" cy="60" rx="34" ry="14" fill="#fff"/></svg>
+        <small id="recTag">Doporučujeme</small>
+        <h3 id="recName">Havajská masáž</h3>
+        <p id="recText">Plynulá masáž dlouhými tahy, při které se uvolní celé tělo i hlava.</p>
+        <button class="btn" type="button" id="book">Objednat tuto masáž</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mass" id="masaze" aria-labelledby="t-m">
+  <div class="wrap">
+    <h2 id="t-m">Masáže</h2>
+    <div class="m-list">
+      <div class="m-row"><svg viewBox="0 0 70 56" aria-hidden="true"><path d="M4 40c12-16 22-16 31 0s19 16 31 0" stroke="#2F7F86" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 24c12-16 22-16 31 0s19 16 31 0" stroke="#CFC6DA" stroke-width="5" fill="none" stroke-linecap="round"/></svg><h3>Havajská masáž</h3><p>Plynulé, dlouhé tahy, které uvolní celé tělo.</p></div>
+      <div class="m-row"><svg viewBox="0 0 70 56" aria-hidden="true"><rect x="8" y="22" width="54" height="12" rx="6" fill="#2A2433"/><rect x="2" y="14" width="10" height="28" rx="3" fill="#2F7F86"/><rect x="58" y="14" width="10" height="28" rx="3" fill="#2F7F86"/></svg><h3>Sportovní masáž</h3><p>Pro ztuhlé a unavené svaly po sportu nebo fyzické práci.</p></div>
+      <div class="m-row"><svg viewBox="0 0 70 56" aria-hidden="true"><ellipse cx="35" cy="44" rx="28" ry="9" fill="#4A4054"/><ellipse cx="35" cy="28" rx="20" ry="8" fill="#8C7B6B"/><ellipse cx="35" cy="14" rx="12" ry="6" fill="#E8B86B"/></svg><h3>Masáž lávovými kameny</h3><p>Nahřáté kameny prohřejí svaly a pomohou hlubokému uvolnění.</p></div>
+      <div class="m-row"><svg viewBox="0 0 70 56" aria-hidden="true"><path d="M35 6c10 14 16 22 16 30a16 16 0 0 1-32 0c0-8 6-16 16-30z" fill="#2F7F86"/><path d="M28 36a7 7 0 0 0 7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><h3>Lymfatická masáž</h3><p>Jemná masáž, která podporuje odtok lymfy. Vhodná například při těžkých nohou.</p></div>
+    </div>
+    <div class="extras"><b>Dále nabízíme</b><span>Přístrojové hubnutí</span><span>Solárium</span><span>Dárkové poukazy</span></div>
+  </div>
+</section>
+
+<section class="about" aria-labelledby="t-a">
+  <div class="wrap a-grid">
+    <p class="quote">Masáž není jen pro bolavá záda. Je to čas, který si dáte jen pro sebe.</p>
+    <div>
+      <h2 id="t-a">Jak se objednat</h2>
+      <ul>
+        <li><span>Zavolejte nebo napište a domluvíme termín, masírujeme podle objednávek.</span></li>
+        <li><span>Řekněte, co vás trápí nebo na co se těšíte, a vybereme vhodnou masáž.</span></li>
+        <li><span>Chcete někoho potěšit? Připravíme vám dárkový poukaz.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="gal" aria-labelledby="t-g">
+  <div class="wrap">
+    <h2 id="t-g">Z masérny</h2>
+    <div class="pebs">
+      <div class="peb"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="peb"><span>Masérna</span></div>
+      <div class="peb"><span>Lávové kameny</span></div>
+      <div class="peb"><span>Dárkové poukazy</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="t-k">
+  <div class="wrap c-grid">
+    <div>
+      <h2 id="t-k">Objednejte se</h2>
+      <p style="color:#D9D2E2">Masírujeme podle objednávek. Zavolejte a najdeme termín, který vám vyhovuje.</p>
+      <a class="c-tel" href="tel:+420777967353">777 967 353</a>
+      <ul class="c-list">
+        <li><span>E-mail</span><a href="mailto:zabojnikovalenka@seznam.cz">zabojnikovalenka@seznam.cz</a></li>
+        <li><span>Adresa</span>Obchodní 1572, 768 61 Bystřice pod Hostýnem</li>
+      </ul>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input type="text" name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input type="tel" name="tel" autocomplete="tel"></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email"></label>
+      <label>Zpráva<textarea id="msg" name="zprava" placeholder="Jakou masáž a kdy?"></textarea></label>
+      <button class="btn" type="submit">Odeslat</button>
+      <p class="note" id="note" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Lenka Zábojníková</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  var M={
+    havaj:{n:'Havajská masáž',a:'havajskou masáž',t:'Plynulá masáž dlouhými tahy, při které se uvolní celé tělo i hlava.'},
+    sport:{n:'Sportovní masáž',a:'sportovní masáž',t:'Důkladně promasíruje ztuhlé a unavené svaly.'},
+    lymfa:{n:'Lymfatická masáž',a:'lymfatickou masáž',t:'Jemná technika, která podporuje odtok lymfy a uleví těžkým nohám.'},
+    lava:{n:'Lávové kameny',a:'masáž lávovými kameny',t:'Nahřáté kameny prohřejí svaly a navodí hluboké uvolnění.'}
+  };
+  function pick(){
+    var need=document.querySelector('input[name=need]:checked').value;
+    var where=document.querySelector('input[name=where]:checked').value;
+    var k='havaj';
+    if(need==='sport')k='sport';
+    else if(need==='lymfa')k='lymfa';
+    else if(need==='teplo')k='lava';
+    else if(where==='nohy')k='lymfa';
+    else if(where==='záda a šíje')k='lava';
+    return {k:k,where:where,gift:document.getElementById('gift').checked};
+  }
+  function render(){
+    var p=pick(),m=M[p.k];
+    document.getElementById('recTag').textContent=p.gift?'Doporučujeme jako dárek':'Doporučujeme';
+    document.getElementById('recName').textContent=m.n;
+    document.getElementById('recText').textContent=m.t+(p.where!=='celé tělo'?' Zaměříme se hlavně na '+(p.where==='nohy'?'nohy':'záda a šíji')+'.':'');
+    document.getElementById('book').textContent=p.gift?'Objednat dárkový poukaz':'Objednat tuto masáž';
+  }
+  document.querySelectorAll('.q-card input').forEach(function(i){i.addEventListener('change',render)});
+  render();
+  document.getElementById('book').addEventListener('click',function(){
+    var p=pick(),m=M[p.k];
+    document.getElementById('msg').value=p.gift?'Dobrý den, chtěl(a) bych dárkový poukaz na '+m.a+'. Jak si ho můžu vyzvednout?':'Dobrý den, chtěl(a) bych se objednat na '+m.a+'. Kdy byste měla volný termín?';
+    document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){document.getElementById('msg').focus({preventScroll:true})},500);
+  });
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('note').classList.add('show');});
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=lenka-zabojnikova&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

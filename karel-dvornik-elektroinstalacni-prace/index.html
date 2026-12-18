@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Karel Dvorník, elektroinstalační práce – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Manrope:wght@400;500;700;800&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F6F8; --navy:#0E2A3F; --navy2:#16384F; --cable:#2F8BD8; --amber:#FFB000; --slate:#5B6B78; --white:#FFFFFF; --grid:#DCE5EB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--paper);color:var(--navy);font-size:17px;line-height:1.6}
+svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.mono{font-family:'Fragment Mono',monospace;letter-spacing:.02em}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:16px}
+.topbar{background:var(--amber);color:var(--navy);text-align:center;font-size:.85rem;padding:8px 16px}
+header{background:var(--white);border-bottom:1px solid var(--grid);position:sticky;top:0;z-index:30}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:44px;height:44px}
+.brand b{font-weight:800;font-size:1.1rem;display:block;line-height:1.1}
+.brand small{font-family:'Fragment Mono',monospace;font-size:.72rem;color:var(--slate)}
+.nav ul{display:flex;gap:26px;list-style:none;font-weight:500}
+.nav ul a{text-decoration:none}
+.nav ul a:hover{color:var(--cable)}
+.btn{display:inline-block;font:inherit;font-weight:700;cursor:pointer;border:0;text-decoration:none;background:var(--navy);color:#fff;padding:12px 22px;border-radius:8px}
+.btn:hover{background:var(--navy2)}
+.btn.amber{background:var(--amber);color:var(--navy)}
+.btn.amber:hover{background:#FFC233}
+
+/* HERO */
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;min-height:560px}
+.hero-txt{padding:80px 40px 80px 0;display:flex;flex-direction:column;justify-content:center}
+.hero .tag{color:var(--amber);font-size:.9rem;margin-bottom:16px}
+.hero h1{font-size:clamp(2.3rem,5vw,4rem)}
+.hero p{color:#C3D2DD;font-size:1.1rem;margin:20px 0 28px;max-width:470px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px #fff}
+.btn.ghost:hover{background:#fff;color:var(--navy)}
+.plan{background:var(--navy2);position:relative;display:flex;align-items:center;justify-content:center;padding:30px}
+.plan::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:24px 24px}
+.plan svg{position:relative;width:100%;max-width:560px}
+.wire{fill:none;stroke:var(--cable);stroke-width:2.5;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.2s ease forwards}
+.wire.d2{animation-delay:.3s}.wire.d3{animation-delay:.6s}.wire.d4{animation-delay:.9s}.wire.d5{animation-delay:1.2s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.led{fill:var(--amber);animation:blink 1.6s ease-in-out 2.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.wire{animation:none;stroke-dashoffset:0}.led{animation:none}}
+
+/* lifecycle */
+.life{padding:90px 0}
+.life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;background:var(--white);border:1px solid var(--grid);border-radius:12px;overflow:hidden}
+.life-grid div{padding:30px 26px;border-right:1px solid var(--grid)}
+.life-grid div:last-child{border-right:0}
+.life-grid .mono{color:var(--cable);font-size:.85rem}
+.life-grid h3{font-size:1.5rem;margin:6px 0 8px}
+
+/* planner */
+.planner{background:var(--white);padding:90px 0;border-block:1px solid var(--grid)}
+.pl-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start;margin-top:26px}
+.pl-ctrl h3{font-size:1.05rem;margin:0 0 10px}
+.objs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.objs button,.sys button{font:inherit;cursor:pointer;background:var(--paper);border:2px solid var(--grid);color:var(--navy);border-radius:8px}
+.objs button{padding:9px 14px;font-weight:500}
+.objs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.sys button{display:flex;gap:10px;align-items:center;padding:12px;text-align:left;font-weight:700;font-size:.95rem}
+.sys button small{display:block;font-weight:400;font-size:.8rem;color:var(--slate)}
+.sys button .sq{width:30px;height:30px;border-radius:6px;background:var(--grid);display:grid;place-items:center;flex:none}
+.sys button[aria-pressed=true]{border-color:var(--cable);background:#EAF3FC}
+.sys button[aria-pressed=true] .sq{background:var(--cable)}
+.sys button[aria-pressed=true] .sq svg *{stroke:#fff}
+.spec{background:var(--paper);border:1px dashed #A9BCC9;border-radius:10px;padding:16px 18px;font-size:.92rem;margin-bottom:18px}
+.spec ul{list-style:none}
+.spec li::before{content:"▸ ";color:var(--cable)}
+.board{background:var(--navy);border-radius:12px;padding:18px}
+.board svg{width:100%}
+.dev{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .3s,transform .3s}
+.dev.on{opacity:1;transform:scale(1)}
+
+/* systems list */
+.list{padding:90px 0}
+.tbl{width:100%;border-collapse:collapse;margin-top:24px;background:var(--white);border-radius:12px;overflow:hidden}
+.tbl th,.tbl td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--grid);vertical-align:top}
+.tbl th{font-family:'Fragment Mono',monospace;font-weight:400;color:var(--slate);font-size:.85rem;background:var(--paper)}
+.tbl td:first-child{font-weight:800;white-space:nowrap}
+.tbl .k{font-family:'Fragment Mono',monospace;color:var(--cable);font-size:.85rem;display:block;font-weight:400}
+
+.gal{padding:0 0 90px}
+.tiles{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-top:22px}
+.tile{height:240px;background:var(--navy2);border-radius:10px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:#fff}
+.tile::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px}
+.tile span{position:relative;background:var(--amber);color:var(--navy);font-weight:700;padding:5px 10px;border-radius:6px;font-size:.88rem}
+
+.contact{background:var(--navy);color:#fff;padding:90px 0}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.c-tel{display:block;font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);color:var(--amber);text-decoration:none;margin:12px 0 20px;letter-spacing:-.02em}
+.c-list{list-style:none;display:grid;gap:12px}
+.c-list span{display:block;font-family:'Fragment Mono',monospace;font-size:.8rem;color:#9FB3C2}
+form{display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:700}
+form input,form textarea{font:inherit;font-weight:400;padding:12px 14px;border:2px solid #2B4F69;background:var(--navy2);color:#fff;border-radius:8px}
+form input:focus,form textarea:focus{border-color:var(--amber);outline:none}
+textarea{min-height:130px;resize:vertical}
+.note{display:none;background:var(--amber);color:var(--navy);border-radius:8px;padding:14px 16px;font-weight:700}
+.note.show{display:block}
+footer{background:#081A28;color:#9FB3C2;padding:26px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+@media (max-width:960px){
+  .nav ul{display:none}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-txt{padding:60px 0 40px}
+  .plan{margin:0 -20px}
+  .pl-grid,.c-grid{grid-template-columns:1fr}
+  .life-grid{grid-template-columns:1fr}
+  .life-grid div{border-right:0;border-bottom:1px solid var(--grid)}
+  .tiles{grid-template-columns:1fr 1fr}
+  .tiles .tile:first-child{grid-column:span 2}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .life,.planner,.list,.contact{padding:64px 0}
+  .sys{grid-template-columns:1fr}
+  .tbl th:nth-child(2){display:none}
+  .tbl tr{display:grid}
+  .tbl td{border-bottom:0;padding:6px 16px}
+  .tbl td:first-child{padding-top:16px;white-space:normal}
+  .tbl td:last-child{border-bottom:1px solid var(--grid);padding-bottom:16px}
+  .tbl thead{display:none}
+  .brand small{display:none}
+  .brand b{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+<div class="topbar">Návrh nového webu pro <b>Karel Dvorník</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Karel Dvorník, elektroinstalační práce">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="10" fill="#0E2A3F"/><text x="8" y="29" font-family="Manrope,sans-serif" font-weight="800" font-size="18" fill="#fff">KD</text><circle cx="36" cy="10" r="4" fill="#FFB000"/></svg>
+      <span><b>Karel Dvorník</b><small>slaboproudé elektroinstalace</small></span>
+    </a>
+    <ul>
+      <li><a href="#planovac">Naplánovat</a></li>
+      <li><a href="#systemy">Systémy</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="tel:+420777940946">Zavolat</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Úvod">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <p class="tag mono">// slaboproud · Bystřice pod Hostýnem</p>
+      <h1>Alarmy, kamery a videotelefony, které spolehlivě fungují</h1>
+      <p>Montáže, servis a revize zabezpečovacích, kamerových, docházkových a komunikačních systémů, EPS a domovních videotelefonů.</p>
+      <div class="acts">
+        <a class="btn amber" href="#planovac">Naplánovat zabezpečení</a>
+        <a class="btn ghost" href="tel:+420777940946">777 940 946</a>
+      </div>
+    </div>
+    <div class="plan" aria-hidden="true">
+      <svg viewBox="0 0 560 420">
+        <g fill="none" stroke="#C3D2DD" stroke-width="4">
+          <rect x="40" y="40" width="480" height="340"/>
+          <path d="M240 40v140M240 230v150M40 210h130M220 210h20M360 40v100M360 190v40h160"/>
+        </g>
+        <g fill="#9FB3C2" font-family="Fragment Mono,monospace" font-size="13">
+          <text x="60" y="70">obývák</text><text x="260" y="70">kuchyně</text><text x="380" y="70">ložnice</text><text x="60" y="240">vstup</text><text x="380" y="260">pracovna</text>
+        </g>
+        <rect x="250" y="320" width="64" height="44" rx="4" fill="#0E2A3F" stroke="#FFB000" stroke-width="2.5"/>
+        <text x="258" y="347" fill="#FFB000" font-family="Fragment Mono,monospace" font-size="12">ÚSTŘ.</text>
+        <path class="wire" d="M120 120V300H250"/>
+        <path class="wire d2" d="M300 110V320"/>
+        <path class="wire d3" d="M450 110V300H314"/>
+        <path class="wire d4" d="M80 330H250"/>
+        <path class="wire d5" d="M450 330H314"/>
+        <g><circle cx="120" cy="110" r="14" fill="#16384F" stroke="#2F8BD8" stroke-width="2.5"/><circle class="led" cx="120" cy="110" r="4"/></g>
+        <g><rect x="286" y="94" width="28" height="18" rx="4" fill="#16384F" stroke="#2F8BD8" stroke-width="2.5"/><circle class="led" cx="300" cy="103" r="4"/></g>
+        <g><circle cx="450" cy="100" r="14" fill="#16384F" stroke="#2F8BD8" stroke-width="2.5"/><circle class="led" cx="450" cy="100" r="4"/></g>
+        <g><rect x="62" y="318" width="20" height="26" rx="3" fill="#16384F" stroke="#2F8BD8" stroke-width="2.5"/><circle class="led" cx="72" cy="326" r="3"/></g>
+        <g><rect x="440" y="318" width="22" height="22" rx="3" fill="#16384F" stroke="#2F8BD8" stroke-width="2.5"/><circle class="led" cx="451" cy="329" r="4"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="life" aria-labelledby="t-life">
+  <div class="wrap">
+    <h2 id="t-life">Od montáže po pravidelnou revizi</h2>
+    <p>Systém vám namontujeme, postaráme se o jeho servis a provedeme revize.</p>
+    <div class="life-grid">
+      <div><span class="mono">01 · montáž</span><h3>Montáž</h3><p>Instalace slaboproudých systémů v domech, bytech i firmách.</p></div>
+      <div><span class="mono">02 · servis</span><h3>Servis</h3><p>Když něco přestane fungovat, přijedeme a opravíme.</p></div>
+      <div><span class="mono">03 · revize</span><h3>Revize</h3><p>Revize zabezpečovacích a dalších slaboproudých systémů.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="planner" id="planovac" aria-labelledby="t-pl">
+  <div class="wrap">
+    <h2 id="t-pl">Naplánujte si zabezpečení</h2>
+    <p>Vyberte typ objektu a systémy, o které máte zájem. Na plánku uvidíte, kde by se mohly nacházet, a výběr pošlete do poptávky.</p>
+    <div class="pl-grid">
+      <div class="pl-ctrl">
+        <h3>Objekt</h3>
+        <div class="objs" role="group" aria-label="Typ objektu">
+          <button type="button" data-o="rodinný dům" aria-pressed="true">Rodinný dům</button>
+          <button type="button" data-o="byt" aria-pressed="false">Byt</button>
+          <button type="button" data-o="firma / kanceláře" aria-pressed="false">Firma</button>
+          <button type="button" data-o="provozovna" aria-pressed="false">Provozovna</button>
+        </div>
+        <h3>Systémy</h3>
+        <div class="sys" role="group" aria-label="Systémy">
+          <button type="button" data-s="alarm" aria-pressed="true"><span class="sq"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 2l6 3v4c0 4-3 6-6 7-3-1-6-3-6-7V5z" fill="none" stroke="#0E2A3F" stroke-width="2"/></svg></span><span>Alarm<small>zabezpečovací systém</small></span></button>
+          <button type="button" data-s="kamery" aria-pressed="false"><span class="sq"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="5" width="10" height="8" rx="2" fill="none" stroke="#0E2A3F" stroke-width="2"/><path d="M12 8l4-2v6l-4-2" fill="none" stroke="#0E2A3F" stroke-width="2"/></svg></span><span>Kamery<small>monitorovací systém</small></span></button>
+          <button type="button" data-s="video" aria-pressed="false"><span class="sq"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="4" y="2" width="10" height="14" rx="2" fill="none" stroke="#0E2A3F" stroke-width="2"/><circle cx="9" cy="7" r="2" fill="none" stroke="#0E2A3F" stroke-width="2"/></svg></span><span>Videotelefon<small>domovní</small></span></button>
+          <button type="button" data-s="eps" aria-pressed="false"><span class="sq"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 2c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z" fill="none" stroke="#0E2A3F" stroke-width="2"/></svg></span><span>EPS<small>požární signalizace</small></span></button>
+          <button type="button" data-s="dochazka" aria-pressed="false"><span class="sq"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#0E2A3F" stroke-width="2"/><path d="M9 5v4l3 2" fill="none" stroke="#0E2A3F" stroke-width="2"/></svg></span><span>Docházka<small>docházkový systém</small></span></button>
+          <button type="button" data-s="kom" aria-pressed="false"><span class="sq"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 4h12v8H8l-4 3v-3H3z" fill="none" stroke="#0E2A3F" stroke-width="2"/></svg></span><span>Komunikace<small>komunikační systémy</small></span></button>
+        </div>
+        <div class="spec mono" id="spec" aria-live="polite"></div>
+        <button class="btn" type="button" id="send">Poslat do poptávky</button>
+      </div>
+      <div class="board">
+        <svg viewBox="0 0 520 380" role="img" aria-label="Plánek objektu s vybranými systémy">
+          <g fill="none" stroke="#C3D2DD" stroke-width="4"><rect x="20" y="20" width="480" height="340"/><path d="M220 20v140M220 210v150M20 190h120M190 190h30M340 20v110M340 180v40h160"/></g>
+          <g fill="#6E8BA0" font-family="Fragment Mono,monospace" font-size="12" id="labels"><text x="66" y="44">obývák</text><text x="236" y="44">kuchyně</text><text x="356" y="44">ložnice</text><text x="36" y="214">vstup</text><text x="356" y="244" id="lbl5">pracovna</text></g>
+          <g class="dev" data-s="alarm"><circle cx="70" cy="250" r="15" fill="#2F8BD8"/><path d="M70 241l7 3v5c0 4-3 6-7 7-4-1-7-3-7-7v-5z" fill="#fff"/><circle cx="460" cy="70" r="10" fill="#2F8BD8"/><circle cx="160" cy="70" r="10" fill="#2F8BD8"/></g>
+          <g class="dev" data-s="kamery"><path d="M30 30l26 8-6 14-20-8z" fill="#FFB000"/><path d="M490 30l-26 8 6 14 20-8z" fill="#FFB000"/><path d="M30 350l26-8-6-14-20 8z" fill="#FFB000"/></g>
+          <g class="dev" data-s="video"><rect x="150" y="300" width="26" height="40" rx="4" fill="#fff"/><rect x="155" y="306" width="16" height="12" fill="#2F8BD8"/><circle cx="163" cy="330" r="3" fill="#0E2A3F"/></g>
+          <g class="dev" data-s="eps"><circle cx="280" cy="90" r="13" fill="#E5484D"/><circle cx="280" cy="90" r="5" fill="#fff"/><circle cx="420" cy="110" r="13" fill="#E5484D"/><circle cx="420" cy="110" r="5" fill="#fff"/><circle cx="110" cy="120" r="13" fill="#E5484D"/><circle cx="110" cy="120" r="5" fill="#fff"/></g>
+          <g class="dev" data-s="dochazka"><rect x="240" y="290" width="40" height="30" rx="5" fill="#9FD3A9"/><text x="246" y="310" font-family="Fragment Mono,monospace" font-size="11" fill="#0E2A3F">8:00</text></g>
+          <g class="dev" data-s="kom"><rect x="420" y="290" width="44" height="28" rx="4" fill="#C3D2DD"/><path d="M428 298h28M428 306h20" stroke="#0E2A3F" stroke-width="2"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="list" id="systemy" aria-labelledby="t-sys">
+  <div class="wrap">
+    <h2 id="t-sys">Systémy, se kterými pracujeme</h2>
+    <table class="tbl">
+      <thead><tr><th>Systém</th><th>K čemu slouží</th></tr></thead>
+      <tbody>
+        <tr><td><span class="k">EZS</span>Zabezpečovací systémy</td><td>Alarm, který hlídá dům, byt nebo firmu.</td></tr>
+        <tr><td><span class="k">CCTV</span>Monitorovací a kamerové systémy</td><td>Přehled o tom, co se děje kolem objektu.</td></tr>
+        <tr><td><span class="k">EPS</span>Elektrická požární signalizace</td><td>Včasné upozornění na požár.</td></tr>
+        <tr><td><span class="k">DOCH</span>Docházkové systémy</td><td>Evidence příchodů a odchodů zaměstnanců.</td></tr>
+        <tr><td><span class="k">KOM</span>Komunikační systémy</td><td>Propojení a komunikace v budově.</td></tr>
+        <tr><td><span class="k">VT</span>Domovní videotelefony</td><td>Vidíte, kdo zvoní, ještě než otevřete.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px;color:var(--slate)">A další slaboproudé systémy. Nevíte, co potřebujete? Zavolejte a poradíme.</p>
+  </div>
+</section>
+
+<section class="gal" aria-labelledby="t-gal">
+  <div class="wrap">
+    <h2 id="t-gal">Realizace</h2>
+    <div class="tiles">
+      <div class="tile"><span>Sem přijdou fotky vašich zakázek</span></div>
+      <div class="tile"><span>Kamery</span></div>
+      <div class="tile"><span>Rozvaděč</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="t-k">
+  <div class="wrap c-grid">
+    <div>
+      <h2 id="t-k">Domluvme se na zabezpečení</h2>
+      <a class="c-tel" href="tel:+420777940946">777 940 946</a>
+      <ul class="c-list">
+        <li><span>e-mail</span><a href="mailto:k.dvornik@seznam.cz">k.dvornik@seznam.cz</a></li>
+        <li><span>adresa</span>Hlinsko pod Hostýnem, 768 61 Bystřice pod Hostýnem</li>
+      </ul>
+    </div>
+    <form id="f" novalidate>
+      <label>Jméno<input type="text" name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input type="tel" name="tel" autocomplete="tel"></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email"></label>
+      <label>Zpráva<textarea id="msg" name="zprava" placeholder="O jaký systém máte zájem?"></textarea></label>
+      <button class="btn amber" type="submit">Odeslat poptávku</button>
+      <p class="note" id="note" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Karel Dvorník</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+
+<script>
+(function(){
+  var names={alarm:'zabezpečovací systém (alarm)',kamery:'kamerový systém',video:'domovní videotelefon',eps:'požární signalizaci EPS',dochazka:'docházkový systém',kom:'komunikační systém'};
+  var obj='rodinný dům',sel={alarm:true};var acc={'rodinný dům':'rodinný dům','byt':'byt','firma / kanceláře':'firmu nebo kanceláře','provozovna':'provozovnu'};
+  var labels={'rodinný dům':['obývák','kuchyně','ložnice','vstup','pracovna'],'byt':['obývák','kuchyně','ložnice','předsíň','pokoj'],'firma / kanceláře':['kancelář','kuchyňka','zasedačka','recepce','sklad'],'provozovna':['prodejna','zázemí','sklad','vstup','kancelář']};
+  function render(){
+    document.querySelectorAll('.dev').forEach(function(d){d.classList.toggle('on',!!sel[d.dataset.s])});
+    var t=document.querySelectorAll('#labels text');labels[obj].forEach(function(l,i){t[i].textContent=l});
+    var list=Object.keys(sel).filter(function(k){return sel[k]}).map(function(k){return '<li>'+names[k]+'</li>'}).join('');
+    document.getElementById('spec').innerHTML='objekt: '+obj+'<ul>'+(list||'<li>zatím nic nevybráno</li>')+'</ul>';
+  }
+  document.querySelectorAll('.objs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.objs button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');obj=b.dataset.o;render();});});
+  document.querySelectorAll('.sys button').forEach(function(b){b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);sel[b.dataset.s]=on;render();});});
+  render();
+  document.getElementById('send').addEventListener('click',function(){
+    var l=Object.keys(sel).filter(function(k){return sel[k]}).map(function(k){return names[k]});
+    document.getElementById('msg').value='Dobrý den, mám zájem o '+(l.length?l.join(', '):'poradenství ohledně slaboproudu')+' pro '+acc[obj]+'. Můžete se mi ozvat?';
+    document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){document.getElementById('msg').focus({preventScroll:true})},500);
+  });
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('note').classList.add('show');});
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=karel-dvornik-elektroinstalacni-prace&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>
