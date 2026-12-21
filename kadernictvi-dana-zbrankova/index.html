@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kadeřnictví Dana Zbranková – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Onest:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --oliva:#4B5A2A;
+  --oliva-tmava:#2E3719;
+  --ruze:#F2C6C2;
+  --ruze-svetla:#FBEDEB;
+  --zlato:#D6A84A;
+  --bila:#FFFDFB;
+  --inkoust:#1E1E1E;
+  --seda:#5D5A55;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Onest",system-ui,sans-serif;background:var(--bila);color:var(--inkoust);line-height:1.6;font-size:17px}
+h1,h2,h3,.syne{font-family:"Syne",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oliva);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.strip{background:var(--oliva-tmava);color:#f1eadf;text-align:center;font-size:14px;padding:8px 16px}
+.strip b{color:var(--ruze)}
+header{position:sticky;top:0;z-index:30;background:rgba(255,253,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid #eee5df}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1.1}
+.logo b{font-family:"Syne";font-weight:800;font-size:19px;display:block}
+.logo small{font-size:12px;color:var(--seda);letter-spacing:.08em;text-transform:uppercase}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{color:var(--oliva);text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px "Onest",sans-serif;padding:13px 22px;border-radius:999px;border:2px solid var(--inkoust);background:var(--inkoust);color:#fff;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--oliva);border-color:var(--oliva)}
+.btn.light{background:transparent;color:var(--inkoust)}
+.btn.light:hover{background:var(--ruze);border-color:var(--inkoust)}
+@media(max-width:880px){nav{display:none}}
+
+/* HERO: asymetrická mřížka */
+.hero{padding:34px 0 70px}
+.hgrid{display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:auto auto;gap:18px}
+.h-title{grid-row:span 2;background:var(--ruze-svetla);border-radius:28px;padding:48px 44px;position:relative;overflow:hidden;min-height:470px;display:flex;flex-direction:column;justify-content:flex-end}
+.h-title h1{font-size:clamp(42px,6.4vw,92px);line-height:.92;font-weight:800;letter-spacing:-.03em;position:relative;z-index:2}
+.h-title p{position:relative;z-index:2;max-width:36ch;margin-top:20px;font-size:19px;color:#3c3a36}
+.cut{position:absolute;top:34px;left:0;right:0;height:120px;z-index:1}
+.cut .line{stroke-dasharray:6 8}
+.cut .done{stroke-dasharray:1200;stroke-dashoffset:1200;animation:cutline 2.2s ease-in-out .3s forwards}
+.sc{position:absolute;top:70px;left:-20px;z-index:2;animation:move 2.2s ease-in-out .3s forwards}
+@keyframes cutline{to{stroke-dashoffset:0}}
+@keyframes move{from{left:-20px}to{left:calc(100% - 70px)}}
+.h-card{border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.h-card.olive{background:var(--oliva);color:#fff}
+.h-card.olive ul{list-style:none;display:grid;gap:6px;font-size:18px}
+.h-card.olive li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ruze);margin-right:10px;vertical-align:middle}
+.h-card.rose{background:var(--ruze)}
+.h-card .big{font-family:"Syne";font-size:28px;font-weight:700;line-height:1.15}
+@media(max-width:880px){.hgrid{grid-template-columns:1fr}.h-title{grid-row:auto;min-height:420px;padding:36px 26px}}
+
+section{padding:84px 0}
+h2{font-size:clamp(32px,4.4vw,54px);line-height:1.02;letter-spacing:-.02em;font-weight:800;margin-bottom:14px}
+.sub{color:var(--seda);font-size:18px;max-width:58ch}
+
+/* PLÁNOVAČ NÁVŠTĚVY */
+.plan{background:var(--oliva-tmava);color:#f6f1ea}
+.plan .sub{color:#cfd3c2}
+.p-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;margin-top:40px}
+.step{margin-bottom:28px}
+.step h3{font-size:20px;margin-bottom:12px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:500 16px "Onest";padding:11px 18px;border-radius:999px;border:1.5px solid #6f7a55;background:transparent;color:#f6f1ea;cursor:pointer}
+.opt[aria-pressed="true"]{background:var(--ruze);border-color:var(--ruze);color:var(--inkoust)}
+.opt:hover{border-color:var(--ruze)}
+.hairs{display:flex;gap:12px}
+.hairs .opt{display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:18px;padding:12px 16px}
+.hairs svg{width:46px;height:56px}
+.ticket{background:var(--bila);color:var(--inkoust);border-radius:24px;padding:28px;position:relative;align-self:start}
+.ticket::before,.ticket::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--oliva-tmava);top:96px}
+.ticket::before{left:-13px}.ticket::after{right:-13px}
+.ticket h3{font-size:24px;font-weight:800}
+.ticket .who{color:var(--seda);border-bottom:2px dashed #e4d9d2;padding-bottom:22px;margin-bottom:18px;min-height:52px}
+.ticket ul{list-style:none;display:grid;gap:8px;margin-bottom:22px;min-height:40px}
+.ticket li{display:flex;gap:10px;align-items:baseline}
+.ticket li::before{content:"✓";color:var(--oliva);font-weight:700}
+.ticket .empty{color:#8a857e;font-style:italic}
+.ticket .btn{width:100%}
+@media(max-width:880px){.p-grid{grid-template-columns:1fr}}
+
+/* SLUŽBY */
+.s-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:start}
+.s-list{border-top:2px solid var(--inkoust)}
+.s-list details{border-bottom:1px solid #e9dfd8}
+.s-list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 4px;font-family:"Syne";font-size:24px;font-weight:700}
+.s-list summary::-webkit-details-marker{display:none}
+.s-list summary::after{content:"+";font-size:28px;color:var(--oliva);transition:transform .2s}
+.s-list details[open] summary::after{transform:rotate(45deg)}
+.s-list details p{padding:0 4px 20px;color:var(--seda);max-width:56ch}
+.sticky{position:sticky;top:100px}
+.extra{margin-top:24px;display:grid;gap:12px}
+.extra div{background:var(--ruze-svetla);border-radius:18px;padding:18px 20px}
+.extra b{display:block;font-family:"Syne";font-size:18px}
+@media(max-width:880px){.s-wrap{grid-template-columns:1fr}.sticky{position:static}}
+
+/* PROČ */
+.why{background:var(--ruze)}
+.w-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:34px;border-top:2px solid var(--inkoust)}
+.w-grid div{padding:26px 26px 6px 0}
+.w-grid div+div{padding-left:26px;border-left:1px solid rgba(30,30,30,.25)}
+.w-grid h3{font-size:22px;font-weight:700;margin-bottom:6px}
+@media(max-width:760px){.w-grid{grid-template-columns:1fr}.w-grid div+div{border-left:0;padding-left:0;border-top:1px solid rgba(30,30,30,.25)}}
+
+/* GALERIE */
+.g{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:14px;margin-top:34px}
+.g figure{border-radius:22px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:14px}
+.g figure:nth-child(1){grid-column:span 3;grid-row:span 2;background:var(--oliva)}
+.g figure:nth-child(2){grid-column:span 3;background:var(--ruze-svetla)}
+.g figure:nth-child(3){grid-column:span 2;background:var(--zlato)}
+.g figure:nth-child(4){grid-column:span 1;background:var(--ruze)}
+.g svg{position:absolute;inset:0;width:100%;height:100%}
+.g figcaption{position:relative;background:var(--bila);border-radius:999px;padding:6px 14px;font-size:14px}
+@media(max-width:700px){.g{grid-template-columns:1fr 1fr;grid-auto-rows:140px}.g figure:nth-child(n){grid-column:span 1;grid-row:span 1}.g figure:nth-child(1){grid-column:span 2}}
+
+/* KONTAKT */
+.contact{padding-bottom:60px}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.c-info{background:var(--inkoust);color:#f4eee6;border-radius:28px;padding:40px}
+.c-info a.phone{display:block;font-family:"Syne";font-size:clamp(30px,3.6vw,46px);font-weight:800;white-space:nowrap;text-decoration:none;color:var(--ruze);margin:14px 0 24px}
+.c-info p{margin-bottom:10px}
+.c-info .muted{color:#b8b1a7;font-size:15px}
+form{background:var(--ruze-svetla);border-radius:28px;padding:36px;display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:500}
+input,textarea{font:inherit;padding:13px 16px;border-radius:14px;border:1.5px solid #e1d3cb;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.ok{display:none;background:var(--oliva);color:#fff;padding:14px 16px;border-radius:14px}
+@media(max-width:880px){.c-grid{grid-template-columns:1fr}.c-info,form{padding:28px}}
+footer{border-top:1px solid #eee5df;padding:24px 0;font-size:14px;color:var(--seda)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cut .done{stroke-dashoffset:0}.sc{left:calc(100% - 70px)}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Kadeřnictví Dana Zbranková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Kadeřnictví Dana Zbranková, úvod">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#4B5A2A"/><text x="22" y="28.5" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="17" fill="#F2C6C2">DZ</text></svg>
+      <span><b>Kadeřnictví Dana Zbranková</b><small>Bystřice pod Hostýnem</small></span>
+    </a>
+    <nav aria-label="Hlavní menu"><ul>
+      <li><a href="#planovac">Objednat se</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul></nav>
+    <a class="btn" href="tel:+420605209714">Zavolat</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hgrid">
+    <div class="h-title">
+      <svg class="cut" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true">
+        <line class="line" x1="0" y1="60" x2="800" y2="60" stroke="#d8aaa5" stroke-width="2"/>
+        <line class="done" x1="0" y1="60" x2="800" y2="60" stroke="#4B5A2A" stroke-width="3"/>
+      </svg>
+      <span class="sc" aria-hidden="true"><svg viewBox="-50 -30 80 60" width="64" height="48"><circle cx="-34" cy="-16" r="11" fill="none" stroke="#1E1E1E" stroke-width="4"/><circle cx="-34" cy="16" r="11" fill="none" stroke="#1E1E1E" stroke-width="4"/><path d="M-24 -11 L22 6 M-24 11 L22 -6" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/></svg></span>
+      <h1 id="h1">Střih, barva a účes, jak vám sedí</h1>
+      <p>Dámské, pánské i dětské kadeřnictví na Dolní ulici v Bystřici pod Hostýnem. Pracujeme na objednávku, s časem jen pro vás.</p>
+    </div>
+    <div class="h-card olive">
+      <span class="syne" style="font-weight:700;font-size:20px">Pro koho</span>
+      <ul><li>Dámy</li><li>Páni</li><li>Děti</li></ul>
+      <a class="btn light" style="border-color:#fff;color:#fff" href="#planovac">Naplánovat návštěvu</a>
+    </div>
+    <div class="h-card rose">
+      <span class="big">Objednávky po telefonu</span>
+      <a class="btn" href="tel:+420605209714">605 209 714</a>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="planovac" aria-labelledby="h-plan">
+  <div class="wrap">
+    <h2 id="h-plan">Naplánujte si návštěvu</h2>
+    <p class="sub">Vyberte, pro koho je termín, jak dlouhé máte vlasy a co si přejete. Lístek s výběrem nám pošlete jedním klikem a my se ozveme s termínem.</p>
+    <div class="p-grid">
+      <div>
+        <div class="step">
+          <h3>Pro koho</h3>
+          <div class="opts" data-group="kdo" data-single>
+            <button type="button" class="opt" aria-pressed="true" data-v="Dáma">Dáma</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Pán">Pán</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Dítě">Dítě</button>
+          </div>
+        </div>
+        <div class="step">
+          <h3>Délka vlasů</h3>
+          <div class="opts hairs" data-group="delka" data-single>
+            <button type="button" class="opt" aria-pressed="false" data-v="krátké vlasy"><svg viewBox="0 0 46 56" aria-hidden="true"><circle cx="23" cy="26" r="12" fill="#F2C6C2"/><path d="M10 24a13 13 0 0 1 26 0c-4-5-22-5-26 0z" fill="currentColor"/><path d="M14 44h18v12H14z" fill="currentColor" opacity=".4"/></svg>Krátké</button>
+            <button type="button" class="opt" aria-pressed="true" data-v="vlasy po ramena"><svg viewBox="0 0 46 56" aria-hidden="true"><path d="M8 24a15 15 0 0 1 30 0v18H8z" fill="currentColor"/><circle cx="23" cy="27" r="11" fill="#F2C6C2"/><path d="M14 46h18v10H14z" fill="currentColor" opacity=".4"/></svg>Po ramena</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="dlouhé vlasy"><svg viewBox="0 0 46 56" aria-hidden="true"><path d="M7 24a16 16 0 0 1 32 0v32H7z" fill="currentColor"/><circle cx="23" cy="27" r="11" fill="#F2C6C2"/></svg>Dlouhé</button>
+          </div>
+        </div>
+        <div class="step">
+          <h3>Co si přejete</h3>
+          <div class="opts" data-group="sluzby">
+            <button type="button" class="opt" aria-pressed="true" data-v="Střih">Střih</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Foukaná">Foukaná</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Barvení">Barvení</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Melír">Melír</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Trvalá">Trvalá</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Vodová ondulace">Vodová ondulace</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Společenský účes">Společenský účes</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Regenerace vlasů">Regenerace</button>
+            <button type="button" class="opt" aria-pressed="false" data-v="Masáž hlavy">Masáž hlavy</button>
+          </div>
+        </div>
+      </div>
+      <aside class="ticket" aria-live="polite">
+        <h3>Váš lístek</h3>
+        <p class="who" id="who">Dáma, vlasy po ramena</p>
+        <ul id="sel"></ul>
+        <a class="btn" href="#kontakt" id="send">Poslat lístek a domluvit termín</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" aria-labelledby="h-sluzby">
+  <div class="wrap s-wrap">
+    <div class="sticky">
+      <h2 id="h-sluzby">Služby</h2>
+      <p class="sub">Kompletní kadeřnické služby pro celou rodinu s důrazem na individuální péči.</p>
+      <div class="extra">
+        <div><b>Vlasová kosmetika</b>Přípravky na péči o vlasy si můžete koupit přímo u nás.</div>
+        <div><b>Dárkové poukazy</b>Hodí se k narozeninám i pod stromeček.</div>
+      </div>
+    </div>
+    <div class="s-list">
+      <details open><summary>Střih a foukaná</summary><p>Dámský, pánský i dětský střih. Na závěr vlasy vyfoukáme a upravíme tak, abyste je zvládli i doma.</p></details>
+      <details><summary>Barvení a melír</summary><p>Celobarva, přeliv i melír. Odstín vybereme spolu podle vašich vlasů a představy.</p></details>
+      <details><summary>Trvalá a vodová ondulace</summary><p>Objem a vlny, které vydrží. Ondulace pro klasický upravený účes.</p></details>
+      <details><summary>Společenské účesy</summary><p>Účesy na svatbu, ples nebo rodinnou oslavu.</p></details>
+      <details><summary>Regenerace a masáž hlavy</summary><p>Regenerační péče pro unavené vlasy a uvolňující masáž hlavy.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="h-why">
+  <div class="wrap">
+    <h2 id="h-why">Proč k nám</h2>
+    <div class="w-grid">
+      <div><h3>Čas jen pro vás</h3><p>Pracujeme na objednávku, takže nečekáte a nikdo vás nehoní.</p></div>
+      <div><h3>Celá rodina</h3><p>Ostříháme dámy, pány i děti, klidně v jednom odpoledni.</p></div>
+      <div><h3>Snadno nás najdete</h3><p>Najdete nás na Dolní 63 v Bystřici pod Hostýnem.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-gal">
+  <div class="wrap">
+    <h2 id="h-gal">Z naší práce</h2>
+    <p class="sub">Sem přijdou fotky vašich zakázek.</p>
+    <div class="g">
+      <figure><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#6b7a40" stroke-width="10"><path d="M-20 80q80-60 160 0t160 0"/><path d="M-20 140q80-60 160 0t160 0"/><path d="M-20 200q80-60 160 0t160 0"/><path d="M-20 260q80-60 160 0t160 0"/></g></svg><figcaption>Sem přijdou fotky vašich zakázek</figcaption></figure>
+      <figure><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#F2C6C2"><circle cx="40" cy="40" r="30"/><circle cx="260" cy="120" r="46"/></g></svg><figcaption>Barvení a melír</figcaption></figure>
+      <figure><svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 120 C60 40 120 160 200 60" stroke="#fff" stroke-width="8" fill="none" opacity=".5"/></svg><figcaption>Společenské účesy</figcaption></figure>
+      <figure><figcaption>Střih</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-kontakt">
+  <div class="wrap c-grid">
+    <div class="c-info">
+      <h2 id="h-kontakt" style="color:#fff">Objednejte se</h2>
+      <a class="phone" href="tel:+420605209714">605 209 714</a>
+      <p><a href="mailto:kadernictvi.stoklaskova@gmail.com">kadernictvi.stoklaskova@gmail.com</a></p>
+      <p>Dolní 63, 768 61 Bystřice pod Hostýnem</p>
+      <p>Pondělí až pátek 9:00 až 17:00, podle objednávek</p>
+      <p class="muted">Ve svátky se otevírací doba může lišit.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co si přejete<textarea name="zprava" id="zprava" placeholder="Např. dámský střih a foukaná, nejlépe ve čtvrtek odpoledne"></textarea></label>
+      <button class="btn" type="submit">Odeslat</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Kadeřnictví Dana Zbranková</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  document.querySelectorAll('.opts').forEach(function(g){
+    g.addEventListener('click',function(e){
+      var b=e.target.closest('.opt');if(!b)return;
+      if(g.hasAttribute('data-single')){g.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');}
+      else{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');}
+      render();
+    });
+  });
+  function pick(name){return [].map.call(document.querySelectorAll('[data-group="'+name+'"] .opt[aria-pressed="true"]'),function(b){return b.dataset.v;});}
+  function render(){
+    var kdo=pick('kdo')[0]||'',d=pick('delka')[0]||'',s=pick('sluzby');
+    document.getElementById('who').textContent=kdo+(d?', '+d:'');
+    var ul=document.getElementById('sel');ul.innerHTML='';
+    if(!s.length){var li=document.createElement('li');li.className='empty';li.textContent='Zatím nic nevybráno';li.style.listStyle='none';ul.appendChild(li);}
+    s.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li);});
+    return kdo+', '+d+': '+(s.length?s.join(', '):'zatím nevím');
+  }
+  document.getElementById('send').addEventListener('click',function(){document.getElementById('zprava').value='Dobrý den, prosím o termín. '+render()+'.';});
+  render();
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=kadernictvi-dana-zbrankova&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

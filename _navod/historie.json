@@ -1944,5 +1944,101 @@
     "hero": "plná švestkově tmavá plocha, centrovaný jemný Cormorant nadpis s kurzívou, pod ním mohyla kamenů, které postupně dopadnou na sebe, s vlnícími se kruhy",
     "interakce": "jaká masáž je pro vás: čipy potřeby a místa, zaškrtnutí dárkového poukazu, tyrkysová karta doporučení se mění, přenos do objednávky",
     "layout": "bílá karta otázek vedle tyrkysové karty výsledku, masáže jako řádky s ikonou a velkým patkovým názvem, pilulky doplňkových služeb, citát vedle postupu, galerie z oblázkových tvarů, tmavý kontakt"
+  },
+  {
+    "slug": "truhlarstvi-ph",
+    "datum": "2026-12-21",
+    "obor": "truhlářství (kuchyně, vestavěné skříně, stoly, postele, schody, dveře a zárubně)",
+    "pisma": [
+      "Familjen Grotesk",
+      "IBM Plex Mono"
+    ],
+    "paleta": [
+      "#2F4A3A",
+      "#E9D8B4",
+      "#C2362B",
+      "#FBFAF7",
+      "#23211E"
+    ],
+    "hero": "plná dílenská zelená plocha s mřížkou, vlevo nadpis, vpravo se kreslí dílenský výkres skříní s červenými kótami, pod tím březový pás s výčtem výrobků",
+    "interakce": "načrtněte si kus: volba typu nábytku, posuvníky šířky a výšky a materiál, živý SVG výkres s kótami v mm, přenos do poptávky",
+    "layout": "bílý konfigurátor ovládání vlevo a výkresová deska vpravo, služby jako kusovník s pozicemi, březová sekce postup s kroužky vedle zelené karty otevírací doby, galerie 4 sloupce s vysokou dlaždicí, tmavý kontakt"
+  },
+  {
+    "slug": "kadernictvi-dana-zbrankova",
+    "datum": "2026-12-21",
+    "obor": "kadeřnictví (dámské, pánské, dětské, barvení, trvalá, společenské účesy)",
+    "pisma": [
+      "Syne",
+      "Onest"
+    ],
+    "paleta": [
+      "#4B5A2A",
+      "#F2C6C2",
+      "#FBEDEB",
+      "#D6A84A",
+      "#1E1E1E"
+    ],
+    "hero": "asymetrická mřížka zaoblených bloků: velký růžový blok s obřím Syne nadpisem a nůžkami, které přestřihnou čáru, vedle olivová karta pro koho a růžová karta s telefonem",
+    "interakce": "naplánujte návštěvu: pro koho, délka vlasů s ikonami hlav a výběr služeb, lístek s perforací se živě plní a přenese do formuláře",
+    "layout": "tmavě olivový plánovač s lístkem vpravo, služby jako rozbalovací accordion vedle sticky úvodu, růžová sekce 3 sloupců s linkami, mozaiková galerie, černá kontaktní karta vedle růžového formuláře"
+  },
+  {
+    "slug": "masaze-loupanec",
+    "datum": "2026-12-21",
+    "obor": "masérské a regenerační služby",
+    "pisma": [
+      "Young Serif",
+      "Outfit"
+    ],
+    "paleta": [
+      "#1C2541",
+      "#EEF3F8",
+      "#E0A458",
+      "#6FA39B",
+      "#FFFFFF"
+    ],
+    "hero": "bílá karta s nadpisem přes noční modrou SVG scénu s masérským lehátkem a dýchajícími kruhy",
+    "interakce": "kde vás to bolí: klikací mapa těla (klávesnicí ovladatelná) a seznam zón, volba cíle segmentovým přepínačem, souhrn a přenos do objednávky",
+    "layout": "bílá postava vedle tmavého panelu, nabídka jako seznam s kulatými ikonami vedle velkého citátu, 3 karty postupu s eukalyptovou horní linkou, vodorovně scrollovaná galerie oblouků, tmavý kontakt"
+  },
+  {
+    "slug": "stavebni-a-zednicke-prace-lukas-kadlec",
+    "datum": "2026-12-21",
+    "obor": "stavební a zednické práce, sádrokarton, koupelny, dlažba, komíny, práce ve výškách",
+    "pisma": [
+      "Anybody",
+      "Rubik"
+    ],
+    "paleta": [
+      "#D9D8D3",
+      "#1F2933",
+      "#B23A2E",
+      "#F4C20D",
+      "#FFFFFF"
+    ],
+    "hero": "betonový split: vlevo široký verzálkový nadpis, vpravo SVG zeď, která se cihlu po cihle staví, a pracovník na laně, pod tím výstražná páska",
+    "interakce": "kde je potřeba pracovat: volba místa na domě (přízemí až komín) a typu práce, žlutý ukazatel se posune na SVG domě, popis přístupu a přenos do poptávky",
+    "layout": "služby jako cihlová vazba karet s ostrými rohy a stínem, tmavá sekce dům vlevo a ovládání vpravo, obří verzálkový citát vedle checklistu, galerie 2fr mozaika, bílý kontakt s betonovým formulářem"
+  },
+  {
+    "slug": "elektromontaze-jaros-karel",
+    "datum": "2026-12-21",
+    "obor": "elektroinstalace, opravy, elektrorevize, alarmy a kamery, podlahové topení",
+    "pisma": [
+      "Epilogue",
+      "DM Mono"
+    ],
+    "paleta": [
+      "#20262B",
+      "#E6E8EA",
+      "#F2D024",
+      "#2E8B57",
+      "#1F5FAE",
+      "#6B3E26"
+    ],
+    "hero": "grafitový split s interakcí přímo v hero: vlevo nadpis s mono nadtitulkem od roku 1996, vpravo rozvaděč na DIN liště se 6 jističi",
+    "interakce": "zapněte, co potřebujete: přepínání jističů (služby), LED počítadlo a výpis zapnutých položek, přenos do poptávky",
+    "layout": "služby jako řádky s barevnými proužky vodičů, šedá sekce časové osy 5 kroků od projektu po revizi, obří letopočet vedle 4 tmavých dlaždic pro koho, galerie 3x2, tmavý kontakt"
   }
 ]

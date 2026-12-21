@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Elektromontáže Jaroš Karel – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --lista:#E6E8EA;     /* DIN lišta */
+  --skrin:#20262B;     /* rozvaděčová skříň */
+  --skrin-2:#2B333A;
+  --zluta:#F2D024;
+  --pe:#2E8B57;        /* ochranný vodič */
+  --n:#1F5FAE;         /* nulový vodič */
+  --l:#6B3E26;         /* fáze */
+  --bila:#FFFFFF;
+  --text:#1b2025;
+  --seda:#5a636c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Epilogue",system-ui,sans-serif;color:var(--text);background:var(--bila);line-height:1.6;font-size:17px}
+.mono{font-family:"DM Mono",ui-monospace,monospace}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--zluta);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.strip{background:#0f1316;color:#e3e6e8;text-align:center;font-size:14px;padding:8px 16px}
+.strip b{color:var(--zluta)}
+header{background:var(--skrin);color:#fff;border-bottom:3px solid var(--zluta)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:19px;line-height:1.1}
+.logo small{display:block;font-weight:400;font-size:13px;color:#b3bcc4}
+nav ul{display:flex;gap:26px;list-style:none}
+nav a{text-decoration:none;color:#d6dce1}
+nav a:hover{color:var(--zluta)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px "Epilogue";padding:13px 22px;border-radius:8px;background:var(--zluta);color:var(--skrin);text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#ffe04a}
+.btn.dark{background:var(--skrin);color:#fff}
+.btn.dark:hover{background:#000}
+@media(max-width:880px){nav{display:none}}
+
+/* HERO: interakce přímo v hero, rozvaděč */
+.hero{background:var(--skrin);color:#fff;padding:56px 0 70px}
+.h-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:46px;align-items:center}
+.since{display:inline-block;color:var(--zluta);margin-bottom:14px}
+.hero h1{font-size:clamp(36px,5vw,62px);line-height:1.04;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+.hero p{font-size:19px;color:#cdd4da;max-width:40ch;margin-bottom:28px}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.panel{background:var(--lista);border-radius:14px;padding:20px;color:var(--text);box-shadow:inset 0 0 0 6px #cfd3d6}
+.panel-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.panel-top .led{display:inline-flex;align-items:center;gap:8px}
+.panel-top .led i{width:10px;height:10px;border-radius:50%;background:#9aa2a8;display:inline-block;transition:background .2s,box-shadow .2s}
+.panel-top .led.on i{background:#3bd16f;box-shadow:0 0 10px #3bd16f}
+.rail{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:repeating-linear-gradient(0deg,transparent 0 46%,#b9bec2 46% 54%,transparent 54%);padding:6px 0}
+.brk{background:var(--bila);border:1px solid #c3c8cc;border-radius:6px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font:inherit;color:inherit}
+.brk .lbl{font-family:"DM Mono";font-size:11px;color:var(--seda)}
+.brk .sw{width:26px;height:56px;background:#d9dde0;border-radius:4px;position:relative}
+.brk .sw::after{content:"";position:absolute;left:3px;right:3px;height:24px;bottom:3px;background:#3a4249;border-radius:3px;transition:bottom .18s ease,background .18s}
+.brk[aria-pressed="true"] .sw::after{bottom:29px;background:var(--zluta)}
+.brk .nm{font-size:12px;font-weight:700;text-align:center;line-height:1.2;min-height:30px}
+.brk[aria-pressed="true"]{border-color:var(--skrin);box-shadow:0 0 0 2px var(--zluta)}
+.wires{height:10px;margin-top:12px;border-radius:3px;background:linear-gradient(90deg,var(--l) 0 33%,var(--n) 33% 66%,var(--pe) 66%)}
+.readout{background:var(--skrin-2);color:#fff;border-radius:10px;padding:16px 18px;margin-top:14px;min-height:92px}
+.readout b{color:var(--zluta)}
+.readout .r-actions{margin-top:12px}
+@media(max-width:960px){.h-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.rail{grid-template-columns:repeat(3,1fr)}.brk .sw{height:46px}.brk .sw::after{height:19px}.brk[aria-pressed="true"] .sw::after{bottom:24px}}
+
+section{padding:86px 0}
+h2{font-size:clamp(30px,4vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
+.sub{color:var(--seda);font-size:18px;max-width:60ch}
+
+/* SLUŽBY: vodiče */
+.sl{margin-top:40px;display:grid;gap:0}
+.sl article{display:grid;grid-template-columns:14px 260px 1fr;gap:26px;padding:22px 0;border-bottom:1px solid #e2e5e8;align-items:start}
+.sl article::before{content:"";width:14px;height:100%;min-height:52px;border-radius:7px;background:var(--c)}
+.sl h3{font-size:22px;font-weight:700;line-height:1.25}
+.sl p{color:var(--seda)}
+@media(max-width:760px){.sl article{grid-template-columns:10px 1fr;gap:6px 16px}.sl article p{grid-column:2}}
+
+/* PRŮBĚH: od projektu po revizi */
+.flow{background:var(--lista)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background:var(--skrin)}
+.steps div{position:relative;padding-right:18px}
+.steps .dot{width:58px;height:58px;border-radius:50%;background:var(--bila);border:4px solid var(--skrin);display:grid;place-items:center;margin-bottom:14px;position:relative}
+.steps div:last-child .dot{background:var(--zluta)}
+.steps h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.steps p{color:var(--seda);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr;gap:22px}.steps::before{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto}.steps div{display:grid;grid-template-columns:58px 1fr;gap:0 18px}.steps .dot{grid-row:span 2;margin:0}}
+
+/* PRO KOHO */
+.who{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.who ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who li{background:var(--skrin);color:#fff;border-radius:10px;padding:18px;font-weight:700}
+.who li span{display:block;font-weight:400;color:#b6bec5;font-size:15px;margin-top:4px}
+.year{font-size:clamp(70px,12vw,150px);font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--skrin)}
+.year small{display:block;font-size:18px;letter-spacing:0;font-weight:500;color:var(--seda);margin-top:10px}
+@media(max-width:860px){.who{grid-template-columns:1fr}}
+
+/* GALERIE */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.gal figure{aspect-ratio:4/3;border-radius:10px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px;background:var(--skrin-2)}
+.gal figure:nth-child(2){background:var(--lista)}
+.gal figure:nth-child(4){background:var(--lista)}
+.gal figure svg{position:absolute;inset:0;width:100%;height:100%}
+.gal figcaption{position:relative;background:var(--bila);border-radius:6px;padding:5px 10px;font-size:14px}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}}
+
+/* KONTAKT */
+.kontakt{background:var(--skrin);color:#fff}
+.k-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.tel{display:block;font-size:clamp(34px,5vw,56px);font-weight:800;text-decoration:none;color:var(--zluta);margin:12px 0 18px;letter-spacing:-.02em}
+.kontakt dl{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;color:#d2d8dd}
+.kontakt dt{color:#8f99a2}
+form{background:var(--bila);color:var(--text);border-radius:14px;padding:30px;display:grid;gap:14px}
+form label{display:grid;gap:6px;font-weight:500}
+input,textarea{font:inherit;padding:12px;border-radius:8px;border:1.5px solid #cdd2d6;background:#f7f8f9}
+textarea{min-height:110px;resize:vertical}
+.ok{display:none;background:var(--zluta);color:var(--skrin);padding:14px;border-radius:8px;font-weight:500}
+@media(max-width:860px){.k-grid{grid-template-columns:1fr}}
+footer{background:#0f1316;color:#8f99a2;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Elektromontáže Jaroš Karel</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Elektromontáže Jaroš, úvod">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="8" fill="#F2D024"/><path d="M24 6L12 24h8l-3 12 13-19h-8z" fill="#20262B"/></svg>
+      <span>Elektromontáže Jaroš<small>Bystřice pod Hostýnem</small></span>
+    </a>
+    <nav aria-label="Hlavní menu"><ul>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#postup">Postup</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul></nav>
+    <a class="btn" href="tel:+420602520788">602 520 788</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap h-grid">
+    <div>
+      <span class="since mono">OD ROKU 1996 · RYCHLOV</span>
+      <h1 id="h1">Elektroinstalace od projektu po revizi</h1>
+      <p>Montáž, opravy a údržba elektrických rozvodů v rodinných domech, bytech, kancelářích i provozovnách v Bystřici pod Hostýnem a okolí.</p>
+      <div class="row">
+        <a class="btn" href="#kontakt">Poptat elektroinstalaci</a>
+        <a class="btn dark" style="box-shadow:inset 0 0 0 1.5px #59636c" href="#sluzby">Co děláme</a>
+      </div>
+    </div>
+    <div class="panel" role="group" aria-labelledby="pt">
+      <div class="panel-top"><span id="pt" class="mono">ZAPNĚTE, CO POTŘEBUJETE</span><span class="led mono" id="led"><i></i><span id="ledt">0 / 6</span></span></div>
+      <div class="rail" id="rail">
+        <button type="button" class="brk" aria-pressed="false" data-v="nová elektroinstalace"><span class="lbl">Q1</span><span class="sw"></span><span class="nm">Nová instalace</span></button>
+        <button type="button" class="brk" aria-pressed="false" data-v="rekonstrukce rozvodů"><span class="lbl">Q2</span><span class="sw"></span><span class="nm">Rekon&shy;strukce</span></button>
+        <button type="button" class="brk" aria-pressed="false" data-v="elektrorevize"><span class="lbl">Q3</span><span class="sw"></span><span class="nm">Revize</span></button>
+        <button type="button" class="brk" aria-pressed="false" data-v="alarm a kamery"><span class="lbl">Q4</span><span class="sw"></span><span class="nm">Alarm a kamery</span></button>
+        <button type="button" class="brk" aria-pressed="false" data-v="podlahové topení"><span class="lbl">Q5</span><span class="sw"></span><span class="nm">Podlahové topení</span></button>
+        <button type="button" class="brk" aria-pressed="false" data-v="oprava nebo servis"><span class="lbl">Q6</span><span class="sw"></span><span class="nm">Oprava a servis</span></button>
+      </div>
+      <div class="wires" aria-hidden="true"></div>
+      <div class="readout" aria-live="polite">
+        <div id="rtext">Přepněte jističe u toho, co potřebujete. Výběr pak pošlete jako poptávku.</div>
+        <div class="r-actions"><a class="btn" href="#kontakt" id="send">Poslat výběr</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sluzby" aria-labelledby="h-sl">
+  <div class="wrap">
+    <h2 id="h-sl">Co pro vás uděláme</h2>
+    <p class="sub">Zajistíme celou elektroinstalaci, abyste nemuseli nic dalšího shánět.</p>
+    <div class="sl">
+      <article style="--c:var(--l)"><h3>Elektroinstalace</h3><p>Montáž elektrických rozvodů a zařízení v novostavbách rodinných domů, při rekonstrukcích i v kancelářských a průmyslových prostorách.</p></article>
+      <article style="--c:var(--n)"><h3>Opravy a údržba</h3><p>Opravy a údržba elektrických rozvodů i zařízení. Následný servis po dokončení instalace.</p></article>
+      <article style="--c:var(--pe)"><h3>Elektrorevize</h3><p>Revizní zprávy k nové instalaci i pravidelné revize.</p></article>
+      <article style="--c:var(--zluta)"><h3>Alarmy, kamery a slaboproud</h3><p>Montáž zabezpečovacích a kamerových systémů a slaboproudých rozvodů.</p></article>
+      <article style="--c:var(--skrin)"><h3>Elektrické podlahové topení</h3><p>Instalace elektrického podlahového vytápění.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="flow" id="postup" aria-labelledby="h-post">
+  <div class="wrap">
+    <h2 id="h-post">Od projektu po uvedení do provozu</h2>
+    <p class="sub">Celou elektroinstalaci zajistíme v jednom, krok za krokem.</p>
+    <div class="steps">
+      <div><span class="dot mono" aria-hidden="true">1</span><h3>Projekt</h3><p>Probereme, co potřebujete, a navrhneme řešení.</p></div>
+      <div><span class="dot mono" aria-hidden="true">2</span><h3>Montáž</h3><p>Jednoduchá a přehledná montáž s promyšlenou funkčností.</p></div>
+      <div><span class="dot mono" aria-hidden="true">3</span><h3>Revizní zpráva</h3><p>Instalaci zrevidujeme a předáme revizní zprávu.</p></div>
+      <div><span class="dot mono" aria-hidden="true">4</span><h3>Uvedení do provozu</h3><p>Vše zapneme a vyzkoušíme s vámi.</p></div>
+      <div><span class="dot mono" aria-hidden="true">5</span><h3>Servis a revize</h3><p>I potom jsme tu pro opravy a pravidelné revize.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-who">
+  <div class="wrap who">
+    <div>
+      <p class="year">1996<small>Od jara 1996 děláme elektro v Bystřici pod Hostýnem a okolí.</small></p>
+    </div>
+    <div>
+      <h2 id="h-who">Pro koho pracujeme</h2>
+      <ul>
+        <li>Rodinné domy<span>novostavby i rekonstrukce</span></li>
+        <li>Byty<span>nové rozvody a opravy</span></li>
+        <li>Kanceláře<span>nové instalace</span></li>
+        <li>Průmyslové prostory<span>instalace a údržba</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-labelledby="h-gal">
+  <div class="wrap">
+    <h2 id="h-gal">Naše práce</h2>
+    <p class="sub">Sem přijdou fotky vašich zakázek.</p>
+    <div class="gal">
+      <figure><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke-width="3" fill="none"><path d="M0 40h60v50h100" stroke="#6B3E26"/><path d="M0 50h50v50h110" stroke="#1F5FAE"/><path d="M0 60h40v50h120" stroke="#2E8B57"/></g></svg><figcaption>Sem přijdou fotky vašich zakázek</figcaption></figure>
+      <figure><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="#fff" stroke="#c3c8cc"><rect x="20" y="30" width="20" height="44" rx="3"/><rect x="46" y="30" width="20" height="44" rx="3"/><rect x="72" y="30" width="20" height="44" rx="3"/><rect x="98" y="30" width="20" height="44" rx="3"/></g></svg><figcaption>Rozvaděče</figcaption></figure>
+      <figure><figcaption>Rodinné domy</figcaption></figure>
+      <figure><figcaption>Kamerové systémy</figcaption></figure>
+      <figure><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M10 100q20-60 40 0t40 0 40 0" stroke="#F2D024" stroke-width="3" fill="none"/></svg><figcaption>Podlahové topení</figcaption></figure>
+      <figure style="background:var(--zluta)"><figcaption>Sem přijdou fotky vašich zakázek</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt" aria-labelledby="h-k">
+  <div class="wrap k-grid">
+    <div>
+      <h2 id="h-k">Zavolejte nebo napište</h2>
+      <a class="tel" href="tel:+420602520788">602 520 788</a>
+      <dl>
+        <dt>E-mail</dt><dd><a href="mailto:jaros.elektro@tiscali.cz">jaros.elektro@tiscali.cz</a></dd>
+        <dt>Adresa</dt><dd>Přerovská 44, Rychlov<br>768 61 Bystřice pod Hostýnem</dd>
+        <dt>Otevřeno</dt><dd>Po až Pá 7:00 až 17:00</dd>
+        <dt>IČO</dt><dd>46289968</dd>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon nebo e-mail<input name="kontakt"></label>
+      <label>Co potřebujete<textarea name="zprava" id="zprava" placeholder="Např. nová elektroinstalace v rodinném domě"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Elektromontáže Jaroš Karel</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  var b=[].slice.call(document.querySelectorAll('.brk'));
+  function sel(){return b.filter(function(x){return x.getAttribute('aria-pressed')==='true';}).map(function(x){return x.dataset.v;});}
+  function render(){
+    var s=sel(),t=document.getElementById('rtext');
+    document.getElementById('ledt').textContent=s.length+' / 6';
+    document.getElementById('led').classList.toggle('on',s.length>0);
+    if(!s.length){t.textContent='Přepněte jističe u toho, co potřebujete. Výběr pak pošlete jako poptávku.';return '';}
+    t.innerHTML='';var bb=document.createElement('b');bb.textContent='Zapnuto: ';t.appendChild(bb);t.appendChild(document.createTextNode(s.join(', ')+'.'));
+    return s.join(', ');
+  }
+  b.forEach(function(x){x.addEventListener('click',function(){x.setAttribute('aria-pressed',x.getAttribute('aria-pressed')==='true'?'false':'true');render();});});
+  document.getElementById('send').addEventListener('click',function(){var s=render();document.getElementById('zprava').value='Dobrý den, mám zájem o: '+(s||'elektroinstalaci')+'. Prosím o kontakt.';});
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=elektromontaze-jaros-karel&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

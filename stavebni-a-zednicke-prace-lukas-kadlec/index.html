@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stavební a zednické práce Lukáš Kadlec – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,500..900&family=Rubik:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --beton:#D9D8D3;
+  --beton-2:#C6C5BF;
+  --modr:#1F2933;
+  --cihla:#B23A2E;
+  --lano:#F4C20D;
+  --bila:#FFFFFF;
+  --seda:#4E5660;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Rubik",system-ui,sans-serif;color:var(--modr);background:var(--beton);line-height:1.6;font-size:17px}
+h1,h2,h3,.any{font-family:"Anybody",sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lano);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.strip{background:var(--modr);color:#e6e6e1;font-size:14px;text-align:center;padding:8px 16px}
+.strip b{color:var(--lano)}
+header{background:var(--bila);border-bottom:4px solid var(--modr);position:sticky;top:0;z-index:30}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1.05}
+.logo b{font-family:"Anybody";font-stretch:110%;font-weight:900;font-size:19px;display:block;text-transform:uppercase}
+.logo small{font-size:13px;color:var(--seda)}
+nav ul{display:flex;gap:24px;list-style:none;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{color:var(--cihla)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px "Rubik";padding:13px 22px;background:var(--cihla);color:#fff;text-decoration:none;border:0;cursor:pointer;border-radius:0;box-shadow:4px 4px 0 var(--modr)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--modr)}
+.btn.y{background:var(--lano);color:var(--modr)}
+@media(max-width:900px){nav{display:none}.logo small{display:none}}
+
+/* HERO: SVG scéna, zeď roste */
+.hero{position:relative;overflow:hidden;background:var(--beton)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;min-height:560px;padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(32px,4.4vw,58px);line-height:.98;text-transform:uppercase;margin-bottom:22px}
+.hero p{font-size:19px;max-width:38ch;margin-bottom:28px;color:#2e3740}
+.hero .cta{display:flex;flex-wrap:wrap;gap:16px}
+.scene svg{width:100%;height:auto;display:block}
+.brick{opacity:0;animation:lay .35s ease-out forwards}
+@keyframes lay{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.rope{stroke-dasharray:400;stroke-dashoffset:400;animation:rope 1.4s ease forwards 1.8s}
+@keyframes rope{to{stroke-dashoffset:0}}
+.worker{opacity:0;animation:fadein .6s ease forwards 2.8s}
+@keyframes fadein{to{opacity:1}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;min-height:0}}
+
+.tape{background:repeating-linear-gradient(-45deg,var(--lano) 0 22px,var(--modr) 22px 44px);height:16px}
+
+section{padding:86px 0}
+h2{font-size:clamp(30px,4.2vw,50px);line-height:1.02;text-transform:uppercase;margin-bottom:14px}
+.sub{color:var(--seda);font-size:18px;max-width:60ch}
+
+/* SLUŽBY: cihlová vazba */
+.vazba{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:40px}
+.vazba article{grid-column:span 2;background:var(--bila);padding:24px 22px;border:2px solid var(--modr);position:relative}
+.vazba article:nth-child(4){grid-column:2 / span 2}
+.vazba article:nth-child(5){grid-column:4 / span 2}
+.vazba article:nth-child(6),.vazba article:nth-child(7){grid-column:span 3}
+.vazba h3{font-size:20px;font-stretch:110%;margin-bottom:6px;text-transform:uppercase}
+.vazba p{color:var(--seda);font-size:16px}
+.vazba article.hi{background:var(--cihla);color:#fff;border-color:var(--cihla)}
+.vazba article.hi p{color:#f6dcd8}
+@media(max-width:860px){.vazba{grid-template-columns:1fr 1fr}.vazba article,.vazba article:nth-child(n){grid-column:span 1}.vazba article:nth-child(6),.vazba article:nth-child(7){grid-column:span 2}}
+@media(max-width:520px){.vazba{grid-template-columns:1fr}.vazba article:nth-child(n){grid-column:span 1}}
+
+/* INTERAKCE: dům a výška */
+.vyska{background:var(--modr);color:#fff}
+.vyska h2{color:#fff}.vyska .sub{color:#b9c1ca}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:center}
+.house{background:#26323e;padding:20px;border:2px solid #3a4856}
+.house svg{width:100%;height:auto;display:block}
+#marker{transition:transform .35s ease}
+.ctrl fieldset{border:0;margin-bottom:26px}
+.ctrl legend{font-family:"Anybody";font-stretch:110%;font-weight:800;text-transform:uppercase;margin-bottom:10px;font-size:18px}
+.levels{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.levels label,.kinds label{position:relative}
+.levels input,.kinds input{position:absolute;opacity:0}
+.levels span,.kinds span{display:block;padding:12px 14px;border:2px solid #4a5867;cursor:pointer;font-weight:500}
+.levels input:checked+span,.kinds input:checked+span{background:var(--lano);border-color:var(--lano);color:var(--modr)}
+.levels input:focus-visible+span,.kinds input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.out{background:var(--bila);color:var(--modr);padding:20px;margin-bottom:18px;border-left:8px solid var(--cihla)}
+.out b{font-family:"Anybody";font-stretch:110%;text-transform:uppercase;display:block;margin-bottom:4px}
+@media(max-width:900px){.v-grid{grid-template-columns:1fr}}
+
+/* PROČ */
+.why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.big-quote{font-family:"Anybody";font-stretch:140%;font-weight:900;font-size:clamp(30px,4.4vw,54px);line-height:1;text-transform:uppercase}
+.big-quote span{display:block;color:var(--cihla)}
+.check{list-style:none;display:grid;gap:16px}
+.check li{display:grid;grid-template-columns:32px 1fr;gap:12px}
+.check li::before{content:"";width:28px;height:28px;background:var(--lano) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M7 14l5 5 9-10' fill='none' stroke='%231F2933' stroke-width='3'/%3E%3C/svg%3E") center/100% no-repeat}
+@media(max-width:860px){.why-grid{grid-template-columns:1fr}}
+
+/* GALERIE */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:180px 180px;gap:8px;margin-top:34px}
+.gal figure{position:relative;display:flex;align-items:flex-end;padding:14px;overflow:hidden;background:var(--beton-2)}
+.gal figure:first-child{grid-row:span 2;background:repeating-linear-gradient(0deg,#b8b6af 0 2px,transparent 2px 30px),repeating-linear-gradient(90deg,#b8b6af 0 2px,transparent 2px 62px),#cfcdc6}
+.gal figure:nth-child(2){background:var(--cihla)}
+.gal figure:nth-child(3){background:var(--modr)}
+.gal figure:nth-child(4){background:repeating-linear-gradient(-45deg,var(--lano) 0 14px,#e0b20b 14px 28px)}
+.gal figcaption{background:var(--bila);padding:6px 12px;font-size:14px;font-weight:500}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px 140px}.gal figure:first-child{grid-column:span 2;grid-row:auto}}
+
+/* KONTAKT */
+.kontakt{background:var(--bila)}
+.k-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.tel{display:inline-block;font-family:"Anybody";font-stretch:120%;font-weight:900;font-size:clamp(32px,4.8vw,52px);text-decoration:none;color:var(--cihla);margin:12px 0 18px}
+.k-grid p{margin-bottom:8px}
+form{background:var(--beton);padding:30px;display:grid;gap:14px;border:2px solid var(--modr)}
+form label{display:grid;gap:6px;font-weight:500}
+input,textarea,select{font:inherit;padding:12px;border:2px solid var(--modr);background:#fff;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.ok{display:none;background:var(--lano);padding:14px;font-weight:500}
+@media(max-width:860px){.k-grid{grid-template-columns:1fr}}
+footer{background:var(--modr);color:#aab3bd;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.brick,.worker{opacity:1}.rope{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Stavební a zednické práce Lukáš Kadlec</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Lukáš Kadlec, stavební a zednické práce, úvod">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" fill="#1F2933"/><g fill="#B23A2E"><rect x="5" y="25" width="15" height="7"/><rect x="22" y="25" width="15" height="7"/><rect x="13" y="16" width="16" height="7"/></g><path d="M21 4v10" stroke="#F4C20D" stroke-width="2.5"/></svg>
+      <span><b>Lukáš Kadlec</b><small>Stavební a zednické práce</small></span>
+    </a>
+    <nav aria-label="Hlavní menu"><ul>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#vyska">Práce ve výšce</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul></nav>
+    <a class="btn" href="tel:+420737480428">Zavolat</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1 id="h1">Stavíme, opravujeme a dostaneme se i tam, kam lešení ne</h1>
+      <p>Rodinné domy, rekonstrukce bytů a koupelen, sádrokarton, ploty i opravy komínů. Bystřice pod Hostýnem a okolí.</p>
+      <div class="cta">
+        <a class="btn" href="#kontakt">Poptat práci</a>
+        <a class="btn y" href="tel:+420737480428">737 480 428</a>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 520 440" id="wall">
+        <rect x="0" y="410" width="520" height="30" fill="#9c9a93"/>
+        <g id="bricks"></g>
+        <path d="M380 20h120" stroke="#1F2933" stroke-width="6"/>
+        <path class="rope" d="M440 20V210" stroke="#F4C20D" stroke-width="4" fill="none"/>
+        <g class="worker">
+          <circle cx="440" cy="222" r="11" fill="#F4C20D"/>
+          <rect x="430" y="234" width="20" height="34" rx="4" fill="#1F2933"/>
+          <path d="M430 244l-18 8M450 244l12 10M434 268l-6 26M446 268l10 24" stroke="#1F2933" stroke-width="6" stroke-linecap="round"/>
+          <path d="M412 252l-4 4" stroke="#B23A2E" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="tape"></div>
+</section>
+
+<section id="sluzby" aria-labelledby="h-sluzby">
+  <div class="wrap">
+    <h2 id="h-sluzby">Co pro vás postavíme</h2>
+    <p class="sub">Od základů rodinného domu po drobné opravy. Všechno, co děláme, je tady.</p>
+    <div class="vazba">
+      <article class="hi"><h3>Rodinné domy</h3><p>Výstavba rodinných domů.</p></article>
+      <article><h3>Rekonstrukce bytů</h3><p>Kompletní přestavby bytů i jednotlivých místností.</p></article>
+      <article><h3>Koupelny a jádra</h3><p>Rekonstrukce koupelen a bytových jader.</p></article>
+      <article><h3>Sádrokarton</h3><p>Příčky, podhledy a předstěny ze sádrokartonu.</p></article>
+      <article><h3>Dekorativní omítky</h3><p>Interiérové dekorativní omítky.</p></article>
+      <article><h3>Zámková dlažba a ploty</h3><p>Pokládka zámkové dlažby, příjezdové cesty a stavba plotů.</p></article>
+      <article class="hi"><h3>Komíny a práce ve výškách</h3><p>Opravy komínů a práce tam, kam se lešení ani technika nedostane.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="vyska" id="vyska" aria-labelledby="h-vyska">
+  <div class="wrap">
+    <h2 id="h-vyska">Kde je potřeba pracovat?</h2>
+    <p class="sub">Vyberte místo na domě a typ práce. Hned uvidíte, jak k tomu přistoupíme, a výběr můžete poslat jako poptávku.</p>
+    <div class="v-grid">
+      <div class="house">
+        <svg viewBox="0 0 360 340" role="img" aria-label="Schéma domu s vyznačeným místem práce">
+          <rect x="0" y="318" width="360" height="22" fill="#55606b"/>
+          <path d="M60 140L180 50l120 90z" fill="#B23A2E"/>
+          <rect x="216" y="40" width="26" height="70" fill="#8a8f96"/>
+          <rect x="70" y="140" width="220" height="178" fill="#D9D8D3"/>
+          <path d="M70 230h220" stroke="#b5b3ac" stroke-width="3"/>
+          <g fill="#3d4a57"><rect x="95" y="165" width="40" height="44"/><rect x="225" y="165" width="40" height="44"/><rect x="95" y="252" width="40" height="44"/><rect x="160" y="258" width="40" height="60"/><rect x="225" y="252" width="40" height="44"/></g>
+          <g id="marker" style="transform:translateY(0)">
+            <circle cx="320" cy="292" r="16" fill="#F4C20D"/>
+            <path d="M300 292h-12" stroke="#F4C20D" stroke-width="4"/>
+            <text x="320" y="297" text-anchor="middle" font-family="Rubik" font-weight="600" font-size="14" fill="#1F2933">!</text>
+          </g>
+        </svg>
+      </div>
+      <div class="ctrl">
+        <fieldset>
+          <legend>Kde</legend>
+          <div class="levels">
+            <label><input type="radio" name="kde" value="0" checked><span>Přízemí a okolí</span></label>
+            <label><input type="radio" name="kde" value="1"><span>Patro</span></label>
+            <label><input type="radio" name="kde" value="2"><span>Střecha a štít</span></label>
+            <label><input type="radio" name="kde" value="3"><span>Komín</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Co</legend>
+          <div class="kinds">
+            <label><input type="radio" name="co" value="oprava" checked><span>Oprava</span></label>
+            <label><input type="radio" name="co" value="omítka"><span>Omítka</span></label>
+            <label><input type="radio" name="co" value="přestavba"><span>Přestavba</span></label>
+            <label><input type="radio" name="co" value="nová stavba"><span>Nová stavba</span></label>
+          </div>
+        </fieldset>
+        <div class="out" aria-live="polite"><b id="o-t">Přízemí a okolí</b><span id="o-p"></span></div>
+        <a class="btn y" href="#kontakt" id="send">Poslat jako poptávku</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-why">
+  <div class="wrap why-grid">
+    <p class="big-quote" id="h-why">Kam se nedostane lešení <span>tam se dostaneme my</span></p>
+    <ul class="check">
+      <li><div><b>Od hrubé stavby po detaily.</b> Stavbu, omítky, sádrokarton i dlažbu zvládneme v rámci jedné zakázky.</div></li>
+      <li><div><b>Práce ve výškách.</b> Komíny, štíty a místa, kam se technika nevejde.</div></li>
+      <li><div><b>Domluva po telefonu.</b> Zavolejte a domluvíme si prohlídku na místě.</div></li>
+    </ul>
+  </div>
+</section>
+
+<section style="padding-top:0" aria-labelledby="h-gal">
+  <div class="wrap">
+    <h2 id="h-gal">Realizace</h2>
+    <p class="sub">Sem přijdou fotky vašich zakázek.</p>
+    <div class="gal">
+      <figure><figcaption>Sem přijdou fotky vašich zakázek</figcaption></figure>
+      <figure><figcaption>Rodinný dům</figcaption></figure>
+      <figure><figcaption>Koupelna</figcaption></figure>
+      <figure><figcaption>Komín</figcaption></figure>
+      <figure><figcaption>Zámková dlažba</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt" aria-labelledby="h-kontakt">
+  <div class="wrap k-grid">
+    <div>
+      <h2 id="h-kontakt">Domluvme se</h2>
+      <a class="tel" href="tel:+420737480428">737 480 428</a>
+      <p><a href="mailto:stavby-vysky@seznam.cz">stavby-vysky@seznam.cz</a></p>
+      <p>Revoluční 1585, 768 61 Bystřice pod Hostýnem</p>
+      <p>Termíny podle telefonické domluvy.</p>
+    </div>
+    <form id="form" novalidate>
+      <label>Jméno<input name="jmeno" autocomplete="name"></label>
+      <label>Telefon<input name="tel" type="tel" autocomplete="tel"></label>
+      <label>Co potřebujete<textarea name="zprava" id="zprava" placeholder="Např. oprava komínu na rodinném domě"></textarea></label>
+      <button class="btn" type="submit">Odeslat poptávku</button>
+      <p class="ok" id="ok" role="status">Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Stavební a zednické práce Lukáš Kadlec</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+
+<script>
+(function(){
+  /* zeď v hero */
+  var g=document.getElementById('bricks'),NS='http://www.w3.org/2000/svg',rows=11,bw=58,bh=26,d=0;
+  for(var r=0;r<rows;r++){
+    var y=410-(r+1)*(bh+4),off=(r%2)?-bw/2:0,cols=r<7?6:(r<9?4:2);
+    for(var c=0;c<=cols;c++){
+      var x=20+off+c*(bw+4);if(x<20-bw/2||x>20+6*(bw+4))continue;
+      var w=bw;if(x<20){w=bw+(x-20);x=20;} if(x+w>390)w=390-x; if(w<10)continue;
+      var re=document.createElementNS(NS,'rect');
+      re.setAttribute('x',x);re.setAttribute('y',y);re.setAttribute('width',w);re.setAttribute('height',bh);
+      re.setAttribute('fill',(r+c)%5===0?'#9e3228':'#B23A2E');re.setAttribute('class','brick');
+      re.style.animationDelay=(d++*0.025)+'s';g.appendChild(re);
+    }
+  }
+  /* výška */
+  var info=[
+    ['Přízemí a okolí','Práce ze země nebo z malého lešení. Ideální pro omítky, ploty, dlažbu i úpravy přízemí.',0],
+    ['Patro','Práce z lešení nebo podle situace na místě. Domluvíme se po prohlídce.',-90],
+    ['Střecha a štít','Práce ve výšce. Dostaneme se i tam, kam se lešení nebo technika nevejde.',-170],
+    ['Komín','Opravy komínů ve výšce, i tam, kam se jinak nedostanete.',-230]
+  ];
+  function upd(){
+    var k=+document.querySelector('input[name=kde]:checked').value,co=document.querySelector('input[name=co]:checked').value;
+    document.getElementById('marker').style.transform='translateY('+info[k][2]+'px)';
+    document.getElementById('o-t').textContent=info[k][0]+': '+co;
+    document.getElementById('o-p').textContent=info[k][1];
+    return info[k][0].toLowerCase()+', '+co;
+  }
+  document.querySelectorAll('input[name=kde],input[name=co]').forEach(function(i){i.addEventListener('change',upd);});
+  document.getElementById('send').addEventListener('click',function(){document.getElementById('zprava').value='Dobrý den, poptávám práci: '+upd()+'. Prosím o zavolání.';});
+  upd();
+  document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+})();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=stavebni-a-zednicke-prace-lukas-kadlec&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>
