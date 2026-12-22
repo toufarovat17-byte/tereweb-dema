@@ -2040,5 +2040,100 @@
     "hero": "grafitový split s interakcí přímo v hero: vlevo nadpis s mono nadtitulkem od roku 1996, vpravo rozvaděč na DIN liště se 6 jističi",
     "interakce": "zapněte, co potřebujete: přepínání jističů (služby), LED počítadlo a výpis zapnutých položek, přenos do poptávky",
     "layout": "služby jako řádky s barevnými proužky vodičů, šedá sekce časové osy 5 kroků od projektu po revizi, obří letopočet vedle 4 tmavých dlaždic pro koho, galerie 3x2, tmavý kontakt"
+  },
+  {
+    "slug": "jrp-mikulcak",
+    "datum": "2026-12-22",
+    "obor": "opravy děliček těsta, prodej ložisek, klínových řemenů, gufer a spojovacího materiálu",
+    "pisma": [
+      "M PLUS Rounded 1c",
+      "Instrument Sans"
+    ],
+    "paleta": [
+      "#2456C4",
+      "#12275A",
+      "#E8EFFF",
+      "#F6DFA9",
+      "#C9852B"
+    ],
+    "hero": "plná kobaltově modrá plocha s kulatým tučným nadpisem, pod ní celošířkový pás s děličkou těsta, ze které odjíždějí klonky",
+    "interakce": "změřte díl: volba ložisko, řemen, gufero, šroub, posuvníky rozměrů, živý nákres s kótami a přenos do poptávky",
+    "layout": "rozdvojení na dvě plné poloviny pekárny a prodejna s vlastními telefony, orámovaný měřicí panel, tmavý postup 4 kroky, mozaiková galerie, světlý kontakt"
+  },
+  {
+    "slug": "martin-sedlar-pudni-vestavby",
+    "datum": "2026-12-22",
+    "obor": "půdní vestavby, střechy, fasády, domy na klíč, písmomalířské práce",
+    "pisma": [
+      "Lobster",
+      "Commissioner"
+    ],
+    "paleta": [
+      "#1D5C58",
+      "#B93A26",
+      "#FFD466",
+      "#EAF0EC",
+      "#BFDDE6"
+    ],
+    "hero": "štít domu s taškovou střechou přes celou šířku, na fasádě se jako štětcem napíše žlutý malovaný nadpis",
+    "interakce": "zařiďte si půdu: využití, obklad šikmin, počet střešních oken a malba na štítu mění perspektivní SVG interiér; navíc cedule s vlastním nápisem",
+    "layout": "velká scéna pokoje s volbami ve 4 sloupcích pod ní, služby jako řádky s psacím názvem, červený pás s cedulí, galerie ve tvaru domků, zelený kontakt"
+  },
+  {
+    "slug": "andrea-zmrzlikova",
+    "datum": "2026-12-22",
+    "obor": "účetnictví, daňová evidence, skladová evidence, mzdy",
+    "pisma": [
+      "Rethink Sans",
+      "Spline Sans Mono"
+    ],
+    "paleta": [
+      "#DCE6F5",
+      "#7A1F3D",
+      "#F5C84C",
+      "#23202B",
+      "#FFFFFF"
+    ],
+    "hero": "linkovaný sešitový papír s červeným okrajem, obří hustý nadpis a rozházené papíry, které se srovnají do stohu",
+    "interakce": "co vám leží na stole: klikání na rozházené doklady, účtenka s mono písmem je třídí do agend, volba evidence, přenos do poptávky",
+    "layout": "tmavý stůl s papíry a účtenkou, služby jako definiční řádky s ikonou, žlutý postup, linkovaná galerie, vínový kontakt s podtrženými poli"
+  },
+  {
+    "slug": "hana-pechackova",
+    "datum": "2026-12-22",
+    "obor": "kosmetika (vitamín C, masáž obličeje a dekoltu, svatební líčení)",
+    "pisma": [
+      "Yeseva One",
+      "Albert Sans"
+    ],
+    "paleta": [
+      "#FFE255",
+      "#FF9420",
+      "#1F5A3D",
+      "#3A1230",
+      "#FFFFFF"
+    ],
+    "hero": "plná citronově žlutá plocha s obřím pomalu se otáčejícím plátkem pomeranče přesahujícím pravý okraj",
+    "interakce": "pomeranč ze 4 dílků jako výběr péče a kalendář 4 týdnů podle sudé a liché směny, přenos do objednávky",
+    "layout": "kolo vedle popisu, zelená sekce se zaoblenými horními rohy a kartami týdnů, oranžový pás se 3 sloupci, kruhová galerie, švestkový kontakt"
+  },
+  {
+    "slug": "instalaterske-prace-milan-charvat",
+    "datum": "2026-12-22",
+    "obor": "instalatérství, voda, topení, plyn, servis plynových kotlů",
+    "pisma": [
+      "Kanit",
+      "Nunito Sans"
+    ],
+    "paleta": [
+      "#0C6FA6",
+      "#C8321F",
+      "#F7C21B",
+      "#1C1B2E",
+      "#F1F3F2"
+    ],
+    "hero": "tři svislé barevné pásy Voda, Topení, Plyn, které se po najetí nebo kliknutí roztáhnou",
+    "interakce": "potrubní skládačka: otáčením trubek propojit přívod s umyvadlem, radiátorem nebo kotlem, volba práce a přenos do poptávky",
+    "layout": "nadpis až pod pásy, služby jako 3 sloupce s tmavým pruhem servisu kotlů, postup na barevné trubce, celošířková galerie 4 ploch, formulář v silném rámu"
   }
 ]

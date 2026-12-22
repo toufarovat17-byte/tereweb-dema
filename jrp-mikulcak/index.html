@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JRP Mikulčák, s.r.o. – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--modra:#2456C4;--noc:#12275A;--mouka:#E8EFFF;--testo:#F6DFA9;--kurka:#C9852B;--bila:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font:400 17px/1.6 "Instrument Sans",sans-serif;color:var(--noc);background:var(--bila)}
+h1,h2,h3,.r{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--kurka);outline-offset:3px}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.pruh{background:var(--noc);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+nav{background:var(--mouka);position:sticky;top:0;z-index:5}
+nav .w{display:flex;align-items:center;gap:26px;min-height:78px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;font-size:21px}
+.logo img{height:54px;width:auto;display:block}
+nav .o{text-decoration:none;font-weight:600}nav .o:hover{text-decoration:underline;text-underline-offset:5px}
+.b{display:inline-block;background:var(--testo);color:var(--noc);font:700 17px/1.2 "Instrument Sans",sans-serif;text-decoration:none;padding:15px 24px;border-radius:14px;border:0;cursor:pointer}
+.b:hover{background:#ffedc4}.b.m{background:var(--modra);color:#fff}.b.m:hover{background:var(--noc)}
+nav .b{padding:12px 18px}
+.hero{background:var(--modra);color:#fff;overflow:hidden}
+.hero .w{padding-top:64px;display:grid;grid-template-columns:1.35fr 1fr;gap:20px 60px;align-items:end}
+h1{font-size:clamp(38px,5.6vw,72px)}
+.hero p{font-size:19px;max-width:42ch}
+.tl{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.b.o2{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}.b.o2:hover{background:#fff;color:var(--noc)}
+.linka{display:block;width:100%;height:auto;margin-top:20px;min-width:820px}
+.kul{animation:jed 9s linear infinite}
+.pist{animation:pist 1.5s ease-in-out infinite}
+.rem{stroke-dasharray:14 10;animation:rem 1s linear infinite}
+@keyframes jed{to{transform:translateX(780px)}}
+@keyframes pist{0%,55%,100%{transform:none}75%{transform:translateY(34px)}}
+@keyframes rem{to{stroke-dashoffset:-24}}
+.dve{display:grid;grid-template-columns:1fr 1fr}
+.dve>div{padding:80px max(24px,calc((100vw - 1180px)/2 + 24px))}
+.dve>div:first-child{background:var(--testo);padding-right:56px}
+.dve>div:last-child{background:var(--mouka);padding-left:56px}
+h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:16px}
+.dve ul{list-style:none;padding:0;margin:22px 0 28px}
+.dve li{padding:11px 0;border-top:2px solid rgba(18,39,90,.18);font-weight:600}
+.dve .tel{font-size:28px;text-decoration:none;display:block}.dve small{font-size:15px}
+.hled{padding:92px 0}
+.hled .uv{max-width:62ch;margin-bottom:30px}
+.panel{display:grid;grid-template-columns:1fr 1.1fr;border:3px solid var(--noc);border-radius:26px;overflow:hidden}
+.ov{padding:32px}
+.zal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.zal button{font:600 16px "Instrument Sans";padding:13px;border:2px solid var(--noc);background:#fff;color:var(--noc);border-radius:12px;cursor:pointer}
+.zal button[aria-pressed=true]{background:var(--noc);color:#fff}
+.pole label{display:grid;grid-template-columns:1fr auto;font-weight:600;margin-bottom:16px}
+.pole output{font-weight:700;color:var(--modra)}
+.pole input{grid-column:1/-1;width:100%;accent-color:var(--modra);height:28px}
+.vyk{background:var(--mouka);background-image:linear-gradient(#cfdcfa 1px,transparent 1px),linear-gradient(90deg,#cfdcfa 1px,transparent 1px);background-size:24px 24px;display:flex;flex-direction:column}
+.vyk svg{width:100%;flex:1;min-height:300px}
+.vys{background:var(--noc);color:#fff;padding:20px 26px;display:flex;gap:16px;justify-content:space-between;align-items:center}
+.dil{background:var(--noc);color:#fff;padding:88px 0}
+.kroky{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:36px;list-style:none;padding:0;counter-reset:k}
+.kroky li{counter-increment:k}.kroky li:before{content:counter(k);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--testo);color:var(--noc);font:900 26px "M PLUS Rounded 1c";margin-bottom:16px}
+.kroky h3{font-size:21px;margin-bottom:8px}
+.gal{padding:88px 0}.gm{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:16px;margin-top:26px}
+.gm div{border-radius:22px;background:var(--mouka);display:grid;place-items:center;text-align:center;padding:16px;font-weight:600;position:relative;overflow:hidden}
+.gm div:first-child{grid-row:1/3;background:var(--testo)}.gm div:nth-child(4){grid-column:2/4;background:var(--modra);color:#fff}
+.gm svg{width:84px;display:block;margin:0 auto 10px}
+.kon{background:var(--mouka);padding:88px 0}
+.kon .w{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.kon dl{margin-top:22px}.kon dt{font-size:15px}.kon dd{margin:0 0 18px;font-weight:700;font-size:21px;overflow-wrap:anywhere}
+form{background:#fff;border-radius:26px;padding:32px}
+form label{display:block;font-weight:600;margin-bottom:16px}
+form input,form textarea{width:100%;font:400 16px "Instrument Sans";padding:13px;border:2px solid #8ea3d6;border-radius:12px;margin-top:6px;color:var(--noc)}
+#ok{margin-top:14px;font-weight:600}
+footer{padding:26px 0;font-size:15px}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){nav .o{display:none}.hero .w,.dve,.panel,.kon .w{grid-template-columns:1fr}.dve>div{padding:56px 24px!important}.kroky{grid-template-columns:1fr 1fr}.gm{grid-template-columns:1fr 1fr;grid-template-rows:180px 160px 130px}.gm div:first-child{grid-column:1/3;grid-row:1}.gm div:nth-child(4){grid-column:1/3}.hero .w{padding-top:44px}.linka{margin-left:-160px}}
+@media(max-width:520px){.logo{font-size:17px;gap:8px}.logo img{height:42px}nav .b{padding:11px 13px;font-size:15px}.w{padding:0 16px}.kroky{grid-template-columns:1fr}.ov{padding:22px 18px}.vys{flex-direction:column;align-items:flex-start}form{padding:22px}.hled,.dil,.gal,.kon{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>JRP Mikulčák, s.r.o.</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav><div class="w"><a class="logo r" href="#top"><img src="https://www.mikulcak.cz/img/logo.gif" alt="" onerror="this.remove()">JRP Mikulčák</a><a class="o" href="#pekarny">Pro pekárny</a><a class="o" href="#prodejna">Prodejna</a><a class="o" href="#kontakt">Kontakt</a><a class="b" href="tel:+420605009677">605 009 677</a></div></nav>
+<header class="hero" id="top">
+<div class="w"><h1>Opravíme děličku, ať se zase peče</h1><div><p>V Bystřici pod Hostýnem opravujeme děličky těsta pro pekárny a ve vlastní prodejně prodáváme ložiska, klínové řemeny, gufera a spojovací materiál.</p><div class="tl"><a class="b" href="#pekarny">Jsem z pekárny</a><a class="b o2" href="#dily">Hledám díl</a></div></div></div>
+<svg class="linka" viewBox="0 0 1366 300" role="img" aria-label="Ilustrace děličky těsta, ze které po pásu odjíždějí kulaté klonky">
+<defs><clipPath id="c"><rect x="372" y="120" width="994" height="140"/></clipPath></defs>
+<rect x="0" y="236" width="1366" height="64" fill="#12275A"/>
+<g clip-path="url(#c)"><g class="kul" id="kul"></g></g>
+<rect x="300" y="222" width="1066" height="16" rx="8" fill="#12275A"/><path class="rem" d="M310 230H1366" stroke="#F6DFA9" stroke-width="4"/>
+<g fill="#E8EFFF" stroke="#12275A" stroke-width="5"><circle cx="520" cy="252" r="14"/><circle cx="720" cy="252" r="14"/><circle cx="920" cy="252" r="14"/><circle cx="1120" cy="252" r="14"/><circle cx="1320" cy="252" r="14"/></g>
+<path d="M150 20h210l-46 74H196z" fill="#E8EFFF"/><path d="M168 20c20-22 46-6 62-14 24-12 44 8 66 0 22-6 36 4 46 14z" fill="#F6DFA9"/>
+<rect x="120" y="94" width="270" height="170" rx="26" fill="#fff"/><rect x="300" y="130" width="90" height="92" rx="10" fill="#12275A"/>
+<g class="pist"><rect x="322" y="128" width="46" height="46" rx="6" fill="#F6DFA9"/></g>
+<circle cx="196" cy="176" r="46" fill="#2456C4"/><path d="M178 196v-40l18 22 18-22v40" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="270" cy="150" r="9" fill="#C9852B"/><circle cx="270" cy="180" r="9" fill="#2456C4"/><path d="M150 264v36M360 264v36" stroke="#E8EFFF" stroke-width="16"/>
+</svg>
+</header>
+<section class="dve">
+<div id="pekarny"><h2>Pro pekárny</h2><p>Dělička stojí a těsto čeká. Stroj si prohlédneme, opravíme a dopravíme zpět k vám.</p><ul><li>Generální opravy děliček těsta</li><li>Servisní a záruční opravy</li><li>Úpravy stroje podle vašich požadavků</li><li>Prodej náhradních dílů</li><li>Doprava stroje k zákazníkovi a poradenství</li></ul><small>Kontakt pro pekárny</small><a class="tel r" href="tel:+420733103308">733 103 308</a></div>
+<div id="prodejna"><h2>Prodejna v Bystřici</h2><p>Přineste starý kus nebo rozměry. Pomůžeme vám najít odpovídající náhradu.</p><ul><li>Spojovací materiál</li><li>Klínové řemeny</li><li>Ložiska</li><li>Gufera</li><li>Otevřeno Po až Pá 6.00 až 16.00</li></ul><small>Prodejna, Odboje 644</small><a class="tel r" href="tel:+420605009677">605 009 677</a></div>
+</section>
+<section class="hled" id="dily"><div class="w"><div class="uv"><h2>Změřte díl, my ho dohledáme</h2><p>Vyberte, co sháníte, a nastavte rozměry ze starého kusu. Nákres vám ukáže, kde přesně měřit. Údaje pak jedním kliknutím vložíte do poptávky.</p></div>
+<div class="panel"><div class="ov"><div class="zal" role="group" aria-label="Druh dílu"><button data-t="lozisko" aria-pressed="true">Ložisko</button><button data-t="remen" aria-pressed="false">Klínový řemen</button><button data-t="gufero" aria-pressed="false">Gufero</button><button data-t="sroub" aria-pressed="false">Šroub</button></div><div class="pole" id="pole"></div></div>
+<div class="vyk"><svg id="vyk" viewBox="0 0 520 330" role="img" aria-label="Nákres dílu s kótami"></svg><div class="vys"><b id="vys" aria-live="polite"></b><button class="b" id="vloz">Vložit do poptávky</button></div></div></div></div></section>
+<section class="dil"><div class="w"><h2>Jak probíhá oprava děličky</h2><ol class="kroky"><li><h3>Zavoláte nám</h3><p>Řeknete, jaký stroj máte a co přesně dělá nebo nedělá.</p></li><li><h3>Posoudíme stav</h3><p>Domluvíme se, jestli stačí servis, nebo je na místě generální oprava.</p></li><li><h3>Opravíme a upravíme</h3><p>Vyměníme opotřebené díly a zapracujeme úpravy, které v provozu potřebujete.</p></li><li><h3>Dopravíme zpět</h3><p>Stroj dostanete zpátky do pekárny a s dotazy se na nás můžete obrátit.</p></li></ol></div></section>
+<section class="gal"><div class="w"><h2>Z dílny a prodejny</h2><div class="gm"><div><span><svg viewBox="0 0 84 60"><circle cx="24" cy="38" r="20" fill="#C9852B"/><circle cx="60" cy="38" r="20" fill="#fff"/></svg>Sem přijdou fotky vašich zakázek</span></div><div><span><svg viewBox="0 0 84 60"><circle cx="42" cy="30" r="25" fill="none" stroke="#2456C4" stroke-width="8"/><circle cx="42" cy="30" r="10" fill="none" stroke="#12275A" stroke-width="5"/></svg>Ložiska</span></div><div><span><svg viewBox="0 0 84 60"><path d="M22 14h40a16 16 0 010 32H22a16 16 0 010-32z" fill="none" stroke="#12275A" stroke-width="8"/></svg>Řemeny</span></div><div><span>Pohled do dílny a na opravené stroje</span></div></div></div></section>
+<section class="kon" id="kontakt"><div class="w"><div><h2>Zavolejte, nebo se zastavte</h2><dl><dt>Prodejna spojovacího materiálu</dt><dd><a href="tel:+420605009677">605 009 677</a></dd><dt>Kontakt pro pekárny</dt><dd><a href="tel:+420733103308">733 103 308</a></dd><dt>E-mail</dt><dd><a href="mailto:mikulcakjaroslav@seznam.cz">mikulcakjaroslav@seznam.cz</a></dd><dt>Adresa</dt><dd>Odboje 644, 768 61 Bystřice pod Hostýnem</dd><dt>Prodejní doba</dt><dd>Po až Pá 6.00 až 16.00</dd></dl></div>
+<form id="f"><label>Jméno nebo firma<input name="j" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="k" required></label><label>Co potřebujete<textarea id="zpr" rows="5" required></textarea></label><button class="b m">Odeslat poptávku</button><p id="ok" role="status"></p></form></div></section>
+<footer><div class="w"><span>© 2026 JRP Mikulčák, s.r.o.</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=s=>document.querySelector(s);
+let k='';for(let i=-6;i<7;i++){const x=345+i*130;k+=`<g><ellipse cx="${x}" cy="196" rx="38" ry="28" fill="#F6DFA9"/><path d="M${x-20} 184q14-11 32-6" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></g>`}$('#kul').innerHTML=k;
+const T={lozisko:{n:'Ložisko',p:[['d','Vnitřní průměr d',5,80,25],['D','Vnější průměr D',16,140,52],['B','Šířka B',4,40,15]]},
+gufero:{n:'Gufero',p:[['d','Průměr hřídele d',6,100,35],['D','Vnější průměr D',16,130,52],['B','Výška B',4,15,7]]},
+remen:{n:'Klínový řemen',p:[['b','Horní šířka b',6,40,13],['h','Výška h',4,25,8],['L','Délka řemene L',300,4000,1250,10]]},
+sroub:{n:'Šroub',p:[['M','Závit M',4,24,10],['L','Délka L',10,160,60]]}};
+let t='lozisko',v={};
+const kv=(x1,x2,y,s)=>`<path d="M${x1} ${y-9}V${y+9}M${x2} ${y-9}V${y+9}M${x1} ${y}H${x2}" stroke="#C9852B" stroke-width="2.5"/><text x="${(x1+x2)/2}" y="${y-9}" text-anchor="middle" class="kt">${s}</text>`;
+const kh=(y1,y2,x,s)=>`<path d="M${x-9} ${y1}H${x+9}M${x-9} ${y2}H${x+9}M${x} ${y1}V${y2}" stroke="#C9852B" stroke-width="2.5"/><text x="${x+14}" y="${(y1+y2)/2+5}" class="kt">${s}</text>`;
+function pole(){v={};$('#pole').innerHTML=T[t].p.map(p=>{v[p[0]]=p[4];return `<label>${p[1]}<output id="o_${p[0]}"></output><input type="range" data-k="${p[0]}" min="${p[2]}" max="${p[3]}" step="${p[5]||1}" value="${p[4]}"></label>`}).join('');kresli()}
+function kresli(){let s='<style>.kt{font:700 17px "Instrument Sans";fill:#8A5510}</style>',txt;
+if(t=='lozisko'||t=='gufero'){if(v.D<v.d+6){v.D=v.d+6;$('[data-k=D]').value=v.D}
+const R=112,r=Math.max(12,R*v.d/v.D),cx=165,cy=155,m=(R+r)/2,bw=Math.max(14,R*2*v.B/v.D);
+s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#2456C4"/>`;
+if(t=='lozisko'){s+=`<circle cx="${cx}" cy="${cy}" r="${R-(R-r)*.25}" fill="#E8EFFF"/>`;const br=(R-r)*.24,n=Math.max(6,Math.min(22,Math.floor(6.283*m/(br*2.7))));for(let i=0;i<n;i++){const a=i/n*6.283;s+=`<circle cx="${cx+m*Math.cos(a)}" cy="${cy+m*Math.sin(a)}" r="${br}" fill="#fff" stroke="#12275A" stroke-width="2.5"/>`}s+=`<circle cx="${cx}" cy="${cy}" r="${r+(R-r)*.25}" fill="#2456C4"/>`}
+else s+=`<circle cx="${cx}" cy="${cy}" r="${r+(R-r)*.35}" fill="#12275A"/><circle cx="${cx}" cy="${cy}" r="${r+3}" fill="#F6DFA9"/>`;
+s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/>`+kv(cx-r,cx+r,cy+6,'d '+v.d)+kv(cx-R,cx+R,304,'D '+v.D);
+const x=Math.min(370,480-bw);s+=`<rect x="${x}" y="${cy-R}" width="${bw}" height="${2*R}" rx="6" fill="#2456C4"/><rect x="${x}" y="${cy-r}" width="${bw}" height="${2*r}" fill="#fff" stroke="#12275A"/>`+kv(x,x+bw,304,'B '+v.B);
+txt=`${T[t].n} ${v.d} × ${v.D} × ${v.B} mm`}
+else if(t=='remen'){const m=Math.min(180/v.b,110/v.h),b=v.b*m,h=v.h*m,x=60,y=80,q=h*.33,w=130+90*(v.L-300)/3700;s+=`<path d="M${x} ${y}h${b}l${-Math.min(q,b*.3)} ${h}H${x+Math.min(q,b*.3)}z" fill="#12275A"/><path d="M${x+10} ${y+10}h${b-20}" stroke="#F6DFA9" stroke-width="5" stroke-dasharray="5 7"/>`+kv(x,x+b,y-20,'b '+v.b)+kh(y,y+h,x+b+20,'h '+v.h)+`<rect x="${400-w/2}" y="196" width="${w}" height="74" rx="37" fill="none" stroke="#2456C4" stroke-width="13"/><text x="400" y="240" text-anchor="middle" class="kt">L ${v.L}</text>`;txt=`Klínový řemen ${v.b} × ${v.h}, délka ${v.L} mm`}
+else{const m=2.2,d=Math.max(12,v.M*2.6),l=v.L*m,x=78,y=150,H=d*1.7,k=d*.7;s+=`<rect x="${x-k}" y="${y-H/2}" width="${k}" height="${H}" rx="5" fill="#12275A"/><rect x="${x}" y="${y-d/2}" width="${l}" height="${d}" fill="#2456C4"/>`;for(let i=x+l*.3;i<x+l-4;i+=7)s+=`<path d="M${i} ${y-d/2}l5 ${d}" stroke="#E8EFFF" stroke-width="2"/>`;s+=kv(x,x+l,y+H/2+50,'L '+v.L)+kh(y-d/2,y+d/2,x+l+20,'M'+v.M);txt=`Šroub M${v.M} × ${v.L} mm`}
+$('#vyk').innerHTML=s;for(const q in v)$('#o_'+q).textContent=v[q]+' mm';$('#vys').textContent=txt}
+$('#pole').oninput=e=>{v[e.target.dataset.k]=+e.target.value;kresli()};
+document.querySelectorAll('.zal button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.zal button').forEach(x=>x.setAttribute('aria-pressed',x==b));t=b.dataset.t;pole()});
+$('#vloz').onclick=()=>{$('#zpr').value='Dobrý den, sháním tento díl: '+$('#vys').textContent+'. Máte ho na prodejně?';$('#kontakt').scrollIntoView();$('#f input').focus({preventScroll:true})};
+$('#f').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+pole();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=jrp-mikulcak&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

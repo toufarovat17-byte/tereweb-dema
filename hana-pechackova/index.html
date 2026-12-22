@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hana Pecháčková – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{--citron:#FFE255;--pomeranc:#FF9420;--list:#1F5A3D;--svestka:#3A1230;--bila:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 18px/1.65 "Albert Sans",sans-serif;color:var(--svestka);background:var(--bila)}
+h1,h2,h3,.y{font-family:"Yeseva One",serif;font-weight:400;line-height:1.08}a{color:inherit}
+:focus-visible{outline:3px solid var(--list);outline-offset:4px}
+.w{max-width:1140px;margin:0 auto;padding:0 24px}
+.pruh{background:var(--list);color:#fff;text-align:center;font-size:14px;padding:8px 14px}
+.b{display:inline-block;background:var(--svestka);color:#fff;font:600 17px/1.2 "Albert Sans",sans-serif;text-decoration:none;border:0;padding:17px 28px;border-radius:99px;cursor:pointer}.b:hover{background:var(--list)}
+.hero{background:var(--citron);position:relative;overflow:hidden;min-height:700px}
+nav{display:flex;align-items:center;gap:28px;padding-top:24px;position:relative;z-index:2}
+nav .l{margin-right:auto;text-decoration:none;font-size:25px;display:flex;align-items:center;gap:12px}nav .l svg{width:40px}
+nav .o{font-weight:600;text-decoration:none}nav .o:hover{text-decoration:underline;text-underline-offset:6px}nav .b{padding:13px 20px}
+.plat{position:absolute;right:-190px;top:36px;width:760px;height:760px}
+.plat .to{transform-origin:380px 380px;animation:to 90s linear infinite}@keyframes to{to{transform:rotate(360deg)}}
+.ht{position:relative;z-index:1;max-width:620px;padding:96px 0 110px}
+h1{font-size:clamp(46px,6.700vw,88px);margin-bottom:24px}.ht p{font-size:20px;max-width:35ch;margin-bottom:30px}
+h2{font-size:clamp(34px,4.6vw,56px);margin-bottom:18px}
+.pece{padding:96px 0 84px}
+.pg{display:grid;grid-template-columns:460px 1fr;gap:70px;align-items:center}
+.kolo{width:100%;display:block;overflow:visible}.kolo g[role=button]{cursor:pointer;outline:none}.kolo .d{fill:var(--pomeranc);transition:fill .25s,transform .25s;transform-origin:230px 230px}
+.kolo g:hover .d{fill:#FFA94A}.kolo g[aria-pressed=true] .d{fill:var(--svestka);transform:scale(1.05)}.kolo text{font:600 17px "Albert Sans";text-anchor:middle;fill:var(--svestka);pointer-events:none}.kolo g[aria-pressed=true] text{fill:#fff}
+.kolo g:focus-visible .d{stroke:var(--list);stroke-width:6}
+.pop{min-height:330px}.pop h3{font-size:36px;margin-bottom:14px}.pop p{max-width:46ch;margin-bottom:16px}
+.vyb{list-style:none;padding:0;margin:18px 0 26px}.vyb li{display:inline-block;background:var(--citron);padding:7px 16px;border-radius:99px;margin:0 8px 8px 0;font-weight:600;font-size:16px}
+.kal{background:var(--list);color:#fff;padding:90px 0;border-radius:60px 60px 0 0}
+.kal .uv{max-width:56ch;margin-bottom:34px}
+.tyd{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tyd button{background:transparent;border:2px solid #9cc4ae;border-radius:24px;color:#fff;font:400 16px/1.45 "Albert Sans";text-align:left;padding:22px;cursor:pointer}
+.tyd button b{display:block;font:400 25px/1.2 "Yeseva One";margin:10px 0 4px}.tyd button svg{width:44px;display:block}.tyd button:hover{border-color:var(--citron)}
+.tyd button[aria-pressed=true]{background:var(--citron);color:var(--svestka);border-color:var(--citron)}
+.kal .so{display:flex;justify-content:space-between;align-items:center;gap:22px;margin-top:30px}.kal .so p{font-weight:600;font-size:20px}
+.kal .b{background:var(--pomeranc);color:var(--svestka)}.kal .b:hover{background:#fff}.kal :focus-visible{outline-color:#fff}
+.pru{background:var(--pomeranc);padding:90px 0}.pru .w{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px 50px}.pru h2{grid-column:1/-1;max-width:17ch}.pru h3{font-size:26px;margin-bottom:8px}.pru p{font-weight:500}
+.gal{padding:90px 0}.gg{display:flex;gap:20px;align-items:center;margin-top:26px}
+.gg div{border-radius:50%;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:30px;font-weight:600;background:var(--citron);flex:1}.gg div:nth-child(2){flex:1.45;background:var(--pomeranc);font-size:20px}.gg div:nth-child(3){background:var(--list);color:#fff}
+.kon{background:var(--svestka);color:#fff;padding:90px 0}.kon .w{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.kon .t{display:block;font-size:clamp(38px,5vw,60px);color:var(--citron);text-decoration:none;margin:6px 0 18px}.kon p{margin-bottom:14px}
+.kon label{display:block;font-weight:600;margin-bottom:16px}.kon input,.kon textarea{display:block;width:100%;margin-top:7px;font:400 17px "Albert Sans";padding:14px 18px;border:0;border-radius:18px;color:var(--svestka)}.kon .b{background:var(--citron);color:var(--svestka)}.kon .b:hover{background:#fff}.kon :focus-visible{outline-color:var(--pomeranc)}
+#ok{margin-top:14px;font-weight:600}
+footer{padding:26px 0;font-size:15px}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:920px){nav .o{display:none}.pg{grid-template-columns:1fr;gap:36px}.kolo{max-width:460px;margin:0 auto}.pop{min-height:0}.tyd{grid-template-columns:1fr 1fr}.pru .w,.kon .w{grid-template-columns:1fr;gap:30px}.plat{width:560px;height:560px;right:-220px;top:auto;bottom:-230px}.ht{padding:64px 0 330px}}
+@media(max-width:520px){.w{padding:0 18px}nav{gap:10px;padding-top:16px}nav .l{font-size:18px;gap:8px}nav .l svg{width:32px}nav .b{font-size:15px;padding:12px 15px}.pece,.kal,.pru,.gal,.kon{padding:62px 0}.kal{border-radius:34px 34px 0 0}.tyd button{padding:16px}.tyd button b{font-size:18px}.pop h3{font-size:27px}.kal .so{flex-direction:column;align-items:flex-start}.gg{flex-direction:column}.gg div,.gg div:nth-child(2){flex:none;width:230px}.gg div:nth-child(2){width:290px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Hana Pecháčková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero" id="top"><svg class="plat" viewBox="0 0 760 760" aria-hidden="true"><g class="to" id="plat"></g></svg>
+<div class="w"><nav><a class="l y" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="17" fill="#FF9420"/><path d="M20 8Q22-2 36 3 33 13 20 8z" fill="#1F5A3D"/></svg>Hana Pecháčková</a><a class="o" href="#pece">Péče</a><a class="o" href="#kdy">Otevírací doba</a><a class="o" href="#kontakt">Kontakt</a><a class="b" href="tel:+420737432024">737 432 024</a></nav>
+<div class="ht"><h1>Vitamín C pro vaši pleť</h1><p>Kosmetické ošetření, masáž obličeje a dekoltu i svatební líčení v Bystřici pod Hostýnem.</p><a class="b" href="#pece">Vybrat ošetření</a></div></div></header>
+<section class="pece" id="pece"><div class="w pg"><svg class="kolo" id="kolo" viewBox="0 0 460 460" role="group" aria-label="Výběr péče"></svg>
+<div class="pop"><h2>Vyberte si svůj dílek</h2><div id="pop" aria-live="polite"></div><ul class="vyb" id="vyb"></ul><a class="b" href="#kdy">Pokračovat na termín</a></div></div></section>
+<section class="kal" id="kdy"><div class="w"><h2>Ráno, nebo odpoledne?</h2><p class="uv">Otevírací doba se u nás střídá podle týdnů. V sudém týdnu máme od pondělí do pátku otevřeno 8.00 až 13.00, v lichém 13.00 až 19.00. Vyberte týden, který se vám hodí. O svátcích se prosím domluvte telefonicky.</p><div class="tyd" id="tyd" role="group" aria-label="Výběr týdne"></div><div class="so"><p id="so" aria-live="polite"></p><button class="b" id="vloz">Napsat si o termín</button></div></div></section>
+<section class="pru"><div class="w"><h2>Jak bude vaše návštěva probíhat</h2><div><h3>Domluvíme se</h3><p>Zavoláte nebo napíšete, co byste si přála a který týden vám vyhovuje.</p></div><div><h3>Podíváme se na pleť</h3><p>Povíme si, co vás trápí, a podle toho zvolíme péči.</p></div><div><h3>Odpočinete si</h3><p>Lehnete si, zavřete oči a necháte se opečovávat.</p></div></div></section>
+<section class="gal"><div class="w"><h2>Nahlédněte k nám</h2><div class="gg"><div>Salon</div><div>Sem přijdou fotky vašich zakázek</div><div>Svatební líčení</div></div></div></section>
+<section class="kon" id="kontakt"><div class="w"><div><h2>Objednejte se</h2><a class="t y" href="tel:+420737432024">737 432 024</a><p><a href="mailto:pechackovahana@seznam.cz">pechackovahana@seznam.cz</a></p><p>Hostýnská 739<br>768 61 Bystřice pod Hostýnem</p><p>Sudý týden Po až Pá 8.00 až 13.00<br>Lichý týden Po až Pá 13.00 až 19.00</p></div><form id="f"><label>Jméno<input autocomplete="name" required></label><label>Telefon nebo e-mail<input required></label><label>Vaše přání<textarea id="zpr" rows="5" required></textarea></label><button class="b">Odeslat</button><p id="ok" role="status"></p></form></div></section>
+<footer><div class="w"><span>© 2026 Hana Pecháčková</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=s=>document.querySelector(s);
+const bod=(c,r,a)=>[(c+r*Math.cos(a)).toFixed(1),(c+r*Math.sin(a)).toFixed(1)];
+/* zaoblený dílek citrusu mezi úhly a0 a a1 */
+function dilek(c,r0,r,a0,a1){const m=(a0+a1)/2,p=bod(c,r0,m),q=bod(c,r*.9,a0),q2=bod(c,r,a0+.1),e=bod(c,r,a1-.1),e2=bod(c,r*.9,a1);return `M${p}L${q}Q${bod(c,r,a0+.01)} ${q2}A${r} ${r} 0 0 1 ${e}Q${bod(c,r,a1-.01)} ${e2}Z`}
+let h='<circle cx="380" cy="380" r="370" fill="#FF9420"/><circle cx="380" cy="380" r="338" fill="#FFF6CF"/>';
+for(let i=0;i<10;i++){const a=i*Math.PI/5;h+=`<path d="${dilek(380,26,316,a+.05,a+Math.PI/5-.05)}" fill="#FF9420"/>`;for(let k=0;k<5;k++){const b=a+.16+k*.075,r=150+((k*53+i*31)%110);h+=`<path d="M${bod(380,r,b)}L${bod(380,r+34,b)}" stroke="#FFC46B" stroke-width="6" stroke-linecap="round"/>`}}
+$('#plat').innerHTML=h;
+const P=[{l:['Ošetření','s vitamínem C'],n:'Ošetření s vitamínem C',t:'Pracujeme s kosmetickými přípravky s vitamínem C, které pomáhají pleť chránit před vlivy okolí.'},{l:['Jemné vrásky','a pigmentace'],n:'Péče o jemné vrásky a pigmentaci',t:'Péče zaměřená na jemné vrásky a nerovnoměrnou pigmentaci. Nejdřív se na vaši pleť podíváme a řekneme vám, co od ošetření čekat.'},{l:['Masáž obličeje','a dekoltu'],n:'Masáž obličeje a dekoltu',t:'Chvíle, kdy nemusíte nic. Samostatně, nebo jako příjemné zakončení ošetření.'},{l:['Svatební','líčení'],n:'Svatební líčení',t:'Líčení na váš velký den. Napište nám datum svatby, ať se domluvíme včas.'}];
+const v=new Set([0]);let akt=0,k='<circle cx="230" cy="230" r="228" fill="#FF9420"/><circle cx="230" cy="230" r="212" fill="#FFF6CF"/>';
+P.forEach((p,i)=>{const a=i*Math.PI/2-Math.PI/2,[x,y]=bod(230,128,a+Math.PI/4);k+=`<g role="button" tabindex="0" data-i="${i}" aria-label="${p.n}"><path class="d" d="${dilek(230,18,200,a+.04,a+Math.PI/2-.04)}"/><text x="${x}" y="${y-4}">${p.l[0]}<tspan x="${x}" dy="21">${p.l[1]}</tspan></text></g>`});
+$('#kolo').innerHTML=k;
+function pece(){document.querySelectorAll('#kolo g').forEach((g,i)=>g.setAttribute('aria-pressed',v.has(i)));$('#pop').innerHTML=`<h3>${P[akt].n}</h3><p>${P[akt].t}</p>`;$('#vyb').innerHTML=[...v].map(i=>`<li>${P[i].n}</li>`).join('');souhrn()}
+const klik=g=>{const i=+g.dataset.i;akt=i;v.has(i)&&v.size>1?(v.delete(i),akt=[...v][0]):v.add(i);pece()};
+$('#kolo').onclick=e=>{const g=e.target.closest('g');g&&klik(g)};$('#kolo').onkeydown=e=>{if(e.key==' '||e.key=='Enter'){const g=e.target.closest('g');if(g){e.preventDefault();klik(g)}}};
+const cislo=d=>{const t=new Date(d);t.setHours(12,0,0,0);t.setDate(t.getDate()+3-(t.getDay()+6)%7);const z=new Date(t.getFullYear(),0,4,12);return 1+Math.round(((t-z)/864e5-3+(z.getDay()+6)%7)/7)};
+const po=new Date();po.setHours(12,0,0,0);po.setDate(po.getDate()-(po.getDay()+6)%7+([0,6].includes(po.getDay())?7:0));let ty=1;
+const T=[0,1,2,3].map(i=>{const a=new Date(po);a.setDate(a.getDate()+7*i);const b=new Date(a);b.setDate(b.getDate()+4);const c=cislo(a),f=d=>d.getDate()+'. '+(d.getMonth()+1)+'.';return{r:f(a)+' až '+f(b),s:c%2==0}});
+$('#tyd').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}"><svg viewBox="0 0 44 44" aria-hidden="true">${t.s?'<path d="M6 34a16 16 0 0132 0z" fill="#FF9420"/><path d="M2 34h40M22 12V4M7 18L2 13M37 18l5-5" stroke="currentColor" stroke-width="3" fill="none"/>':'<circle cx="22" cy="22" r="11" fill="#FF9420"/><path d="M22 6V1M22 43v-5M6 22H1M43 22h-5M11 11L7 7M37 37l-4-4M33 11l4-4M7 37l4-4" stroke="currentColor" stroke-width="3"/>'}</svg><b>${t.s?'8.00 až 13.00':'13.00 až 19.00'}</b>${t.r}<br>${t.s?'sudý':'lichý'} týden</button>`).join('');
+function souhrn(){document.querySelectorAll('#tyd button').forEach((b,i)=>b.setAttribute('aria-pressed',i==ty));$('#so').textContent=`${T[ty].r}, ${T[ty].s?'dopoledne':'odpoledne'}: ${[...v].map(i=>P[i].n).join(' + ')}`}
+$('#tyd').onclick=e=>{const b=e.target.closest('button');if(b){ty=+b.dataset.i;souhrn()}};
+$('#vloz').onclick=()=>{$('#zpr').value='Dobrý den, mám zájem o: '+[...v].map(i=>P[i].n).join(', ')+'. Hodil by se mi týden '+T[ty].r+', '+(T[ty].s?'dopoledne':'odpoledne')+'.';$('#kontakt').scrollIntoView();$('#f input').focus({preventScroll:true})};
+$('#f').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};pece();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=hana-pechackova&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

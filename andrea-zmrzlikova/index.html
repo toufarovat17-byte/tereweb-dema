@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Andrea Zmrzlíková – Chvalčov (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;800&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--linka:#DCE6F5;--vino:#7A1F3D;--zvyr:#F5C84C;--papir:#fff;--ink:#23202B}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 18px/1.6 "Rethink Sans",sans-serif;color:var(--ink);background:var(--papir)}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.02}h3{font-weight:800;font-size:24px;letter-spacing:-.02em}
+.m{font-family:"Spline Sans Mono",monospace}a{color:inherit}
+:focus-visible{outline:3px solid var(--vino);outline-offset:3px}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+.pruh{background:var(--vino);color:#fff;font-size:14px;padding:8px 16px;text-align:center}
+.b{display:inline-block;font:600 17px/1.2 "Rethink Sans",sans-serif;background:var(--vino);color:#fff;border:0;padding:16px 26px;border-radius:99px;text-decoration:none;cursor:pointer}.b:hover{background:var(--ink)}
+.hero{background:var(--linka);background-image:linear-gradient(transparent 38px,#bccde9 38px);background-size:100% 40px;position:relative;overflow:hidden;padding-bottom:70px}
+.hero:before{content:"";position:absolute;top:0;bottom:0;left:max(24px,calc(50vw - 590px));border-left:2px solid #cf7f97}
+nav{display:flex;align-items:center;gap:26px;padding:22px 0 0;position:relative}
+nav .z{margin-right:auto;font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:12px}
+nav .z svg{width:42px}nav .o{font-weight:600;text-decoration:none}nav .o:hover{text-decoration:underline}nav .b{padding:12px 20px}
+.hg{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;min-height:560px}
+h1{font-size:clamp(44px,6.6vw,86px);margin-bottom:26px}.hg p{max-width:38ch;font-size:20px;margin-bottom:28px}
+.stoh{position:relative;height:440px}
+.stoh i{position:absolute;left:50%;top:50%;width:230px;height:300px;margin:-150px 0 0 -115px;background:#fff;border:1.5px solid #9fb0cf;font-style:normal;padding:22px;transform:translate(var(--kx),var(--ky)) rotate(var(--kr));animation:srov 1.5s calc(.4s + var(--i)*.09s) cubic-bezier(.6,0,.2,1) forwards}
+.stoh i b{font-size:15px;display:block;margin-bottom:14px}.stoh i s{display:block;height:7px;background:var(--linka);margin-bottom:11px}
+.stoh i s:nth-of-type(3n){width:60%;background:#e9c7d1}
+@keyframes srov{to{transform:translate(calc(var(--i)*13px - 40px),calc(var(--i)*-13px + 40px)) rotate(0)}}
+.stul{background:var(--ink);color:#fff;padding:88px 0}
+h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:18px}
+.stul .uv{max-width:58ch;margin-bottom:34px}
+.sg{display:grid;grid-template-columns:1.4fr 1fr;gap:46px;align-items:start}
+.pap{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
+.pap button{aspect-ratio:3/3.8;background:#fff;color:var(--ink);border:0;font:600 16px/1.25 "Rethink Sans";text-align:left;padding:14px;cursor:pointer;transform:rotate(var(--r));transition:transform .25s,background .25s;display:flex;flex-direction:column;justify-content:space-between}
+.pap button:hover{transform:rotate(0) translateY(-4px)}.pap button[aria-pressed=true]{background:var(--zvyr);transform:none}
+.pap button svg{width:100%}
+.druh{border:0;padding:0;margin-top:30px}.druh legend{font-weight:600;margin-bottom:10px;padding:0}.druh label{margin-right:24px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;padding:6px 0}.druh input{width:20px;height:20px;accent-color:var(--zvyr)}
+.ucet{background:#fff;color:var(--ink);padding:28px 24px 34px;font-size:15px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.ucet .hl{text-align:center;padding-bottom:14px;border-bottom:2px dashed #aaa}.ucet .rd{min-height:210px;padding:14px 0}.ucet .rd b{display:block;margin-top:10px}.ucet .rd span{display:block;padding-left:16px}
+.ucet .so{border-top:2px dashed #aaa;padding:14px 0 18px;font-weight:600}.ucet .b{width:100%;margin-bottom:10px}
+.co{padding:92px 0}.co dl{margin-top:34px}.co dl>div{display:grid;grid-template-columns:64px 320px 1fr;gap:24px;padding:28px 0;border-top:2px solid var(--ink);align-items:start}.co dl svg{width:54px}.co dt{font-weight:800;font-size:27px;letter-spacing:-.02em;line-height:1.2}.co dd{margin:0;max-width:52ch}
+.jak{background:var(--zvyr);padding:84px 0}.jak .w{display:grid;grid-template-columns:1fr 1.3fr;gap:60px}.jak ol{padding-left:0;list-style:none;counter-reset:a}.jak li{counter-increment:a;padding:0 0 26px 58px;position:relative}.jak li:before{content:counter(a) ".";position:absolute;left:0;top:-4px;font:600 30px "Spline Sans Mono";color:var(--vino)}
+.gal{padding:84px 0}.gg{display:flex;gap:18px;margin-top:22px}.gg div{flex:1;height:240px;background:var(--linka);background-image:linear-gradient(transparent 28px,#bccde9 28px);background-size:100% 30px;display:flex;align-items:flex-end;padding:20px;font-weight:600}.gg div:first-child{flex:2}.gg div span{background:#fff;padding:6px 10px}
+.kon{background:var(--vino);color:#fff;padding:88px 0}.kon .w{display:grid;grid-template-columns:1.1fr 1fr;gap:60px}
+.kon .t{display:block;font-weight:800;font-size:clamp(38px,5vw,60px);letter-spacing:-.03em;text-decoration:none;margin:8px 0 14px}.kon p{margin-bottom:14px;overflow-wrap:anywhere}
+.kon label{display:block;font-weight:600;margin-bottom:18px}.kon input,.kon textarea{display:block;width:100%;background:transparent;border:0;border-bottom:2px solid #e3b6c4;color:#fff;font:400 18px "Rethink Sans";padding:10px 2px}.kon :focus-visible{outline-color:var(--zvyr)}
+.b.z{background:var(--zvyr);color:var(--ink)}.b.z:hover{background:#fff}#ok{margin-top:14px;font-weight:600}
+footer{padding:26px 0;font-size:15px}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){nav .o{display:none}.hg,.sg,.jak .w,.kon .w{grid-template-columns:1fr}.hg{padding-top:50px;gap:0}.stoh{height:380px}.co dl>div{grid-template-columns:54px 1fr;gap:4px 22px}.co dl svg{grid-row:1/3}.co dd{grid-column:2}.jak .w,.kon .w{gap:34px}}
+@media(max-width:520px){.w{padding:0 18px}.hero:before{left:7px}nav{gap:10px}nav .z{font-size:16px;gap:8px}nav .z svg{width:34px}nav .b{font-size:15px;padding:11px 14px}.pap{grid-template-columns:repeat(2,1fr)}.pap button{aspect-ratio:3/2.5}.gg{flex-direction:column}.gg div,.gg div:first-child{flex:none;height:150px}.stul,.co,.jak,.gal,.kon{padding:60px 0}.stoh i{width:190px;height:250px;margin:-125px 0 0 -95px}.hg p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stoh i{animation:none;transform:translate(calc(var(--i)*13px - 40px),calc(var(--i)*-13px + 40px))}.pap button{transition:none}}
+</style>
+</head>
+<body>
+<div class="pruh">Návrh nového webu pro <b>Andrea Zmrzlíková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero" id="top"><div class="w"><nav><a class="z" href="#top"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M4 2h26l8 8v30H4z" fill="#7A1F3D"/><path d="M30 2v8h8z" fill="#F5C84C"/><path d="M11 32l7-18 7 18M13.500 26h9" stroke="#fff" stroke-width="3" fill="none"/></svg>Andrea Zmrzlíková</a><a class="o" href="#stul">Co s doklady</a><a class="o" href="#sluzby">Služby</a><a class="b" href="tel:+420737818190">737 818 190</a></nav>
+<div class="hg"><div><h1>Z hromady papírů pořádek</h1><p>Vedeme účetnictví, daňovou evidenci, sklad a mzdy pro podnikatele z Chvalčova, Bystřice pod Hostýnem a okolí.</p><a class="b" href="#stul">Roztřídit moje doklady</a></div>
+<div class="stoh" aria-hidden="true"><i class="m" style="--i:0;--kx:-150px;--ky:80px;--kr:-24deg"><b>Dodací list</b><s></s><s></s><s></s><s></s></i><i class="m" style="--i:1;--kx:130px;--ky:-70px;--kr:19deg"><b>Výpis z banky</b><s></s><s></s><s></s><s></s></i><i class="m" style="--i:2;--kx:-90px;--ky:-90px;--kr:11deg"><b>Docházka</b><s></s><s></s><s></s><s></s></i><i class="m" style="--i:3;--kx:120px;--ky:90px;--kr:-13deg"><b>Účtenky</b><s></s><s></s><s></s><s></s></i><i class="m" style="--i:4;--kx:0px;--ky:10px;--kr:7deg"><b>Faktury</b><s></s><s></s><s></s><s></s><s></s><s></s></i></div></div></div></header>
+<section class="stul" id="stul"><div class="w"><h2>Co vám leží na stole?</h2><p class="uv">Klikněte na papíry, které vám během měsíce přistanou v ruce. Na účtence hned uvidíte, kam patří a co z toho převezmeme.</p>
+<div class="sg"><div><div class="pap" id="pap"></div><fieldset class="druh"><legend>Co vedete?</legend><label><input type="radio" name="d" value="Daňová evidence" checked>Daňovou evidenci</label><label><input type="radio" name="d" value="Účetnictví">Účetnictví</label><label><input type="radio" name="d" value="Účetnictví nebo daňová evidence">Zatím nevím</label></fieldset></div>
+<div class="ucet m"><div class="hl"><b>VAŠE AGENDA</b><br>Andrea Zmrzlíková, Chvalčov</div><div class="rd" id="rd" aria-live="polite"></div><div class="so" id="so"></div><button class="b" id="vloz">Poslat jako poptávku</button></div></div></div></section>
+<section class="co" id="sluzby"><div class="w"><h2>O co se postaráme</h2><dl>
+<div><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M8 4h38v46H8z" fill="#DCE6F5"/><path d="M15 16h24M15 25h24M15 34h14" stroke="#7A1F3D" stroke-width="4"/></svg><dt>Daňová evidence</dt><dd>Příjmy a výdaje zapsané přehledně, aby bylo jasné, jak na tom vaše podnikání je.</dd></div>
+<div><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 6v42M14 48h26M6 14h42" stroke="#23202B" stroke-width="4"/><path d="M2 32l8-18 8 18zM36 32l8-18 8 18z" fill="#F5C84C"/></svg><dt>Účetnictví</dt><dd>Zpracujeme přijaté i vydané faktury, bankovní výpisy a další doklady vaší firmy.</dd></div>
+<div><svg viewBox="0 0 54 54" aria-hidden="true"><path d="M6 28h20v20H6zM28 28h20v20H28z" fill="#7A1F3D"/><path d="M17 6h20v20H17z" fill="#F5C84C"/></svg><dt>Skladová evidence</dt><dd>Příjem, výdej a stav zásob na jednom místě. Hodí se obchodům, dílnám i výrobě.</dd></div>
+<div><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="16" r="11" fill="#23202B"/><path d="M6 50q0-20 21-20t21 20z" fill="#DCE6F5" stroke="#23202B" stroke-width="3"/></svg><dt>Mzdová agenda</dt><dd>Mzdy pro vaše zaměstnance zpracované podle docházky a podkladů, které nám předáte.</dd></div></dl></div></section>
+<section class="jak"><div class="w"><h2>Jak začneme</h2><ol><li><h3>Ozvete se</h3><p>Zavolejte nebo napište, čím se živíte a co potřebujete vést.</p></li><li><h3>Projdeme podklady</h3><p>Ujasníme si, jaké doklady máte a v jakém stavu jsou.</p></li><li><h3>Domluvíme předávání</h3><p>Dohodneme se, jak a jak často nám budete doklady předávat.</p></li><li><h3>Papíry pustíte z hlavy</h3><p>My je zpracujeme a vy se věnujete své práci.</p></li></ol></div></section>
+<section class="gal"><div class="w"><h2>Kde pracujeme</h2><div class="gg"><div><span>Sem přijdou fotky vašich zakázek</span></div><div><span>Foto kanceláře</span></div><div><span>Váš portrét</span></div></div></div></section>
+<section class="kon" id="kontakt"><div class="w"><div><h2>Zavolejte nám</h2><a class="t" href="tel:+420737818190">737 818 190</a><p><a href="mailto:zmrzlikovaandrea@seznam.cz">zmrzlikovaandrea@seznam.cz</a></p><p>Nová 720<br>768 72 Chvalčov</p><p>Po až Pá 7.00 až 16.00</p></div><form id="f"><label>Jméno nebo firma<input autocomplete="name" required></label><label>Telefon nebo e-mail<input required></label><label>S čím potřebujete pomoct<textarea id="zpr" rows="5" required></textarea></label><button class="b z">Odeslat zprávu</button><p id="ok" role="status"></p></form></div></section>
+<footer><div class="w"><span>© 2026 Andrea Zmrzlíková</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=s=>document.querySelector(s);
+const D=[['Vydané faktury',0],['Přijaté faktury',0],['Účtenky',0],['Výpisy z banky',0],['Dodací listy',1],['Inventura skladu',1],['Docházka',2],['Pracovní smlouvy',2]],v=new Set([0,2]);
+const R=[-4,3,-2,5,4,-5,2,-3];
+$('#pap').innerHTML=D.map((d,i)=>`<button type="button" data-i="${i}" aria-pressed="${v.has(i)}" style="--r:${R[i]}deg">${d[0]}<svg viewBox="0 0 100 34" aria-hidden="true"><path d="M0 5h100M0 17h${70+i*3}M0 29h${40+i*5}" stroke="currentColor" opacity=".25" stroke-width="5"/></svg></button>`).join('');
+function tisk(){const s=[document.querySelector('[name=d]:checked').value,'Skladová evidence','Mzdová agenda'];let h='',n=[];s.forEach((x,k)=>{const p=[...v].filter(i=>D[i][1]==k).sort();if(p.length){n.push(x);h+=`<b>${x}</b>`+p.map(i=>`<span>+ ${D[i][0]}</span>`).join('')}});
+$('#rd').innerHTML=h||'Zatím nic. Klikněte na první papír.';$('#so').textContent='Převezmeme: '+(n.length?n.length+' '+(n.length==1?'agendu':'agendy'):'čekáme na výběr');$('#vloz').disabled=!n.length;return n}
+$('#pap').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;v.has(i)?v.delete(i):v.add(i);b.setAttribute('aria-pressed',v.has(i));tisk()};
+document.querySelectorAll('[name=d]').forEach(r=>r.onchange=tisk);
+$('#vloz').onclick=()=>{$('#zpr').value='Dobrý den, mám zájem o: '+tisk().join(', ')+'. Doklady: '+[...v].sort().map(i=>D[i][0].toLowerCase()).join(', ')+'.';$('#kontakt').scrollIntoView();$('#f input').focus({preventScroll:true})};
+$('#f').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};tisk();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=andrea-zmrzlikova&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>
