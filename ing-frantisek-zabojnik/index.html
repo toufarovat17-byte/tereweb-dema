@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ing. František Zábojník, zahradní architektura – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Ysabeau:wght@400;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--ink:#1D2B3A;--lawn:#B7CF7E;--paper:#F8F9F3;--beech:#7C2E3B;--bloom:#F2A7B5;--water:#8FC1D0;--line:#1D2B3A33}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:400 1.16rem/1.55 Ysabeau,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:Alegreya,serif;font-weight:800;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.4vw,3.5rem)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--beech);outline-offset:3px}
+.strip{background:var(--ink);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.98rem}
+.w{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+nav{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:2px solid var(--ink)}
+nav .w{display:flex;align-items:center;gap:1.6rem;min-height:68px}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:700;line-height:1.1;margin-right:auto}
+.logo svg{width:44px;flex:none}
+nav .l{text-decoration:none;font-weight:600}nav .l:hover{text-decoration:underline}
+.call{background:var(--beech);color:#fff;text-decoration:none;font-weight:700;padding:.65rem 1.1rem;white-space:nowrap}
+.call:hover{background:#5f202c}
+/* hero = výkres */
+.plan{position:relative;background:var(--lawn);overflow:hidden;border-bottom:2px solid var(--ink)}
+.plan>svg{display:block;width:100%;height:clamp(620px,82vh,780px)}
+.stamp{position:absolute;left:max(1.25rem,calc(50% - 590px));bottom:2.2rem;width:min(610px,100% - 2.5rem);background:var(--paper);border:2px solid var(--ink)}
+.stamp .t{padding:1.6rem 1.7rem 1.5rem}
+h1{font-size:clamp(2.3rem,4.7vw,3.85rem)}
+.stamp p{margin-top:.9rem;max-width:32em}
+.cells{display:grid;grid-template-columns:1fr 1fr 1.1fr;border-top:2px solid var(--ink)}
+.cells>*{padding:.7rem 1rem;border-left:2px solid var(--ink);font-weight:600;line-height:1.25}
+.cells>*:first-child{border-left:0}
+.cells small{display:block;font-weight:400;font-size:.92rem}
+.cells a{background:var(--beech);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.cells a:hover{background:#5f202c}
+.tr{transform-box:fill-box;transform-origin:center;animation:grow .9s cubic-bezier(.2,1.3,.5,1) both}
+@keyframes grow{from{transform:scale(0)}}
+section{padding:clamp(4rem,8vw,6.5rem) 0}
+/* plánovač */
+.lead{max-width:38em;margin-top:.9rem}
+.tool{display:grid;grid-template-columns:1fr 300px;gap:2rem;margin-top:2.2rem;align-items:start}
+.bed{position:relative;border:2px solid var(--ink);aspect-ratio:9/6;background:var(--g,#B7CF7E);transition:background .5s;overflow:hidden}
+.bed>svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(6,1fr)}
+.grid button{background:none;border:0;border-right:1px dashed #1D2B3A2b;border-bottom:1px dashed #1D2B3A2b;cursor:pointer;padding:0;position:relative}
+.grid button:hover{background:#ffffff66}.grid button:focus-visible{outline-offset:-3px;z-index:2}
+.grid button[disabled]{cursor:default;background:none;border-color:transparent}
+.grid svg{position:absolute;inset:-14%;width:128%;height:128%;pointer-events:none;overflow:visible}
+fieldset{border:0;padding:0;margin-bottom:1.4rem}
+legend{font-weight:700;margin-bottom:.5rem;padding:0}
+.pick{display:grid;gap:6px}
+.pick label{display:flex;gap:.7rem;align-items:center;border:2px solid var(--line);padding:.35rem .7rem;cursor:pointer;font-weight:600}
+.pick svg{width:32px;height:32px;flex:none;overflow:visible}
+.pick input,.sea input{position:absolute;opacity:0}
+.pick label:has(:checked){border-color:var(--ink);background:#fff}
+.pick label:has(:focus-visible),.sea label:has(:focus-visible){outline:3px solid var(--beech);outline-offset:2px}
+.sea{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink)}
+.sea label{text-align:center;padding:.4rem 0;cursor:pointer;font-weight:600}
+.sea label:has(:checked){background:var(--ink);color:#fff}
+.sum{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;justify-content:space-between;border:2px solid var(--ink);border-top:0;padding:1rem 1.2rem;background:#fff}
+.btn{font:700 1.1rem Ysabeau,sans-serif;background:var(--ink);color:#fff;border:0;padding:.8rem 1.3rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--beech)}.txt{background:none;border:0;font:600 1.05rem Ysabeau;text-decoration:underline;cursor:pointer;color:var(--ink)}
+/* služby */
+.serv{background:#fff;border-block:2px solid var(--ink)}
+.serv .w{display:grid;grid-template-columns:.8fr 1.6fr;gap:3rem}
+.serv dl{columns:2;column-gap:3rem}
+.serv dl div{break-inside:avoid;padding-bottom:1.7rem}
+dt{font:800 1.45rem/1.15 Alegreya,serif;margin-bottom:.3rem}dd{margin:0}
+/* školka */
+.nur{padding-bottom:0;background:#DDEBF0}
+.nur .w{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:end}
+.nur svg{display:block;width:100%;height:auto;margin-top:2.5rem}
+/* reference */
+.refs ul{list-style:none;padding:0;margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;column-gap:3rem}
+.refs li{border-top:1px solid var(--ink);padding:.8rem 0;display:flex;justify-content:space-between;gap:1rem}
+.refs li b{font:800 1.25rem/1.2 Alegreya,serif}.refs li span{text-align:right}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:3.5rem}
+.gal div{height:250px;position:relative;overflow:hidden;border:2px solid var(--ink)}
+.gal svg{width:100%;height:100%;display:block}
+.gal p{position:absolute;left:0;bottom:0;background:var(--paper);padding:.3rem .8rem;font-weight:600;border:solid var(--ink);border-width:2px 2px 0 0}
+/* kontakt */
+.con{background:var(--beech);color:#fff}
+.con .w{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem}
+.con a{font-weight:700}.big{font:800 clamp(1.9rem,3.6vw,2.7rem)/1.1 Alegreya,serif;display:inline-block;margin:1.4rem 0 .2rem;text-decoration-thickness:2px;text-underline-offset:6px}
+.con address{font-style:normal;margin-top:1.2rem}
+form{background:var(--paper);color:var(--ink);padding:1.8rem;display:grid;gap:1rem}
+form label{font-weight:700;display:grid;gap:.3rem}
+input[type=text],textarea{font:400 1.1rem Ysabeau;padding:.7rem;border:2px solid var(--ink);background:#fff;width:100%;color:var(--ink)}
+.con :focus-visible{outline-color:var(--bloom)}
+.ok{font-weight:600}
+footer{background:var(--ink);color:#fff;padding:1.4rem 0}footer .w{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+@media(max-width:900px){nav .l{display:none}.tool,.serv .w,.nur .w,.con .w{grid-template-columns:1fr;gap:2rem}.pick{grid-template-columns:1fr 1fr}.tool>div:last-child{order:-1}.tool{gap:1rem}}
+@media(max-width:600px){.plan>svg{height:300px}.stamp{position:static;width:auto;border-width:2px 0 0}.logo span small{display:none}.serv dl{columns:1}.refs ul{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal div:first-child{grid-column:1/-1}.cells{grid-template-columns:1fr 1fr}.cells a{grid-column:1/-1;border-left:0;border-top:2px solid var(--ink)}.bed{aspect-ratio:9/8}.pick label{font-size:1rem;padding:.35rem .45rem;gap:.45rem;line-height:1.15}.stamp .t{padding:1.5rem 1.25rem}.call{padding:.6rem .8rem;font-size:1.02rem}.logo{font-size:1rem}.logo svg{width:36px}.con form{padding:1.2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Ing. Františka Zábojníka</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav><div class="w">
+<a class="logo" href="#top"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#1D2B3A"/><circle cx="22" cy="22" r="17" fill="#B7CF7E"/><path d="M13 13h18L14 31h18" fill="none" stroke="#1D2B3A" stroke-width="4.5"/></svg><span>Ing. František Zábojník<br><small>zahradní architektura</small></span></a>
+<a class="l" href="#zahrada">Osaďte zahradu</a><a class="l" href="#sluzby">Co děláme</a><a class="l" href="#skolka">Školka</a><a class="l" href="#realizace">Realizace</a>
+<a class="call" href="tel:+420777233517">777 233 517</a></div></nav>
+
+<header class="plan" id="top">
+<svg id="hp" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plán zahrady shora s domem, jezírkem, cestou a stromy"></svg>
+<div class="stamp"><div class="t"><h1>Zahrady, parky a zeleň od návrhu po výsadbu</h1>
+<p>Jsme rodinná firma z Bystřice pod Hostýnem. Zahradu vám navrhneme, osázíme dřevinami z vlastní školky a potom se o ni umíme i postarat.</p></div>
+<div class="cells"><div><small>Místo</small>Bystřice pod Hostýnem</div><div><small>Firma od roku</small>1992</div><a href="#zahrada">Osadit si zahradu</a></div></div>
+</header>
+
+<main>
+<section id="zahrada"><div class="w">
+<h2>Zkuste si osadit vlastní zahradu</h2>
+<p class="lead">Vyberte rostlinu a klepněte do plánu. Druhým klepnutím ji zase vykopete. Přepněte roční období a uvidíte, jak se zahrada během roku mění.</p>
+<div class="tool"><div>
+<div class="bed" id="bed"><svg viewBox="0 0 900 600" preserveAspectRatio="none" aria-hidden="true">
+<path d="M400 600C400 430 520 420 520 320S450 250 450 180" fill="none" stroke="#EFE8D6" stroke-width="46"/>
+<rect x="0" y="0" width="400" height="200" fill="#C9553F"/><path d="M0 100h400M0 0l100 100L0 200M400 0L300 100l100 100" stroke="#8d3324" stroke-width="3" fill="none"/>
+<rect x="400" y="0" width="100" height="200" fill="#EFE8D6"/><path d="M400 50h100M400 100h100M400 150h100M450 0v200" stroke="#c9bfa6" stroke-width="2"/></svg>
+<div class="grid" id="grid"></div></div>
+<div class="sum"><span id="sum" aria-live="polite"></span><span><button class="txt" id="clr" type="button">Začít znovu</button> &nbsp; <button class="btn" id="send" type="button">Poslat jako poptávku</button></span></div>
+</div>
+<div><fieldset><legend>Roční období</legend><div class="sea" id="sea"></div></fieldset>
+<fieldset><legend>Co sázíme</legend><div class="pick" id="pick"></div></fieldset></div>
+</div></div></section>
+
+<section class="serv" id="sluzby"><div class="w"><div><h2>Co pro vás uděláme</h2><p class="lead">Pracujeme podle vašeho projektu, nebo si ho připravíme sami.</p></div>
+<dl>
+<div><dt>Projekt</dt><dd>Navrhneme zahradu, park i krajinnou zeleň. Připravíme také informativní kalkulaci, i když si realizaci uděláte sami.</dd></div>
+<div><dt>Sadové úpravy</dt><dd>Soukromé zahrady, okolí firem, škol a sportovišť, návsi, náměstí, parky a hřbitovy.</dd></div>
+<div><dt>Krajinné úpravy</dt><dd>Zeleň podél silnic a dálnic, biokoridory a doprovodné porosty potoků a rybníků.</dd></div>
+<div><dt>Zeleň v interiéru</dt><dd>Pokojové květiny do vstupních prostor firem a kanceláří.</dd></div>
+<div><dt>Údržba</dt><dd>Jednorázová údržba sadové i krajinné zeleně a doplnění o nové výsadby.</dd></div>
+<div><dt>Poradenství</dt><dd>Poradíme s rozmístěním dřevin, s péčí o zeleň i se škodami na ní. Vyhodnotíme stávající zeleň před novou stavbou.</dd></div>
+</dl></div></section>
+
+<section class="nur" id="skolka"><div class="w"><h2>Dřeviny si pěstujeme sami</h2><p>Vlastní školku jsme založili, když jsme pro své realizace nemohli sehnat potřebné dřeviny. Přebytky dnes prodáváme ve vzorkové prodejně v sídle firmy: listnaté i popínavé dřeviny, jehličnany, okrasné trávy, trvalky a krušpánek v kontejnerech i z volné půdy.</p></div>
+<svg id="row" viewBox="0 0 1400 300" role="img" aria-label="Řada rostlin ze školky: jehličnan, listnatý strom, okrasná tráva, trvalky a krušpánek"></svg></section>
+
+<section class="refs" id="realizace"><div class="w"><h2>Kde roste naše práce</h2>
+<ul><li><b>Svitavy</b><span>celková rekonstrukce parku J. Palacha</span></li><li><b>Karviná Darkov</b><span>rekonstrukce lázeňského parku</span></li><li><b>Bystřice pod Hostýnem</b><span>rekonstrukce zeleně na náměstí</span></li><li><b>Kroměříž</b><span>úprava okolí okresního soudu</span></li><li><b>Bezuchov</b><span>obnova zeleně návsi</span></li><li><b>Kyselovice</b><span>úprava místního hřbitova</span></li><li><b>Pašovice</b><span>vegetační úpravy rybníka a mokřadu</span></li><li><b>Hranice na Moravě</b><span>venkovní prostory firmy Philips</span></li></ul>
+<div class="gal"><div><svg id="g1" viewBox="0 0 600 250" preserveAspectRatio="xMidYMid slice"></svg><p>Sem přijdou fotky vašich zakázek</p></div><div><svg id="g2" viewBox="0 0 300 250" preserveAspectRatio="xMidYMid slice"></svg><p>Zahrady</p></div><div><svg id="g3" viewBox="0 0 300 250" preserveAspectRatio="xMidYMid slice"></svg><p>Parky</p></div></div>
+</div></section>
+
+<section class="con" id="kontakt"><div class="w"><div><h2>Zavolejte nebo se zastavte ve školce</h2>
+<a class="big" href="tel:+420777233517">777 233 517</a><br>pevná linka <a href="tel:+420573379452">573 379 452</a><br><a href="mailto:zabojnik@zabojnik.cz">zabojnik@zabojnik.cz</a>
+<address>Jeřabinová 1424<br>768 61 Bystřice pod Hostýnem</address><p style="margin-top:1.2rem">Pondělí až pátek 7.00 až 15.30</p></div>
+<form id="f"><label>Vaše jméno<input type="text" name="n" autocomplete="name" required></label><label>Telefon nebo e-mail<input type="text" name="k" required></label><label>Co plánujete<textarea name="z" id="z" rows="5" required></textarea></label><button class="btn">Odeslat poptávku</button><p class="ok" role="status" id="ok"></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Ing. František Zábojník</span><span>IČO 40361055</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const I='#1D2B3A';
+// kreslí strom shora: korunu z laloků a větve
+function top_(x,y,r,c,d,k){let p='',n=k==='j'?22:11;
+ if(k==='j'){for(let i=0;i<n*2;i++){const a=i*Math.PI/n,q=i%2?r*.68:r;p+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}p+='Z'}
+ else{for(let i=0;i<=n;i++){const a=i*2*Math.PI/n,X=(x+Math.cos(a)*r*.9).toFixed(1),Y=(y+Math.sin(a)*r*.9).toFixed(1);p+=i?`A${r*.27} ${r*.27} 0 0 1 ${X} ${Y}`:`M${X} ${Y}`}p+='Z'}
+ let b='';for(let i=0;i<7;i++){const a=i*.9+x;b+=`M${x} ${y}L${(x+Math.cos(a)*r*.62).toFixed(1)} ${(y+Math.sin(a)*r*.62).toFixed(1)}`}
+ return `<g class="tr" style="animation-delay:${d||0}s"><path d="${p}" fill="${I}" opacity=".18" transform="translate(${r*.16} ${r*.16})"/><path d="${p}" fill="${c}" stroke="${I}" stroke-width="${Math.max(1.5,r*.03)}"/><path d="${b}" stroke="${I}" stroke-opacity=".45" stroke-width="${Math.max(1.2,r*.025)}"/></g>`}
+const T=[[720,130,72,'#7C2E3B'],[860,70,50,'#6E9A4B'],[1290,560,104,'#8FB556'],[1130,650,62,'#F2A7B5'],[1340,350,60,'#3F6B4F','j'],[1270,240,46,'#3F6B4F','j'],[1360,180,52,'#3F6B4F','j'],[90,90,88,'#8FB556'],[250,60,56,'#F2A7B5'],[60,280,56,'#6E9A4B'],[930,660,40,'#6E9A4B'],[800,700,52,'#7C2E3B'],[420,90,60,'#6E9A4B'],[560,40,46,'#8FB556'],[190,200,38,'#3F6B4F','j']];
+let h=`<path d="M0 0h1400v760H0z" fill="#B7CF7E"/>`;for(let i=0;i<10;i++)h+=`<path d="M${i*150-60} 0L${i*150+120} 760" stroke="#A9C36D" stroke-width="42"/>`;
+h+=`<path d="M690 760C700 600 860 560 850 430S930 330 960 300" fill="none" stroke="${I}" stroke-width="66"/><path d="M690 760C700 600 860 560 850 430S930 330 960 300" fill="none" stroke="#EFE8D6" stroke-width="61"/>
+<rect x="905" y="258" width="330" height="92" fill="#EFE8D6" stroke="${I}" stroke-width="2.5"/><path d="M960 258v92M1015 258v92M1070 258v92M1125 258v92M1180 258v92M905 304h330" stroke="${I}" stroke-opacity=".35"/>
+<rect x="955" y="66" width="250" height="192" fill="${I}" opacity=".2" transform="translate(14 14)"/><rect x="955" y="66" width="250" height="192" fill="#C9553F" stroke="${I}" stroke-width="2.5"/><path d="M955 66l80 96-80 96M1205 66l-80 96 80 96M1035 162h90" fill="none" stroke="${I}" stroke-width="2.5"/>
+<path d="M985 470c40-50 130-40 160 0s10 90-60 100-130-50-100-100z" fill="#8FC1D0" stroke="${I}" stroke-width="2.5"/><path d="M1010 490c30-30 80-30 105-5M1020 525c25 15 60 18 85 0" fill="none" stroke="#fff" stroke-width="3"/>`;
+[[975,455],[1160,490],[1150,545],[960,520],[1010,580]].forEach((q,i)=>h+=`<g class="tr" style="animation-delay:${.9+i*.06}s"><circle cx="${q[0]}" cy="${q[1]}" r="15" fill="${i%2?'#F2A7B5':'#E9C94F'}" stroke="${I}" stroke-width="2"/><circle cx="${q[0]+18}" cy="${q[1]+8}" r="10" fill="#fff" stroke="${I}" stroke-width="2"/></g>`);
+for(let i=0;i<8;i++)h+=`<g class="tr" style="animation-delay:${1+i*.05}s"><rect x="${910+i*41}" y="372" width="32" height="26" rx="6" fill="#4F7F4A" stroke="${I}" stroke-width="2"/></g>`;
+T.forEach((t,i)=>h+=top_(t[0],t[1],t[2],t[3],.15+i*.06,t[4]));document.getElementById('hp').innerHTML=h;
+
+const S={jaro:{g:'#BFD98A',c:{s:'#F2A7B5',j:'#3F6B4F',b:'#4F7F4A',t:'#A9BE5B',k:'#E9C94F'}},'léto':{g:'#B0C96F',c:{s:'#6E9A4B',j:'#3F6B4F',b:'#4F7F4A',t:'#C8CB7A',k:'#D9597E'}},podzim:{g:'#C5C07A',c:{s:'#D9812F',j:'#3F6B4F',b:'#5B7F45',t:'#E3C27A',k:'#8D4F86'}},zima:{g:'#E6EDF0',c:{s:'#B8A99A',j:'#3F6B4F',b:'#4F7F4A',t:'#D8C79A',k:'#C9CFD2'}}};
+const P={s:['Listnatý strom','listnatý strom','listnaté stromy','listnatých stromů'],j:['Jehličnan','jehličnan','jehličnany','jehličnanů'],b:['Krušpánek','krušpánek','krušpánky','krušpánků'],t:['Okrasná tráva','okrasná tráva','okrasné trávy','okrasných trav'],k:['Trvalky','záhon trvalek','záhony trvalek','záhonů trvalek']};
+let sea='jaro',cur='s',G={14:'s',16:'j',17:'j',28:'k',31:'t',32:'b',38:'s',48:'k',51:'s'};
+function ic(k){const c=S[sea].c[k];if(k==='s')return top_(50,50,46,c,0);if(k==='j')return top_(50,50,40,c,0,'j');
+ if(k==='b')return `<rect x="24" y="24" width="52" height="52" rx="14" fill="${c}" stroke="${I}" stroke-width="2"/><path d="M36 40h8M54 36h8M42 56h8M60 60h6" stroke="${I}" stroke-opacity=".5" stroke-width="3"/>`;
+ if(k==='t'){let p='';for(let i=0;i<20;i++){const a=i*.314;p+=`M50 50Q${50+Math.cos(a)*22} ${50+Math.sin(a)*22} ${50+Math.cos(a+.35)*38} ${50+Math.sin(a+.35)*38}`}return `<path d="${p}" fill="none" stroke="${I}" stroke-width="6"/><path d="${p}" fill="none" stroke="${c}" stroke-width="3.6"/>`}
+ return [[32,34],[60,30],[46,54],[70,56],[30,68],[58,74]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="12" fill="${c}" stroke="${I}" stroke-width="2"/><circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#fff"/>`).join('')}
+const sv=k=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ic(k)}</svg>`,$=i=>document.getElementById(i);
+$('sea').innerHTML=Object.keys(S).map(s=>`<label><input type="radio" name="sea" value="${s}" ${s===sea?'checked':''}>${s}</label>`).join('');
+function pal(){$('pick').innerHTML=Object.keys(P).map(k=>`<label><input type="radio" name="pl" value="${k}" ${k===cur?'checked':''}>${sv(k)}${P[k][0]}</label>`).join('')}
+const blocked=i=>{const r=i/9|0,c=i%9;return r<2&&c<5};
+for(let i=0;i<54;i++){const b=document.createElement('button');b.type='button';if(blocked(i)){b.disabled=true;b.setAttribute('aria-hidden','true')}b.onclick=()=>{if(G[i]===cur)delete G[i];else G[i]=cur;cell(i);sum()};$('grid').append(b)}
+function cell(i){const b=$('grid').children[i];if(b.disabled)return;b.innerHTML=G[i]?sv(G[i]):'';b.setAttribute('aria-label',`Řada ${(i/9|0)+1}, místo ${i%9+1}: ${G[i]?P[G[i]][1]:'volno'}`)}
+function txt(){const n={};Object.values(G).forEach(k=>n[k]=(n[k]||0)+1);return Object.keys(P).filter(k=>n[k]).map(k=>n[k]+' '+P[k][n[k]===1?1:n[k]<5?2:3]).join(', ')}
+function sum(){$('sum').textContent=txt()?'V plánu: '+txt():'Zahrada je zatím prázdná, klepněte do trávníku.'}
+function all(){$('bed').style.setProperty('--g',S[sea].g);for(let i=0;i<54;i++)cell(i);sum()}
+$('sea').onchange=e=>{sea=e.target.value;pal();all()};$('pick').onchange=e=>{cur=e.target.value};
+$('clr').onclick=()=>{G={};all()};
+$('send').onclick=()=>{$('z').value=txt()?`Zkusili jsme si osadit zahradu: ${txt()}. Rádi bychom probrali návrh pro náš pozemek.`:'Rádi bychom probrali návrh zahrady.';$('kontakt').scrollIntoView();$('f').n.focus({preventScroll:true})};
+pal();all();
+// řada ve školce
+function side(k,x){if(k==='j')return `<path d="M${x} 40l60 110h-26l44 80h-156l44-80h-26z" fill="#3F6B4F"/><path d="M${x-7} 230h14v30h-14z" fill="${I}"/>`;
+ if(k==='s'||k==='m')return `<path d="M${x-6} 150h12v110h-12z" fill="${I}"/><circle cx="${x}" cy="105" r="68" fill="${k==='s'?'#8FB556':'#7C2E3B'}"/><path d="M${x} 170V75M${x} 130l30-28M${x} 118l-28-26" stroke="${I}" stroke-width="4" fill="none"/>`;
+ if(k==='t'){let p='';for(let i=-7;i<8;i++)p+=`M${x} 260Q${x+i*5} 160 ${x+i*13} ${120+Math.abs(i)*9}`;return `<path d="${p}" stroke="#C39B4A" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+ if(k==='b')return `<circle cx="${x}" cy="215" r="46" fill="#4F7F4A"/>`;
+ let o='';for(let i=-3;i<4;i++)o+=`<path d="M${x+i*20} 260V${190+Math.abs(i)*9}" stroke="#4F7F4A" stroke-width="4"/><circle cx="${x+i*20}" cy="${184+Math.abs(i)*9}" r="13" fill="${i%2?'#D9597E':'#F2A7B5'}"/>`;return o}
+$('row').innerHTML=['s','b','j','t','k','m','b','t','j','k','s'].map((k,i)=>side(k,75+i*125)).join('')+`<path d="M0 258h1400v42H0z" fill="${I}"/>`;
+$('g1').innerHTML=`<path d="M0 0h600v250H0z" fill="#B7CF7E"/><path d="M-20 200C150 90 300 240 620 60" stroke="#EFE8D6" stroke-width="44" fill="none"/>`+top_(110,80,58,'#8FB556')+top_(300,70,42,'#7C2E3B')+top_(470,190,62,'#6E9A4B')+top_(560,30,40,'#3F6B4F',0,'j');
+$('g2').innerHTML=`<path d="M0 0h300v250H0z" fill="#DDEBF0"/>`+`<g transform="translate(20 -20)">${side('j',70)+side('k',200)}</g><path d="M0 238h300v12H0z" fill="${I}"/>`;
+$('g3').innerHTML=`<path d="M0 0h300v250H0z" fill="#F2D9A8"/>`+`<g transform="translate(0 -20)">${side('m',100)+side('t',220)}</g><path d="M0 238h300v12H0z" fill="${I}"/>`;
+$('f').onsubmit=e=>{e.preventDefault();$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=ing-frantisek-zabojnik&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

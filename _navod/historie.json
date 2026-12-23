@@ -2135,5 +2135,104 @@
     "hero": "tři svislé barevné pásy Voda, Topení, Plyn, které se po najetí nebo kliknutí roztáhnou",
     "interakce": "potrubní skládačka: otáčením trubek propojit přívod s umyvadlem, radiátorem nebo kotlem, volba práce a přenos do poptávky",
     "layout": "nadpis až pod pásy, služby jako 3 sloupce s tmavým pruhem servisu kotlů, postup na barevné trubce, celošířková galerie 4 ploch, formulář v silném rámu"
+  },
+  {
+    "slug": "ing-frantisek-zabojnik",
+    "datum": "2026-12-23",
+    "obor": "zahradní architektura, sadové a krajinné úpravy, okrasná školka",
+    "pisma": [
+      "Alegreya",
+      "Ysabeau"
+    ],
+    "paleta": [
+      "#1D2B3A",
+      "#B7CF7E",
+      "#F8F9F3",
+      "#7C2E3B",
+      "#F2A7B5",
+      "#8FC1D0"
+    ],
+    "hero": "celoplošný plán zahrady shora (dům, cesta, jezírko, koruny stromů, které vyrostou), nadpis v rohovém razítku výkresu",
+    "interakce": "osaďte si zahradu: klikací mřížka plánu, 5 druhů rostlin, přepínač ročních období mění barvy, soupis výsadby do poptávky",
+    "layout": "razítko s buňkami, definiční seznam ve 2 sloupcích, řada rostlin z boku, tabulka realizací, vínový kontakt"
+  },
+  {
+    "slug": "rm-servis",
+    "datum": "2026-12-23",
+    "obor": "slaboproud: alarmy, kamery, videotelefony, EPS, přístupové a docházkové systémy, revize",
+    "pisma": [
+      "Exo 2",
+      "Source Sans 3"
+    ],
+    "paleta": [
+      "#141B33",
+      "#BFE0F5",
+      "#FFC08A",
+      "#C93224",
+      "#FFD66B",
+      "#EEF2FA"
+    ],
+    "hero": "celošířková scéna domu, kde se mění denní doba (obloha, slunce, měsíc) a barva textu",
+    "interakce": "den pod dohledem: posuvník času 0 až 24 h a 6 událostí, každá ukáže jiný systém ve scéně, přenos do poptávky",
+    "layout": "tmavý ovládací panel pod scénou, řádky Hlídá / Pustí dál / Propojí, postup na časové ose, monitorová stěna jako galerie"
+  },
+  {
+    "slug": "tiskarna-eduard-krcmar",
+    "datum": "2026-12-23",
+    "obor": "tiskárna a knihařství (vizitky, oznámení, tiskopisy, vazby, kalendáře)",
+    "pisma": [
+      "Alfa Slab One",
+      "Cabin"
+    ],
+    "paleta": [
+      "#0099D8",
+      "#D9006C",
+      "#FFDF00",
+      "#17171B",
+      "#DCE4E8",
+      "#FFFFFF"
+    ],
+    "hero": "tiskový arch se soutiskovými značkami, obří slab nadpis z CMY vrstev, které se srovnají, a rastrové kruhy",
+    "interakce": "sazárna: typ tiskoviny, vlastní text, papír, barva a počet kusů, válec vytiskne náhled, přenos do poptávky",
+    "layout": "sazečská kasa se zrcadlovými literami jako služby, 4 kroky vzniku knihy, sušák s kolíčky jako galerie, azurový kontakt"
+  },
+  {
+    "slug": "frantisek-tilecek",
+    "datum": "2026-12-23",
+    "obor": "kontejnerová doprava nákladním vozem do 8 t",
+    "pisma": [
+      "Staatliches",
+      "Barlow"
+    ],
+    "paleta": [
+      "#BF1E2A",
+      "#EBCB8F",
+      "#2E353D",
+      "#2C5F8C",
+      "#DCE9EE"
+    ],
+    "hero": "nákladní auto přijede přes celou šířku, nadpis je na boku červeného kontejneru, pod ním silnice",
+    "interakce": "váha nákladu: 6 materiálů a posuvník m³, kontejner se plní texturou, ručička váhy a počet cest, přenos do poptávky",
+    "layout": "barevné bloky 7/5 a 5/7 s otázkami, seznam přípravy místa nad krajinou, galerie ve tvaru kontejnerů"
+  },
+  {
+    "slug": "salon-veronika",
+    "datum": "2026-12-23",
+    "obor": "kadeřnictví, svatební účesy, barvení, Head SPA",
+    "pisma": [
+      "Bellota",
+      "Figtree"
+    ],
+    "paleta": [
+      "#1E2746",
+      "#EEF1F8",
+      "#B04A1B",
+      "#F4A9B7",
+      "#FBDDE2",
+      "#A9D7E0"
+    ],
+    "hero": "splývající měděné prameny přes pravou polovinu, do kterých se zapíchnou květy a perličky",
+    "interakce": "zkuste si svatební účes: tvar, barva vlasů a ozdoba, SVG náhled zezadu v obloukovém zrcadle, přenos do objednávky",
+    "layout": "cop jako předěl, řádky služeb s pramínky vlasů, vodní sekce s kruhy, zrcadla se žárovkami jako galerie"
   }
 ]

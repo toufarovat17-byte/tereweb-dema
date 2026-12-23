@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Salon Veronika – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellota:wght@400;700&family=Figtree:wght@400;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--ink:#1E2746;--pearl:#EEF1F8;--cop:#B04A1B;--cop2:#E8935A;--peony:#F4A9B7;--blush:#FBDDE2;--water:#A9D7E0}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 1.1rem/1.65 Figtree,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,h3{font-family:Bellota,cursive;font-weight:700;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2.2rem,4.8vw,3.9rem)}
+a{color:inherit}:focus-visible{outline:3px solid var(--cop);outline-offset:3px}
+.w{width:min(1140px,100% - 2.5rem);margin-inline:auto}
+.strip{background:var(--ink);color:#fff;text-align:center;padding:.45rem 1rem;font-size:.95rem}
+.hero{position:relative;background:var(--pearl);min-height:min(800px,calc(100vh - 44px));overflow:hidden;display:flex;flex-direction:column}
+#hair{position:absolute;top:0;right:0;width:62%;height:100%}
+#hair path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:fall 2.6s cubic-bezier(.3,.1,.2,1) both}
+@keyframes fall{from{stroke-dashoffset:1}}
+.pin{transform-box:fill-box;transform-origin:center;animation:pin .7s cubic-bezier(.2,1.6,.5,1) both}@keyframes pin{from{transform:scale(0)}}
+nav{position:relative;z-index:2;display:flex;align-items:center;gap:1.8rem;padding:1.4rem 0}
+.logo{font:700 1.75rem/1 Bellota;text-decoration:none;display:flex;gap:.6rem;align-items:center;margin-right:auto}.logo svg{width:40px}
+nav .l{text-decoration:none;font-weight:600;background:var(--pearl);padding:.3rem .8rem;border-radius:99px}nav .l:hover{background:var(--peony)}
+.call,.btn{background:var(--ink);color:#fff;text-decoration:none;font:700 1.05rem Figtree;border:0;border-radius:99px;padding:.85rem 1.5rem;cursor:pointer;display:inline-block;white-space:nowrap}
+.call:hover,.btn:hover{background:var(--cop)}
+.say{position:relative;z-index:2;margin-block:auto;padding:2.5rem 0 4rem}
+.say h1{font-size:clamp(3rem,6.6vw,6rem);max-width:7.2em;letter-spacing:-.02em}
+.say p{max-width:25em;font-size:1.22rem;margin:1.4rem 0 2rem}
+.braid{display:block;width:100%;height:64px;background:var(--blush)}
+section{padding:clamp(4rem,8vw,6.5rem) 0}
+/* svatební účes */
+.wed{background:var(--blush);padding-top:clamp(3rem,6vw,5rem)}
+.wed .g{display:grid;grid-template-columns:1fr 440px;gap:4rem;align-items:center}
+.wed .p{margin:1rem 0 2rem;max-width:33em}
+fieldset{border:0;padding:0;margin-bottom:1.7rem}legend{font-weight:700;padding:0;margin-bottom:.6rem}
+.o{display:flex;flex-wrap:wrap;gap:.55rem}
+.o label{position:relative;background:#fff;border-radius:99px;padding:.6rem 1.15rem;font-weight:600;cursor:pointer;border:2px solid #fff;display:flex;align-items:center;gap:.6rem}
+.o input{position:absolute;opacity:0}
+.o label:has(:checked){border-color:var(--ink);background:var(--ink);color:#fff}.o label:has(:focus-visible){outline:3px solid var(--cop);outline-offset:2px}
+.o i{width:24px;height:24px;border-radius:50%;background:var(--v);border:2px solid #fff}
+.mir{background:#fff;border-radius:220px 220px 26px 26px;padding:16px;position:relative}
+.mir svg{display:block;width:100%;border-radius:204px 204px 14px 14px;background:var(--water)}
+#sum{font:700 1.45rem/1.3 Bellota;margin-bottom:1.1rem;min-height:2.6em}
+/* služby */
+.sv ul{list-style:none;padding:0;margin-top:2.4rem}
+.sv li{display:grid;grid-template-columns:1.05fr 1fr 210px;gap:2.5rem;align-items:center;padding:1.7rem 0;border-bottom:2px solid var(--pearl)}
+.sv h3{font-size:clamp(1.6rem,2.9vw,2.4rem)}
+.sv svg{width:210px;height:74px;overflow:visible}.sv svg path{fill:none;stroke-width:3.4;stroke-linecap:round}
+/* spa */
+.spa{background:var(--water);position:relative;overflow:hidden}
+.spa .w{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;min-height:430px}
+.spa .tx{grid-column:2}.spa p{margin:1.1rem 0 1.6rem;font-size:1.18rem}
+.rip{position:absolute;left:25%;top:50%;width:0;height:0}
+.rip i{position:absolute;border:3px solid #fff;border-radius:50%;width:900px;height:900px;left:-450px;top:-450px;transform:scale(.08);opacity:0;animation:rip 7s linear infinite}
+@keyframes rip{0%{transform:scale(.08);opacity:0}12%{opacity:1}100%{transform:scale(1);opacity:0}}
+.drop{position:absolute;left:25%;top:50%;width:clamp(150px,17vw,220px);translate:-50% -56%}
+/* jak */
+.how .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
+.how ol{list-style:none;padding:0;counter-reset:a}.how li{counter-increment:a;position:relative;padding:0 0 1.9rem 4.4rem}
+.how li:before{content:counter(a);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--peony);font:700 1.4rem/46px Bellota;text-align:center}
+.how li:not(:last-child):after{content:"";position:absolute;left:22px;top:52px;bottom:6px;width:3px;background:var(--peony)}
+.how h3{font-size:1.55rem;padding-top:.45rem;margin-bottom:.3rem}
+/* zrcadla */
+.gal{background:var(--pearl)}
+.gal .g{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin-top:2.6rem}
+.gal .m{border-radius:18px;background:#fff;padding:22px;position:relative;height:330px;background-image:radial-gradient(circle,#FFD88A 0 5px,#0000 5.5px);background-size:26px 26px;background-position:-2px -2px}
+.gal .m div{height:100%;border-radius:8px;overflow:hidden;display:grid;place-items:center;text-align:center;font:700 1.35rem/1.25 Bellota;padding:0}
+.gal .m:nth-child(even){margin-top:2rem}.gal svg{width:100%;height:100%;display:block}
+.con{background:var(--ink);color:#fff}.con .w{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem}
+.tel{font:700 clamp(2.2rem,4.6vw,3.5rem)/1 Bellota;display:inline-block;margin:1.5rem 0 1rem;color:var(--peony);text-decoration:none}.tel:hover{text-decoration:underline}
+address{font-style:normal;margin-top:1.1rem}.con :focus-visible{outline-color:var(--peony)}
+form{display:grid;gap:1.1rem}form label{display:grid;gap:.35rem;font-weight:600}
+form input,form textarea{font:400 1.08rem Figtree;border:0;border-radius:16px;padding:.9rem 1.1rem;width:100%;color:var(--ink);background:#fff}
+.con .btn{background:var(--peony);color:var(--ink);justify-self:start}.con .btn:hover{background:#fff}
+footer{padding:1.4rem 0}footer .w{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+@media(max-width:900px){nav .l{display:none}.wed .g,.how .w,.con .w{grid-template-columns:1fr;gap:2.2rem}.mir{max-width:400px;margin-inline:auto;width:100%;order:-1}.wed .g>div:first-child{display:contents}.wed h2{order:-3}.wed .p{order:-2;margin:0}.wed fieldset{margin:0}#sum{margin:0;min-height:0}.gal .g{grid-template-columns:1fr 1fr}.sv li{grid-template-columns:1fr;gap:.5rem}.spa .w{display:block;padding-top:290px}.rip,.drop{left:50%;top:190px}.wed .btn{justify-self:start}}
+@media(max-width:1100px){#hair{width:100%;height:330px;-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}.hero nav{background:var(--pearl);margin:0 -1.25rem;padding:1rem 1.25rem}.say{padding:255px 0 2.6rem}.say h1{font-size:clamp(2.9rem,13.4vw,5.5rem)}}@media(max-width:700px){.gal .g{gap:.9rem}.gal .m{height:235px;padding:18px}.gal .m div{font-size:1.1rem}.logo{font-size:1.45rem}.call{padding:.7rem 1.1rem}.braid{height:46px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rip i{opacity:.8}.rip i:nth-child(1){transform:scale(.3)}.rip i:nth-child(2){transform:scale(.55)}.rip i:nth-child(3){transform:scale(.8)}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>Salon Veronika</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero" id="top"><svg id="hair" viewBox="0 0 860 800" preserveAspectRatio="xMaxYMin slice" role="img" aria-label="Splývající měděné vlasy ozdobené květy a perličkami"></svg>
+<div class="w"><nav><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#B04A1B"/><path d="M8 9c8 4 9 12 12 22 1-8 3-17 12-22M13 8c6 5 6 10 7 16M27 8c-5 5-6 10-7 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Salon Veronika</a><a class="l" href="#ucesy">Svatební účesy</a><a class="l" href="#sluzby">Služby</a><a class="l" href="#spa">Head SPA</a><a class="call" href="tel:+420777470682">777 470 682</a></nav></div>
+<div class="w say"><h1>Vlasy, na které se budete dívat ráda</h1><p>Kadeřnictví v Bystřici pod Hostýnem. Barvíme, češeme na svatby a pokožce hlavy dopřejeme Head SPA.</p><a class="btn" href="#ucesy">Vybrat si účes</a></div></header>
+<svg class="braid" id="br" aria-hidden="true"></svg>
+<main>
+<section class="wed" id="ucesy"><div class="w g"><div><h2>Zkuste si svatební účes</h2><p class="p">Nakombinujte tvar, barvu a ozdobu. Výběr nám pak můžete rovnou poslat a u nás ho doladíme podle vašich vlasů a šatů.</p>
+<fieldset><legend>Účes</legend><div class="o" id="os"></div></fieldset><fieldset><legend>Barva vlasů</legend><div class="o" id="oc"></div></fieldset><fieldset><legend>Ozdoba</legend><div class="o" id="od"></div></fieldset>
+<p id="sum" aria-live="polite"></p><button class="btn" id="send" type="button">Poslat výběr salonu</button></div>
+<div class="mir"><svg id="head" viewBox="0 0 400 520" role="img" aria-label="Náhled účesu zezadu"></svg></div></div></section>
+<section class="sv" id="sluzby"><div class="w"><h2>S čím k nám můžete přijít</h2><ul id="sl"></ul></div></section>
+<section class="spa" id="spa"><div class="rip" aria-hidden="true"><i></i><i style="animation-delay:-2.33s"></i><i style="animation-delay:-4.66s"></i></div><svg class="drop" viewBox="0 0 200 240" aria-hidden="true"><path d="M100 6c44 62 74 98 74 144a74 74 0 01-148 0c0-46 30-82 74-144z" fill="#fff"/><path d="M56 150c0 30 18 48 42 52" fill="none" stroke="#6FB7C9" stroke-width="9" stroke-linecap="round"/><path d="M84 126q18-18 34 0t34 0M74 152q18-18 34 0t34 0" fill="none" stroke="#B04A1B" stroke-width="6" stroke-linecap="round"/></svg>
+<div class="w"><div class="tx"><h2>Head SPA, lázeň pro hlavu</h2><p>Opřete se, zavřete oči a nechte téct vodu. Head SPA je péče o pokožku hlavy a vlasy, při které si pořádně odpočinete.</p><a class="btn" href="#kontakt" id="spb">Objednat Head SPA</a></div></div></section>
+<section class="how"><div class="w"><h2>Od prvního zavolání po hotový účes</h2><ol><li><h3>Zavoláte nebo napíšete</h3><p>Řekněte nám, co plánujete. U svatby hned i datum, ať si ho pohlídáme.</p></li><li><h3>Probereme vlasy</h3><p>Podíváme se na délku, barvu a stav vlasů. Klidně vezměte fotku účesu, který se vám líbí.</p></li><li><h3>Pustíme se do toho</h3><p>Vy sedíte u zrcadla, my se staráme o zbytek.</p></li></ol></div></section>
+<section class="gal"><div class="w"><h2>V našem zrcadle</h2><div class="g" id="mg"></div></div></section>
+<section class="con" id="kontakt"><div class="w"><div><h2>Objednejte se</h2><a class="tel" href="tel:+420777470682">777 470 682</a><br><a href="mailto:veronikapajdlova@seznam.cz">veronikapajdlova@seznam.cz</a><address>Salon Veronika<br>Čs. brigády 82<br>768 61 Bystřice pod Hostýnem</address></div>
+<form id="f"><label>Jméno<input name="n" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="k" required></label><label>Na co se chcete objednat<textarea name="z" id="z" rows="5" required></textarea></label><button class="btn">Odeslat zprávu</button><p role="status" id="ok" style="font-weight:600"></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Salon Veronika</span><span>IČO 05075211</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),R=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const flower=(x,y,r,c,d)=>{let p='';for(let k=0;k<2;k++)for(let i=0;i<(k?5:7);i++)p+=`<ellipse cx="${x}" cy="${y-r*(k?.33:.62)}" rx="${r*(k?.26:.36)}" ry="${r*(k?.32:.44)}" fill="${k?'#fff':c}" ${k?'opacity=".75"':`stroke="#d97f92" stroke-width="${r*.025}"`} transform="rotate(${i*360/(k?5:7)+k*20} ${x} ${y})"/>`;return `<g class="pin" style="animation-delay:${d}s">${p}<circle cx="${x}" cy="${y}" r="${r*.17}" fill="#E9B23F"/></g>`};
+const pearl=(x,y,r,d)=>`<g class="pin" style="animation-delay:${d}s"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#b9b3c4" stroke-width="${r*.13}"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.28}" fill="#dfe6f5"/></g>`;
+// hero
+const B=innerWidth>1100?300:120,wx=(i,y)=>B+i*9.2+Math.sin(y/118+i*.018)*(26+y*.075)-y*.05+Math.sin(y/61+i*.05)*7;
+let h='';const CC=['#8E3812','#B04A1B','#C9632C','#E08345','#A2430F','#F0A46C'];
+h+=`<path d="M${wx(0,-20)} -20${Array.from({length:22},(_,k)=>`L${wx(0,k*40)} ${k*40}`).join('')}L900 860V-20z" style="fill:#A2430F;stroke:none;animation:none"/>`;
+for(let i=0;i<86;i++){let p=`M${wx(i,-20).toFixed(1)} -20`;for(let y=20;y<=860;y+=40)p+=`Q${wx(i,y-20).toFixed(1)} ${y-20} ${((wx(i,y-20)*0+wx(i,y))).toFixed(1)} ${y}`;h+=`<path pathLength="1" d="${p}" stroke="${CC[R()*6|0]}" stroke-width="${(5+R()*6).toFixed(1)}" style="animation-delay:${(R()*.7).toFixed(2)}s"/>`}
+[[34,190,58],[24,300,42],[44,318,66],[31,420,50],[52,452,38]].forEach((q,i)=>h+=flower(wx(q[0],q[1]),q[1],q[2],i%2?'#FBDDE2':'#F4A9B7',1.7+i*.12));
+[[20,215,11],[41,240,13],[16,380,9],[39,398,14],[24,480,11],[45,540,12],[34,560,9],[60,380,11],[28,130,9]].forEach((q,i)=>h+=pearl(wx(q[0],q[1]),q[1],q[2],2+i*.06));$('hair').innerHTML=h;
+// cop jako předěl
+let b='<defs><pattern id="pb" width="68" height="64" patternUnits="userSpaceOnUse"><path d="M0 0h68v64H0z" fill="#8E3812"/>';for(let i=0;i<6;i++)b+=`<path d="M${-10+i*7} ${-4}q34 6 ${30} ${36}" stroke="${CC[(i+2)%6]}" stroke-width="6" fill="none"/><path d="M${24+i*7} 68q30-6 28-36" stroke="${CC[(i+1)%6]}" stroke-width="6" fill="none"/><path d="M${58+i*7} ${-4}q34 6 30 36" stroke="${CC[(i+2)%6]}" stroke-width="6" fill="none"/><path d="M${-44+i*7} 68q30-6 28-36" stroke="${CC[(i+1)%6]}" stroke-width="6" fill="none"/>`;
+$('br').innerHTML=b+'</pattern></defs><rect width="100%" height="100%" fill="url(#pb)"/>';
+// náhled účesu
+const ST={vlny:['Volné vlny','volné vlny'],polo:['Polorozpuštěné s copem','polorozpuštěné vlasy s copem'],drdol:['Nízký drdol','nízký drdol']};
+const CO={'měděná':['#8E3812','#B9531F','#E8935A'],blond:['#B98E4E','#DDB877','#F6E2B4'],'kaštanová':['#4A2A1B','#6E422B','#A06E4B'],'černá':['#17161f','#2b2a38','#565468']};
+const DE={kvety:['Živé květy','živými květy'],perly:['Perličky','perličkami'],nic:['Bez ozdoby','']};
+let s='vlny',c='měděná',d='kvety';
+const opt=(o,n,v,f)=>Object.keys(o).map(k=>`<label><input type="radio" name="${n}" value="${k}" ${k===v?'checked':''}>${f(k)}</label>`).join('');
+$('os').innerHTML=opt(ST,'s',s,k=>ST[k][0]);$('oc').innerHTML=opt(CO,'c',c,k=>`<i style="--v:${CO[k][1]}"></i>${k}`);$('od').innerHTML=opt(DE,'d',d,k=>DE[k][0]);
+function draw(){const [a,m,l]=CO[c],K=[a,m,m,l,m];let o=`<path d="M0 520c4-84 52-108 122-122 30-8 40-20 40-46v-60h76v60c0 26 10 38 40 46 70 14 118 38 122 122z" fill="#F0C6A8"/><path d="M22 520c6-60 40-92 92-108 30 52 142 52 172 0 52 16 86 48 92 108z" fill="#fff"/>`;
+ for(let i=0;i<9;i++)for(let j=0;j<3;j++)o+=`<circle cx="${60+i*35+(j%2)*17}" cy="${462+j*24}" r="7" fill="none" stroke="#dcdfea" stroke-width="2.5"/>`;
+ const st=(p,k,w)=>`<path d="${p}" fill="none" stroke="${k}" stroke-width="${w||4}" stroke-linecap="round"/>`;
+ if(s!=='drdol'){ // splývající délka
+  const X=(t,y)=>200+(t-.5)*(150+Math.min(1,(y-150)/170)*96)+Math.sin(y/27+t*5)*(y>220?Math.min(9,(y-220)/9):0);
+  let L='',P='';for(let y=150;y<=440;y+=10){L+=`${y===150?'M':'L'}${X(0,y).toFixed(1)} ${y}`}for(let y=440;y>=150;y-=10)P+=`L${X(1,y).toFixed(1)} ${y}`;
+  o+=`<path d="${L}Q200 486 ${X(1,440).toFixed(1)} 440${P}z" fill="${a}"/>`;
+  for(let i=1;i<40;i++){const t=i/40,e=440+Math.sin(t*Math.PI)*24;let p=`M${X(t,150).toFixed(1)} 150`;for(let y=160;y<=e;y+=10)p+=`L${X(t,y).toFixed(1)} ${y}`;o+=st(p,K[i%5],i%5===3?3.2:4.6)}
+ }
+ // hlava
+ o+=`<path d="M200 52c72 0 100 50 100 116 0 62-34 ${s==='drdol'?'108-100 108':'92-100 92'}s-100-${s==='drdol'?46:30}-100-${s==='drdol'?108:92}c0-66 28-116 100-116z" fill="${a}"/>`;
+ const fx=200,fy=s==='drdol'?262:s==='polo'?226:300;
+ for(let i=0;i<=34;i++){const t=i/34*2-1,x0=200+t*8,cx=200+t*(s==='vlny'?104:116),ex=s==='vlny'?200+t*98:fx+t*22,ey=s==='vlny'?255-Math.abs(t)*30:fy;o+=st(`M${x0.toFixed(1)} ${56+Math.abs(t)*3}C${cx.toFixed(1)} ${64+Math.abs(t)*16} ${(200+t*(s==='vlny'?102:106)).toFixed(1)} ${s==='vlny'?190:206} ${ex.toFixed(1)} ${ey.toFixed(1)}`,K[i%5],i%5===3?3:4.4)}
+ let spots;
+ if(s==='polo'){for(let sd of [-1,1])for(let i=0;i<7;i++){const t=i/6,x=200+sd*(94-t*84),y=150+t*62+Math.sin(t*3)*10;o+=`<g transform="translate(${x} ${y}) rotate(${sd*(i%2?38:4)})"><ellipse rx="19" ry="12" fill="${m}" stroke="${a}" stroke-width="3"/><path d="M-12-2q12-6 24 0M-12 4q12-5 24 0" stroke="${l}" stroke-width="2.4" fill="none"/></g>`}
+  o+=`<ellipse cx="200" cy="222" rx="24" ry="17" fill="${m}" stroke="${a}" stroke-width="3"/>`+st('M184 218q16-9 32 0M184 226q16-7 32 0',l,2.4);spots=[[200,220,25],[160,206,17],[240,206,17],[128,178,13],[272,178,13]]}
+ if(s==='drdol'){o+=st('M108 216q-22 40-6 74t-8 46',m,3.6)+st('M292 216q22 40 6 74t8 46',m,3.6)+`<ellipse cx="200" cy="274" rx="70" ry="54" fill="${a}"/>`;
+  for(let i=0;i<13;i++){const r=1-i*.072;o+=`<ellipse cx="${200+(i%2?3:-3)}" cy="${274+(i%3-1)*2}" rx="${66*r}" ry="${50*r}" fill="none" stroke="${K[i%5]}" stroke-width="4" stroke-dasharray="${90+i*9} ${14+i}" transform="rotate(${i*31} 200 274)"/>`}
+  spots=[[142,240,24],[176,224,18],[122,272,16],[226,224,14],[256,244,15]]}
+ if(s==='vlny')spots=[[270,166,25],[248,132,17],[282,206,18],[222,112,12],[284,240,12]];
+ if(d==='kvety')spots.forEach((q,i)=>o+=flower(q[0],q[1],q[2]*1.25,i%2?'#FBDDE2':'#F4A9B7',i*.06));
+ if(d==='perly')spots.forEach((q,i)=>[[0,0,8],[15,-9,5.5],[-14,9,5.5],[12,13,4.5],[-11,-12,4.5]].forEach((r,j)=>o+=pearl(q[0]+r[0],q[1]+r[1],r[2],i*.05+j*.02)));
+ $('head').innerHTML=o;$('sum').textContent=txt()}
+const txt=()=>{const t=ST[s][1];return t[0].toUpperCase()+t.slice(1)+(d==='nic'?' bez ozdoby':' s '+DE[d][1])+', barva '+c+'.'};
+$('os').onchange=e=>{s=e.target.value;draw()};$('oc').onchange=e=>{c=e.target.value;draw()};$('od').onchange=e=>{d=e.target.value;draw()};draw();
+const goF=t=>{$('z').value=t;$('kontakt').scrollIntoView();$('f').n.focus({preventScroll:true})};
+$('send').onclick=()=>goF(`Líbí se mi: ${txt()}\nDatum svatby: `);$('spb').onclick=e=>{e.preventDefault();goF('Chtěla bych se objednat na Head SPA. Hodí se mi: ')};
+// služby s pramínky
+const lock=(cs,A)=>{let o='';for(let i=0;i<9;i++)o+=`<path d="M4 ${14+i*6}C50 ${14+i*6-A} 80 ${14+i*6+A} 118 ${12+i*6}S180 ${10+i*6-A} 206 ${16+i*5}" stroke="${cs[i%cs.length]}"/>`;return `<svg viewBox="0 0 210 74" aria-hidden="true">${o}</svg>`};
+$('sl').innerHTML=[['Účesy na svatbu a ples','Vlny, drdoly i zapletené copy, s květy nebo perličkami.',CO['kaštanová'],26],['Barvení a zesvětlení','Od syté měděné po světlou blond.',['#8E3812','#C9632C','#E8935A','#F6E2B4','#DDB877'],14],['Střih a foukaná','Tvar, se kterým si ráno poradíte i sama.',CO.blond,3],['Head SPA','Péče o pokožku hlavy a odpočinek v jednom.',['#6FB7C9','#A9D7E0','#3f8ea3'],20]].map(x=>`<li><h3>${x[0]}</h3><p>${x[1]}</p>${lock(x[2],x[3])}</li>`).join('');
+const strands=(cs,A,bg)=>{let o=`<rect width="200" height="290" fill="${bg}"/>`;for(let i=0;i<26;i++)o+=`<path d="M${i*8} -5C${i*8+A} 80 ${i*8-A} 180 ${i*8+A*.6} 300" fill="none" stroke="${cs[i%cs.length]}" stroke-width="7"/>`;return o},sv=x=>`<div class="m"><div><svg viewBox="0 0 200 290" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${x}</svg></div></div>`;
+$('mg').innerHTML='<div class="m"><div style="background:#FBDDE2;padding:1rem">Sem přijdou fotky vašich zakázek</div></div>'+sv(strands(CO['měděná'],6,'#8E3812'))+sv(strands(CO.blond,46,'#B98E4E')+flower(120,110,38,'#F4A9B7',0)+flower(80,160,28,'#FBDDE2',0)+pearl(130,170,9,0)+pearl(60,115,8,0))+sv(strands(CO['černá'],34,'#17161f')+[[60,90],[85,110],[110,124],[138,130],[70,120],[122,146]].map(q=>pearl(q[0],q[1],9,0)).join(''));
+$('f').onsubmit=e=>{e.preventDefault();$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=salon-veronika&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

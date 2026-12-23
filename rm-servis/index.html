@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RM Servis – Bystřice pod Hostýnem (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--ink:#141B33;--cloud:#EEF2FA;--alarm:#C93224;--lamp:#FFD66B;--dusk:#FFC08A;--day:#BFE0F5;--mid:#3B4A7A}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 1.12rem/1.6 "Source Sans 3",sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Exo 2",sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.8vw,3rem)}
+a{color:inherit}:focus-visible{outline:3px solid var(--alarm);outline-offset:3px}
+.w{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.strip{background:var(--lamp);text-align:center;padding:.45rem 1rem;font-size:.95rem}
+/* hero den */
+.day{position:relative;overflow:hidden;background:var(--sky);color:var(--fg);transition:background 1s,color .6s;--sky:#BFE0F5;--fg:#141B33}
+.day[data-p=noc]{--sky:#1B2550;--fg:#fff}.day[data-p=rano]{--sky:#FFDDB8}.day[data-p=vecer]{--sky:#FFC08A}
+nav{position:relative;z-index:3;display:flex;align-items:center;gap:1.8rem;padding:1.1rem 0}
+.logo{margin-right:auto;display:flex;gap:.7rem;align-items:center;text-decoration:none;font:800 1.35rem/1 "Exo 2"}
+.logo svg{width:42px}
+nav a.l{text-decoration:none;font-weight:600}nav a.l:hover{text-decoration:underline}
+.call{background:var(--alarm);color:#fff;text-decoration:none;font-weight:700;padding:.65rem 1.15rem;border-radius:99px;white-space:nowrap}.call:hover{background:#a3261a}
+.head{position:relative;z-index:2;padding:1.6rem 0 0;display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:end}
+h1{font-size:clamp(2.2rem,4.9vw,4.1rem)}
+.head p{font-size:1.18rem}
+.scene{display:block;width:100%;height:clamp(300px,33vw,470px);margin-top:-1.5rem}
+#house *{transition:fill .8s,opacity .5s}
+.panel{background:var(--ink);color:#fff;position:relative;z-index:2;padding:1.4rem 0 2.2rem}
+.time{display:grid;grid-template-columns:auto 1fr;gap:1.6rem;align-items:center}
+#clock{font:800 2.7rem/1 "Exo 2";font-variant-numeric:tabular-nums;min-width:3.1em}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:none;cursor:grab;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:9px;background:linear-gradient(90deg,#3B4A7A 0 20%,#FFDDB8 27%,#BFE0F5 36% 66%,#FFC08A 76%,#3B4A7A 87%)}
+input[type=range]::-moz-range-track{height:14px;border-radius:9px;background:linear-gradient(90deg,#3B4A7A 0 20%,#FFDDB8 27%,#BFE0F5 36% 66%,#FFC08A 76%,#3B4A7A 87%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-10px;border-radius:50%;background:var(--lamp);border:5px solid var(--ink);box-shadow:0 0 0 3px var(--lamp)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--lamp);border:5px solid var(--ink);box-shadow:0 0 0 3px var(--lamp)}
+.panel :focus-visible{outline-color:var(--lamp)}
+.evs{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-top:.6rem}
+.evs button{display:flex;flex-direction:column;justify-content:flex-start;font:600 1rem/1.2 "Source Sans 3";text-align:left;color:#fff;background:none;border:0;border-top:3px solid #55649a;padding:.6rem .3rem .4rem 0;cursor:pointer}
+.evs button b{display:block;font:800 1.1rem "Exo 2"}
+.evs button[aria-pressed=true]{border-color:var(--lamp);color:var(--lamp)}
+.what{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;margin-top:1.4rem;min-height:92px}
+.what h3{font-size:1.5rem;margin-bottom:.25rem}
+.btn{font:700 1.08rem "Source Sans 3";background:var(--alarm);color:#fff;border:0;border-radius:99px;padding:.85rem 1.5rem;cursor:pointer;text-decoration:none;white-space:nowrap}.btn:hover{background:#a3261a}
+.btn.y{background:var(--lamp);color:var(--ink)}.btn.y:hover{background:#fff}
+section{padding:clamp(4rem,8vw,6.5rem) 0}
+.sys{display:grid;margin-top:2.6rem}
+.sys>div{display:grid;grid-template-columns:110px 1fr 2fr;gap:2rem;align-items:center;padding:1.8rem 0;border-top:2px solid var(--ink)}
+.sys svg{width:96px;height:80px}.sys h3{font-size:1.65rem}
+.take{background:var(--dusk)}
+.take .w{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.take p{margin-top:1rem}
+.brands h3{font-size:1.15rem;margin:0 0 .35rem}.brands p{font:600 1.35rem/1.45 "Exo 2";margin:0 0 1.6rem}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin-top:2.8rem;position:relative}
+.steps li{padding:2.4rem 1.6rem 0 0;position:relative}
+.steps:before{content:"";position:absolute;top:9px;left:0;right:0;height:4px;background:linear-gradient(90deg,#FFDDB8,#BFE0F5 33%,#FFC08A 66%,#1B2550)}
+.steps li:before{content:"";position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--alarm);border:4px solid #fff;outline:3px solid var(--alarm)}
+.steps h3{font-size:1.35rem;margin-bottom:.35rem}
+.done{background:var(--cloud)}
+.done .big{font:600 clamp(1.35rem,2.7vw,2.1rem)/1.4 "Exo 2";margin-top:1.4rem;color:var(--mid)}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--ink);padding:8px;border-radius:14px;margin-top:3rem}
+.wall div{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:6px}
+.wall svg{width:100%;height:100%;display:block}
+.wall span{position:absolute;left:10px;top:8px;background:var(--ink);color:#fff;padding:.1rem .6rem;font-size:.95rem;border-radius:4px}
+.wall .m{display:grid;place-items:center;background:var(--lamp);font:800 1.35rem/1.2 "Exo 2";text-align:center;padding:1rem}
+.con{background:var(--ink);color:#fff}.con .w{display:grid;grid-template-columns:1fr 1.15fr;gap:4rem}
+.con .tel{font:800 clamp(2rem,4vw,3rem)/1 "Exo 2";color:var(--lamp);display:inline-block;margin:1.6rem 0 .8rem;text-decoration:none}.tel:hover{text-decoration:underline}
+.con address{font-style:normal;margin:1.2rem 0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+form label{display:grid;gap:.3rem;font-weight:600}form .f{grid-column:1/-1}
+form input,form textarea{font:400 1.08rem "Source Sans 3";padding:.8rem;border:0;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.con :focus-visible{outline-color:var(--lamp)}
+footer{padding:1.4rem 0;background:#fff}footer .w{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+@media(max-width:860px){nav a.l{display:none}.head,.take .w,.con .w{grid-template-columns:1fr;gap:1.4rem}.con .w,.take .w{gap:2.6rem}.scene{margin-top:.6rem;height:55vw}.evs{grid-template-columns:repeat(3,1fr)}.sys>div{grid-template-columns:76px 1fr;gap:.5rem 1.2rem}.sys svg{width:76px;height:64px}.sys p{grid-column:1/-1}.steps{grid-template-columns:1fr}.steps:before{top:0;bottom:0;left:9px;right:auto;width:4px;height:auto;background:linear-gradient(#FFDDB8,#BFE0F5,#FFC08A,#1B2550)}.steps li{padding:0 0 2rem 2.8rem}.what{grid-template-columns:1fr;gap:1rem}.wall{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.time{grid-template-columns:1fr;gap:.2rem}#clock{font-size:2.3rem}form{grid-template-columns:1fr}.logo{font-size:1.15rem}.call{padding:.6rem .9rem}.wall span{font-size:.82rem;left:6px;top:6px}.wall .m{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*,#house *{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+.blink{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<div class="strip">Návrh nového webu pro <b>RM Servis</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="day" id="day" data-p="den">
+<div class="w"><nav><a class="logo" href="#day"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#C93224"/><path d="M11 28V14h6a4 4 0 010 8h-6m6 0l5 6V14l5 7 5-7v14" fill="none" stroke="#fff" stroke-width="2.8" stroke-linejoin="round"/></svg>RM Servis</a><a class="l" href="#systemy">Systémy</a><a class="l" href="#servis">Servis a revize</a><a class="l" href="#zakazky">Zakázky</a><a class="call" href="tel:+420606432730">606 432 730</a></nav>
+<div class="head"><h1>Pohlídáme váš dům i firmu ve dne v noci</h1><p>Montujeme, opravujeme a revidujeme alarmy, kamery, videotelefony a požární signalizaci. Posuňte čas a podívejte se, co který systém během dne dělá.</p></div></div>
+<svg class="scene" viewBox="0 0 1400 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Dům se zahradou, brankou, kamerou a čidly" id="house">
+<g id="stars" fill="#fff" opacity="0"></g>
+<circle id="sun" r="38" fill="#FFD66B"/><g id="moon"><circle r="32" fill="#F4F1DE"/><circle cx="-10" cy="-6" r="6" fill="#d9d4b8"/><circle cx="9" cy="10" r="8" fill="#d9d4b8"/></g>
+<path id="hill2" d="M0 330C200 230 330 300 520 250S900 170 1060 230 1300 230 1400 200V470H0z"/>
+<path id="hill" d="M0 380C250 320 420 380 700 350S1150 310 1400 350V470H0z"/>
+<path d="M0 432h1400v38H0z" fill="#4a5270"/>
+<path id="cone" d="M842 214L330 432H700z" fill="#FFD66B" opacity="0"/>
+<!-- dům -->
+<path d="M560 200L770 84l210 116z" fill="#8E2F2A"/><path d="M590 200h360v232H590z" id="wall" fill="#fff"/>
+<path d="M950 270h190v162H950z" id="gar" fill="#dfe5f2"/><path d="M940 254h212v18H940z" fill="#8E2F2A"/><path d="M976 312h138v120H976z" fill="#8b97b8"/><path d="M976 340h138M976 368h138M976 396h138" stroke="#66749c" stroke-width="3"/>
+<g id="wins" stroke="#141B33" stroke-width="5"><path d="M622 236h92v72h-92z"/><path d="M744 236h72v72h-72z"/><path d="M622 338h92v60h-92z"/></g><path d="M668 236v72M780 236v72M668 338v60" stroke="#141B33" stroke-width="4"/>
+<path d="M750 334h62v98h-62z" fill="#3B4A7A" stroke="#141B33" stroke-width="5"/><circle cx="802" cy="386" r="4" fill="#FFD66B"/>
+<path d="M740 122h60v44h-60z" fill="#BFE0F5" stroke="#141B33" stroke-width="5"/>
+<!-- kouř -->
+<g id="smoke" opacity="0" fill="none" stroke="#7a8099" stroke-width="7" stroke-linecap="round"><path d="M645 334c-12-16 12-26 0-42s10-22 2-34"/><path d="M688 334c-12-16 12-26 0-42s10-22 2-34"/></g>
+<g id="eps" class="dev"><circle cx="668" cy="222" r="11" fill="#fff" stroke="#141B33" stroke-width="4"/><circle cx="668" cy="222" r="4" fill="#C93224"/></g>
+<!-- kamera -->
+<g><path d="M860 190v20h-14" stroke="#141B33" stroke-width="6" fill="none"/><rect x="836" y="200" width="42" height="21" rx="5" fill="#141B33" transform="rotate(-22 857 210)"/><circle id="camled" cx="841" cy="219" r="4.5" fill="#C93224"/></g>
+<!-- čidlo a siréna -->
+<rect x="908" y="206" width="26" height="34" rx="5" fill="#C93224" stroke="#141B33" stroke-width="4"/><g id="siren" opacity="0" stroke="#FFD66B" stroke-width="7" fill="none" stroke-linecap="round"><path d="M946 206q14 17 0 34M962 196q24 27 0 54M896 206q-14 17 0 34M880 236q-3-8-2-14"/></g>
+<!-- klávesnice u dveří -->
+<rect x="826" y="366" width="18" height="28" rx="3" fill="#141B33"/><rect id="key" x="830" y="370" width="10" height="8" fill="#7ED6A5"/>
+<!-- plot a branka -->
+<g id="fence" stroke="#5a678f" stroke-width="7"><path d="M0 372h298M0 410h298M392 372h170M392 410h170"/><path d="M20 352v80M60 352v80M100 352v80M140 352v80M180 352v80M220 352v80M260 352v80M420 352v80M460 352v80M500 352v80M540 352v80"/></g>
+<path d="M296 336h22v96h-22zM374 336h22v96h-22z" fill="#8E2F2A" stroke="#141B33" stroke-width="4"/><path d="M322 356h48v76h-48z" fill="none" stroke="#141B33" stroke-width="6"/><path d="M338 356v76M354 356v76" stroke="#141B33" stroke-width="4"/>
+<rect x="299" y="352" width="16" height="26" rx="3" fill="#141B33"/><circle id="bell" cx="307" cy="360" r="4" fill="#BFE0F5"/>
+<g id="ring" opacity="0" fill="none" stroke="#C93224" stroke-width="6" stroke-linecap="round"><path d="M290 346q-14 18 0 36M276 338q-22 26 0 52"/></g>
+<!-- postavy -->
+<g id="courier" opacity="0"><circle cx="240" cy="330" r="17" fill="#E8B48E"/><path d="M222 324a18 18 0 0136 0h10v5h-46z" fill="#C93224"/><path d="M218 352h44l4 80h-18l-4-42h-8l-4 42h-18z" fill="#3B4A7A"/><rect x="252" y="362" width="42" height="34" fill="#C99A5B" stroke="#141B33" stroke-width="3"/><path d="M273 362v34" stroke="#141B33" stroke-width="3"/></g>
+<g id="owner" opacity="0"><circle cx="880" cy="332" r="17" fill="#E8B48E"/><path d="M861 336c-4-28 40-30 38-2-8 0-12-6-14-10-6 6-14 9-24 12z" fill="#5b3a26"/><path d="M860 352h42l3 80h-17l-4-42h-6l-4 42h-17z" fill="#C93224"/><path d="M862 362l-22 14" stroke="#C93224" stroke-width="11" stroke-linecap="round"/></g>
+<g id="thief" opacity="0"><circle cx="530" cy="336" r="17" fill="#0b1022"/><path d="M520 333h20" stroke="#fff" stroke-width="5"/><path d="M508 356h44l6 76h-18l-8-40h-6l-10 40h-18z" fill="#0b1022"/></g>
+<g id="car" opacity="0"><path d="M1160 398l22-34h92l30 34h34v26h-196v-26z" fill="#3E7C6A" stroke="#141B33" stroke-width="4"/><path d="M1190 396l12-22h32v22zM1244 374h26l18 22h-44z" fill="#BFE0F5"/><circle cx="1190" cy="426" r="17" fill="#141B33"/><circle cx="1298" cy="426" r="17" fill="#141B33"/></g>
+</svg>
+<div class="panel"><div class="w"><div class="time"><div id="clock">10.00</div><input type="range" id="t" min="0" max="1439" step="5" value="600" aria-label="Čas během dne"></div>
+<div class="evs" id="evs"></div>
+<div class="what"><div aria-live="polite"><h3 id="wt"></h3><p id="wp"></p></div><button class="btn y" id="ask" type="button">Chci poradit s tímto</button></div></div></div>
+</header>
+<main>
+<section id="systemy"><div class="w"><h2>Slaboproud děláme celý</h2>
+<div class="sys">
+<div><svg viewBox="0 0 96 80"><path d="M48 4l34 12v24c0 20-16 31-34 37C30 71 14 60 14 40V16z" fill="#C93224"/><circle cx="48" cy="37" r="10" fill="#FFD66B"/><path d="M30 37q18-26 36 0-18 26-36 0z" fill="none" stroke="#fff" stroke-width="4"/></svg><h3>Hlídá</h3><p>Zabezpečovací signalizace, hlídání kolem celého pozemku, kamerové systémy, požární signalizace, přivolání pomoci.</p></div>
+<div><svg viewBox="0 0 96 80"><rect x="22" y="4" width="52" height="72" rx="8" fill="#3B4A7A"/><rect x="31" y="13" width="34" height="25" rx="3" fill="#BFE0F5"/><circle cx="48" cy="23" r="5" fill="#141B33"/><path d="M39 38c0-12 18-12 18 0z" fill="#141B33"/><circle cx="48" cy="57" r="9" fill="#FFD66B"/></svg><h3>Pustí dál</h3><p>Domácí telefony a videotelefony, přístupové systémy a evidence docházky.</p></div>
+<div><svg viewBox="0 0 96 80"><path d="M48 40L16 14M48 40l34-24M48 40L18 66M48 40l32 26" stroke="#141B33" stroke-width="4"/><circle cx="48" cy="40" r="15" fill="#FFC08A"/><circle cx="16" cy="14" r="10" fill="#3B4A7A"/><circle cx="82" cy="16" r="10" fill="#C93224"/><circle cx="18" cy="66" r="10" fill="#FFD66B"/><circle cx="80" cy="66" r="10" fill="#3B4A7A"/></svg><h3>Propojí</h3><p>Inteligentní elektroinstalace, datové rozvody, telekomunikace, společné antény STA, zvukové a IT systémy.</p></div>
+</div></div></section>
+<section class="take" id="servis"><div class="w"><div><h2>Máte už systém od někoho jiného? Převezmeme ho</h2><p>Postaráme se o servis, pravidelné prohlídky i revize zařízení, která jsme sami nemontovali. Zabezpečení vám také napojíme na pult centralizované ochrany.</p><p><a href="#kontakt"><b>Domluvit servis nebo revizi</b></a></p></div>
+<div class="brands"><h3>Požární signalizace, které známe</h3><p>Bosch, Esser, Lites, Zettler</p><h3>Zabezpečovací systémy, které známe</h3><p>Jablotron, Galaxy, DSC, Visonic, Risco, Concept, Digiplex, Alarmcom, Ksenia a další</p><h3>Inteligentní elektroinstalace</h3><p style="margin:0">iNELS, Foxtrot, GILD</p></div></div></section>
+<section><div class="w"><h2>Od první rady po pravidelné revize</h2><ol class="steps"><li><h3>Poradíme</h3><p>Poradenství v oblasti zabezpečení je u nás bezplatné.</p></li><li><h3>Navrhneme</h3><p>Každou zakázku připravíme podle objektu a toho, co od systému čekáte.</p></li><li><h3>Namontujeme</h3><p>Dodáme drátový i bezdrátový systém a spustíme ho.</p></li><li><h3>Staráme se dál</h3><p>Záruční i pozáruční servis, prohlídky a revize.</p></li></ol></div></section>
+<section class="done" id="zakazky"><div class="w"><h2>Kde jsme pracovali</h2><p class="big">Philips Hranice, TPCA Kolín, Ikea Ostrava a Bratislava, OC Haná Olomouc, Futurum Brno, nemocnice Hodonín a Cheb, Shimano Karviná, Hella Mohelnice, Koyo Olomouc a desítky menších zakázek.</p>
+<div class="wall" id="wallg"></div></div></section>
+<section class="con" id="kontakt"><div class="w"><div><h2>Zavolejte, co potřebujete ohlídat</h2><a class="tel" href="tel:+420606432730">606 432 730</a><br><a href="mailto:servis.rozsypal@seznam.cz">servis.rozsypal@seznam.cz</a><address>Martin Rozsypal<br>Hlinsko pod Hostýnem 65<br>768 41 Bystřice pod Hostýnem</address><p>Pondělí až pátek 8.00 až 16.00<br>Sobota a neděle po domluvě</p></div>
+<form id="f"><label>Jméno<input name="n" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="k" required></label><label class="f">S čím můžeme pomoct<textarea name="z" id="z" rows="5" required></textarea></label><div class="f"><button class="btn">Odeslat zprávu</button><p role="status" id="ok" style="margin-top:1rem;font-weight:600"></p></div></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 RM Servis</span><span>IČO 72012625</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),day=$('day');
+const E=[{t:445,n:'Odchod do práce',h:'Přístupový systém a alarm',p:'Odejdete, zadáte kód a dům se začne hlídat sám. Ve firmě stejně přehledně funguje evidence docházky.',on:['owner']},
+{t:600,n:'Kurýr u branky',h:'Videotelefon',p:'Vidíte, kdo zvoní, promluvíte si s ním a otevřete branku.',on:['courier','ring']},
+{t:840,n:'Klid na dvoře',h:'Kamerový systém',p:'Kamera sleduje vjezd a zahradu a ukládá záznam, ke kterému se můžete vrátit.',on:['cone','car']},
+{t:1065,n:'Návrat domů',h:'Inteligentní elektroinstalace',p:'Světla a další zařízení v domě spolu mluví. Rozsvítí se, když je potřeba, a vy ovládáte dům z jednoho místa.',on:['lights','car','owner']},
+{t:1185,n:'Zapomenutý hrnec',h:'Požární signalizace',p:'Hlásič rozpozná kouř a upozorní vás dřív, než se z hrnce stane požár.',on:['smoke','lights','car']},
+{t:1410,n:'Pohyb na zahradě',h:'Zabezpečovací signalizace',p:'Čidla zachytí pohyb, spustí se siréna a systém může zavolat na pult centralizované ochrany.',on:['thief','siren','cone','car']}];
+$('evs').innerHTML=E.map((e,i)=>`<button type="button" data-i="${i}"><b>${fmt(e.t)}</b>${e.n}</button>`).join('');
+let st='';for(let i=0;i<50;i++)st+=`<circle cx="${(i*277)%1400}" cy="${50+(i*83)%200}" r="${i%3?1.6:2.6}"/>`;$('stars').innerHTML=st;
+function fmt(t){return (t/60|0)+'.'+String(t%60).padStart(2,'0')}
+let act=-1,raf;
+function set(t){t=+t;$('t').value=t;$('t').setAttribute('aria-valuetext',fmt(t));$('clock').textContent=fmt(t);
+ const p=t<330||t>=1260?'noc':t<480?'rano':t<1020?'den':'vecer';day.dataset.p=p;const n=p==='noc';
+ $('stars').setAttribute('opacity',n?.8:0);
+ const a=(t-330)/(1260-330);$('sun').setAttribute('cx',60+a*1280);$('sun').setAttribute('cy',330-Math.sin(Math.max(0,Math.min(1,a))*Math.PI)*245);$('sun').setAttribute('opacity',n?0:1);
+ const m=((t-1260+1440)%1440)/510;$('moon').setAttribute('transform',`translate(${140+m*1100} ${230-Math.sin(m*Math.PI)*150})`);$('moon').setAttribute('opacity',n?1:0);
+ const c={noc:['#26346b','#1f3a45','#8f9abf','#7d88ad'],rano:['#E9B58B','#7FA377','#fff6ea','#e9dccb'],den:['#9CC7DC','#86B07C','#ffffff','#dfe5f2'],vecer:['#D98C6A','#6F8F62','#ffeddc','#e2cdbd']}[p];
+ $('hill2').style.fill=c[0];$('hill').style.fill=c[1];$('wall').style.fill=c[2];$('gar').style.fill=c[3];
+ let b=0;E.forEach((e,i)=>{if(Math.abs(e.t-t)<Math.abs(E[b].t-t))b=i});
+ const near=Math.abs(E[b].t-t)<75,on=near?E[b].on:[];
+ for(const k of ['owner','courier','ring','cone','car','smoke','thief','siren'])$(k).style.opacity=on.includes(k)?(k==='cone'?.45:1):0;
+ if(p!=='den'&&t>1000||n)$('car').style.opacity=1;
+ $('ring').classList.toggle('blink',on.includes('ring'));$('siren').classList.toggle('blink',on.includes('siren'));
+ const lit=on.includes('lights')||(p==='vecer');$('wins').style.fill=lit?'#FFD66B':n?'#141B33':'#CFE7F5';
+ if(b!==act){act=b;$('wt').textContent=E[b].h;$('wp').textContent=E[b].p;[...$('evs').children].forEach((x,i)=>x.setAttribute('aria-pressed',i===b))}}
+$('t').oninput=e=>{cancelAnimationFrame(raf);set(e.target.value)};
+function go(a,b,ms){cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return set(b);const s=performance.now();(function f(n){const k=Math.min(1,Math.max(0,(n-s)/ms)),q=k<.5?2*k*k:1-2*(1-k)*(1-k);set(k===1?b:Math.round((a+(b-a)*q)/5)*5);if(k<1)raf=requestAnimationFrame(f)})(s)}
+$('evs').onclick=e=>{const b=e.target.closest('button');if(b)go(+$('t').value,E[b.dataset.i].t,700)};
+if(innerWidth<700)$('house').setAttribute('viewBox','185 32 800 438');
+go(250,600,2200);
+$('ask').onclick=()=>{$('z').value=`Mám zájem o poradenství: ${E[act].h.toLowerCase()}. Jde o objekt: `;$('kontakt').scrollIntoView();$('f').n.focus({preventScroll:true})};
+const cam=(sky,body,l)=>`<div><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><path d="M0 0h320v200H0z" fill="${sky}"/>${body}</svg><span>${l}</span></div>`;
+$('wallg').innerHTML=cam('#BFE0F5','<path d="M0 140h320v60H0z" fill="#86B07C"/><path d="M90 90l80-46 80 46z" fill="#8E2F2A"/><path d="M104 90h132v70H104z" fill="#fff"/><path d="M150 112h36v48h-36z" fill="#3B4A7A"/>','Rodinné domy')+cam('#FFDDB8','<path d="M20 70h280v100H20z" fill="#8b97b8"/><path d="M20 70l56-34v34l56-34v34l56-34v34l56-34v34l56-34v34" fill="#66749c"/><path d="M50 110h60v60H50zM140 110h60v60h-60z" fill="#141B33"/><path d="M0 168h320v32H0z" fill="#4a5270"/>','Firmy a haly')+'<div class="m">Sem přijdou fotky vašich zakázek</div>'+cam('#EEF2FA','<path d="M60 0h200v200H60z" fill="#3B4A7A"/><path d="M80 24h160v22H80zM80 60h160v22H80zM80 96h160v22H80zM80 132h160v22H80z" fill="#141B33"/><g fill="#FFD66B"><circle cx="96" cy="35" r="5"/><circle cx="96" cy="71" r="5"/><circle cx="96" cy="107" r="5"/></g><path d="M130 35c80 0 20 36 90 36M130 71c60 0 20 36 90 36M130 107c80 0 20 36 90 36" stroke="#C93224" stroke-width="5" fill="none"/>','Rozvaděče')+cam('#FFC08A','<path d="M130 30l80 30-14 44-90-34z" fill="#141B33"/><circle cx="118" cy="66" r="20" fill="#3B4A7A"/><circle cx="118" cy="66" r="9" fill="#BFE0F5"/><path d="M190 90l24 70h60" stroke="#141B33" stroke-width="14" fill="none"/>','Kamery')+cam('#1B2550','<rect x="96" y="20" width="128" height="160" rx="14" fill="#EEF2FA"/><rect x="112" y="36" width="96" height="44" rx="4" fill="#7ED6A5"/><g fill="#8b97b8"><path d="M112 92h26v20h-26zM147 92h26v20h-26zM182 92h26v20h-26zM112 118h26v20h-26zM147 118h26v20h-26zM182 118h26v20h-26zM112 144h26v20h-26zM147 144h26v20h-26zM182 144h26v20h-26z"/></g>','Klávesnice a čtečky');
+$('f').onsubmit=e=>{e.preventDefault();$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=rm-servis&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>
