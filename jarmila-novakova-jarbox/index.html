@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jarbox, Jarmila Nováková – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Stříhání, koupání a trimování psů, domácí ubytování mazlíčků a výchova psů v Bystřici pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rybiz:#32101F;--malina:#B0144C;--obloha:#BFDDF5;--srst:#E3A562;--bila:#fff;--mlha:#F1F6FB}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font:400 1.06rem/1.65 Nunito,sans-serif;color:var(--rybiz);background:var(--bila)}
+h1,h2,h3{font-family:Grandstander,cursive;font-weight:800;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2rem,4.3vw,3.2rem)}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--malina);outline-offset:3px;border-radius:6px}
+.navrh{background:var(--rybiz);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
+.w{width:min(1140px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.5rem 1.5rem;border-radius:99px;border:0;background:var(--malina);color:#fff;font-weight:800;text-decoration:none;cursor:pointer}
+.btn:hover{background:#8d0d3b}
+.btn.b{background:#fff;color:var(--rybiz);box-shadow:inset 0 0 0 2px var(--rybiz)}.btn.b:hover{background:var(--rybiz);color:#fff}
+
+.hero{background:var(--obloha);position:relative;overflow:hidden}
+header{display:flex;align-items:center;gap:1.5rem;padding:1.2rem 0;position:relative;z-index:3}
+.logo{font:800 1.75rem Grandstander;text-decoration:none;color:var(--malina);margin-right:auto;display:flex;gap:.5rem;align-items:center}
+.logo svg{width:38px}
+header nav{display:flex;gap:1.4rem}header nav a{text-decoration:none;font-weight:700}header nav a:hover{text-decoration:underline}
+.scena{position:relative;min-height:690px}
+.scena .text{position:relative;z-index:2;max-width:500px;padding-top:3.2rem;pointer-events:none}.text>*{pointer-events:auto}
+h1{font-size:clamp(2.7rem,6.2vw,4.9rem);letter-spacing:-.02em}
+.text p{font-size:1.18rem;margin:1.1rem 0 1.5rem;max-width:26em}
+#pes{position:absolute;right:-20px;bottom:0;width:660px;height:660px;touch-action:pan-y;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%2332101F' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M6 6 28 30M28 6 14 30'/%3E%3Ccircle cx='33' cy='35' r='6'/%3E%3Ccircle cx='10' cy='35' r='6'/%3E%3C/g%3E%3C/svg%3E") 17 17,crosshair}
+.pult{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+#stav{background:#fff;border-radius:18px 18px 18px 4px;padding:.8rem 1.1rem;font-weight:700;display:block;margin-bottom:1.1rem;max-width:21rem}
+
+.umime{padding:5rem 0;display:grid;grid-template-columns:4fr 7fr;gap:4rem}
+.umime .sl h2{position:sticky;top:30px}
+.sluzba{padding:0 0 1.8rem;margin-bottom:1.8rem;border-bottom:2px solid #e5dbe0}.sluzba:last-child{border:0;margin:0;padding:0}
+.sluzba h3{font-size:1.7rem;color:var(--malina);margin-bottom:.4rem}
+.sluzba ul{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;margin-top:.7rem;font-weight:700}
+.sluzba li::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--srst);margin-right:.5em}
+
+.vyber{background:var(--malina);color:#fff;padding:4.5rem 0}
+.vyber :focus-visible{outline-color:#fff}
+.zv{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin:2rem 0 1.6rem}
+.zv button{background:#8d0d3b;border:0;border-radius:22px;color:#fff;padding:1rem .4rem .8rem;font:700 1.2rem Grandstander;cursor:pointer}
+.zv svg{width:min(92px,80%);display:block;margin:0 auto .4rem}
+.zv button:hover{background:#730830}.zv button[aria-pressed=true]{background:var(--obloha);color:var(--rybiz)}
+#pece{display:flex;flex-wrap:wrap;gap:.6rem;min-height:50px}
+#pece button{border:2px solid #fff;background:none;color:#fff;border-radius:99px;min-height:46px;padding:.3rem 1.15rem;font-weight:700;cursor:pointer}
+#pece button[aria-pressed=true]{background:#fff;color:var(--malina)}
+.souhrn{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;margin-top:2rem;padding-top:1.5rem;border-top:2px solid #d7638c;flex-wrap:wrap}
+.souhrn p{font-size:1.2rem;font-weight:700;flex:1 1 300px}
+
+.hotel{background:var(--mlha);padding:5rem 0}
+.hotel .w{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hotel p{margin-top:1rem}
+.kufr{position:relative;background:var(--srst);border-radius:26px;padding:2.2rem 2rem 1.8rem;margin-top:40px}
+.kufr::before{content:"";position:absolute;left:50%;top:-34px;width:120px;height:44px;margin-left:-60px;border:12px solid var(--rybiz);border-bottom:0;border-radius:20px 20px 0 0}
+.kufr h3{font-size:1.6rem;margin-bottom:1rem}
+.kufr label{display:flex;gap:.8rem;align-items:center;background:#fff;border-radius:12px;padding:.65rem 1rem;margin-bottom:.5rem;font-weight:700;cursor:pointer}
+.kufr input{width:22px;height:22px;accent-color:var(--malina);flex:none}
+.kufr label:has(:checked){background:#fbe9d2;text-decoration:line-through}
+.kufr output{display:block;font-weight:800;margin-top:.9rem}
+
+.fotky{padding:5rem 0}
+.pack{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.2rem;margin:2rem 0 1.4rem;align-items:center}
+.pack div{border-radius:46% 54% 50% 50%/56% 56% 44% 44%;aspect-ratio:1;min-width:0;display:flex;align-items:center;justify-content:center;background:var(--obloha)}
+.pack div:nth-child(2){background:#f6d9e3}.pack div:nth-child(3){background:#f7dfc0}
+.pack svg{width:52%}
+
+.kon{background:var(--rybiz);color:#fff;padding:5rem 0 0}
+.kon .w.g{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.kon .tel{font:800 clamp(2.1rem,4.6vw,3.3rem)/1.1 Grandstander;color:var(--obloha);text-decoration:none;white-space:nowrap;display:block;margin:1.2rem 0}
+.kon :focus-visible{outline-color:var(--obloha)}
+form{background:#fff;color:var(--rybiz);border-radius:26px;padding:1.8rem;display:grid;gap:.9rem}
+form label{font-weight:700}form input,form textarea{width:100%;border:2px solid #a58c98;border-radius:12px;padding:.55rem .8rem;min-height:48px;margin-top:.2rem}
+form .btn:focus-visible{outline-color:var(--malina)}
+.ok{background:var(--obloha);border-radius:12px;padding:.8rem 1rem;font-weight:700}
+footer{margin-top:4rem;padding:1.4rem 0;border-top:1px solid #65404f}footer .w{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between}
+@media(max-width:1000px){.scena{min-height:0}#pes{position:relative;right:auto;display:block;width:min(560px,112%);height:auto;margin:0 auto 0 50%;transform:translateX(-50%)}.scena .text{padding-top:1.6rem;max-width:none}.umime,.hotel .w,.kon .w.g{grid-template-columns:1fr;gap:2.2rem}.umime .sl h2{position:static}header nav{display:none}}
+@media(max-width:560px){.zv{grid-template-columns:repeat(6,1fr)}.zv button{grid-column:span 2}.zv button:nth-child(n+4){grid-column:span 3}.pack{grid-template-columns:1fr 1fr}.pack div:first-child{grid-column:span 2;aspect-ratio:1.5}.w{width:calc(100% - 32px)}header{gap:.8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Jarbox, Jarmila Nováková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="hero"><div class="w">
+<header>
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 9q8-7 11 1h8q3-8 11-1 3 9-3 14-1 13-12 13T8 23Q2 18 5 9z" fill="#B0144C"/><circle cx="15" cy="20" r="2.2" fill="#fff"/><circle cx="25" cy="20" r="2.2" fill="#fff"/><path d="M16 26h8l-4 4z" fill="#fff"/></svg>Jarbox</a>
+  <nav aria-label="Hlavní"><a href="#umime">Co umíme</a><a href="#hotel">Hlídání doma</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="btn" href="tel:+420604527512">Zavolat</a>
+</header>
+<section class="scena" id="top">
+  <div class="text">
+    <h1>Někde pod tou srstí je váš pes</h1>
+    <p>Stříháme, koupeme a trimujeme psy všech velikostí v Bystřici pod Hostýnem. Vlídně a bez uklidňujících přípravků.</p>
+    <span id="stav" role="status">Vezměte si nůžky a přejeďte mi po srsti.</span>
+    <div class="pult"><button class="btn" id="cely" type="button">Ostříhat celého</button><button class="btn b" id="zpet" type="button">Nechat narůst</button></div>
+  </div>
+  <canvas id="pes" width="1320" height="1320" role="img" aria-label="Chlupatý pes, kterého ostříháte tahem myši nebo prstu"></canvas>
+</section>
+</div></div>
+<main>
+<section class="umime w" id="umime">
+  <div class="sl"><h2>Od drápků po dobré vychování</h2></div>
+  <div>
+    <article class="sluzba"><h3>Úprava srsti</h3><p>Upravujeme psy, plemenné i neplemenné, a stříháme také kočky a králíky. Poradíme, jak o srst pečovat doma a jaké krmivo vybrat.</p><ul><li>stříhání</li><li>koupání</li><li>trimování</li><li>rozčesávání</li></ul></article>
+    <article class="sluzba"><h3>Drobná péče</h3><p>To, co se doma dělá těžko, zvládneme při jedné návštěvě.</p><ul><li>krácení drápků</li><li>čištění zubního kamene</li><li>depilace oušek</li><li>čištění análních žláz</li></ul></article>
+    <article class="sluzba"><h3>Domácí ubytování</h3><p>Odjíždíte na dovolenou nebo služebně? Postaráme se o pejsky, hlodavce i ptáky.</p></article>
+    <article class="sluzba"><h3>Výchova a základní výcvik</h3><p>Pro psy všech plemen. Poradíme vám a naučíme vás, jak na to.</p></article>
+  </div>
+</section>
+
+<section class="vyber" id="vyber"><div class="w">
+  <h2>Koho k nám přivedete?</h2>
+  <div class="zv" id="zv" role="group" aria-label="Zvíře"></div>
+  <div id="pece" role="group" aria-label="Péče"></div>
+  <div class="souhrn"><p id="veta" aria-live="polite"></p><button class="btn b" id="dal" type="button">Domluvit termín</button></div>
+</div></section>
+
+<section class="hotel" id="hotel"><div class="w">
+  <div><h2>U nás se spí v domě, ne v kotci</h2>
+    <p>Pejsci žijí s námi v rodinném domě a ven chodí čtyřikrát denně. K naší domácnosti patří boxeři už desítky let, takže návštěva rychle zapadne do smečky.</p>
+    <p>Nejdřív přijďte na zkušební pobyt. Seznámíme se a uvidíme, jestli se mu u nás líbí.</p>
+    <p>Pejsek by měl přijet vykoupaný, odblešený, odčervený a očkovaný. Agresivní psy nepřijímáme, háravé fenky jen po domluvě.</p></div>
+  <div class="kufr"><h3>Psí kufr na cestu</h3><div id="veci"></div><output id="sbaleno"></output></div>
+</div></section>
+
+<section class="fotky"><div class="w"><h2>Před stříháním a po něm</h2>
+  <div class="pack" id="pack"></div><p>Sem přijdou fotky vašich zakázek: ostříhaní pejsci, hosté z psího hotelu i vaši boxeři.</p></div></section>
+
+<section class="kon" id="kontakt"><div class="w g">
+  <div><h2>Termín domluvíme po telefonu</h2><a class="tel" href="tel:+420604527512">604 527 512</a>
+  <p><a href="mailto:jarbox@seznam.cz">jarbox@seznam.cz</a></p><p>Jarmila Nováková, Rusavská 98<br>768 61 Bystřice pod Hostýnem</p></div>
+  <form id="f"><label>Jméno<input required autocomplete="name"></label><label>Telefon<input type="tel" required autocomplete="tel"></label><label>O koho se máme postarat<textarea id="zprava" rows="4" required></textarea></label><button class="btn">Odeslat</button><p class="ok" id="ok" role="status" hidden></p></form>
+</div><footer><div class="w"><span>© 2026 Jarbox, Jarmila Nováková</span><span>Návrh připravila Tereweb.cz</span></div></footer></section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+/* pes ze srsti */
+const c=$('pes'),x=c.getContext('2d');x.scale(2,2);let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const CH=[],BARVY=['#D08F4B','#E3A562','#EDB878','#C27F3C'],SV=['#F8E3C4','#F3D5AC','#FFF1DC'];
+const el=(n,cx,cy,rx,ry,L,typ,sv)=>{for(let i=0;i<n;i++){const a=R()*6.283,r=Math.sqrt(R()),px=cx+Math.cos(a)*rx*r,py=cy+Math.sin(a)*ry*r;
+ let sm;if(typ==='hlava'){sm=Math.atan2(py-120,(px-330)*1.25);if(py<150)sm=Math.atan2(.55,(px-330)/90)}else if(typ==='ucho')sm=1.57+(px-cx)/160+(cx<330?.18:-.18);else if(typ==='cumak')sm=Math.atan2(py-330,(px-330)*1.3)+.0;else sm=1.57+(px-330)/420;
+ CH.push({px,py,sm:sm+(R()-.5)*.35,L:L*(.7+R()*.6),k:1,typ,b:(sv?SV:BARVY)[Math.floor(R()*(sv?3:4))],w:2.2+R()*2.4,o:(R()-.5)*18})}};
+el(1100,330,590,190,190,62,'hrud');el(330,330,610,85,150,60,'hrud',1);el(520,160,300,46,120,72,'ucho');el(520,500,300,46,120,72,'ucho');el(1500,330,265,158,150,66,'hlava');el(520,330,365,84,56,52,'cumak',1);
+const ofina=CH.filter(h=>h.typ==='hlava'&&h.py<238&&Math.abs(h.px-330)<135);ofina.forEach(h=>{h.of=1;h.L=78+R()*62;h.sm=1.57+(h.px-330)/260+(R()-.5)*.3});
+CH.sort((a,b)=>a.py-b.py);
+let kousky=[],kraf=0;
+function vlas(h){const l=h.of?18+(h.L-18)*h.k:13+(h.L-13)*h.k,ex=h.px+Math.cos(h.sm)*l,ey=h.py+Math.sin(h.sm)*l;x.strokeStyle=h.b;x.lineWidth=h.w;x.beginPath();x.moveTo(h.px,h.py);x.quadraticCurveTo((h.px+ex)/2+h.o*h.k,(h.py+ey)/2,ex,ey);x.stroke()}
+function e(cx,cy,rx,ry,f){x.fillStyle=f;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill()}
+function maluj(){x.clearRect(0,0,660,660);x.lineCap='round';
+ e(330,590,188,188,'#D08F4B');CH.forEach(h=>h.typ==='hrud'&&vlas(h));
+ if(hotovo()>84){x.fillStyle='#B0144C';x.beginPath();x.moveTo(330,478);x.lineTo(262,446);x.lineTo(262,514);x.lineTo(330,484);x.lineTo(398,514);x.lineTo(398,446);x.fill();e(330,481,15,15,'#7d0a35')}
+ e(330,265,156,148,'#D9994F');CH.forEach(h=>h.typ==='hlava'&&!h.of&&vlas(h));
+ e(160,300,44,118,'#B87436');e(500,300,44,118,'#B87436');CH.forEach(h=>h.typ==='ucho'&&vlas(h));
+ for(const s of[-1,1]){e(330+s*62,262,23,26,'#fff');e(330+s*60,265,17,20,'#32101F');e(330+s*60+6,257,5.5,6,'#fff')}
+ e(330,365,84,56,'#F8E3C4');CH.forEach(h=>h.typ==='cumak'&&vlas(h));
+ if(hotovo()>84){x.fillStyle='#E0557F';x.beginPath();x.roundRect(311,392,38,52,[4,4,19,19]);x.fill()}
+ x.strokeStyle='#32101F';x.lineWidth=6;x.beginPath();x.moveTo(330,350);x.lineTo(330,382);x.moveTo(280,376);x.quadraticCurveTo(306,406,330,382);x.quadraticCurveTo(354,406,380,376);x.stroke();
+ e(330,336,33,23,'#32101F');e(320,328,9,5,'#7b5868');
+ CH.forEach(h=>h.of&&vlas(h));
+ kousky.forEach(k=>{x.strokeStyle=k.b;x.lineWidth=3;x.beginPath();x.moveTo(k.x,k.y);x.lineTo(k.x+Math.cos(k.a)*20,k.y+Math.sin(k.a)*20);x.stroke()})}
+let pc=0;function hotovo(){return pc}
+function spocti(){pc=Math.round(CH.reduce((s,h)=>s+(1-h.k),0)/CH.length*100)}
+const tich=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function smycka(){kousky.forEach(k=>{k.y+=k.v;k.v+=.35;k.a+=.09});kousky=kousky.filter(k=>k.y<680);maluj();if(kousky.length)kraf=requestAnimationFrame(smycka);else kraf=0}
+function rozjed(){if(!kraf)kraf=requestAnimationFrame(smycka)}
+function rekni(){$('stav').textContent=pc<2?'Vezměte si nůžky a přejeďte mi po srsti.':pc<40?`Ostříháno ${pc} %. To lechtá!`:pc<85?`Ostříháno ${pc} %. Konečně vidím.`:'Hotovo. A teď ještě drápky?'}
+function strihej(ev){const b=c.getBoundingClientRect(),m=660/b.width,px=(ev.clientX-b.x)*m,py=(ev.clientY-b.y)*m;let n=0;CH.forEach(h=>{if(h.k<.05)return;const tx=h.px+Math.cos(h.sm)*h.L*h.k*.5,ty=h.py+Math.sin(h.sm)*h.L*h.k*.5;if(Math.min(Math.hypot(px-h.px,py-h.py),Math.hypot(px-tx,py-ty))<46){h.k=0;if(!tich&&n++%5===0&&kousky.length<150)kousky.push({x:tx,y:ty,v:-1-R()*2,a:R()*6,b:h.b})}});spocti();rekni();rozjed()}
+c.onpointerdown=strihej;c.onpointermove=strihej;
+$('cely').onclick=()=>{CH.forEach((h,i)=>{if(h.k&&!tich&&i%16===0)kousky.push({x:h.px,y:h.py,v:-2-R()*3,a:R()*6,b:h.b});h.k=0});spocti();rekni();rozjed()};
+$('zpet').onclick=()=>{CH.forEach(h=>h.k=1);spocti();rekni();rozjed()};maluj();
+/* výběr */
+const hl='#E3A562',tm='#32101F',Z={
+ Pes:[['stříhání','koupání','trimování','krácení drápků','čištění zubního kamene','ubytování','výcvik'],`<path d="M18 22q14-10 20 2h24q6-12 20-2 4 20-8 30-2 32-24 32T26 52Q14 42 18 22z" fill="${hl}"/><circle cx="39" cy="46" r="4" fill="${tm}"/><circle cx="61" cy="46" r="4" fill="${tm}"/><ellipse cx="50" cy="62" rx="8" ry="6" fill="${tm}"/>`],
+ Kočka:[['stříhání'],`<path d="M20 14 40 28h20l20-14v44q0 26-30 26T20 58z" fill="#D8CBD2"/><circle cx="38" cy="48" r="4" fill="${tm}"/><circle cx="62" cy="48" r="4" fill="${tm}"/><path d="M45 58h10l-5 6z" fill="#B0144C"/><path d="M8 56l20 3M8 68l20-4M92 56l-20 3M92 68l-20-4" stroke="#D8CBD2" stroke-width="3"/>`],
+ Králík:[['stříhání'],`<ellipse cx="38" cy="26" rx="9" ry="24" fill="#fff"/><ellipse cx="62" cy="26" rx="9" ry="24" fill="#fff"/><ellipse cx="38" cy="28" rx="4" ry="16" fill="#f0a9c0"/><ellipse cx="62" cy="28" rx="4" ry="16" fill="#f0a9c0"/><circle cx="50" cy="62" r="26" fill="#fff"/><circle cx="41" cy="58" r="4" fill="${tm}"/><circle cx="59" cy="58" r="4" fill="${tm}"/><path d="M45 67h10l-5 6z" fill="#B0144C"/>`],
+ Hlodavec:[['ubytování'],`<circle cx="26" cy="32" r="13" fill="#A9714A"/><circle cx="74" cy="32" r="13" fill="#A9714A"/><ellipse cx="50" cy="56" rx="36" ry="30" fill="#C98E5F"/><ellipse cx="50" cy="66" rx="20" ry="14" fill="#fff"/><circle cx="37" cy="50" r="4" fill="${tm}"/><circle cx="63" cy="50" r="4" fill="${tm}"/><circle cx="50" cy="61" r="4.5" fill="#B0144C"/>`],
+ Pták:[['ubytování'],`<path d="M22 84Q14 20 52 16q30 0 28 34-4 34-40 34z" fill="#7CC36B"/><path d="M26 80Q24 52 50 50q4 26-24 30z" fill="#4E9A48"/><circle cx="60" cy="36" r="5" fill="${tm}"/><path d="M76 34q18 6 4 22l-8-6z" fill="#FFC24A"/>`]};
+let kdo='Pes',co=new Set(['stříhání']);const TV={Pes:'psa',Kočka:'kočku',Králík:'králíka',Hlodavec:'hlodavce',Pták:'ptáka'};
+const veta=()=>co.size?`Přivedeme ${TV[kdo]}. Potřebujeme: ${[...co].join(', ')}.`:`Přivedeme ${TV[kdo]}. Vyberte ještě, s čím pomoct.`;
+$('zv').innerHTML=Object.keys(Z).map(k=>`<button type="button" data-k="${k}"><svg viewBox="0 0 100 92" aria-hidden="true">${Z[k][1]}</svg>${k}</button>`).join('');
+function v(){document.querySelectorAll('#zv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kdo));document.querySelectorAll('#pece button').forEach(b=>b.setAttribute('aria-pressed',co.has(b.textContent)));$('veta').textContent=veta()}
+function pece(){$('pece').innerHTML=Z[kdo][0].map(s=>`<button type="button">${s}</button>`).join('');document.querySelectorAll('#pece button').forEach(b=>b.onclick=()=>{const s=b.textContent;co.has(s)?co.delete(s):co.add(s);v()});v()}
+document.querySelectorAll('#zv button').forEach(b=>b.onclick=()=>{kdo=b.dataset.k;co=new Set([Z[kdo][0][0]]);pece()});pece();
+$('dal').onclick=()=>{$('zprava').value=veta();$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+/* kufr */
+$('veci').innerHTML=['Očkovací průkaz nebo pas','Oblíbená hračka','Pelíšek nebo deka','Krmení','Léky a vitamíny, pokud je užívá'].map(t=>`<label><input type="checkbox">${t}</label>`).join('');
+const kuf=()=>{const n=document.querySelectorAll('#veci :checked').length;$('sbaleno').textContent=n===5?'Sbaleno, můžeme vyrazit.':`Sbaleno ${n} z 5`};$('veci').onchange=kuf;kuf();
+$('pack').innerHTML=['Pes','Kočka','Králík'].map(k=>`<div><svg viewBox="0 0 100 92" aria-hidden="true">${Z[k][1]}</svg></div>`).join('');
+$('f').onsubmit=ev=>{ev.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=jarmila-novakova-jarbox&t='+Date.now();}catch(e){}})();</script>
+</body></html>

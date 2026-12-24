@@ -2234,5 +2234,100 @@
     "hero": "splývající měděné prameny přes pravou polovinu, do kterých se zapíchnou květy a perličky",
     "interakce": "zkuste si svatební účes: tvar, barva vlasů a ozdoba, SVG náhled zezadu v obloukovém zrcadle, přenos do objednávky",
     "layout": "cop jako předěl, řádky služeb s pramínky vlasů, vodní sekce s kruhy, zrcadla se žárovkami jako galerie"
+  },
+  {
+    "slug": "kukucka-taxi",
+    "datum": "2026-12-24",
+    "obor": "taxi služba, odvoz na Svatý Hostýn",
+    "pisma": [
+      "Rowdies",
+      "Hind Madurai"
+    ],
+    "paleta": [
+      "#143F36",
+      "#CDEBDD",
+      "#C9213A",
+      "#FFD54A",
+      "#7A4526"
+    ],
+    "hero": "mátová plocha, vpravo velké kukačkové hodiny s kyvadlem TAXI, z dvířek vyskočí kukačka",
+    "interakce": "natahování hodin: tažení ručiček nebo posuvník nastaví čas odjezdu, v noci ztmavne pozadí, odkud a kam, hotová SMS nebo přenos do poptávky",
+    "layout": "lístek přímo v hero, zelená sekce 3 sloupce nad kopcem s bazilikou a serpentinou, žlutá natočená cedule Nonstop vedle řádků, galerie ve tvaru hodinových domečků, bílý kontakt"
+  },
+  {
+    "slug": "jarmila-novakova-jarbox",
+    "datum": "2026-12-24",
+    "obor": "psí salon, domácí ubytování a výcvik psů",
+    "pisma": [
+      "Grandstander",
+      "Nunito"
+    ],
+    "paleta": [
+      "#32101F",
+      "#B0144C",
+      "#BFDDF5",
+      "#E3A562",
+      "#F1F6FB"
+    ],
+    "hero": "světle modrá plocha s velkým chlupatým psem z tisíců vláken na canvasu, nadpis vlevo",
+    "interakce": "stříhání psa tahem myši nebo prstu, z rozcuchaného psa vykouknou oči a motýlek; navíc výběr zvířete a péče a balení psího kufru",
+    "layout": "sticky nadpis vedle služeb s linkami, malinová sekce s 5 zvířaty, kufr s odškrtáváním, galerie organických tvarů, tmavý kontakt s bílým formulářem"
+  },
+  {
+    "slug": "jaromir-lidmila",
+    "datum": "2026-12-24",
+    "obor": "stavba, opravy a rekonstrukce jednoúčelových strojů",
+    "pisma": [
+      "Saira Stencil One",
+      "Ubuntu"
+    ],
+    "paleta": [
+      "#0B7F84",
+      "#22262D",
+      "#FFB020",
+      "#AEB8C0",
+      "#EDF0F2"
+    ],
+    "hero": "tyrkysová plocha s obřím šablonovým verzálkovým nadpisem, pod ním celošířková běžící montážní linka",
+    "interakce": "skládačka stroje: 8 zapínatelných operací přestaví linku v hero, posuvník taktu počítá kusy za hodinu, přenos zadání do poptávky",
+    "layout": "tmavý ovládací pult pod linkou, 3 celošířkové sloupce s ilustrací, šestihranné kroky, dlaždicová galerie z dílny, kontakt jako výrobní štítek"
+  },
+  {
+    "slug": "geotom",
+    "datum": "2026-12-24",
+    "obor": "geodetická kancelář",
+    "pisma": [
+      "Gantari",
+      "Overpass Mono"
+    ],
+    "paleta": [
+      "#0E3A58",
+      "#8DB63C",
+      "#D81463",
+      "#E4EEF3",
+      "#FFFFFF"
+    ],
+    "hero": "celoplošná krajina s kopci, po které jezdí zvětšující dalekohled totální stanice s odečtem úhlů",
+    "interakce": "posouvání mezníků pozemku myší nebo šipkami, živé délky stran a výměry, dělicí čára na dva díly, přenos do poptávky",
+    "layout": "nivelační lať podél seznamu služeb, zelená sekce s plánkem a panelem výměr, triangulační síť měst na modré, čárkovaná trasa 3 kroků, pás galerie, bílý kontakt"
+  },
+  {
+    "slug": "ponytrans",
+    "datum": "2026-12-24",
+    "obor": "mezinárodní nákladní autodoprava",
+    "pisma": [
+      "Krona One",
+      "Sen"
+    ],
+    "paleta": [
+      "#35176B",
+      "#FF6A55",
+      "#D8CEFF",
+      "#D6F267",
+      "#170A30"
+    ],
+    "hero": "fialkový split: vlevo široký nadpis a tmavá karta jízdy, vpravo tečkovaná mapa Evropy s oranžovou trasou a jedoucím autem",
+    "interakce": "výběr cíle na mapě nebo v seznamu, auto dojede do města, vzdálenost vzdušnou čarou, dodávka nebo kamion, přenos do poptávky",
+    "layout": "služby na plachtě kamionu přes celou šířku, limetkový nákladní list jako tabulka, galerie ve tvaru zrcátek a čelního skla, fialový kontakt"
   }
 ]

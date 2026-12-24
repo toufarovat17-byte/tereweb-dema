@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GEOTOM s.r.o. – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Geodetická kancelář v Bystřici pod Hostýnem: geometrické plány, vytyčení hranic a staveb, zaměření sítí, zápisy do katastru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gantari:wght@400;500;700;800;900&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--modra:#0E3A58;--trava:#8DB63C;--sprej:#D81463;--mlha:#E4EEF3;--list:#fff;--hlina:#5B6E2B}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.08rem/1.6 Gantari,sans-serif;color:var(--modra);background:var(--list)}
+h1,h2,h3{font-weight:900;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3.4rem)}h3{font-size:1.35rem;letter-spacing:-.01em}
+.m{font-family:"Overpass Mono",monospace;letter-spacing:0}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sprej);outline-offset:3px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--sprej);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;background:var(--sprej);color:#fff;font-weight:700;padding:.5rem 1.4rem;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ae0b4d}
+
+.hero{position:relative;height:min(820px,94vh);min-height:640px;overflow:hidden;background:#cfe3ec;touch-action:pan-y}
+#pano{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;z-index:2;pointer-events:none}.hero a{pointer-events:auto}
+header{display:flex;align-items:center;gap:1.6rem;padding:1.2rem 0}
+.logo{display:flex;gap:.6rem;align-items:center;font-weight:900;font-size:1.5rem;text-decoration:none;margin-right:auto}
+.logo svg{width:44px}
+header nav{display:flex;gap:1.4rem}header nav a{text-decoration:none;font-weight:700}header nav a:hover{text-decoration:underline}
+h1{font-size:clamp(2.7rem,7vw,5.7rem);max-width:10.5em;padding-top:1.6rem}
+.hero p{font-size:1.2rem;max-width:29em;margin-top:1rem;font-weight:500}
+#odecet{position:absolute;left:0;bottom:0;z-index:3;background:var(--modra);color:#fff;padding:.8rem 1.3rem;font-size:.95rem;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;pointer-events:none}
+
+.umime{padding:5.5rem 0}
+.lat{display:grid;grid-template-columns:76px 1fr;gap:clamp(1.4rem,5vw,5rem);margin-top:2.6rem}
+.lat>svg{width:76px;height:100%;border:2px solid var(--modra)}
+.sk{display:grid;grid-template-columns:4fr 7fr;gap:1rem 3rem;padding:1.6rem 0 2.6rem;border-top:4px solid var(--modra)}
+.sk h3{font-size:1.75rem}
+.sk ul{padding:0;list-style:none}.sk li{padding:.45rem 0;border-bottom:1px solid #b9cbd5}.sk li:last-child{border:0}
+
+.pozemek{background:var(--trava);padding:4.5rem 0}
+.pozemek .g{display:grid;grid-template-columns:8fr 4fr;margin-top:2rem;background:#fff}
+#plan{width:100%;display:block;background:var(--mlha);touch-action:pan-y}
+#plan .b{cursor:grab;touch-action:none}#plan .b:focus-visible{outline:none}#plan .b:focus-visible circle:first-child{stroke:var(--modra);stroke-width:5;fill:#fff}
+.vysl{padding:1.8rem}
+.vysl dl{display:grid;gap:.1rem}.vysl dt{font-weight:500}.vysl dd{margin:0 0 .8rem;font-size:1.75rem;font-weight:600}
+.vysl dd.v{font-size:clamp(2.1rem,3.4vw,2.8rem)}
+input[type=range]{width:100%;height:36px;accent-color:var(--sprej)}
+.prep{display:flex;gap:.7rem;align-items:center;font-weight:700;margin-bottom:.6rem;cursor:pointer}.prep input{width:22px;height:22px;accent-color:var(--sprej)}
+.vysl .btn{width:100%;margin-top:.7rem}
+.pozemek .pozn{margin-top:1rem;max-width:48em;font-weight:500}
+
+.kde{background:var(--modra);color:#fff;padding:5rem 0}
+.kde .w{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.kde p{margin-top:1.1rem;max-width:32em}.kde svg{width:100%}
+.kde :focus-visible{outline-color:#fff}
+.postup{padding:5rem 0}
+.postup .r{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2.4rem}
+.postup .r div{padding:2rem 2rem 0 0;border-top:3px dashed var(--sprej);position:relative}
+.postup .r div::before{content:"";position:absolute;top:-13px;left:0;width:22px;height:22px;background:#fff;border:5px solid var(--sprej)}
+.postup h3{margin-bottom:.4rem}
+.teren{background:var(--mlha);padding:4.5rem 0}
+.pas{display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:12px;margin:2rem 0 1rem}
+.pas svg{width:100%;height:240px;display:block}
+.kon{padding:5rem 0}
+.kon .w{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.tel{font-size:clamp(2.1rem,4.4vw,3.3rem);font-weight:900;letter-spacing:-.03em;color:var(--sprej);text-decoration:none;display:block;margin:1rem 0 .8rem;white-space:nowrap}
+.kon dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.4rem}.kon dt{font-weight:700}.kon dd{margin:0}
+form{display:grid;gap:.9rem;align-content:start}form label{font-weight:700}
+form input,form textarea{width:100%;border:2px solid var(--modra);border-radius:4px;padding:.55rem .8rem;min-height:48px;margin-top:.2rem;background:#fff}
+.ok{background:var(--mlha);border-left:6px solid var(--trava);padding:.8rem 1rem;font-weight:500}
+footer{background:var(--modra);color:#fff;padding:1.4rem 0}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:900px){header nav{display:none}.pozemek .g,.kde .w,.kon .w{grid-template-columns:1fr;gap:2rem}.pozemek .g{gap:0}.sk{grid-template-columns:1fr}.postup .r{grid-template-columns:1fr}.postup .r div{border-top:0;border-left:3px dashed var(--sprej);padding:0 0 1.8rem 2rem}.postup .r div::before{top:0;left:-13px}.pas{grid-template-columns:2fr 1fr}.pas svg{height:180px}.pas svg:nth-child(3){order:4}}
+@media(max-width:560px){.w{width:calc(100% - 32px)}.lat{grid-template-columns:34px 1fr}.lat>svg{width:34px}.hero{height:auto;min-height:760px}#odecet{font-size:.84rem;right:0}header .btn{padding:.4rem 1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>GEOTOM s.r.o.</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<section class="hero" id="top">
+<svg id="pano" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<g id="kraj">
+ <path d="M-200-200h1800v1200H-200z" fill="#D6E8F0"/>
+ <path d="M-200 500Q100 330 330 420T760 350Q900 300 1010 360T1330 330T1700 420V900H-200z" fill="#9DBFCC"/>
+ <path d="M-200 560Q120 440 420 530T900 430Q1010 390 1120 460T1700 500V900H-200z" fill="#6C9A7B"/>
+ <g transform="translate(958 380)"><path d="M0 38V18h50v20z" fill="#fff"/><path d="M12 18q13-26 26 0zM-4 38V6h9v32zM45 38V6h9v32z" fill="#fff"/><path d="M-6 7 0-4l7 11zM43 7l7-11 6 11z" fill="#D81463"/></g>
+ <path d="M-200 640Q300 540 700 600T1700 580V900H-200z" fill="#8DB63C"/>
+ <path d="M-200 720Q400 610 900 680T1700 650V900H-200z" fill="#A9CC5B"/>
+ <path d="M500 900 760 636M900 900 830 640M1300 900 980 634" stroke="#6E9229" stroke-width="3" fill="none"/>
+ <g fill="#3F6B3E"><circle cx="1130" cy="590" r="26"/><circle cx="1164" cy="580" r="34"/><circle cx="1204" cy="592" r="24"/><circle cx="90" cy="606" r="30"/><circle cx="130" cy="614" r="22"/><circle cx="560" cy="592" r="18"/></g>
+ <g transform="translate(640 556)"><path d="M0 60V24h80v36z" fill="#fff"/><path d="M-8 26 14 0h54l20 26z" fill="#B7472F"/><path d="M12 34h14v12H12zM54 34h14v12H54z" fill="#0E3A58"/><path d="M34 60V36h12v24z" fill="#5B6E2B"/></g>
+ <g id="mez1" transform="translate(826 640)"><path d="M-9 14V-8H9v22z" fill="#fff" stroke="#0E3A58" stroke-width="2"/><path d="M-5-2H5M0-7V3" stroke="#D81463" stroke-width="2.5"/></g>
+ <g transform="translate(1010 676)"><path d="M0 60V-60" stroke="#fff" stroke-width="7"/><path d="M0 60V-60" stroke="#D81463" stroke-width="7" stroke-dasharray="16 16"/><circle cy="-66" r="11" fill="#FFD23F" stroke="#0E3A58" stroke-width="4"/></g>
+</g>
+<clipPath id="cl"><circle id="cc" r="150"/></clipPath></defs>
+<use href="#kraj"/><path d="M0 0h1400v800H0z" fill="#E4EEF3" opacity=".4"/>
+<g clip-path="url(#cl)"><use href="#kraj" id="zoom"/></g>
+<g id="kriz" fill="none"><circle r="156" stroke="#0E3A58" stroke-width="16"/><circle r="147" stroke="#fff" stroke-width="2"/><path d="M-146 0H-14M14 0H146M0-146V-14M0 14V146" stroke="#0E3A58" stroke-width="2"/><path d="M-60-8V8M60-8V8M-8-60H8M-8 60H8" stroke="#0E3A58" stroke-width="2"/><circle id="ter" r="7" stroke="#D81463" stroke-width="3"/></g>
+</svg>
+<div class="w">
+<header><a class="logo" href="#top"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#0E3A58"/><path d="M4 26q18-12 36 0-4 15-18 15T4 26z" fill="#8DB63C"/><path d="M22 0v14M22 30v14M0 22h14M30 22h14" stroke="#fff" stroke-width="3"/><circle cx="22" cy="22" r="4" fill="#fff"/></svg>GEOTOM</a>
+<nav aria-label="Hlavní"><a href="#umime">Služby</a><a href="#pozemek">Změřte si pozemek</a><a href="#kontakt">Kontakt</a></nav><a class="btn" href="tel:+420604773611">Zavolat</a></header>
+<h1>Víme, kde přesně končí váš pozemek</h1>
+<p>Geodetická kancelář v Bystřici pod Hostýnem. Měříme od roku 1994, v terénu i v papírech.</p>
+</div>
+<div id="odecet" class="m"><span id="hz"></span><span id="vz"></span><span id="cil"></span></div>
+</section>
+<main>
+<section class="umime" id="umime"><div class="w"><h2>Od mezníku po zápis v katastru</h2>
+<div class="lat"><svg aria-hidden="true"><defs><pattern id="e" width="76" height="120" patternUnits="userSpaceOnUse"><path d="M0 0h76v120H0z" fill="#fff"/><path d="M0 0h38v12H12v12h26v12H12v12h26v12H0zM38 60h38v12H50v12h26v12H50v12h26v12H38z" fill="#D81463"/></pattern></defs><rect width="100%" height="100%" fill="url(#e)"/></svg>
+<div>
+<div class="sk"><h3>Katastr nemovitostí</h3><ul><li>geometrické plány pro rozdělení pozemku</li><li>geometrické plány pro zápis budov a věcná břemena</li><li>vytyčení a zpřesnění hranic pozemků</li></ul></div>
+<div class="sk"><h3>Stavby a sítě</h3><ul><li>výškopis a polohopis pro projekt</li><li>vytyčení staveb a inženýrských sítí</li><li>kontrolní měření během výstavby</li><li>zaměření skutečného provedení staveb a sítí</li><li>měření posunů a sledování deformací</li></ul></div>
+<div class="sk" style="padding-bottom:0"><h3>Papíry a poradenství</h3><ul><li>zajištění kupních, darovacích a dalších smluv</li><li>pomoc se vkladem a zápisem do katastru</li></ul></div>
+</div></div></div></section>
+
+<section class="pozemek" id="pozemek"><div class="w"><h2>Posuňte mezníky a rozdělte pozemek</h2>
+<div class="g"><svg id="plan" viewBox="0 0 760 500" aria-label="Plánek pozemku s posuvnými mezníky"></svg>
+<div class="vysl"><label class="prep"><input type="checkbox" id="del" checked>Rozdělit na dva</label><label for="rez">Poloha dělicí čáry</label><input type="range" id="rez" min="0" max="100" value="55">
+<dl class="m"><dt id="d1">Díl A</dt><dd class="v" id="a"></dd><dt id="d2">Díl B</dt><dd class="v" id="b"></dd><dt>Obvod celku</dt><dd id="o"></dd></dl><button class="btn" id="dal" type="button">Chci to změřit doopravdy</button></div></div>
+<p class="pozn">Mezníky posunete myší, prstem nebo šipkami na klávesnici. Plánek je jen na hraní, skutečné hranice zaměříme v terénu.</p></div></section>
+
+<section class="kde"><div class="w"><div><h2>Kam jezdíme měřit</h2><p>Nejčastěji pracujeme v okolí Bystřice pod Hostýnem, Holešova, Hranic, Kroměříže a Přerova.</p><p>Máte pozemek jinde? Zavolejte, domluvíme se.</p></div><svg id="sit" viewBox="0 0 560 430" role="img" aria-label="Schéma měst: Bystřice pod Hostýnem, Holešov, Hranice, Kroměříž, Přerov"></svg></div></section>
+
+<section class="postup"><div class="w"><h2>Jak zakázka probíhá</h2><div class="r"><div><h3>Řeknete nám, co chystáte</h3><p>Prodej části zahrady, stavbu, nebo spor o plot. Hodí se číslo parcely a katastrální území.</p></div><div><h3>Přijedeme a zaměříme</h3><p>Na místě vyměříme, co je potřeba, a vysvětlíme vám, co jsme zjistili.</p></div><div><h3>Dotáhneme i papíry</h3><p>Zpracujeme podklady a na přání pomůžeme se smlouvami a zápisem do katastru.</p></div></div></div></section>
+
+<section class="teren"><div class="w"><h2>Z terénu</h2><div class="pas" aria-hidden="true">
+<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path d="M0 0h400v240H0z" fill="#9DBFCC"/><path d="M0 150q200-70 400 0v90H0z" fill="#8DB63C"/><path d="m200 110-46 120M200 110l46 120M200 110v120" stroke="#5B6E2B" stroke-width="9"/><path d="M172 48h56v62h-56z" fill="#0E3A58"/><circle cx="200" cy="78" r="17" fill="#E4EEF3"/><circle cx="200" cy="78" r="8" fill="#D81463"/></svg>
+<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice"><path d="M0 0h200v240H0z" fill="#8DB63C"/><path d="M66 200V90h68v110z" fill="#fff"/><path d="M82 118h36M100 100v36" stroke="#D81463" stroke-width="9"/></svg>
+<svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice"><path d="M0 0h200v240H0z" fill="#D81463"/><path d="M100 0v240" stroke="#fff" stroke-width="26"/><path d="M100 0v240" stroke="#0E3A58" stroke-width="26" stroke-dasharray="34 34"/></svg>
+<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice"><path d="M0 0h400v240H0z" fill="#0E3A58"/><path d="M60 180 120 50l130 20 90 90-120 40z" fill="none" stroke="#8DB63C" stroke-width="6"/><path d="M185 60 170 192" stroke="#fff" stroke-width="4" stroke-dasharray="12 9"/><g fill="#fff"><circle cx="60" cy="180" r="9"/><circle cx="120" cy="50" r="9"/><circle cx="250" cy="70" r="9"/><circle cx="340" cy="160" r="9"/><circle cx="220" cy="200" r="9"/></g></svg>
+</div><p>Sem přijdou fotky vašich zakázek: měření v terénu, stavby i přístroje.</p></div></section>
+
+<section class="kon" id="kontakt"><div class="w"><div><h2>Zavolejte, kde to má být</h2><a class="tel" href="tel:+420604773611">604 773 611</a>
+<dl><dt>Pevná linka</dt><dd><a href="tel:+420573378052">573 378 052</a></dd><dt>E-mail</dt><dd><a href="mailto:geotom@seznam.cz">geotom@seznam.cz</a></dd><dt>Jednatel</dt><dd>Ing. Radek Vitámvás</dd><dt>Kancelář</dt><dd>Mlýnská 635<br>768 61 Bystřice pod Hostýnem</dd><dt>IČO</dt><dd>03583562</dd></dl></div>
+<form id="f"><label>Jméno<input required autocomplete="name"></label><label>Telefon<input type="tel" required autocomplete="tel"></label><label>Obec a číslo parcely<input></label><label>Co potřebujete<textarea id="zprava" rows="4" required></textarea></label><button class="btn">Odeslat poptávku</button><p class="ok" id="ok" role="status" hidden></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 GEOTOM s.r.o.</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),cs=(n,d=0)=>n.toLocaleString('cs',{minimumFractionDigits:d,maximumFractionDigits:d});
+/* dalekohled */
+const pano=$('pano'),Z=2.1;let hx=1010,hy=560;
+function mir(x,y){hx=x;hy=y;$('cc').setAttribute('cx',x);$('cc').setAttribute('cy',y);$('zoom').setAttribute('transform',`translate(${x*(1-Z)} ${y*(1-Z)}) scale(${Z})`);$('kriz').setAttribute('transform',`translate(${x} ${y})`);
+ $('hz').textContent='Hz '+cs((x/1400*90+155)%400,4)+' g';$('vz').textContent='V '+cs(100+(y-480)/22,4)+' g';
+ const c=[[826,640,'mezník'],[1010,610,'odrazný hranol'],[983,395,'Svatý Hostýn'],[680,585,'roh domu']].find(c=>Math.hypot(c[0]-x,c[1]-y)<26);$('cil').textContent=c?'Cíl: '+c[2]:'Hledejte mezník v trávě';$('ter').setAttribute('fill',c?'#D81463':'none')}
+const hero=document.querySelector('.hero');let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const kam=e=>{auto=false;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(pano.getScreenCTM().inverse());mir(p.x,Math.max(120,Math.min(740,p.y)))};
+hero.addEventListener('pointermove',kam);hero.addEventListener('pointerdown',kam);
+const uzko=innerWidth<700;let t0=0;const A=uzko?[640,585]:[983,470],B=uzko?[826,640]:[1010,610];
+mir(...B);if(auto){mir(...A);requestAnimationFrame(function k(t){t0=t0||t;if(!auto)return;const u=Math.min(1,Math.max(0,(t-t0-500)/1800)),q=u*u*(3-2*u);mir(A[0]+(B[0]-A[0])*q,A[1]+(B[1]-A[1])*q);if(u<1)requestAnimationFrame(k)})}
+/* pozemek, 10 bodů = 1 metr */
+let P=[[110,130],[380,70],[660,150],[610,420],[190,430]];const plan=$('plan');
+const pl=q=>Math.abs(q.reduce((s,[x,y],i)=>{const [a,b]=q[(i+1)%q.length];return s+x*b-a*y},0))/200;
+const rozd=(q,c,l)=>{const o=[];q.forEach((p,i)=>{const n=q[(i+1)%q.length],a=l?p[0]<=c:p[0]>=c,b=l?n[0]<=c:n[0]>=c;if(a)o.push(p);if(a!==b){const t=(c-p[0])/(n[0]-p[0]);o.push([c,p[1]+t*(n[1]-p[1])])}});return o};
+const teziste=q=>[q.reduce((s,p)=>s+p[0],0)/q.length,q.reduce((s,p)=>s+p[1],0)/q.length];
+let D=null,plany={};
+function kresli(){const min=Math.min(...P.map(p=>p[0])),max=Math.max(...P.map(p=>p[0])),c=min+(max-min)*(.1+.8*$('rez').value/100),del=$('del').checked;const A=del?rozd(P,c,1):P,B=del?rozd(P,c,0):[];const pt=q=>q.map(p=>p.join()).join(' ');
+ let h=del?`<polygon points="${pt(A)}" fill="#cfe2a4"/><polygon points="${pt(B)}" fill="#fff"/>`:`<polygon points="${pt(P)}" fill="#cfe2a4"/>`;
+ h+=`<polygon points="${pt(P)}" fill="none" stroke="#0E3A58" stroke-width="4"/>`;
+ if(del){const r=A.filter(p=>Math.abs(p[0]-c)<.01).map(p=>p[1]);h+=`<path d="M${c} ${Math.min(...r)}V${Math.max(...r)}" stroke="#D81463" stroke-width="4" stroke-dasharray="14 8"/>`;[[A,'A'],[B,'B']].forEach(([q,n])=>{const [x,y]=teziste(q);h+=`<text x="${x}" y="${y+16}" text-anchor="middle" font-family="Gantari" font-weight="900" font-size="46" fill="#0E3A58">${n}</text>`})}
+ const T=teziste(P);let ob=0;P.forEach((p,i)=>{const n=P[(i+1)%P.length],d=Math.hypot(n[0]-p[0],n[1]-p[1])/10;ob+=d;let mx=(p[0]+n[0])/2,my=(p[1]+n[1])/2,vx=mx-T[0],vy=my-T[1],l=Math.hypot(vx,vy)||1;h+=`<text x="${mx+vx/l*(uzko?66:52)}" y="${my+vy/l*(uzko?30:24)+6}" text-anchor="middle" font-family="Overpass Mono" font-weight="600" font-size="${uzko?25:18}" fill="#0E3A58">${cs(d,2)} m</text>`});
+ $('kresba').innerHTML=h;P.forEach((p,i)=>{const b=$('b'+i);b.setAttribute('transform',`translate(${p})`);b.setAttribute('aria-label',`Mezník ${i+1}, posun šipkami`)});
+ const a=Math.round(pl(A)),b=del?Math.round(pl(B)):0;$('d1').textContent=del?'Díl A':'Výměra';$('a').textContent=cs(a)+' m²';$('d2').hidden=$('b').hidden=!del;$('b').textContent=cs(b)+' m²';$('o').textContent=cs(ob,2)+' m';$('rez').disabled=!del;plany={a,b,del}}
+plan.innerHTML='<defs><pattern id="mr" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#bed2dc"/></pattern></defs><path d="M0 0h760v500H0z" fill="url(#mr)"/><g id="kresba"></g>'+P.map((_,i)=>`<g class="b" id="b${i}" tabindex="0" role="button"><circle r="24" fill="transparent"/><path d="M-10-10h20v20h-20z" fill="#D81463" stroke="#fff" stroke-width="3"/></g>`).join('');
+const mez=(i,x,y)=>{const z=P[i];P[i]=[Math.max(40,Math.min(720,Math.round(x))),Math.max(40,Math.min(460,Math.round(y)))];
+ const kr=(a,b,c,d)=>{const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0};const n=P.length;for(let a=0;a<n;a++)for(let b=a+2;b<n;b++){if(a===0&&b===n-1)continue;if(kr(P[a],P[a+1],P[b],P[(b+1)%n])){P[i]=z;return}}kresli()};
+P.forEach((_,i)=>{const b=$('b'+i);b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);D=i;e.preventDefault()};b.onpointermove=e=>{if(D!==i)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(plan.getScreenCTM().inverse());mez(i,p.x,p.y)};b.onpointerup=b.onpointercancel=()=>D=null;
+ b.onkeydown=e=>{const v={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(v){e.preventDefault();mez(i,P[i][0]+v[0],P[i][1]+v[1])}}});
+$('rez').oninput=$('del').onchange=kresli;kresli();
+$('dal').onclick=()=>{$('zprava').value=plany.del?`Chci rozdělit pozemek na dva díly, přibližně ${cs(plany.a)} m² a ${cs(plany.b)} m².`:`Potřebuji zaměřit pozemek o výměře přibližně ${cs(plany.a)} m².`;$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+/* síť měst podle skutečné polohy */
+const M=[['Bystřice pod Hostýnem',49.399,17.674],['Holešov',49.333,17.578],['Hranice',49.548,17.735],['Kroměříž',49.298,17.393],['Přerov',49.455,17.451]].map(([n,a,o])=>[n,70+(o-17.393)*1020,40+(49.548-a)*1500*.92]);
+$('sit').innerHTML=[[0,1],[0,2],[0,4],[1,3],[1,4],[3,4],[2,4],[0,3]].map(([a,b])=>`<path d="M${M[a][1]} ${M[a][2]}L${M[b][1]} ${M[b][2]}" stroke="#5f8aa5" stroke-width="2"/>`).join('')+M.map(([n,x,y],i)=>`<path d="M${x} ${y-(i?13:20)}l${i?12:19} ${i?22:34}h-${i?24:38}z" fill="${i?'#8DB63C':'#D81463'}" stroke="#0E3A58" stroke-width="4"/><text x="${i===0?x+8:i===2?x-22:x+(i===1?24:22)}" y="${i===0?y+42:i===1?y+26:i===4?y-14:i===2?y+2:y+24}" text-anchor="${i===0?'middle':i===2?'end':'start'}" font-family="Gantari" font-weight="${i?700:900}" font-size="${i?21:23}" paint-order="stroke" stroke="#0E3A58" stroke-width="8" stroke-linejoin="round" fill="#fff">${n}</text>`).join('');
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=geotom&t='+Date.now();}catch(e){}})();</script>
+</body></html>

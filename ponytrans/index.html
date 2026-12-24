@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PonyTrans, s.r.o. – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Nákladní autodoprava kamiony i dodávkou po Česku a celé Evropě. PonyTrans, Bystřice pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Sen:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--svestka:#35176B;--koral:#FF6A55;--lila:#D8CEFF;--limeta:#D6F267;--noc:#170A30;--bila:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.06rem/1.6 Sen,sans-serif;color:var(--noc);background:var(--bila)}
+h1,h2,.k{font-family:"Krona One",sans-serif;font-weight:400;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.6vw,2.7rem)}h3{font-weight:800;font-size:1.25rem;line-height:1.25}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--svestka);outline-offset:3px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--noc);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.5rem 1.5rem;background:var(--svestka);color:#fff;font-weight:800;border:0;border-radius:0 18px 0 18px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--noc)}
+.hero{background:var(--lila);position:relative;overflow:hidden}
+header{display:flex;align-items:center;gap:1.7rem;padding:1.1rem 0;position:relative;z-index:3}
+.logo{display:flex;gap:.7rem;align-items:center;text-decoration:none;font-size:1.25rem;margin-right:auto}
+.logo svg{width:46px}
+header nav{display:flex;gap:1.5rem}header nav a{text-decoration:none;font-weight:700}header nav a:hover{text-decoration:underline}
+.jizda{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem;align-items:center;min-height:700px;padding:1.5rem 0 3.5rem}
+h1{font-size:clamp(2rem,4.35vw,3.7rem)}
+.jizda .u{font-size:1.18rem;margin:1.1rem 0 1.6rem;max-width:27em}
+.list{background:var(--noc);color:#fff;padding:1.5rem 1.6rem;border-radius:0 28px 0 28px;max-width:470px;position:relative;z-index:2}
+.list :focus-visible{outline-color:var(--limeta)}
+.list label{font-weight:700;display:block}
+select{width:100%;min-height:48px;background:#fff;color:var(--noc);border:0;padding:0 .8rem;font-weight:700;margin-top:.3rem}
+.km{font-size:clamp(2rem,3.4vw,2.8rem);color:var(--limeta);display:block;margin-top:1rem}
+.list small{font-size:.95rem;color:#d9d3e6;display:block}
+.auta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1.1rem 0}
+.auta button{background:#35176B;border:2px solid transparent;color:#fff;padding:.6rem;font-weight:700;cursor:pointer;min-height:92px}
+.auta svg{display:block;height:36px;margin:0 auto .35rem;max-width:100%}
+.auta button[aria-pressed=true]{border-color:var(--limeta);background:#4a2791}
+.list .btn{width:100%;background:var(--koral);color:var(--noc)}.list .btn:hover{background:#ff8b7a}
+#mapa{width:116%;margin:-60px 0 -90px -2%;display:block}
+#mapa .m{cursor:pointer}#mapa .m:hover circle:nth-child(2){fill:var(--koral)}#mapa text{pointer-events:none}
+
+.vozy{padding:5rem 0 0;background:#fff;overflow:hidden}
+.vozy .p{max-width:36em;margin-top:1rem}
+.naves{position:relative;margin-top:2.6rem}
+.plachta{background:repeating-linear-gradient(90deg,#FF6A55 0 118px,#ef5b46 118px 122px);margin-right:min(17vw,230px);display:grid;grid-template-columns:repeat(3,1fr);border:solid var(--noc);border-width:10px 10px 14px 0;margin-left:-40px;padding-left:max(40px,calc((100vw - 1200px)/2 + 40px))}
+.plachta div{padding:2.6rem 2rem 3.4rem 0;position:relative}
+.plachta h3{font-size:1.55rem;margin-bottom:.5rem}.plachta p{font-weight:500;max-width:19em}
+.kabina{position:absolute;right:8px;bottom:0;width:min(16vw,216px)}
+.kola{display:flex;gap:14px;padding-left:max(24px,calc((100vw - 1200px)/2));height:64px;margin-top:-16px;position:relative}
+.kola i{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,#D8CEFF 0 24%,#170A30 25%)}
+.kola i:last-child{position:absolute;right:min(9vw,120px)}
+.silnice{height:44px;background:var(--noc);margin-top:6px;background-image:linear-gradient(90deg,#fff 60%,transparent 0);background-size:90px 5px;background-repeat:repeat-x;background-position:0 50%}
+
+.lis{background:var(--limeta);padding:5rem 0}
+.lis .t{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;border:3px solid var(--noc);margin-top:2.2rem;background:var(--noc)}
+.lis .t div{padding:1.4rem 1.4rem 1.8rem;background:#fff}
+.lis .t .s2{grid-column:span 2}
+.lis .t h3{margin-bottom:.35rem}
+.foto{padding:5rem 0}
+.zrc{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:1.4rem;margin:2rem 0 1rem;align-items:center}
+.zrc svg{width:100%;display:block}
+.kon{background:var(--svestka);color:#fff;padding:5rem 0}
+.kon .w{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.kon :focus-visible{outline-color:var(--limeta)}
+.tel{font-size:clamp(1.65rem,3.6vw,2.7rem);color:var(--limeta);text-decoration:none;display:block;margin:1.3rem 0;white-space:nowrap}
+.kon p{margin-bottom:.8rem}
+form{display:grid;gap:.9rem}form label{font-weight:700}
+form input,form textarea{width:100%;border:0;background:#fff;color:var(--noc);padding:.6rem .8rem;min-height:48px;margin-top:.2rem}
+form .btn{background:var(--koral);color:var(--noc)}form .btn:hover{background:#ff8b7a}
+.ok{background:var(--limeta);color:var(--noc);padding:.8rem 1rem;font-weight:700;margin:0}
+footer{background:var(--noc);color:#fff;padding:1.4rem 0}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:960px){header nav{display:none}.jizda{grid-template-columns:minmax(0,1fr);gap:0;padding:1.2rem 0 0}#mapa{width:124%;margin:-10px -12% -30px;order:2}.list{max-width:none}.kon .w{grid-template-columns:1fr;gap:2.4rem}.lis .t{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.w{width:calc(100% - 32px)}.plachta{grid-template-columns:1fr;margin-right:104px;padding:1rem 0 1rem 56px}.plachta div{padding:.9rem 1rem .9rem 0}.kabina{width:92px}.kola i{width:54px;height:54px}.kola i:nth-child(3){display:none}.kola i:last-child{right:24px}.kola{height:48px}.zrc{grid-template-columns:1fr 1fr}.zrc svg:nth-child(2){grid-column:span 2;order:-1}header .btn{padding:.4rem 1rem}.logo{font-size:1.02rem}.lis .t div{padding:1.1rem 1rem 1.3rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>PonyTrans, s.r.o.</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<section class="hero" id="top"><div class="w">
+<header><a class="logo k" href="#top"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M8 44C6 26 12 14 24 10l3-9 5 9c6 3 9 9 13 17l-6 7-12-4c-2 5 3 8 4 14z" fill="#35176B"/><path d="M22 10C10 12 3 24 2 38l6-4c0-10 5-18 14-24z" fill="#FF6A55"/><circle cx="31" cy="19" r="2.4" fill="#D6F267"/></svg>PonyTrans</a>
+<nav aria-label="Hlavní"><a href="#vozy">Čím vozíme</a><a href="#poptavka">Co potřebujeme vědět</a><a href="#kontakt">Kontakt</a></nav><a class="btn" href="tel:+420603398127">Zavolat</a></header>
+<div class="jizda"><div><h1>Naložíme doma, vyložíme v&nbsp;Evropě</h1><p class="u">Nákladní autodoprava z Bystřice pod Hostýnem. Jezdíme kamiony i dodávkou, po Česku a po celé Evropě.</p>
+<div class="list"><label for="kam">Kam to poveze?</label><select id="kam"></select><output class="km k" id="km" for="kam"></output><small>vzdušnou čarou, trasu po silnici spočítáme v nabídce</small>
+<div class="auta" role="group" aria-label="Vozidlo"><button type="button" data-a="dodávkou"><svg viewBox="0 0 90 44" aria-hidden="true"><path d="M4 34V6h50l18 13 14 4v11z" fill="#FF6A55"/><path d="M56 11v10h15z" fill="#D8CEFF"/><g fill="#fff"><circle cx="22" cy="35" r="8"/><circle cx="68" cy="35" r="8"/></g></svg>Dodávka</button><button type="button" data-a="kamionem"><svg viewBox="0 0 170 44" aria-hidden="true"><path d="M2 32V2h122v30z" fill="#FF6A55"/><path d="M128 34V6h22l14 12v16z" fill="#D6F267"/><path d="M144 10h5l9 9h-14z" fill="#35176B"/><g fill="#fff"><circle cx="20" cy="36" r="7"/><circle cx="37" cy="36" r="7"/><circle cx="54" cy="36" r="7"/><circle cx="124" cy="36" r="7"/><circle cx="153" cy="36" r="7"/></g></svg>Kamion</button></div>
+<button class="btn" id="dal" type="button">Poptat tuhle jízdu</button></div></div>
+<svg id="mapa" viewBox="0 38 610 532" role="group" aria-label="Mapa Evropy s cíli, které jdou vybrat"></svg></div>
+</div></section>
+<main>
+<section class="vozy" id="vozy"><div class="w"><h2>Kamion, nebo dodávka?</h2><p class="p">Nemusíte to vědět předem. Řekněte nám, co vezete, a my vybereme auto, které se na to hodí.</p></div>
+<div class="naves"><div class="plachta"><div><h3>Kamiony</h3><p>Pro velké a těžké zásilky, u nás i přes hranice.</p></div><div><h3>Dodávka</h3><p>Pro menší náklad, kvůli kterému se kamion nevyplatí posílat.</p></div><div><h3>Česko i Evropa</h3><p>Vozíme po tuzemsku i do celé Evropy.</p></div></div>
+<svg class="kabina" viewBox="0 0 216 230" aria-hidden="true"><path d="M0 214V26Q0 6 20 6h96q18 0 28 16l50 82q14 6 16 26v84z" fill="#35176B"/><path d="M92 30h24q10 0 15 9l38 65H92z" fill="#D8CEFF"/><path d="M20 126h50" stroke="#D6F267" stroke-width="8"/><path d="M188 150h22v22h-22z" fill="#D6F267"/><path d="M0 196h216v18H0z" fill="#170A30"/></svg></div>
+<div class="kola" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="silnice"></div></section>
+
+<section class="lis" id="poptavka"><div class="w"><h2>Pět údajů a máme jasno</h2><div class="t">
+<div><h3>Odkud</h3><p>Adresa nakládky a kontakt na místě.</p></div><div><h3>Kam</h3><p>Adresa vykládky, stačí i město a stát.</p></div><div class="s2"><h3>Co vezeme</h3><p>Druh zboží, rozměry, hmotnost a počet palet nebo kusů. Když si nejste jistí, pošlete fotku.</p></div><div class="s2 d"><h3>Kdy</h3><p>Termín nakládky a do kdy má být zboží na místě.</p></div><div class="s2 d"><h3>Na co si dát pozor</h3><p>Úzký vjezd, vykládka bez rampy, křehký náklad. Raději to víme předem.</p></div></div></div></section>
+
+<section class="foto"><div class="w"><h2>Na cestě</h2><div class="zrc" aria-hidden="true">
+<svg viewBox="0 0 200 260"><rect x="4" y="4" width="192" height="252" rx="34" fill="#170A30"/><rect x="18" y="18" width="164" height="224" rx="24" fill="#D8CEFF"/><path d="M18 150h164v68q0 24-24 24H42q-24 0-24-24z" fill="#35176B"/><path d="m92 150-40 92h96l-40-92z" fill="#170A30"/><path d="M100 158v18M100 188v26" stroke="#fff" stroke-width="5"/></svg>
+<svg viewBox="0 0 400 240"><path d="M10 4h380q8 0 7 8l-22 208q-2 16-18 16H43q-16 0-18-16L3 12q-1-8 7-8z" fill="#170A30"/><path d="M20 18h360l-20 194H40z" fill="#FF6A55"/><circle cx="286" cy="100" r="44" fill="#D6F267"/><path d="M30 130q90-60 180-10t158-20l-10 112H41z" fill="#35176B"/><path d="m190 128-90 84h210l-96-84z" fill="#170A30"/><path d="M203 140v16M205 170v32" stroke="#fff" stroke-width="7"/></svg>
+<svg viewBox="0 0 200 260"><rect x="4" y="4" width="192" height="252" rx="34" fill="#170A30"/><rect x="18" y="18" width="164" height="224" rx="24" fill="#D6F267"/><path d="M50 86h100v112H50z" fill="#FF6A55"/><path d="M100 86v112M50 142h100" stroke="#170A30" stroke-width="5"/><path d="M40 200h120v14H40z" fill="#170A30"/></svg></div>
+<p>Sem přijdou fotky vašich zakázek: vaše auta, nakládky a místa, kam jezdíte.</p></div></section>
+
+<section class="kon" id="kontakt"><div class="w"><div><h2>Zavolejte, kam to má jet</h2><a class="tel k" href="tel:+420603398127">603 398 127</a><p><a href="mailto:ponytrans@centrum.cz">ponytrans@centrum.cz</a></p><p>PonyTrans, s.r.o.<br>Sušilova 677<br>768 61 Bystřice pod Hostýnem</p></div>
+<form id="f"><label>Jméno nebo firma<input required autocomplete="organization"></label><label>Telefon nebo e-mail<input required></label><label>Co, odkud, kam a kdy<textarea id="zprava" rows="5" required></textarea></label><button class="btn">Odeslat poptávku</button><p class="ok" id="ok" role="status" hidden></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 PonyTrans, s.r.o.</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const TECKY="000000000000000000000011111111111111111000001111111111111111,000000000000000000000111111111111111110000001111111111111111,000000000000000000000011111111111111111000001111111111111111,000000000000000000000011111111111111111000001111111111111111,000000000000000000000011111111111111111100000111111000111111,000000000000000000000011111111111111111100000111000000111111,000000000000000000000011111111111111111100000000000000111111,000000000000000000000011111101111111111000000001111111111111,000000000000000000000001111100111111111000000001111111111111,000000001100000000000011110000111111100000000001111111111111,000000001100000000000000100000011111110000000000111111111111,000000011000000000000000000000111111100000000000111111111111,000000011111000000000000000010011111110000001100111111111111,000000111111000000000000001110011111100000011111111111111111,000000011111000000000000001110001111100000001111111111111111,000000011110000000000000001110001101000000011111111111111111,000000011111000000000000001110111110000000001111111111111111,000000001111000000000000001100110000000000011111111111111111,000011001111100000000000000110010000000000011111111111111111,000111100011110000000000001110000000011101111111111111111111,001111100001111000000000000111111101111111111111111111111111,011111000011111000000000101111111111111111111111111111111111,001111100111111000000011111111111111111111111111111111111111,001111001111111110000111111111111111111111111111111111111111,001111000111111110000111111111111111111111111111111111111111,011100011111111100001111111111111111111111111111111111111111,000000000011111110001111111111111111111111111111111111111111,000000001111111101111111111111111111111111111111111111111111,000000001110000001111111111111111111111111111111111111111111,000000010000000011111111111111111111111111111111111111111111,000000000000101111111111111111111111111111111111111111111111,000000000000111111111111111111111111111111111111111111111111,000000000111111111111111111111111111111111111111111111111111,000000001111111111111111111111111111111111111111111111111111,000000000001111111111111111111111111111111111111111111111111,000000000001111111111111111111111111111111111111111111111111,000000000000011111111111111111111111111111111111111111111011,000000000000011111111111111111111111111111111111111111110000,000000000000011111111111111111110011111111111111111111110000,000000000000011111111111111111100101111111111111111111100000,000000000000011111111111111111110000111111111111111111000000,000000000000011111111111110011110000111111111111111111000000,000111110000011111111111100001111100011111111111111111000000,001111111111111111100000000001111000001111111111111110000000,000111111111111111100000000100111110000011111111111110000000,001111111111111111100000001000011111000001111111111110000001,000111111111111111000000000000001111100001111111111111000011,000111111111111100000000001100000011111001111110001100111111,000111111111111000000000001100000001110100111111000011111111,001111111111110000000000001100000000100000111100000111111111,001111111111111000000000000000000000010000011110000111111111,001111111111110000000000000000000000100000011110000111111111,000111111111110000000000000000001111100000001111000111111111,000111111111000000000000000000001110000000001100000011111111,000000111111000000001111111111000001000000000100000001111111,000000110000000111111111111110000000000000000000000000000001,000000010000011111111111111111000000000000000001000000000000";
+const X=o=>(o+11)/.733333*10,Y=a=>(79.58304-Math.log(Math.tan(Math.PI/4+a*Math.PI/360))*180/Math.PI)/.733333*10;
+const D=[49.399,17.674],C=[['Praha','do Prahy',50.08,14.43],['Berlín','do Berlína',52.52,13.4],['Rotterdam','do Rotterdamu',51.92,4.48],['Paříž','do Paříže',48.86,2.35],['Londýn','do Londýna',51.5,-.12],['Lyon','do Lyonu',45.76,4.84],['Barcelona','do Barcelony',41.39,2.17],['Madrid','do Madridu',40.42,-3.7],['Milán','do Milána',45.46,9.19],['Řím','do Říma',41.9,12.5],['Vídeň','do Vídně',48.21,16.37],['Budapešť','do Budapešti',47.5,19.04],['Varšava','do Varšavy',52.23,21.01],['Bukurešť','do Bukurešti',44.43,26.1],['Kodaň','do Kodaně',55.68,12.57],['Stockholm','do Stockholmu',59.33,18.07]];
+const NAD={Praha:[-13,-9,'end'],Vídeň:[-13,14,'end'],Rotterdam:[-4,-14,'end'],Milán:[2,24,'middle'],Barcelona:[13,14,'start'],Bukurešť:[-13,5,'end'],Řím:[14,16,'start'],Lyon:[-13,5,'end'],Londýn:[-13,10,'end']};
+let i=6,a='kamionem',raf;const km=c=>{const r=Math.PI/180,p=Math.sin((c[2]-D[0])*r/2)**2+Math.cos(D[0]*r)*Math.cos(c[2]*r)*Math.sin((c[3]-D[1])*r/2)**2;return Math.round(12742*Math.asin(Math.sqrt(p)))};
+let h='<g fill="#A897E8">';TECKY.split(',').forEach((r,y)=>[...r].forEach((v,x)=>{if(v==='1')h+=`<circle cx="${(x+.5+(y%2)*.5)*10}" cy="${(y+.5)*10}" r="3.1"/>`}));h+='</g><path id="tr" fill="none" stroke="#FF6A55" stroke-width="6" stroke-linecap="round"/>';
+C.forEach((c,n)=>{const x=X(c[3]),y=Y(c[2]),o=NAD[c[0]]||[13,5,'start'];h+=`<g class="m" data-n="${n}" transform="translate(${x} ${y})"><circle r="17" fill="transparent"/><circle r="6" fill="#35176B"/><text x="${o[0]}" y="${o[1]}" text-anchor="${o[2]}" font-family="Sen" font-weight="800" font-size="15" fill="#170A30" paint-order="stroke" stroke="#D8CEFF" stroke-width="5" stroke-linejoin="round">${c[0]}</text></g>`});
+const dx=X(D[1]),dy=Y(D[0]);h+=`<g transform="translate(${dx} ${dy})"><circle r="11" fill="#FF6A55" stroke="#170A30" stroke-width="4"/><text x="17" y="-8" font-family="Sen" font-weight="800" font-size="15" fill="#170A30" paint-order="stroke" stroke="#D8CEFF" stroke-width="5">Bystřice p. H.</text></g><g id="vuz"><path d="M-20 5v-19h25V5z" fill="#170A30"/><path d="M7 5v-14h8l6 7v7z" fill="#FF6A55" stroke="#170A30" stroke-width="2"/><circle cx="-11" cy="6" r="4.5" fill="#170A30" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="6" r="4.5" fill="#170A30" stroke="#fff" stroke-width="1.5"/></g>`;
+$('mapa').innerHTML=h;$('kam').innerHTML=C.map((c,n)=>`<option value="${n}">${c[0]}</option>`).join('')+'<option value="x">Jinam, napíšu do poptávky</option>';
+const tich=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function jed(){cancelAnimationFrame(raf);$('kam').value=i;document.querySelectorAll('.auta button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));
+ const jin=i==='x';$('tr').style.display=$('vuz').style.display=jin?'none':'';document.querySelectorAll('.m').forEach(m=>m.children[1].setAttribute('fill',+m.dataset.n===i?'#FF6A55':'#35176B'));
+ if(jin){$('km').textContent='Domluvíme se';return}const c=C[i],x=X(c[3]),y=Y(c[2]),k=km(c),d=Math.hypot(x-dx,y-dy);$('km').textContent=k.toLocaleString('cs')+' km';
+ const p=$('tr');p.setAttribute('d',`M${dx} ${dy}Q${(dx+x)/2} ${(dy+y)/2-d*.28} ${x} ${y}`);const L=p.getTotalLength(),otoc=x<dx?-1:1;let s=0;
+ const krok=t=>{s=s||t;const u=tich?1:Math.min(1,(t-s)/(700+d*4)),e=u*u*(3-2*u),q=p.getPointAtLength(L*e);p.setAttribute('stroke-dasharray',`${L*e} ${L}`);$('vuz').setAttribute('transform',`translate(${q.x} ${q.y-20}) scale(${otoc*(a==='kamionem'?1.25:.9)} ${a==='kamionem'?1.25:.9})`);if(u<1)raf=requestAnimationFrame(krok)};raf=requestAnimationFrame(krok)}
+$('kam').onchange=e=>{i=e.target.value==='x'?'x':+e.target.value;jed()};document.querySelectorAll('.m').forEach(m=>m.onclick=()=>{i=+m.dataset.n;jed()});document.querySelectorAll('.auta button').forEach(b=>b.onclick=()=>{a=b.dataset.a;jed()});
+$('dal').onclick=()=>{$('zprava').value=`Poptávám přepravu ${a} ${i==='x'?'do (doplním místo)':C[i][1]}. Nakládka: (doplním). Náklad: (doplním). Termín: (doplním).`;$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+jed();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=ponytrans&t='+Date.now();}catch(e){}})();</script>
+</body></html>

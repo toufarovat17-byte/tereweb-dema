@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jaromír Lidmila – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Stavba, opravy a rekonstrukce jednoúčelových strojů v Bystřici pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--tyrkys:#0B7F84;--uhel:#22262D;--jantar:#FFB020;--ocel:#AEB8C0;--plech:#EDF0F2}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.6 Ubuntu,sans-serif;background:var(--plech);color:var(--uhel)}
+h1,h2,.st{font-family:"Saira Stencil One",sans-serif;font-weight:400;line-height:1.02;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.4vw,3.3rem)}h3{font-size:1.2rem;line-height:1.3}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--jantar);outline-offset:3px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--jantar);text-align:center;padding:.5rem 1rem;font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.5rem 1.5rem;background:var(--jantar);color:var(--uhel);font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#ffc75f}
+
+.hero{background:var(--tyrkys);color:#fff}
+header{display:flex;align-items:center;gap:1.8rem;padding:1.1rem 0;border-bottom:2px solid #5fb1b4}
+.logo{display:flex;align-items:center;gap:.7rem;font-size:1.35rem;text-decoration:none;margin-right:auto}
+.logo svg{width:40px}
+header nav{display:flex;gap:1.5rem}header nav a{text-decoration:none;font-weight:500}header nav a:hover{text-decoration:underline}
+h1{font-size:clamp(2.35rem,7.2vw,6.1rem);padding:3rem 0 1.2rem}
+.hero .pod{display:flex;gap:2rem;justify-content:space-between;align-items:end;flex-wrap:wrap;padding-bottom:1.5rem}
+.hero .pod p{font-size:1.2rem;max-width:36em}
+.linka{display:block;width:100%;height:clamp(270px,31vw,430px);background:linear-gradient(var(--tyrkys) 0 60%,#075f63 60%)}
+.pult{background:var(--uhel);color:#fff;padding:2.2rem 0 2.6rem;border-top:10px solid var(--jantar)}
+.pult .w{display:grid;grid-template-columns:7fr 4fr;gap:3rem}
+.pult h2{font-size:1.75rem;margin-bottom:.4rem}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1.2rem}
+.ops button{background:#3a414b;border:0;border-bottom:5px solid #14171b;color:#fff;min-height:74px;padding:.6rem .7rem;text-align:left;font-weight:500;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.ops button:hover{background:#4a535f}
+.ops button i{width:12px;height:12px;border-radius:50%;background:#14171b;box-shadow:inset 0 0 0 2px #76818d}
+.ops button[aria-pressed=true]{border-bottom-width:2px;background:#0B7F84}.ops button[aria-pressed=true] i{background:var(--jantar);box-shadow:0 0 10px var(--jantar)}
+.takt{border-left:2px solid #4a535f;padding-left:2.2rem}
+.takt label{display:flex;justify-content:space-between;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--jantar);height:38px}
+.ks{font-size:clamp(3rem,5.4vw,4.6rem);color:var(--jantar);display:block;margin-top:.4rem}
+.takt small{display:block;color:#ccd3da;font-size:.95rem;margin:.3rem 0 1.1rem}
+
+.prace{display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff}
+.prace article{padding:4rem clamp(20px,3.4vw,52px) 3.4rem;border-right:2px solid var(--ocel)}.prace article:last-child{border:0}
+.prace svg{width:100%;max-width:230px;height:150px;display:block;margin-bottom:1.5rem}
+.prace h2{font-size:2.05rem;margin-bottom:.8rem}
+
+.cesta{padding:5rem 0}
+.cesta .w{display:grid;grid-template-columns:5fr 7fr;gap:4rem}
+.cesta .txt{margin-top:1.2rem;max-width:26em}
+.cesta ol{list-style:none;padding:0;counter-reset:k;position:relative}
+.cesta li{counter-increment:k;display:grid;grid-template-columns:74px 1fr;gap:1.3rem;padding-bottom:1.8rem;position:relative}
+.cesta li::before{content:counter(k);font:400 1.9rem/74px "Saira Stencil One";width:74px;height:74px;text-align:center;background:var(--tyrkys);color:#fff;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);z-index:1}
+.cesta li:not(:last-child)::after{content:"";position:absolute;left:34px;top:60px;bottom:-10px;width:6px;background:var(--ocel)}
+.cesta li div{padding-top:.75rem}
+
+.dilna{background:var(--ocel);padding:4.5rem 0}
+.st3{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:10px;margin:2rem 0 1rem}
+.st3 div{background:var(--uhel);display:grid;place-items:center;grid-column:span 2;overflow:hidden}
+.st3 div:nth-child(1){grid-column:span 3;grid-row:span 2;background:var(--tyrkys)}.st3 div:nth-child(2){grid-column:span 3}
+.st3 div:nth-child(3){grid-column:span 1;background:var(--jantar)}
+.st3 svg{height:82%;max-width:88%}
+
+.kon{padding:5rem 0;background:#fff}
+.kon .w{display:grid;grid-template-columns:6fr 6fr;gap:4rem}
+.stitek{border:3px solid var(--uhel);background:var(--plech);padding:2rem 2.2rem;position:relative;align-self:start}
+.stitek::before,.stitek::after{content:"";position:absolute;top:10px;width:12px;height:12px;border-radius:50%;background:var(--ocel);box-shadow:inset 0 0 0 2px var(--uhel)}.stitek::before{left:10px}.stitek::after{right:10px}
+.tel{font-size:clamp(1.9rem,4vw,2.9rem);display:block;text-decoration:none;color:var(--tyrkys);margin:.8rem 0 1rem;white-space:nowrap}
+.stitek dl{display:grid;grid-template-columns:7.2em 1fr}.stitek dt,.stitek dd{padding:.55rem 0;border-top:1px solid #8c98a2;margin:0;overflow-wrap:anywhere}.stitek dt{font-weight:700}
+form{display:grid;gap:1rem;margin-top:1.4rem}
+form label{font-weight:500}form input,form textarea{width:100%;border:0;border-bottom:3px solid var(--uhel);background:var(--plech);padding:.6rem .8rem;min-height:48px;margin-top:.2rem}
+form :focus-visible{outline-color:var(--tyrkys)}
+.ok{border-left:8px solid var(--tyrkys);background:var(--plech);padding:.8rem 1rem}
+footer{background:var(--uhel);color:#fff;padding:1.5rem 0}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:900px){header nav{display:none}.pult .w,.cesta .w,.kon .w{grid-template-columns:1fr;gap:2.4rem}.takt{border:0;padding:0}.prace{grid-template-columns:1fr}.prace article{border-right:0;border-bottom:2px solid var(--ocel);padding-block:2.6rem}}
+@media(max-width:560px){.w{width:calc(100% - 32px)}.ops{grid-template-columns:1fr 1fr}.logo{font-size:1.05rem}header{gap:.8rem}header .btn{padding:.4rem 1rem}h1{padding-top:2.2rem}.st3{grid-auto-rows:110px}.stitek{padding:2rem 1.2rem 1.4rem}.stitek dl{grid-template-columns:5.4em 1fr}.cesta li{grid-template-columns:60px 1fr;gap:1rem}.cesta li::before{width:60px;height:60px;line-height:60px}.cesta li:not(:last-child)::after{left:27px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Jaromír Lidmila</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="hero" id="top">
+<div class="w">
+<header>
+  <a class="logo st" href="#top"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 0 41 11v22L22 44 3 33V11z" fill="#FFB020"/><path d="M13 11v21h10v-6h-3V11zM26 11v21h7V11z" fill="#22262D"/></svg>Jaromír Lidmila</a>
+  <nav aria-label="Hlavní"><a href="#prace">Co děláme</a><a href="#cesta">Jak vzniká stroj</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="btn" href="tel:+420777109124">Zavolat</a>
+</header>
+<h1>Stroj, který umí jednu věc. Zato pořád.</h1>
+<div class="pod"><p>Stavíme jednoúčelové stroje v Bystřici pod Hostýnem. Ty, které už máte, opravíme nebo zrekonstruujeme.</p></div>
+</div>
+<svg class="linka" id="linka" viewBox="0 0 1400 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ukázka linky se zvolenými operacemi"></svg>
+</div>
+<section class="pult" id="pult" aria-label="Skládačka stroje"><div class="w">
+  <div><h2>Co má ten váš umět?</h2><p>Zapněte operace a linka nahoře se přestaví. Je to ukázka principu, ne nabídka hotových strojů.</p><div class="ops" id="ops"></div></div>
+  <div class="takt"><label for="t">Jeden kus za <output id="to" for="t">4 s</output></label><input id="t" type="range" min="2" max="20" value="4"><span class="ks st" id="ks">900</span><small>kusů za hodinu při plynulém chodu</small><button class="btn" id="dal" type="button">Poslat jako zadání</button></div>
+</div></section>
+<main>
+<section class="prace" id="prace">
+  <article><svg viewBox="0 0 230 150" aria-hidden="true"><path d="M10 140V20h210v24H34v96z" fill="#0B7F84"/><rect x="88" y="44" width="54" height="42" fill="#22262D"/><path d="M106 86h18v24h-18z" fill="#AEB8C0"/><path d="M98 110h34l-17 16z" fill="#FFB020"/><path d="M50 140h160v-12H50z" fill="#22262D"/></svg><h2>Stavba</h2><p>Stroj navržený na jeden konkrétní úkon ve vaší výrobě. Tam, kde se sériový stroj nehodí nebo zbytečně umí všechno ostatní.</p></article>
+  <article><svg viewBox="0 0 230 150" aria-hidden="true"><g fill="#22262D"><circle cx="80" cy="78" r="46"/><path d="M72 18h16v120H72zM20 70h120v16H20z"/><path d="m34 44 11-11 85 85-11 11zM119 33l11 11-85 85-11-11z"/></g><circle cx="80" cy="78" r="19" fill="#EDF0F2"/><path d="M126 18a28 28 0 0 1 44 32l46 46a11 11 0 0 1-16 16l-46-46a28 28 0 0 1-34-40l18 18 13-4 4-13z" fill="#FFB020"/></svg><h2>Opravy</h2><p>Když se stroj zastaví, stojí celá výroba. Najdeme závadu, vyměníme nebo vyrobíme, co je potřeba, a vrátíme ho do provozu.</p></article>
+  <article><svg viewBox="0 0 230 150" aria-hidden="true"><path d="M10 34h96v106H10z" fill="#AEB8C0"/><path d="M24 50h40v28H24zM24 92h68M24 108h50M24 124h60" stroke="#22262D" stroke-width="5" fill="none" stroke-dasharray="9 6"/><path d="M124 34h96v106h-96z" fill="#0B7F84"/><path d="M138 50h40v28h-40z" fill="#fff"/><circle cx="200" cy="64" r="9" fill="#FFB020"/><path d="M138 94h68v32h-68z" fill="#22262D"/><path d="M70 22q46-30 92-2" stroke="#FFB020" stroke-width="8" fill="none"/><path d="m154 4 20 20-28 3z" fill="#FFB020"/></svg><h2>Rekonstrukce</h2><p>Starý stroj má často poctivý základ. Obnovíme opotřebené části a upravíme ho na to, co potřebujete vyrábět dnes.</p></article>
+</section>
+<section class="cesta" id="cesta"><div class="w">
+  <div><h2>Od problému ve výrobě ke stroji</h2><p class="txt">Nemusíte mít výkres ani přesné zadání. Stačí vědět, co se má s dílem stát a co vás na dnešním postupu zdržuje.</p></div>
+  <ol><li><div><h3>Popíšete nám úkon</h3><p>Ukažte díl, řekněte počty kusů a kolik máte místa.</p></div></li><li><div><h3>Navrhneme řešení</h3><p>Probereme, jak má stroj pracovat a kdo ho bude obsluhovat.</p></div></li><li><div><h3>Postavíme a odzkoušíme</h3><p>Stroj sestavíme a vyzkoušíme na vašich dílech.</p></div></li><li><div><h3>Rozjedeme ho u vás</h3><p>A když bude časem potřeba oprava nebo úprava, víte, komu zavolat.</p></div></li></ol>
+</div></section>
+<section class="dilna"><div class="w"><h2>Z dílny</h2>
+  <div class="st3" aria-hidden="true"><div><svg viewBox="0 0 200 160"><path d="M20 150V10h150v26H52v114z" fill="#fff"/><path d="M90 36h44v46H90z" fill="#22262D"/><path d="M100 82h24v32h-24z" fill="#FFB020"/><path d="M62 150h120v-16H62z" fill="#22262D"/></svg></div><div><svg viewBox="0 0 300 80"><path d="M10 46h280v20H10z" fill="#AEB8C0"/><g fill="#FFB020"><path d="M40 20h30v26H40zM135 20h30v26h-30zM230 20h30v26h-30z"/></g></svg></div><div><svg viewBox="0 0 60 100"><path d="M30 4v60" stroke="#22262D" stroke-width="12"/><path d="M16 64h28L30 94z" fill="#22262D"/></svg></div><div><svg viewBox="0 0 160 80"><circle cx="46" cy="40" r="30" fill="none" stroke="#AEB8C0" stroke-width="14" stroke-dasharray="14 9.6"/><circle cx="112" cy="40" r="30" fill="none" stroke="#FFB020" stroke-width="14" stroke-dasharray="14 9.6"/></svg></div></div>
+  <p>Sem přijdou fotky vašich zakázek: hotové stroje, detaily mechaniky, stav před rekonstrukcí a po ní.</p></div></section>
+<section class="kon" id="kontakt"><div class="w">
+  <div class="stitek"><h2>Jaromír Lidmila</h2><a class="tel st" href="tel:+420777109124">777 109 124</a>
+  <dl><dt>E-mail</dt><dd><a href="mailto:lidmila.jaromir@seznam.cz">lidmila.jaromir@seznam.cz</a></dd><dt>Adresa</dt><dd>Dvořákova 848, 768 61 Bystřice pod Hostýnem</dd><dt>Provoz</dt><dd>Po až Pá 7:00 až 16:00</dd></dl></div>
+  <div><h2>Napište, co má stroj dělat</h2><form id="f"><label>Jméno nebo firma<input required autocomplete="organization"></label><label>Telefon nebo e-mail<input required></label><label>Popis úkonu<textarea id="zprava" rows="5" required></textarea></label><button class="btn">Odeslat poptávku</button><p class="ok" id="ok" role="status" hidden></p></form></div>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 Jaromír Lidmila</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const OP=['Podat','Upnout','Vrtat','Lisovat','Ohnout','Změřit','Označit','Odebrat'];let on=new Set([0,2,3,7]),takt=4;
+$('ops').innerHTML=OP.map((o,i)=>`<button type="button" data-i="${i}"><i></i>${o}</button>`).join('');
+// nástroje: [pevná část pojezdu], kreslené od 0,0 dolů
+const N={0:'<path d="M-26 0h52v14h-52z" fill="#22262D"/><path d="M-26 14h10v34l8 10h-18zM26 14H16v34l-8 10h18z" fill="#AEB8C0"/>',1:'<path d="M-34 0h68v16h-68z" fill="#22262D"/><path d="M-34 16h14v44h-14zM20 16h14v44H20z" fill="#FFB020"/>',2:'<path d="M-17 0h34v22h-34z" fill="#22262D"/><path d="M-6 22H6v28L0 62l-6-12z" fill="#EDF0F2"/><path class="vr" d="M-6 28 6 34M-6 38 6 44M-6 48 5 53" stroke="#22262D" stroke-width="3"/>',3:'<path d="M-15 0h30v26h-30z" fill="#AEB8C0"/><path d="M-36 26h72v32h-72z" fill="#22262D"/>',4:'<path d="M-12 0h24v24h-24z" fill="#AEB8C0"/><path d="M-32 24h64L0 60z" fill="#22262D"/>',5:'<path d="M-15 0h30v26h-30z" fill="#22262D"/><path d="M-9 26H9L3 44h-6z" fill="#FFB020"/><path class="lu" d="M0 44v34" stroke="#FF5A4A" stroke-width="3"/>',6:'<path d="M-20 0h40v36h-40z" fill="#22262D"/><path d="M-13 36h26v22h-26z" fill="#FFB020"/>',7:'<path d="M-26 0h52v14h-52z" fill="#22262D"/><path d="M-26 14h10v34l8 10h-18zM26 14H16v34l-8 10h18z" fill="#AEB8C0"/>'};
+const L=$('linka'),Y=330;let st=[],xs=[];
+function tvar(done,x){const h=k=>done.includes(k);let s=h(4)?'<path d="M-36 0v-34h14v18h44v-18h14V0z" fill="#fff"/>':h(3)?'<path d="M-36 0v-15h18v-9h36v9h18V0z" fill="#fff"/>':'<path d="M-36 0v-24h72V0z" fill="#fff"/>';
+ if(h(2))s+='<circle cx="-24" cy="-7" r="4.5" fill="#22262D"/><circle cx="24" cy="-7" r="4.5" fill="#22262D"/>';if(h(6))s+='<path d="M-10-7H10" stroke="#0B7F84" stroke-width="5"/>';if(h(5))s+='<circle cx="0" cy="-42" r="7" fill="#FFB020"/>';return `<g transform="translate(${x} ${Y}) scale(${Math.min(1,(xs.length>1?xs[1]-xs[0]:190)/110)} 1)">${s}</g>`}
+function postav(){st=[...on].sort((a,b)=>a-b);const n=st.length,sir=Math.min(190,innerWidth<700?(innerWidth/ (L.clientHeight/430)-60)/n:190);xs=st.map((_,i)=>700+(i-(n-1)/2)*sir);const a=n?xs[0]-95:600,b=n?xs[n-1]+95:800;
+ const z=Math.min(1,sir/110);
+ L.innerHTML=`<rect x="${a}" y="26" width="${b-a}" height="44" fill="#22262D"/><path d="M${a+20} 70v330M${b-20} 70v330" stroke="#22262D" stroke-width="22"/><g font-family="Saira Stencil One" font-size="${sir<110?17:22}" fill="#fff" text-anchor="middle">${st.map((s,i)=>`<text x="${xs[i]}" y="56">${sir<80?'':OP[s].toUpperCase()}</text>`).join('')}</g>
+ <rect x="-10" y="${Y}" width="1420" height="22" fill="#AEB8C0"/><g id="val">${Array.from({length:36},(_,i)=>`<g transform="translate(${i*40+10} ${Y+34})"><circle r="13" fill="#22262D"/><path class="vk" d="M-8 0H8" stroke="#AEB8C0" stroke-width="3"/></g>`).join('')}</g>
+ <g id="dily"></g>${st.map((s,i)=>`<g class="hl" transform="translate(${xs[i]} 70)"><path class="pist" d="M0 0v100" stroke="#EDF0F2" stroke-width="16"/><g class="na"><g transform="scale(${z} 1)">${N[s]}</g></g></g>`).join('')}
+ <g transform="translate(${b-20} 6)"><rect x="-11" y="0" width="22" height="20" fill="${n?'#FFB020':'#AEB8C0'}"/></g>`;
+ document.querySelectorAll('#ops button').forEach(q=>q.setAttribute('aria-pressed',on.has(+q.dataset.i)));$('ks').textContent=Math.round(3600/takt).toLocaleString('cs');$('to').textContent=takt+' s';kresli(faze)}
+const ease=u=>u<.5?2*u*u:1-2*(1-u)*(1-u);
+let faze=.72,krok=0,min=0;const tich=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function kresli(f){const n=st.length;if(!n){$('dily').innerHTML='';return}const move=f<.45?ease(f/.45):1,zd=f<.45?0:f<.65?ease((f-.45)/.2):f<.8?1:1-ease((f-.8)/.2);
+ const roz=n>1?xs[1]-xs[0]:190;let h='';const meze=Math.ceil(800/roz);
+ for(let i=-meze;i<n+meze;i++){const x=xs[0]+(i-1+move)*roz;const done=st.slice(0,Math.max(0,f>=.7?i+1:i));h+=tvar(done,x)}$('dily').innerHTML=h;
+ document.querySelectorAll('.hl').forEach((g,i)=>{const s=st[i],dno=Y-70-(s===5?100:s===3||s===6||s===4?82:74)-(s===2?0:0),y=60+(dno-60)*zd;g.querySelector('.pist').setAttribute('d',`M0 0v${y}`);g.querySelector('.na').setAttribute('transform',`translate(0 ${y})`);const l=g.querySelector('.lu');if(l)l.style.opacity=zd>.9?1:0});
+ document.querySelectorAll('.vk').forEach(v=>v.setAttribute('transform',`rotate(${move*180})`))}
+let vid=true;new IntersectionObserver(e=>vid=e[0].isIntersecting).observe(L);
+function smycka(c){const d=Math.min(60,c-(min||c));min=c;if(vid&&st.length){faze=(faze+d/1000/takt)%1;kresli(faze)}requestAnimationFrame(smycka)}
+document.querySelectorAll('#ops button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);postav()});
+$('t').oninput=e=>{takt=+e.target.value;postav()};addEventListener('resize',postav);
+$('dal').onclick=()=>{$('zprava').value=`Potřebujeme stroj, který umí: ${st.map(s=>OP[s].toLowerCase()).join(', ')||'(doplním)'}. Takt: jeden kus za ${takt} s, tedy ${Math.round(3600/takt)} kusů za hodinu.`;$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+postav();if(!tich)requestAnimationFrame(smycka);
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=jaromir-lidmila&t='+Date.now();}catch(e){}})();</script>
+</body></html>

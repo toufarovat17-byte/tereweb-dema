@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kukučka taxi – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Taxi v Bystřici pod Hostýnem a celém bystřickém mikroregionu. Odvoz na Svatý Hostýn. Jezdíme nonstop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@400;700&family=Hind+Madurai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--les:#143F36;--mata:#CDEBDD;--tresen:#C9213A;--maslo:#FFD54A;--orech:#7A4526;--snih:#F6FBF8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font:400 1.08rem/1.6 "Hind Madurai",sans-serif;color:var(--les);background:var(--snih)}
+h1,h2,h3{font-family:Rowdies,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tresen);outline-offset:3px;border-radius:4px}
+.navrh{background:var(--les);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+header{position:sticky;top:0;z-index:9;background:var(--snih);border-bottom:3px solid var(--les)}
+header .w{display:flex;align-items:center;gap:1.6rem;min-height:68px}
+.logo{display:flex;align-items:center;gap:.6rem;font:700 1.3rem Rowdies;text-decoration:none;margin-right:auto}
+.logo svg{width:42px}
+nav{display:flex;gap:1.4rem}
+nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.55rem 1.25rem;background:var(--tresen);color:#fff;font:700 1.02rem "Hind Madurai";border:0;border-radius:10px;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#a8172d}.btn.lem{background:var(--les)}.btn.lem:hover{background:#0c2b25}
+
+.hero{--nebe:#CDEBDD;background:var(--nebe);transition:background .6s,color .6s;overflow:hidden}
+.hero.noc{--nebe:#24497A;color:#fff}.hero.noc .hodiny>path[fill="#143F36"]{stroke:#CDEBDD;stroke-width:4}
+.hero .w{display:grid;grid-template-columns:1fr 430px;gap:2rem 4rem;padding-block:3.2rem 0;align-items:end}
+h1{font-size:clamp(2.7rem,6.4vw,5rem);letter-spacing:-.02em}
+.hero .uvod{font-size:1.2rem;max-width:30em;margin:1.1rem 0 1.6rem}
+.listek{background:#fff;color:var(--les);border:3px solid var(--les);border-radius:14px;padding:1.3rem 1.4rem 1.5rem;margin-bottom:3rem}
+.listek h2{font-size:1.4rem;margin-bottom:.9rem}
+.radek{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+label{font-weight:600;font-size:.98rem;display:block}
+input,textarea{width:100%;font:inherit;color:var(--les);background:#fff;border:2px solid #7f9f95;border-radius:8px;padding:.55rem .7rem;min-height:46px;margin-top:.2rem}
+input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--tresen);background:none}
+.cipy{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0 1rem}
+.cipy button{font:600 .95rem "Hind Madurai";color:var(--les);background:var(--mata);border:2px solid transparent;border-radius:8px;min-height:42px;padding:.3rem .8rem;cursor:pointer}
+.cipy button:hover{border-color:var(--les)}.cipy button[aria-pressed=true]{background:var(--maslo);border-color:var(--les)}
+.cas{display:flex;justify-content:space-between;align-items:baseline}.cas output{font:700 1.7rem Rowdies;color:var(--tresen)}
+.akce{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.8rem}.akce .btn{flex:1 1 170px}
+.hodiny{width:100%;display:block;touch-action:pan-y;align-self:end}
+#cifernik{cursor:grab;touch-action:none}#cifernik:active{cursor:grabbing}
+#kukacka{transform:translate(0,0) scale(.3);transform-origin:215px 178px;opacity:0;transition:transform .45s cubic-bezier(.3,1.7,.5,1),opacity .15s}
+#dvl,#dvr{transition:transform .35s;transform-box:fill-box}
+#dvl{transform-origin:left}#dvr{transform-origin:right}
+.kuk #dvl,.kuk #dvr{transform:scaleX(.22)}
+.kuk #kukacka{transform:none;opacity:1}
+#bub{opacity:0;transition:opacity .2s .25s}.kuk #bub{opacity:1}
+#kyv{transform-origin:215px 415px;animation:kyv 2s ease-in-out infinite alternate}
+@keyframes kyv{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}
+
+.kam{background:var(--les);color:#fff;padding:4.5rem 0 0}
+.kam h2,.jak h2,.gal h2,.kon h2{font-size:clamp(2rem,4vw,3.1rem);max-width:16em}
+.kam .cesty{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.4rem;border-top:2px solid #4c7a6e}
+.cesty div{padding:1.4rem 1.8rem 1.4rem 0}.cesty div+div{padding-left:1.8rem;border-left:2px solid #4c7a6e}
+.cesty h3{color:var(--maslo);font-size:1.45rem;margin-bottom:.5rem}
+.kopec{display:block;width:100%;margin-top:1rem;min-height:230px}
+.jak{padding:5rem 0}
+.jak .w{display:grid;grid-template-columns:5fr 6fr;gap:4rem;align-items:center}
+.jak ul{list-style:none;padding:0}
+.jak li{padding:1.05rem 0;border-bottom:2px dashed #9cc4b6}.jak li:last-child{border:0}
+.jak b{font:700 1.25rem Rowdies;display:block}
+.nonstop{background:var(--maslo);border-radius:14px;padding:2.4rem;transform:rotate(-2deg)}
+.nonstop strong{font:700 clamp(3rem,6.6vw,5.2rem)/1 Rowdies;display:block;letter-spacing:-.02em;margin-bottom:1.1rem}
+.gal{background:var(--mata);padding:4.5rem 0}
+.ram{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2rem}
+.ram figure{display:flex;flex-direction:column}
+.ram svg{display:block;width:100%}
+.ram p{margin-top:1.4rem}
+.kon{padding:5rem 0}
+.kon .w{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.tel{font:700 clamp(2rem,4.2vw,3.1rem)/1.1 Rowdies;color:var(--tresen);text-decoration:none;display:inline-block;margin:1.2rem 0 1rem;white-space:nowrap}
+.kon dl{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem}.kon dt{font-weight:700}.kon dd{margin:0;overflow-wrap:anywhere}
+form{display:grid;gap:.9rem}
+.ok{background:var(--maslo);padding:.9rem 1rem;border-radius:8px;font-weight:600}
+footer{background:var(--les);color:#fff;padding:1.6rem 0}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+@media(max-width:900px){nav{display:none}.hero .w,.jak .w,.kon .w{grid-template-columns:1fr;gap:2rem}.hero .w{padding-top:2.2rem}.hodiny{max-width:400px;margin:auto}.listek{margin-bottom:0}.kam .cesty{grid-template-columns:1fr}.cesty div+div{padding-left:0;border-left:0;border-top:2px solid #4c7a6e}.ram{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.kam{overflow:hidden}.kopec{width:1000px;max-width:none;margin-left:-425px}}
+@media(max-width:480px){.radek{grid-template-columns:1fr}.logo{font-size:1.1rem}header .btn{padding:.4rem .9rem}.nonstop{padding:1.6rem}.w{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Kukučka taxi</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header><div class="w">
+  <a class="logo" href="#top"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2 42 17v25H2V17z" fill="#143F36"/><circle cx="22" cy="25" r="12" fill="#FFD54A"/><path d="M22 17v8l6 4" stroke="#C9213A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Kukučka taxi</a>
+  <nav aria-label="Hlavní"><a href="#kam">Kam jezdíme</a><a href="#jak">Jak objednat</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="btn" href="tel:+420774687177">Zavolat taxi</a>
+</div></header>
+<main id="top">
+<section class="hero" id="hero"><div class="w">
+  <div>
+    <h1>Kuk! A&nbsp;taxi už jede.</h1>
+    <p class="uvod">Vozíme po Bystřici pod Hostýnem, po celém bystřickém mikroregionu a&nbsp;nahoru na Svatý Hostýn. V&nbsp;kteroukoli hodinu.</p>
+    <div class="listek">
+      <h2>Natáhněte si hodiny na odjezd</h2>
+      <div class="cas"><label for="cas">Vyzvedněte mě v</label><output id="ukaz" for="cas">8:00</output></div>
+      <input id="cas" type="range" min="0" max="1435" step="5" value="480">
+      <div class="radek"><label>Odkud<input id="odkud" placeholder="ulice nebo obec" autocomplete="off"></label><label>Kam<input id="kamto" placeholder="ulice nebo obec" autocomplete="off"></label></div>
+      <div class="cipy" role="group" aria-label="Časté cíle"><button type="button">Svatý Hostýn</button><button type="button">Nádraží</button><button type="button">Domů</button></div>
+      <div class="akce"><a class="btn" id="sms" href="sms:+420774687177">Poslat jako SMS</a><button class="btn lem" id="dal" type="button">Přenést do poptávky</button></div>
+    </div>
+  </div>
+  <svg class="hodiny" id="hodiny" viewBox="0 0 430 640" role="img" aria-label="Kukačkové hodiny, ručičkami se nastaví čas odjezdu">
+    <g id="kyv"><path d="M215 415V585" stroke="#7A4526" stroke-width="8"/><g transform="translate(215 590)"><rect x="-44" y="-22" width="88" height="34" rx="9" fill="#FFD54A" stroke="#143F36" stroke-width="5"/><text y="4" text-anchor="middle" font-family="Rowdies" font-weight="700" font-size="24" fill="#143F36">TAXI</text></g></g>
+    <path d="M120 430v110M310 430v80" stroke="#143F36" stroke-width="4" stroke-dasharray="7 4"/>
+    <path d="M108 536q12-14 24 0l4 44q-16 12-32 0zM298 506q12-14 24 0l4 44q-16 12-32 0z" fill="#143F36"/>
+    <rect x="70" y="150" width="290" height="285" rx="8" fill="#7A4526"/>
+    <path d="M70 195h290M70 345h290M70 395h290" stroke="#5f331a" stroke-width="3"/>
+    <path d="M215 20 20 172l26 32 169-132 169 132 26-32z" fill="#143F36"/>
+    <path d="M215 72 70 185v20h290v-20z" fill="#8d5330"/>
+    <g fill="#C9213A"><circle cx="96" cy="222" r="9"/><circle cx="334" cy="222" r="9"/><circle cx="96" cy="410" r="9"/><circle cx="334" cy="410" r="9"/></g>
+    <g fill="#3E8A6B"><path d="M96 242q-24 20-6 44 20-16 6-44zM334 242q24 20 6 44-20-16-6-44zM96 390q-24-20-6-44 20 16 6 44zM334 390q24-20 6-44-20 16-6 44z"/></g>
+    <rect x="178" y="122" width="74" height="82" rx="37" fill="#2a160b"/>
+    <g id="kukacka"><path d="M184 196q-6-56 30-62 34 0 36 34 0 30-30 34z" fill="#FFD54A" stroke="#143F36" stroke-width="4"/><path d="M190 190q22 8 40-14-26-12-40 14z" fill="#F0A92B"/><circle cx="226" cy="154" r="5" fill="#143F36"/><path d="m246 152 28 8-27 12z" fill="#C9213A"/><path d="M200 136q2-14 14-14t14 12z" fill="#143F36"/></g>
+    <g id="dvl"><path d="M178 159a37 37 0 0 1 37-37v82h-37z" fill="#C9213A" stroke="#143F36" stroke-width="3"/></g>
+    <g id="dvr"><path d="M252 159a37 37 0 0 0-37-37v82h37z" fill="#C9213A" stroke="#143F36" stroke-width="3"/></g>
+    <g id="bub"><path d="M286 92h108q12 0 12 12v34q0 12-12 12h-96l-18 14 4-20q-10-2-10-12v-28q0-12 12-12z" fill="#fff" stroke="#143F36" stroke-width="3"/><text x="340" y="130" text-anchor="middle" font-family="Rowdies" font-weight="700" font-size="25" fill="#143F36">Kuk, kuk!</text></g>
+    <g id="cifernik"><circle cx="215" cy="308" r="92" fill="#F6FBF8" stroke="#143F36" stroke-width="7"/><g id="cisla" font-family="Rowdies" font-size="19" fill="#143F36" text-anchor="middle"></g>
+    <path id="rh" d="M215 316v-54" stroke="#143F36" stroke-width="10" stroke-linecap="round"/><path id="rm" d="M215 322v-88" stroke="#C9213A" stroke-width="6" stroke-linecap="round"/><circle cx="215" cy="308" r="8" fill="#143F36"/></g>
+  </svg>
+</div></section>
+
+<section class="kam" id="kam"><div class="w">
+  <h2>Z náměstí, z vesnice i na poutní místo</h2>
+  <div class="cesty">
+    <div><h3>Po Bystřici</h3><p>Z domu na nádraží, od lékaře, z nákupu nebo z oslavy. I&nbsp;krátká jízda přes město.</p></div>
+    <div><h3>Po mikroregionu</h3><p>Do okolních obcí a zpátky. Řekněte nám, odkud a&nbsp;kam, a&nbsp;domluvíme se na čase.</p></div>
+    <div><h3>Na Svatý Hostýn</h3><p>Odvoz na poutní místo je u nás samozřejmost. Hodí se, když se vám nechce pěšky do kopce.</p></div>
+  </div></div>
+  <svg class="kopec" viewBox="0 0 1400 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 250Q200 150 430 205T800 70Q900 30 1010 90T1400 200v130H0z" fill="#2B6B58"/>
+    <path d="M0 290Q300 220 620 262T1400 240v90H0z" fill="#3E8A6B"/>
+    <path id="serp" d="M180 300C420 300 640 300 700 262S560 220 660 196s170 0 150-32-70-20-10-54 60-20 80-42" fill="none" stroke="#FFD54A" stroke-width="7" stroke-dasharray="16 10" stroke-linecap="round"/>
+    <g transform="translate(850 -2)"><path d="M0 62h110V34H0z" fill="#F6FBF8"/><path d="M30 34q25-46 50 0z" fill="#CDEBDD"/><path d="M52 10V-4M47 1h10" stroke="#FFD54A" stroke-width="4"/><path d="M-6 62V14h18v48zM98 62V14h18v48z" fill="#F6FBF8"/><path d="M-9 15 3 0l12 15zM95 15l12-15 12 15z" fill="#C9213A"/><path d="M48 62V46q7-9 14 0v16z" fill="#143F36"/></g>
+    <g transform="translate(110 262)"><path d="M0 34V20l16-2 12-16h44l16 16 20 4v12z" fill="#C9213A"/><path d="M34 6h14v12H24zM52 6h16l10 12H52z" fill="#CDEBDD"/><rect x="38" y="-8" width="24" height="10" rx="2" fill="#FFD54A"/><circle cx="24" cy="35" r="10" fill="#0c2b25"/><circle cx="86" cy="35" r="10" fill="#0c2b25"/></g>
+  </svg>
+</section>
+
+<section class="jak" id="jak"><div class="w">
+  <div class="nonstop"><strong>Nonstop</strong><p>Ve dne, v noci, o víkendu i o svátcích. Hodiny u nás nikdy nestojí.</p></div>
+  <ul>
+    <li><b>Zavolejte nebo napište SMS</b>Stačí odkud, kam a v kolik. Telefon je nejrychlejší cesta.</li>
+    <li><b>Potvrdíme vám čas</b>Když jedete na vlak nebo na mši, řekněte nám to. Vyjedeme s předstihem.</li>
+    <li><b>Přijedeme na místo</b>Vyzvedneme vás u domu a odvezeme, kam potřebujete.</li>
+  </ul>
+</div></section>
+
+<section class="gal"><div class="w"><h2>Naše auto a naše cesty</h2>
+  <div class="ram" id="ram"></div><p style="margin-top:1.4rem">Sem přijdou fotky vašich zakázek: auto, řidič a místa, kam vozíte nejčastěji.</p></div></section>
+
+<section class="kon" id="kontakt"><div class="w">
+  <div><h2>Kdy pro vás máme přijet?</h2>
+    <a class="tel" href="tel:+420774687177">774 687 177</a>
+    <dl><dt>E-mail</dt><dd><a href="mailto:jaroslavkukuckataxi@gmail.com">jaroslavkukuckataxi@gmail.com</a></dd><dt>Adresa</dt><dd>Přerovská 100, Rychlov<br>768 61 Bystřice pod Hostýnem</dd><dt>Jezdíme</dt><dd>nonstop</dd></dl></div>
+  <form id="f"><label>Jméno<input required autocomplete="name"></label><label>Telefon<input type="tel" required autocomplete="tel"></label><label>Kdy a kam pojedeme<textarea id="zprava" rows="4" required></textarea></label><button class="btn">Odeslat poptávku</button><p class="ok" id="ok" role="status" hidden></p></form>
+</div></section>
+</main>
+<footer><div class="w"><span>© 2026 Kukučka taxi</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);let t=480,kt;
+const cisla=$('cisla');for(let i=1;i<=12;i++){const a=i*Math.PI/6;cisla.innerHTML+=`<text x="${215+72*Math.sin(a)}" y="${315-72*Math.cos(a)}">${i}</text>`}
+const fmt=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+function text(){return `Prosím o taxi v ${fmt(t)}, odkud: ${$('odkud').value||'(doplním)'}, kam: ${$('kamto').value||'(doplním)'}.`}
+function kresli(){$('rh').setAttribute('transform',`rotate(${t/2} 215 308)`);$('rm').setAttribute('transform',`rotate(${t*6} 215 308)`);$('ukaz').textContent=fmt(t);$('cas').value=t;$('cas').setAttribute('aria-valuetext',fmt(t));$('hero').classList.toggle('noc',t<330||t>=1200);
+ $('sms').href='sms:+420774687177?body='+encodeURIComponent(text());document.querySelectorAll('.cipy button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===$('kamto').value))}
+function kuk(){$('hodiny').classList.add('kuk');clearTimeout(kt);kt=setTimeout(()=>$('hodiny').classList.remove('kuk'),2600)}
+$('cas').oninput=e=>{t=+e.target.value;kresli()};$('cas').onchange=kuk;
+$('odkud').oninput=$('kamto').oninput=kresli;
+document.querySelectorAll('.cipy button').forEach(b=>b.onclick=()=>{$('kamto').value=b.textContent;kresli();kuk()});
+let last=null,ex=0;const uh=e=>{const r=$('cifernik').getBoundingClientRect();return Math.atan2(e.clientX-r.x-r.width/2,-(e.clientY-r.y-r.height/2))*180/Math.PI};
+$('cifernik').onpointerdown=e=>{last=uh(e);ex=t;$('cifernik').setPointerCapture(e.pointerId)};
+$('cifernik').onpointermove=e=>{if(last===null)return;const u=uh(e);let d=u-last;if(d>180)d-=360;if(d<-180)d+=360;last=u;ex=(ex+d/6+1440)%1440;t=Math.round(ex/5)*5%1440;kresli()};
+$('cifernik').onpointerup=$('cifernik').onpointercancel=()=>{if(last!==null)kuk();last=null};
+$('dal').onclick=()=>{$('zprava').value=text();$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+['<path d="M30 102V84l24-5 14-19h38l16 19 14 5v18z" fill="#C9213A"/><path d="M71 66h12v14H61zM88 66h15l11 14H88z" fill="#CDEBDD"/><rect x="76" y="48" width="24" height="12" rx="3" fill="#FFD54A"/><circle cx="54" cy="102" r="11" fill="#143F36"/><circle cx="114" cy="102" r="11" fill="#143F36"/>',
+'<path d="M16 116 62 62l26 28 20-20 36 46z" fill="#3E8A6B"/><path d="M48 62h28V50H48z" fill="#CDEBDD"/><path d="M54 50q8-14 16 0zM40 62V44h8v18zM76 62V44h8v18z" fill="#C9213A"/>',
+'<path d="M46 116V68l34-28 34 28v48z" fill="#7A4526"/><path d="M72 116V88h16v28z" fill="#FFD54A"/><path d="M54 74h13v13H54zM93 74h13v13H93z" fill="#CDEBDD"/><path d="M38 72 80 36l42 36" stroke="#143F36" stroke-width="7" fill="none"/>',
+'<circle cx="80" cy="66" r="19" fill="#FFD54A"/><path d="M60 60q20-24 40 0l7 3H60z" fill="#143F36"/><path d="M44 116q4-30 36-30t36 30z" fill="#C9213A"/><path d="M71 88l9 14 9-14z" fill="#fff"/>'].forEach(g=>$('ram').innerHTML+=`<svg viewBox="0 0 160 190" aria-hidden="true"><path d="M80 4 156 58v128H4V58z" fill="#143F36"/><path d="M80 22 144 66v108H16V66z" fill="#F6FBF8"/><g transform="translate(0 34)">${g}</g><path d="M16 150h128" stroke="#143F36" stroke-width="3"/></svg>`);
+kresli();setTimeout(kuk,700);
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=kukucka-taxi&t='+Date.now();}catch(e){}})();</script>
+</body></html>
