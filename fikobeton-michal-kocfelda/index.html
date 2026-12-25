@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FikoBeton Michal Kocfelda – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Výroba betonových obkladů, které vypadají jako kámen a dřevo. Plotové stříšky, sloupové hlavice a žlabovky. Bystřice pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bakbak+One&family=Catamaran:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--uhel:#26292B;--mlha:#E8ECEB;--zluta:#F4B92B;--mech:#56633A;--mech2:#DDE3CB;--bila:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.14rem/1.55 Catamaran,sans-serif;color:var(--uhel);background:var(--mlha)}
+h1,h2,h3{font-family:"Bakbak One",sans-serif;font-weight:400;line-height:1;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.12}h3{font-size:1.4rem;line-height:1.2}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #0a66c2;outline-offset:3px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--zluta);text-align:center;padding:.5rem 1rem;font-size:.98rem}
+.btn{display:inline-block;background:var(--uhel);color:#fff;font-weight:700;padding:.8rem 1.5rem;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:#464b4e}.btn.z{background:var(--zluta);color:var(--uhel)}.btn.z:hover{background:#ffcf5c}
+header{display:flex;align-items:center;gap:1.8rem;padding:1.2rem 0}
+header img{height:46px;display:block}header .l{margin-right:auto}
+header nav{display:flex;gap:1.6rem}header nav a{font-weight:600;text-decoration:none}header nav a:hover{box-shadow:0 3px var(--zluta)}
+/* hero: písmo z kamene */
+.hero{padding-bottom:4.5rem}
+h1{font-size:clamp(3rem,15.2vw,14rem);line-height:.92;letter-spacing:-.012em;text-transform:uppercase;margin:1.6rem 0 0;padding:.12em 0 .04em}
+h1 span{display:block;color:#666;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-top:.13em;filter:drop-shadow(0 3px 2px #0003)}
+h1 span+span{text-align:right}
+.pod{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;margin-top:2.2rem;align-items:start}
+.pod p{font-size:1.28rem;margin-bottom:1.3rem}
+.vzor{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.vzor button{border:0;padding:0;background:none;cursor:pointer;text-align:left;font-weight:600;font-size:.95rem;line-height:1.2}
+.vzor i{display:block;height:84px;margin-bottom:.35rem;background-size:cover}
+.vzor button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--mlha),0 0 0 7px var(--zluta)}
+/* kalkulačka */
+.kalk{background:var(--uhel);color:#fff}
+.kalk .g{display:grid;grid-template-columns:1.7fr 1fr}
+.kalk canvas{display:block;width:100%;height:100%;min-height:520px;object-fit:cover}
+.kalk .p{padding:3.6rem clamp(1.4rem,3.4vw,3.4rem)}
+.kalk h2{margin-bottom:1.6rem;font-size:clamp(1.8rem,2.9vw,2.5rem)}
+.mista{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:1.5rem;border:1px solid #868d90}
+.mista button{background:none;border:0;padding:.6rem .3rem;min-height:50px;cursor:pointer;line-height:1.15;font-weight:600}
+.mista button+button{border-left:1px solid #868d90}.mista button[aria-pressed=true]{background:var(--zluta);color:var(--uhel)}
+.pos{display:grid;grid-template-columns:7.4em 1fr 4.4em;gap:.7rem;align-items:center;margin-bottom:.3rem}
+input[type=range]{accent-color:var(--zluta);height:38px;width:100%}
+.kalk label.ch{display:flex;gap:.6rem;align-items:center;margin:.8rem 0 1.4rem;cursor:pointer}.ch input{width:22px;height:22px;accent-color:var(--zluta)}
+#m2{font:400 4rem/1 "Bakbak One";color:var(--zluta);display:block}
+#pp{margin:.4rem 0 1.3rem}
+/* plot */
+.plot{background:var(--mech2);padding-top:5.5rem;overflow:hidden}
+.plot .uv{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:end;margin-bottom:2rem}
+.plot svg{display:block;width:100%}
+.plot .sez{background:var(--mech);color:#fff;padding:2.4rem 0 3rem}
+.sez .w{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem 2rem}
+.sez b{font:400 1.22rem/1.2 "Bakbak One";display:block;margin-bottom:.2rem}
+/* odběr */
+.odber{padding:5.5rem 0}
+.odber .g{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,6vw,5rem);margin-top:2.2rem}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.95rem 0;border-bottom:2px solid #c3cbc9;vertical-align:top}th{width:38%;padding-right:1rem;font-weight:700}
+.kde{list-style:none;padding:0}.kde li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:2px solid #c3cbc9}.kde li span{font-weight:600}
+/* galerie */
+.gal{padding:0 0 5.5rem}
+.gal .g{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:210px 210px;gap:12px;margin-top:2rem}
+.gal .g div{background-size:cover;display:flex;align-items:flex-end}.gal .g div:first-child{grid-row:span 2}.gal .g div:nth-child(4){grid-column:span 2}
+.gal .g span{background:var(--uhel);color:#fff;padding:.5rem .9rem;font-weight:600}
+.kon{background:var(--zluta);padding:5.5rem 0}
+.kon .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem)}
+.kon .tel{font:400 clamp(2rem,4.2vw,3.2rem)/1.1 "Bakbak One";display:block;margin:1.5rem 0 .6rem;text-decoration:none}
+.kon dl{margin-top:1.4rem}.kon dt{font-weight:700;margin-top:.9rem}.kon dd{margin:0}
+.kon form{background:#fff;padding:2rem}
+.kon label{display:block;font-weight:700;margin-bottom:1rem}
+.kon input,.kon textarea{display:block;width:100%;margin-top:.25rem;padding:.7rem .85rem;border:2px solid var(--uhel);font-weight:400;background:#fff}
+#ok{margin-top:1rem;background:var(--mech2);padding:.8rem 1rem}
+footer{background:var(--uhel);color:#fff;padding:1.5rem 0}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:940px){header nav{display:none}.pod,.kalk .g,.plot .uv,.odber .g,.kon .w{grid-template-columns:1fr}.pod{gap:1.4rem}.kalk canvas{min-height:0;height:auto}.kalk .p{padding:2.4rem 20px 3rem}.sez .w{grid-template-columns:1fr 1fr}.gal .g{grid-template-columns:1fr 1fr;grid-template-rows:170px 150px 150px}.gal .g div:first-child{grid-column:span 2;grid-row:auto}}
+@media(max-width:560px){.vzor{grid-template-columns:repeat(3,1fr);gap:12px 10px}.vzor i{height:66px}header{gap:.8rem}header img{height:38px}header .btn{padding:.65rem .9rem}.pas{overflow-x:auto}.plot svg{width:880px;max-width:none}.plot,.odber{padding-top:4rem}.kon,.odber{padding-bottom:4rem}.kon{padding-top:4rem}.kon form{padding:1.3rem}.gal .g div:nth-child(4){grid-column:span 2}.gal .g div:nth-child(n+2){grid-column:auto}.gal .g div:nth-child(4){grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>FikoBeton Michal Kocfelda</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="hero"><div class="w">
+<header><a class="l" href="#"><img src="https://www.fikobeton.cz/wp-content/uploads/2019/08/LOGO-small.png" alt="FikoBeton" onerror="this.outerHTML='<b style=&quot;font:400 1.7rem Bakbak One&quot;>FIKOBETON</b>'"></a><nav aria-label="Hlavní"><a href="#kalk">Spočítat obklad</a><a href="#vyrobky">Další výrobky</a><a href="#odber">Odběr a doprava</a></nav><a class="btn" href="tel:+420702013878">702 013 878</a></header>
+<h1><span id="n1">Kámen</span><span id="n2">z betonu</span></h1>
+<div class="pod"><div><p>V Bystřici pod Hostýnem vyrábíme betonové obklady, které vypadají jako kámen a dřevo. Na krb, komín, příčku i na zateplenou fasádu.</p><a class="btn z" href="#kalk">Spočítat, kolik potřebuji</a></div>
+<div class="vzor" id="vzor" role="group" aria-label="Vyberte obklad"></div></div>
+</div></div>
+
+<section class="kalk" id="kalk"><div class="g"><canvas id="scena" width="1160" height="860" role="img" aria-label="Náhled obkladu na vybraném místě"></canvas>
+<div class="p"><h2>Kolik obkladu to bude</h2><div class="mista" id="mista" role="group" aria-label="Kam obklad přijde"></div>
+<div class="pos"><label for="s">Šířka</label><input id="s" type="range" min="1" max="6" step=".1"><output id="os"></output></div>
+<div class="pos"><label for="v">Výška</label><input id="v" type="range" min="0.5" max="3" step=".1"><output id="ov"></output></div>
+<div class="pos"><label for="o">Okna a dveře</label><input id="o" type="range" min="0" max="4" step=".1" value="0"><output id="oo"></output></div>
+<label class="ch"><input type="checkbox" id="r" checked>Přidat 10 % na prořez</label>
+<div aria-live="polite"><span id="m2"></span><p id="pp"></p></div><button class="btn z" type="button" id="dal">Poptat tohle množství</button></div></div></section>
+
+<section class="plot" id="vyrobky"><div class="w uv"><h2>Beton umíme i na plot a kolem domu</h2><p>Kromě obkladů u nás pořídíte betonové doplňky na zahradu i ke stavbě. A do kamen dřevěné brikety.</p></div>
+<div class="pas" tabindex="0"><svg viewBox="0 0 1400 380" role="img" aria-label="Plot se stříškami a hlavicí sloupku, obrubník, dlažba a žlabovka na dešťovou vodu"><g id="plot"></g></svg></div>
+<div class="sez"><div class="w"><div><b>Plotové stříšky a hlavice</b>Kryjí zeď i sloupky, aby do nich nezatékalo.</div><div><b>Žlabovky</b>Odvedou dešťovou vodu tam, kam má téct.</div><div><b>Obrubníky a dlažba</b>Pro chodník, záhon nebo příjezd k domu.</div><div><b>Sádrové obklady</b>Lehčí varianta do interiéru.</div></div></div></section>
+
+<section class="odber" id="odber"><div class="w"><h2>Jak se k vám obklad dostane</h2><div class="g">
+<table><tr><th>Osobní odběr</th><td>Zdarma v provozovně v Lipové, areál ZD. Předem prosím zavolejte.</td></tr><tr><th>Dovoz</th><td>Přivezeme po dohodě. Způsob vybereme podle množství tak, aby byl pro vás nejvýhodnější.</td></tr><tr><th>Platba</th><td>Hotově na provozovně, nebo převodem na účet.</td></tr><tr><th>Termín</th><td>Řekneme vám ho hned, jak budeme znát druh a množství.</td></tr></table>
+<div><h3 style="margin-bottom:.6rem">Kde už náš obklad najdete</h3><ul class="kde"><li><span>Bystřice pod Hostýnem</span>Lukas LF1 a LF3</li><li><span>Kroměříž</span>Verona VF4</li><li><span>Horní Lapač</span>Lukas LF1</li><li><span>Hlinsko</span>Lukas LF1</li></ul></div></div></div></section>
+
+<section class="gal"><div class="w"><h2>Sem přijdou fotky vašich zakázek</h2><div class="g" id="gal"><div data-t="0"><span>Obložená stěna u kamen</span></div><div data-t="6"><span>Fasáda</span></div><div data-t="4"><span>Detail obkladu</span></div><div data-t="10"><span>Výroba v Lipové</span></div></div></div></section>
+
+<section class="kon" id="kontakt"><div class="w"><div><h2>Zavolejte nám, poradíme s výběrem</h2><a class="tel" href="tel:+420702013878">702 013 878</a><p>nebo <a href="tel:+420725278233">725 278 233</a></p><p><a href="mailto:michal.kofiko@seznam.cz">michal.kofiko@seznam.cz</a></p><dl><dt>Provozovna</dt><dd>Lipová, areál ZD<br>otevřeno po telefonické domluvě</dd><dt>Sídlo</dt><dd>Michal Kocfelda, Samostatnost 404<br>768 61 Bystřice pod Hostýnem</dd></dl></div>
+<form id="f"><label>Jméno<input autocomplete="name" required></label><label>Telefon nebo e-mail<input required></label><label>O jaký obklad nebo výrobek máte zájem<textarea id="zprava" rows="6" required></textarea></label><button class="btn">Odeslat poptávku</button><p id="ok" role="status" hidden></p></form></div></section>
+<footer><div class="w"><span>© 2026 FikoBeton Michal Kocfelda</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+/* jméno, základní barva, rozptyl, výška řady v cm, délka kamene v cm */
+const O=[['Lukas LF1',[128,134,134],20,9,38],['Lukas LF2',[176,158,142],20,9,38],['Lukas LF3',[78,80,84],17,9,38],['Lukas LF5',[134,84,66],22,9,38],['Lukas LF6',[196,200,199],11,9,38],
+['Verona VF1',[92,84,77],18,5.5,22],['Verona VF2',[146,150,150],20,5.5,22],['Verona VF3',[70,74,78],18,5.5,22],['Verona VF4',[186,190,190],16,5.500,22],
+['Klaudie KF1',[72,82,94],16,6.5,60],['Klaudie KF3',[122,108,98],20,6.5,60],['Klaudie KF4',[178,180,176],14,6.5,60]];
+let ob=0,mi=0,sd=1;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+/* kresba obkladu, px = pixelů na centimetr */
+function kamen(c,x0,y0,W,H,px,d){const [,b,roz,rh,rl]=O[d];sd=97+d*31;c.save();c.beginPath();c.rect(x0,y0,W,H);c.clip();const tm=b.map(v=>v*.32|0);c.fillStyle=`rgb(${tm})`;c.fillRect(x0,y0,W,H);
+ let y=y0;while(y<y0+H){const h=rh*px*(.62+rn()*.8);let x=x0-rn()*rl*px;while(x<x0+W){const w=rl*px*(.45+rn()*1.1),k=(rn()-.5)*2*roz,bz=.96+rn()*.05,q=b.map(v=>v+k),g=c.createLinearGradient(0,y,0,y+h),f=(m)=>`rgb(${q.map(v=>Math.max(0,Math.min(255,v*m))|0)})`;
+  g.addColorStop(0,f(1.24*bz));g.addColorStop(.14,f(1.06));g.addColorStop(.72,f(.9));g.addColorStop(1,f(.55));c.fillStyle=g;const j=()=>(rn()-.5)*h*.16,G=Math.max(.6,px*.3);
+  c.beginPath();c.moveTo(x+G,y+G+j()*.5);for(let i=1;i<5;i++)c.lineTo(x+w*i/5,y+G+j());c.lineTo(x+w-G,y+G);c.lineTo(x+w-G+j()*.3,y+h-G);for(let i=4;i>0;i--)c.lineTo(x+w*i/5,y+h-G+j()*.6);c.lineTo(x+G,y+h-G);c.closePath();c.fill();
+  const n=2+(rn()*4|0);for(let i=0;i<n;i++){const yy=y+h*(.18+rn()*.66),xx=x+w*rn()*.5;c.strokeStyle=rn()>.5?f(1.3):f(.62);c.globalAlpha=.55;c.lineWidth=Math.max(.5,px*.22);c.beginPath();c.moveTo(xx,yy);c.quadraticCurveTo(xx+w*.2,yy+j(),Math.min(x+w-G*2,xx+w*(.2+rn()*.4)),yy+j()*.6);c.stroke()}
+  c.globalAlpha=1;c.fillStyle='rgba(0,0,0,.28)';c.fillRect(x+w-G*2,y+G,G*1.6,h-G*2);x+=w}y+=h}c.restore()}
+const tx={};function url(d,w,h,px){const k=[d,w,h,px].join();if(!tx[k]){const c=document.createElement('canvas');c.width=w;c.height=h;kamen(c.getContext('2d'),0,0,w,h,px,d);tx[k]=`url(${c.toDataURL('image/jpeg',.86)})`}return tx[k]}
+const M=[['Stěna v pokoji',3.6,2.5],['Kamna a komín',1.8,2.7],['Fasáda u vchodu',4.6,1.2]];
+function scena(){const c=$('scena').getContext('2d'),W=1160,H=860,s=+$('s').value,v=+$('v').value,px=Math.min(960/6.2,700/3.3),zem=720;const R=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
+ if(mi<2){R('#d6d9d4',0,0,W,H);R('#c9a27b',0,zem,W,H-zem);c.fillStyle='#b98f67';for(let i=0;i<9;i++)c.fillRect(i*140+((i%2)*40),zem,3,H-zem);R('#f3f4f1',0,zem-18,W,18)}else{R('#cfe0ea',0,0,W,H);R('#f1ead9',90,70,W-180,zem-70);R('#8b4a3c',40,28,W-80,48);R('#a9b0ae',0,zem,W,H-zem);R('#939a98',0,zem,W,5)}
+ const w=s*px,h=v*px,x=W/2-w/2,y=zem-h;c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=22;c.shadowOffsetY=6;R('#333',x,y,w,h);c.restore();kamen(c,x,y,w,h,px/100,ob);
+ if(mi==0){const L=Math.min(2.1*px,W*.5),a=W/2-L/2,z=zem+58;R('#33474b',a,z-.78*px,L,.5*px);R('#3f585d',a-26,z-.56*px,34,.5*px);R('#3f585d',a+L-8,z-.56*px,34,.5*px);R('#4c6a70',a+10,z-.42*px,L/2-13,.22*px);R('#4c6a70',a+L/2+3,z-.42*px,L/2-13,.22*px);R('#26292b',a,z-.06*px,14,.1*px);R('#26292b',a+L-14,z-.06*px,14,.1*px)}
+ if(mi==1){const a=W/2-.3*px,z=zem+44;R('#17191a',W/2-.08*px,0,.16*px,z-1*px);R('#17191a',a,z-1.05*px,.6*px,.98*px);R('#17191a',a+8,z-10,12,16);R('#17191a',a+.6*px-20,z-10,12,16);const g=c.createRadialGradient(W/2,z-.55*px,4,W/2,z-.6*px,.3*px);g.addColorStop(0,'#ffe7a1');g.addColorStop(.6,'#f08a2b');g.addColorStop(1,'#6b240f');c.fillStyle=g;c.fillRect(a+18,z-.9*px,.6*px-36,.48*px);R('#33383a',a+18,z-.34*px,.6*px-36,.2*px);R('#7b8385',a-60,z,.6*px+120,8)}
+ if(mi==2){const a=W/2-.5*px;R('#fff',a-10,zem-2.15*px,1*px+20,2.15*px);R('#56633a',a,zem-2.1*px,1*px,2.1*px);R('#cfe0ea',a+.28*px,zem-1.85*px,.44*px,.8*px);R('#f4b92b',a+.84*px,zem-1*px,10,40);R('#7b8385',a-40,zem,1*px+80,16)}}
+const fm=(n,d=1)=>n.toFixed(d).replace('.',',');
+function kresli(){const s=+$('s').value,v=+$('v').value,c=s*v;$('o').max=Math.min(4,Math.floor(c*8)/10);const o=+$('o').value;$('os').textContent=fm(s)+' m';$('ov').textContent=fm(v)+' m';$('oo').textContent=fm(o)+' m²';
+ const m=(c-o)*($('r').checked?1.1:1);$('m2').textContent=fm(m)+' m²';$('pp').textContent=`${O[ob][0]}, ${M[mi][0].toLowerCase()} ${fm(s)} × ${fm(v)} m${o?', bez otvorů '+fm(o)+' m²':''}${$('r').checked?', s rezervou na prořez':''}.`;scena()}
+function vyber(d){ob=d;const u=innerWidth<700?url(d,700,300,2.4):url(d,1240,420,4.2);['n1','n2'].forEach((n,i)=>{$(n).style.backgroundImage=u;$(n).style.backgroundPosition=i?'0 100%':'0 0'});[...$('vzor').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==d));kresli()}
+O.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<i style="background-image:${url(i,190,120,1.7)}"></i>${o[0]}`;b.onclick=()=>vyber(i);$('vzor').append(b)});
+M.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.textContent=m[0];b.onclick=()=>misto(i);$('mista').append(b)});
+function misto(i){mi=i;[...$('mista').children].forEach((b,k)=>b.setAttribute('aria-pressed',k==i));$('s').value=M[i][1];$('v').value=M[i][2];$('o').value=i==2?1:0;kresli()}
+['s','v','o','r'].forEach(i=>$(i).oninput=kresli);misto(1);vyber(0);
+document.querySelectorAll('#gal div').forEach(e=>e.style.backgroundImage=url(+e.dataset.t,760,420,3.4));
+/* plot */
+let p='<path d="M0 300h1400v80H0z" fill="#56633A"/><path d="M0 292h1400v16H0z" fill="#8b938f"/>';
+for(let i=0;i<3;i++){const x=40+i*300;p+=`<rect x="${x+50}" y="150" width="250" height="142" fill="#b9bfbb"/>`;for(let r=0;r<5;r++)for(let k=0;k<4;k++){const a=x+50+k*66+(r%2?-30:0),b=Math.max(x+50,a),c=Math.min(x+300,a+62);if(c>b)p+=`<rect x="${b}" y="${153+r*28}" width="${c-b}" height="24" fill="${['#a3aaa6','#949c98','#aeb5b1'][(r*3+k)%3]}"/>`}p+=`<path d="M${x+42} 150l8-14h250l8 14z" fill="#5d6466"/><path d="M${x+42} 150h266v8H${x+42}z" fill="#3c4143"/>`}
+for(let i=0;i<4;i++){const x=40+i*300;p+=`<rect x="${x}" y="116" width="50" height="176" fill="#7f8784"/><path d="M${x-10} 104h70v14h-70z" fill="#3c4143"/><path d="M${x-10} 104 ${x+25} 80 ${x+60} 104z" fill="#5d6466"/>`}
+p+='<path d="M1000 292h250v18h-250z" fill="#c4cac7"/>';for(let i=0;i<5;i++)p+=`<rect x="${1003+i*50}" y="292" width="46" height="15" fill="${i%2?'#aab1ad':'#d3d8d5'}"/>`;
+p+='<rect x="1250" y="270" width="22" height="44" rx="4" fill="#5d6466"/><path d="M1280 292h110v26h-110z" fill="#8b938f"/><path d="M1290 292q45 34 90 0z" fill="#cfe6f2"/><path d="M1290 292q45 34 90 0" fill="none" stroke="#3c4143" stroke-width="5"/><path d="M1335 20v232" stroke="#3c4143" stroke-width="12"/><path d="M1335 248q0 18-14 24" stroke="#3c4143" stroke-width="12" fill="none"/>';
+const st=(x,y,x2,y2,t,a='middle')=>`<path d="M${x} ${y}L${x2} ${y2}" stroke="#26292b" stroke-width="2"/><circle cx="${x2}" cy="${y2}" r="5" fill="#F4B92B" stroke="#26292b" stroke-width="2"/><text x="${x}" y="${y-10}" text-anchor="${a}" font-family="Catamaran" font-weight="700" font-size="21" fill="#26292b">${t}</text>`;
+p+=st(365,46,365,84,'sloupová hlavice')+st(515,96,515,140,'plotová stříška')+st(1060,216,1060,292,'dlažba')+st(1190,150,1258,272,'obrubník')+st(1312,216,1318,296,'žlabovka','end');$('plot').innerHTML=p;
+$('dal').onclick=()=>{$('zprava').value=`Dobrý den, mám zájem o obklad ${$('pp').textContent} Podle kalkulačky potřebuji ${$('m2').textContent}.`;$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=fikobeton-michal-kocfelda&t='+Date.now();}catch(e){}})();</script>
+</body></html>

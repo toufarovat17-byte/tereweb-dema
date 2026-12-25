@@ -2329,5 +2329,101 @@
     "hero": "fialkový split: vlevo široký nadpis a tmavá karta jízdy, vpravo tečkovaná mapa Evropy s oranžovou trasou a jedoucím autem",
     "interakce": "výběr cíle na mapě nebo v seznamu, auto dojede do města, vzdálenost vzdušnou čarou, dodávka nebo kamion, přenos do poptávky",
     "layout": "služby na plachtě kamionu přes celou šířku, limetkový nákladní list jako tabulka, galerie ve tvaru zrcátek a čelního skla, fialový kontakt"
+  },
+  {
+    "slug": "ramovani-lenka-stanovska",
+    "datum": "2026-12-25",
+    "obor": "rámování obrazů, paspartování, opravy rámů, malba a portréty",
+    "pisma": [
+      "Bona Nova",
+      "Mulish"
+    ],
+    "paleta": [
+      "#8C3A45",
+      "#D2A544",
+      "#FBF9F5",
+      "#3B241C",
+      "#C6DADF"
+    ],
+    "hero": "vínová galerijní stěna s pověšenými obrazy, nadpis uvnitř velkého zlatého rámu, obrazy se při načtení zhoupnou",
+    "interakce": "rám nanečisto: vlastní fotka nebo motiv, rozměr, lišta, pasparta, sklo a barva zdi, náhled v měřítku se židlí, celkový rozměr do poptávky",
+    "layout": "pracovní panel vedle náhledu, dva posunuté sloupce rámujeme a malujeme, tři ukázky skel, galerie v rámech, formulář v rámu"
+  },
+  {
+    "slug": "jiri-huslik",
+    "datum": "2026-12-25",
+    "obor": "stavba solných jeskyní, drobné zednické práce",
+    "pisma": [
+      "Chonburi",
+      "Sarabun"
+    ],
+    "paleta": [
+      "#2B2045",
+      "#E8735A",
+      "#FFC670",
+      "#FCEFEA",
+      "#A9D6D3",
+      "#F6C1B1"
+    ],
+    "hero": "celoplošná stěna ze solných kvádrů na canvasu, světlo za ní sleduje kurzor, nadpis vlevo dole",
+    "interakce": "návrhář jeskyně: rozměr místnosti, lehátka, 4 prvky a barva podsvícení, perspektivní interiér, přenos do poptávky",
+    "layout": "široký náhled s tmavým pultem pod ním, broskvová sekce s lžící a zdí, sestupné 4 kroky, mozaika nepravidelných kvádrů"
+  },
+  {
+    "slug": "lucie-volkova",
+    "datum": "2026-12-25",
+    "obor": "výuka angličtiny",
+    "pisma": [
+      "Titan One",
+      "Quicksand"
+    ],
+    "paleta": [
+      "#123C33",
+      "#FF9A3D",
+      "#FFC7DE",
+      "#CFE6FF",
+      "#FFFFFF"
+    ],
+    "hero": "oranžová plocha, nadpis z obřích kartiček slov, které se otáčejí mezi češtinou a angličtinou",
+    "interakce": "orientační test úrovně A1 až B2 o 8 větách s vysvětlením a schody, výběr cíle a formy lekcí, přenos do zprávy",
+    "layout": "bubliny různých velikostí pro koho, test vedle schodů, linkovaný seznam témat s velkými názvy, růžové 3 kroky"
+  },
+  {
+    "slug": "fikobeton-michal-kocfelda",
+    "datum": "2026-12-25",
+    "obor": "výroba betonových obkladů a betonových doplňků",
+    "pisma": [
+      "Bakbak One",
+      "Catamaran"
+    ],
+    "paleta": [
+      "#26292B",
+      "#E8ECEB",
+      "#F4B92B",
+      "#56633A",
+      "#DDE3CB"
+    ],
+    "hero": "obří nadpis Kámen z betonu, písmena vyplněná generovanou texturou obkladu, pod ním vzorník 12 dekorů",
+    "interakce": "výběr dekoru mění nadpis i scénu, kalkulačka m² pro stěnu, kamna nebo fasádu s odečtem otvorů a prořezem, přenos do poptávky",
+    "layout": "tmavý pás scéna a kalkulačka, celošířkový plot s popisky výrobků, tabulka odběru vedle míst realizací, texturová galerie, žlutý kontakt"
+  },
+  {
+    "slug": "tomas-konecny",
+    "datum": "2026-12-25",
+    "obor": "zednické práce, zateplení, omítky, rekonstrukce, betonování",
+    "pisma": [
+      "Secular One",
+      "Heebo"
+    ],
+    "paleta": [
+      "#2A2433",
+      "#C3DA8C",
+      "#B84627",
+      "#B9C5CF",
+      "#F1F5E6"
+    ],
+    "hero": "pistáciový split: nadpis a volby vlevo, vpravo rozložené vrstvy zdi, které se při načtení rozjedou",
+    "interakce": "vrstvy práce: 4 konstrukce, posuvník složit a rozložit, klikací vrstvy s vysvětlením; navíc porovnání koupelny před a po",
+    "layout": "tmavý pás s vrstvami pod hero, služby ve 2 sloupcích, celoplošné porovnání, postup pod metrem, galerie z omítkových vzorníků, cihlový kontakt"
   }
 ]

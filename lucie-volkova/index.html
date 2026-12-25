@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ing. Lucie Volková – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Výuka a doučování angličtiny pro děti od 6 let, maturanty i dospělé. Bystřice pod Hostýnem a online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--les:#123C33;--pomeranč:#FF9A3D;--ruz:#FFC7DE;--nebe:#CFE6FF;--bila:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:500 1.12rem/1.6 Quicksand,sans-serif;color:var(--les);background:var(--bila)}
+h1,h2,.t{font-family:"Titan One",sans-serif;font-weight:400;line-height:1.08}
+h2{font-size:clamp(2rem,4.6vw,3.5rem);text-wrap:balance}h3{font-size:1.35rem;font-weight:700;line-height:1.25}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:4px solid #1f5fd6;outline-offset:3px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--les);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.95rem}
+.btn{display:inline-block;background:var(--les);color:#fff;font-weight:700;padding:.85rem 1.6rem;border-radius:999px;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1f5c4e}
+.hero{background:var(--pomeranč);padding-bottom:5rem;position:relative}
+header{display:flex;align-items:center;gap:1.8rem;padding:1.3rem 0}
+.logo{margin-right:auto;text-decoration:none;display:flex;align-items:center;gap:.7rem;font-weight:700;line-height:1.15}
+.logo span.t{background:var(--les);color:var(--pomeranč);padding:.6rem .75rem .5rem;border-radius:16px 16px 16px 2px;font-size:1.15rem}
+.logo small{display:block;font-size:.88rem;font-weight:600}
+header nav{display:flex;gap:1.6rem}header nav a{text-decoration:none;font-weight:700}header nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+h1{margin:3.2rem 0 1.6rem;font-size:clamp(2.7rem,9.4vw,8.3rem);line-height:1;display:flex;flex-wrap:wrap;gap:.13em .16em}
+.sl{font:inherit;line-height:1;background:none;border:0;padding:0;cursor:pointer;perspective:900px;display:grid}
+.sl span{grid-area:1/1;backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.3,.5,1);padding:.14em .2em .1em;border-radius:.16em;display:flex;align-items:center;justify-content:center}
+.sl .cz{background:var(--les);color:#fff}.sl .en{background:var(--ruz);transform:rotateX(180deg)}
+.sl[aria-pressed=true] .cz{transform:rotateX(-180deg)}.sl[aria-pressed=true] .en{transform:none}
+.pod{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:end}
+.pod p{font-size:1.3rem;max-width:30em;font-weight:600}
+.pod .tip{font-size:1.05rem;justify-self:end;text-align:right}
+/* pro koho */
+.koho{padding:6rem 0 5rem}
+.bub{display:grid;grid-template-columns:repeat(12,1fr);gap:1.6rem;margin-top:3rem}
+.bub article{padding:2.2rem 2.2rem 2.4rem;position:relative}
+.bub article::after{content:"";position:absolute;top:calc(100% - 1px);width:44px;height:34px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+.bub article:nth-child(1){grid-column:1/6;background:var(--nebe);border-radius:44px}.bub article:nth-child(1)::after{left:60px}
+.bub article:nth-child(2){grid-column:6/13;background:var(--ruz);border-radius:44px;margin-top:3.4rem}.bub article:nth-child(2)::after{right:90px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.bub article:nth-child(3){grid-column:2/11;background:var(--les);color:#fff;border-radius:44px;margin-top:2.2rem}.bub article:nth-child(3)::after{left:120px}
+.bub .t{font-size:clamp(1.7rem,3vw,2.4rem);display:block;margin-bottom:.6rem}
+/* test */
+.test{background:var(--nebe);padding:6rem 0}
+.test .w{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.schody{display:flex;align-items:flex-end;gap:8px;margin-top:2.4rem;height:210px;max-width:400px}
+.schody div{flex:1;background:#fff;border-radius:14px 14px 0 0;display:grid;place-items:start center;padding-top:.7rem;font:400 1.35rem "Titan One";transition:background .4s}
+.schody div:nth-child(1){height:35%}.schody div:nth-child(2){height:55%}.schody div:nth-child(3){height:77%}.schody div:nth-child(4){height:100%}
+.schody .ted{background:var(--pomeranč)}.schody .hot{background:var(--les);color:#fff}
+.karta{background:#fff;border-radius:36px;padding:2.2rem;min-height:440px;display:flex;flex-direction:column}
+.karta .cis{font-weight:700}
+.veta{font:400 clamp(1.5rem,3vw,2.2rem)/1.35 "Titan One";margin:1rem 0 1.5rem}
+.veta u{text-decoration:none;display:inline-block;min-width:3.2em;border-bottom:5px solid var(--pomeranč);text-align:center;line-height:1.1}
+.odp{display:grid;gap:.6rem}
+.odp button{text-align:left;background:#fff;border:3px solid var(--les);border-radius:18px;padding:.7rem 1.1rem;font-weight:700;cursor:pointer;min-height:52px}
+.odp button:hover:not(:disabled){background:var(--nebe)}
+.odp .ano{background:#BFEBCB}.odp .ne{background:var(--ruz)}
+.odp button:disabled{cursor:default}
+.vysv{margin:1.1rem 0;font-weight:600;min-height:3.2em}
+.karta .btn{margin-top:auto;align-self:flex-start}
+.volba{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1.2rem}
+.volba button{border:2px solid var(--les);background:#fff;border-radius:999px;padding:.4rem 1rem;min-height:44px;font-weight:700;cursor:pointer}
+.volba button[aria-pressed=true]{background:var(--les);color:#fff}
+/* témata */
+.tem{padding:6rem 0}
+.tem dl{margin-top:2.4rem}
+.tem dl div{display:grid;grid-template-columns:1fr 1.5fr;gap:1rem 3rem;padding:1.4rem 0;border-top:3px solid var(--les);align-items:baseline}
+.tem dt{font:400 clamp(1.4rem,2.6vw,2rem)/1.15 "Titan One"}.tem dd{margin:0}
+/* jak */
+.jak{background:var(--ruz);padding:5.5rem 0}
+.jak .r{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem;margin-top:2.4rem}
+.jak svg{height:84px;display:block;margin-bottom:.9rem}
+.gal{padding:5.5rem 0}
+.gal .g{display:flex;gap:1.4rem;margin-top:2.2rem;align-items:flex-end}
+.gal .g div{flex:1;min-height:var(--h);display:grid;place-items:center;text-align:center;padding:1rem;background:var(--b);border-radius:36px 36px 36px 4px;font-weight:700}
+.gal .g div:nth-child(even){border-radius:36px 36px 4px 36px}
+.kon{background:var(--pomeranč);padding:5.5rem 0}
+.kon .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+.kon .tel{font:400 clamp(1.9rem,4vw,3rem) "Titan One";display:block;margin:1.4rem 0 .6rem;text-decoration:none}
+.kon form{background:#fff;border-radius:36px 36px 4px 36px;padding:2rem}
+.kon label{display:block;font-weight:700;margin-bottom:1rem}
+.kon input,.kon textarea{display:block;width:100%;margin-top:.3rem;border:3px solid var(--les);border-radius:16px;padding:.7rem .9rem;font-weight:500;background:#fff}
+#ok{margin-top:1rem;background:var(--nebe);border-radius:16px;padding:.8rem 1rem}
+footer{background:var(--les);color:#fff;padding:1.5rem 0}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:900px){header nav{display:none}.pod,.test .w,.kon .w,.jak .r{grid-template-columns:1fr}.pod{gap:1.5rem}.pod .tip{justify-self:start;text-align:left}.bub{display:block}.bub article{margin-bottom:3rem}.bub article:nth-child(n){margin-top:0}.tem dl div{grid-template-columns:1fr;gap:.3rem}.gal .g{flex-wrap:wrap}.gal .g div{flex:1 1 40%;min-height:150px}.schody{height:150px;margin-top:1.4rem}}
+@media(max-width:480px){header{gap:.6rem}header .btn{padding:.7rem 1rem;font-size:1rem}.logo small{display:none}.logo{font-size:1rem}h1{margin-top:2rem;font-size:3.15rem}.karta{padding:1.5rem 1.2rem;border-radius:26px;min-height:480px}.bub article{padding:1.6rem 1.5rem 1.8rem;border-radius:32px!important}.koho,.test,.tem,.jak,.gal,.kon{padding:4rem 0}.kon form{padding:1.3rem}}
+@media(prefers-reduced-motion:reduce){.sl span{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Ing. Lucie Volková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<section class="hero"><div class="w">
+<header><a class="logo" href="#"><span class="t" aria-hidden="true">Hi!</span><span>Lucie Volková<small>lektorka angličtiny</small></span></a><nav aria-label="Hlavní"><a href="#koho">Pro koho</a><a href="#test">Otestujte se</a><a href="#temata">Co učím</a></nav><a class="btn" href="tel:+420776657140">776 657 140</a></header>
+<h1 id="h" aria-label="Angličtina, která vás bude bavit"></h1>
+<div class="pod"><p>Učím v Bystřici pod Hostýnem i online. Děti od 6 let, maturanty a dospělé od úplných začátků po úroveň B2.</p><p class="tip">Klikněte na slovo a otočí se do angličtiny.<br><a class="btn" style="margin-top:.9rem" href="#test">Zjistit svou úroveň</a></p></div>
+</div></section>
+
+<section class="koho" id="koho"><div class="w"><h2>Koho učím</h2><div class="bub">
+<article><span class="t">Už umíte počítat do deseti?</span><h3>Děti od 6 let</h3><p>Začínáme od prvních slovíček. Doučuji i školáky, kterým angličtina zrovna nejde.</p></article>
+<article><span class="t">Blíží se maturita a s ní i nervozita?</span><h3>Maturanti</h3><p>Projdeme, co vás u maturity čeká, a procvičíme to, v čem si nejste jistí.</p></article>
+<article><span class="t">Rozumíte skoro všemu, ale mluvit se vám nechce?</span><h3>Dospělí, úroveň A1 až B2</h3><p>Do práce, na cesty nebo jen pro radost. Můžete chodit sami, ve skupině, nebo uspořádat lekce pro celou firmu.</p></article>
+</div></div></section>
+
+<section class="test" id="test"><div class="w">
+<div><h2>Jak na tom jste? Osm vět a víte víc</h2><p style="margin-top:1rem">Doplňte slovo, které do věty patří. U každé odpovědi vám rovnou řeknu proč. Výsledek je orientační, přesněji to zjistíme spolu.</p><div class="schody" id="schody" aria-hidden="true"><div>A1</div><div>A2</div><div>B1</div><div>B2</div></div></div>
+<div class="karta" id="karta" aria-live="polite"></div>
+</div></section>
+
+<section class="tem" id="temata"><div class="w"><h2>S čím vám pomůžu</h2><dl>
+<div><dt>Maturita</dt><dd>Příprava na zkoušku z angličtiny.</dd></div>
+<div><dt>Pracovní pohovor</dt><dd>Nacvičíme si otázky i odpovědi, ať vás angličtina nerozhodí.</dd></div>
+<div><dt>STANAG 6001</dt><dd>Příprava na jazykovou zkoušku podle normy NATO.</dd></div>
+<div><dt>Konverzace</dt><dd>Kurzy pro ty, kteří se chtějí hlavně rozmluvit.</dd></div>
+<div><dt>Obchodní angličtina</dt><dd>E-maily, schůzky a telefonáty. Také jako firemní lekce.</dd></div></dl></div></section>
+
+<section class="jak"><div class="w"><h2>Jak začneme</h2><div class="r">
+<div><svg viewBox="0 0 110 84" aria-hidden="true"><path d="M6 6h98v54H38L18 78V60H6z" fill="#123C33"/><path d="M22 24h64M22 40h42" stroke="#FFC7DE" stroke-width="7" stroke-linecap="round"/></svg><h3>Napíšete mi</h3><p>Stačí pár slov o tom, kdo se chce učit a proč.</p></div>
+<div><svg viewBox="0 0 110 84" aria-hidden="true"><rect x="8" y="12" width="94" height="66" rx="12" fill="#fff"/><path d="M8 24q0-12 12-12h70q12 0 12 12v8H8z" fill="#123C33"/><path d="M34 4v14M76 4v14" stroke="#FF9A3D" stroke-width="8" stroke-linecap="round"/><circle cx="55" cy="54" r="11" fill="#FF9A3D"/></svg><h3>Vybereme formu a čas</h3><p>Osobně, nebo online. Sami, ve skupině, nebo ve firmě.</p></div>
+<div><svg viewBox="0 0 110 84" aria-hidden="true"><path d="M4 6h62v40H28L14 58V46H4z" fill="#FF9A3D"/><path d="M106 26H50v38h34l14 14V64h8z" fill="#123C33"/></svg><h3>Pustíme se do toho</h3><p>Na první lekci zjistíme, odkud začít, a hned si zkusíte mluvit.</p></div></div></div></section>
+
+<section class="gal"><div class="w"><h2>Sem přijdou fotky z vašich lekcí</h2><div class="g"><div style="--h:230px;--b:#CFE6FF">Portrét lektorky</div><div style="--h:290px;--b:#FFD9B3">Lekce s dětmi</div><div style="--h:210px;--b:#FFC7DE">Skupinový kurz</div><div style="--h:260px;--b:#CFE3DC">Učebna</div></div></div></section>
+
+<section class="kon" id="kontakt"><div class="w"><div><h2>Say hello! Klidně i česky.</h2><a class="tel" href="tel:+420776657140">776 657 140</a><p><a href="mailto:englishwithlucy@seznam.cz">englishwithlucy@seznam.cz</a></p><p style="margin-top:1.2rem">Ing. Lucie Volková<br>Vsetínská 1482<br>768 61 Bystřice pod Hostýnem</p></div>
+<form id="f"><label>Jméno<input autocomplete="name" required></label><label>Telefon nebo e-mail<input required></label><label>Kdo se chce učit a proč<textarea id="zprava" rows="5" required></textarea></label><button class="btn">Odeslat zprávu</button><p id="ok" role="status" hidden></p></form></div></section>
+<footer><div class="w"><span>© 2026 Ing. Lucie Volková</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),klid=matchMedia('(prefers-reduced-motion:reduce)').matches;
+[['Angličtina,','English'],['která','that'],['vás bude','you will'],['bavit','enjoy']].forEach(([c,e],i)=>{const b=document.createElement('button');b.type='button';b.className='sl';b.setAttribute('aria-label',`${c.replace(',','')}, anglicky ${e}`);b.innerHTML=`<span class="cz">${c}</span><span class="en" lang="en">${e}</span>`;
+ const o=v=>b.setAttribute('aria-pressed',v);o(!klid);b.onclick=()=>o(b.getAttribute('aria-pressed')!='true');$('h').append(b);if(!klid)setTimeout(()=>o(false),700+i*330)});
+const Q=[['A1','She _ from Brno.',['is','are','am'],0,'Ona je: she is. Tvar „am“ patří jen k „I“.'],
+['A1','There _ two dogs in the garden.',['is','are','be'],1,'Psi jsou dva, proto „there are“.'],
+['A2','Yesterday we _ to the cinema.',['go','gone','went'],2,'Yesterday znamená minulý čas a „go“ je nepravidelné: went.'],
+['A2','The book is _ than the film.',['better','good','more good'],0,'„Good“ má vlastní druhý stupeň: better.'],
+['B1','I have lived here _ 2015.',['for','since','from'],1,'Since se používá s okamžikem, for s délkou: for ten years.'],
+['B1','If it rains, we _ at home.',['stayed','would stay','will stay'],2,'Reálná podmínka: po „if“ přítomný čas, ve druhé větě „will“.'],
+['B2','If I had known, I _ you.',['would have called','would call','had called'],0,'Mluvíme o minulosti, kterou už nezměníme: would have called.'],
+['B2','The report _ by Friday.',['will finish','will have been finished','has finished'],1,'Zpráva bude do pátku dokončena: budoucí předpřítomný čas v trpném rodě.']];
+const U=['A1','A2','B1','B2'];let i=0,body={},cil='jen pro radost',forma='osobně';
+const POP={A1:['Začneme od základů','Postavíme pevný základ, na kterém se dá stavět dál.'],A2:['Základy máte','Teď je čas přidat minulý čas, slovní zásobu a hlavně mluvení.'],B1:['Domluvíte se','Budeme pilovat jistotu, delší věty a témata, která potřebujete.'],B2:['To je hezká úroveň','Můžeme se soustředit na konverzaci, zkoušky nebo angličtinu do práce.']};
+function schody(ted,hot){[...$('schody').children].forEach((d,k)=>d.className=k<hot?'hot':k==ted?'ted':'')}
+function ot(fok){const [u,v,o,s,p]=Q[i],K=$('karta');schody(U.indexOf(u),U.indexOf(u));
+ K.innerHTML=`<span class="cis">Věta ${i+1} z ${Q.length}</span><p class="veta" lang="en">${v.replace('_','<u>&nbsp;</u>')}</p><div class="odp"></div><p class="vysv"></p>`;
+ o.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.lang='en';b.textContent=t;b.onclick=()=>{const ok=k==s;if(ok)body[u]=(body[u]||0)+1;K.querySelector('u').textContent=o[s];[...K.querySelectorAll('.odp button')].forEach((x,q)=>{x.disabled=true;if(q==s)x.className='ano';else if(q==k)x.className='ne'});
+  K.querySelector('.vysv').textContent=(ok?'Správně! ':'Tady patří „'+o[s]+'“. ')+p;const d=document.createElement('button');d.type='button';d.className='btn dalsi';d.textContent=i<Q.length-1?'Další věta':'Ukázat výsledek';d.onclick=()=>{i++;i<Q.length?ot(1):vys()};K.append(d);d.focus({preventScroll:true})};K.querySelector('.odp').append(b)});
+ if(fok)K.querySelector('.odp button').focus({preventScroll:true})}
+function vys(){let n=0;while(n<4&&body[U[n]]==2)n++;const u=U[Math.max(0,n-1)],c=Object.values(body).reduce((a,b)=>a+b,0);schody(-1,Math.max(1,n));
+ $('karta').innerHTML=`<span class="cis">Správně ${c} z ${Q.length}</span><p class="t" style="font-size:2.3rem;margin:.6rem 0">Přibližně ${u}. ${POP[u][0]}.</p><p style="margin-bottom:1.2rem">${POP[u][1]}</p><b>Kvůli čemu se chcete učit?</b><div class="volba" id="cil"></div><b>Jak byste chtěli lekce?</b><div class="volba" id="forma"></div><button type="button" class="btn" id="dal">Domluvit první lekci</button><button type="button" style="align-self:flex-start;background:none;border:0;text-decoration:underline;cursor:pointer;padding:.8rem 0;font-weight:700" id="znovu">Zkusit test znovu</button>`;
+ const v=(id,a,g,s)=>a.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',t==g());b.onclick=()=>{s(t);[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x==b))};$(id).append(b)});
+ v('cil',['maturita','pohovor','STANAG 6001','práce','jen pro radost'],()=>cil,t=>cil=t);v('forma',['osobně','online','ve skupině','ve firmě'],()=>forma,t=>forma=t);
+ $('znovu').onclick=()=>{i=0;body={};ot(1)};
+ $('dal').onclick=()=>{$('zprava').value=`Dobrý den, v testu na webu mi vyšla úroveň přibližně ${u}. Důvod: ${cil}. Lekce bych chtěl/a ${forma}.`;$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})}}
+ot();
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=lucie-volkova&t='+Date.now();}catch(e){}})();</script>
+</body></html>

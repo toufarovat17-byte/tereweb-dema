@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rámování Lenka Stanovská – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Rámování obrazů, fotografií, plakátů, puzzle a diplomů v Bystřici pod Hostýnem. Pasparty, opravy starých rámů, malba a portréty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--stena:#8C3A45;--stena2:#742E39;--zlato:#D2A544;--paspart:#FBF9F5;--orech:#3B241C;--sklo:#C6DADF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.06rem/1.65 Mulish,sans-serif;color:var(--orech);background:var(--paspart)}
+h1,h2,h3{font-family:"Bona Nova",serif;font-weight:700;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2rem,4.2vw,3.2rem)}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1b6f86;outline-offset:3px}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--orech);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.6rem 1.5rem;background:var(--zlato);color:var(--orech);font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#e6bb5c}
+
+/* galerijní stěna */
+.stena{background:linear-gradient(180deg,#96414c,var(--stena) 60%,var(--stena2));color:#fff;position:relative;overflow:hidden}
+header{display:flex;align-items:center;gap:1.6rem;padding:1.3rem 0}
+.logo{display:flex;align-items:center;gap:.8rem;text-decoration:none;font:700 1.25rem/1.1 "Bona Nova",serif;margin-right:auto}
+.logo i{width:44px;height:44px;border:7px solid var(--zlato);border-color:#e3bb62 #b98a2c #a87a22 #d2a544;background:var(--paspart);display:grid;place-items:center;color:var(--orech);font:700 1.1rem "Bona Nova"}
+.logo small{display:block;font:600 .82rem Mulish;opacity:.9}
+header nav{display:flex;gap:1.5rem}header nav a{text-decoration:none;font-weight:600}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.vyveseni{position:relative;height:640px;margin-top:.6rem}
+.lista-zaves{position:absolute;left:-50vw;right:-50vw;top:0;height:9px;background:#5d232d;box-shadow:0 1px 0 #ffffff33}
+.ob{position:absolute;transform-origin:50% -60px;filter:drop-shadow(0 14px 12px #3a0f1780)}
+.ob::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:var(--z,60px);background:#ffffff66}
+.r{border-style:solid;background:var(--paspart)}
+.r.zl{border-color:#ecc873 #b4862a #9c7020 #d2a544}
+.r.or{border-color:#7a5140 #4b2e22 #3b241c #63402f}
+.r.bi{border-color:#fff #ddd6cb #cfc7ba #f1ece3}
+.r.ce{border-color:#4a4646 #222 #191818 #383535}
+.r svg{display:block;width:100%;height:100%;box-shadow:inset 0 0 0 1px #0002}
+.hlavni{left:50%;top:62px;width:620px;margin-left:-310px;--z:54px}
+.hlavni .r{border-width:26px;padding:44px 40px 38px;text-align:center;color:var(--orech);box-shadow:inset 0 0 14px #0003}
+h1{font-size:clamp(2.2rem,5.2vw,3.7rem)}
+.hlavni p{margin:1rem auto 1.4rem;max-width:26em}
+@keyframes hup{0%{transform:rotate(var(--n,5deg))}35%{transform:rotate(calc(var(--n,5deg)*-.55))}65%{transform:rotate(calc(var(--n,5deg)*.25))}100%{transform:none}}
+.ob{animation:hup 2.2s ease-out both}
+.podlaha{height:46px;background:linear-gradient(#fff 0 12px,#e8dfd2 12px 16px,#a8744f 16px)}
+
+/* dílna */
+.dilna{padding:5.5rem 0}
+.dilna>.w>p{max-width:40em;margin:1rem 0 2.2rem}
+.ponk{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);border:1px solid #d9cfc1;background:#fff}
+#scena{display:block;width:100%;height:100%;min-height:380px;background:#8C3A45}
+.volby{padding:1.6rem 1.7rem}
+fieldset{border:0;padding:0;margin:0 0 1.15rem}legend{font-weight:800;margin-bottom:.45rem;padding:0}
+.rada{display:flex;flex-wrap:wrap;gap:.4rem}
+.rada button{border:1px solid #b9a996;background:#fff;padding:.4rem .75rem;min-height:42px;cursor:pointer}
+.rada button[aria-pressed=true]{background:var(--orech);color:#fff;border-color:var(--orech)}
+.rada button.vz{width:46px;padding:0;border-width:2px;border-color:#fff;box-shadow:0 0 0 1px #b9a996}
+.rada button.vz[aria-pressed=true]{box-shadow:0 0 0 3px var(--orech)}
+.pos{display:grid;grid-template-columns:5.2em 1fr 4em;gap:.7rem;align-items:center}
+input[type=range]{accent-color:var(--stena);width:100%;height:32px}
+.vys{border-top:1px solid #d9cfc1;padding-top:1.1rem}
+.vys b{font:700 1.35rem "Bona Nova"}
+.vys .btn{width:100%;margin-top:.9rem}
+.vys p{font-size:.95rem}
+#soubor{position:absolute;opacity:0;width:1px;height:1px}
+
+/* dvě řemesla */
+.dvoje{background:var(--sklo);padding:5.5rem 0}
+.dvoje .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5.5rem)}
+.dvoje ul{list-style:none;padding:0;margin-top:1.4rem}
+.dvoje li{padding:.95rem 0;border-top:1px solid #3b241c55}
+.dvoje li b{display:block;font:700 1.22rem/1.3 "Bona Nova"}
+.dvoje .art{padding-top:4rem}
+
+.sklicka{padding:5.5rem 0}
+.tab{margin-top:2.4rem;display:grid;grid-template-columns:repeat(3,1fr)}
+.tab article{padding:0 1.8rem 0 0}
+.tab .ukaz{height:200px;position:relative;overflow:hidden;margin-bottom:1.1rem;border:12px solid var(--orech);background:linear-gradient(#e9b56b,#d98553 45%,#4f6b57 46%,#2f4a3f)}
+.tab .ukaz::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,var(--o)) 21% 38%,transparent 39% 46%,rgba(255,255,255,var(--o)) 47% 53%,transparent 54%)}
+.tab h3{font-size:1.4rem;margin-bottom:.3rem}
+
+.galerie{background:var(--stena2);color:#fff;padding:5.5rem 0}
+.galerie .sada{display:grid;grid-template-columns:1.1fr .8fr 1.3fr .8fr;gap:2.2rem;align-items:center;margin-top:2.6rem}
+.galerie .r{border-width:15px;padding:20px;filter:drop-shadow(0 12px 10px #2a0a1088)}
+.galerie .r div{background:#efe8dc;color:#5a4336;display:grid;place-items:center;text-align:center;padding:1rem;font-weight:600;font-size:.95rem;aspect-ratio:var(--a,1)}
+
+.kontakt{padding:5.5rem 0}
+.kontakt .w{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,5rem)}
+.kontakt dl{margin-top:1.6rem;display:grid;gap:1.1rem}.kontakt dt{font-weight:800}.kontakt dd{margin:0}
+.kontakt dd a{font:700 1.55rem "Bona Nova"}.kontakt dd a.m{font-size:1.2rem}
+form{border:20px solid;border-color:#ecc873 #b4862a #9c7020 #d2a544;padding:1.8rem;background:#fff;box-shadow:0 16px 26px -12px #3b241c66}
+form label{display:block;font-weight:700;margin-bottom:1rem}
+form input,form textarea{display:block;width:100%;margin-top:.3rem;border:1px solid #8d7a6a;padding:.7rem .8rem;background:var(--paspart);font-weight:400}
+#ok{margin-top:1rem;padding:.8rem 1rem;background:var(--sklo);font-weight:600}
+footer{background:var(--orech);color:#fff;padding:1.6rem 0}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+@media(max-width:1100px){.mimo{display:none}.vyveseni{height:auto;padding:62px 0 60px}.hlavni{position:relative;top:0;left:0;margin:0 auto;width:min(620px,100%)}}
+@media(max-width:860px){header nav{display:none}.ponk,.dvoje .w,.kontakt .w{grid-template-columns:1fr}.dvoje .art{padding-top:0}.tab{grid-template-columns:1fr;gap:2rem}.tab article{padding:0}.galerie .sada{grid-template-columns:1fr 1fr;gap:1.2rem}.galerie .r{padding:10px;border-width:10px}#scena{min-height:0}}
+@media(max-width:480px){.hlavni .r{border-width:16px;padding:28px 16px}header .btn{padding:.5rem .8rem;font-size:.92rem}.logo{font-size:1.02rem;gap:.55rem}.logo small{font-size:.74rem}header{gap:.7rem}form{border-width:12px;padding:1.2rem}.volby{padding:1.3rem 1.1rem}.dilna,.dvoje,.sklicka,.galerie,.kontakt{padding:4rem 0}}
+@media(prefers-reduced-motion:reduce){.ob{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Rámování Lenka Stanovská</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="stena">
+<div class="w">
+<header>
+<a class="logo" href="#"><i>LS</i><span>Lenka Stanovská<small>Rámování a malba</small></span></a>
+<nav aria-label="Hlavní"><a href="#dilna">Zkusit rám</a><a href="#sluzby">Co děláme</a><a href="#kontakt">Kde nás najdete</a></nav>
+<a class="btn" href="tel:+420602666549">602 666 549</a>
+</header>
+<div class="vyveseni"><div class="lista-zaves"></div>
+<div class="ob mimo" style="left:-10px;top:112px;width:230px;--z:104px;--n:-6deg"><div class="r or" style="border-width:15px;padding:18px"><svg viewBox="0 0 160 130" role="img" aria-label="Obrázek krajiny s kopci"><path fill="#f3d9a7" d="M0 0h160v130H0z"/><circle cx="112" cy="38" r="15" fill="#fff4d8"/><path d="M0 78 46 40l32 26 30-20 52 38v46H0z" fill="#7f9c8d"/><path d="M0 96q40-24 84-6t76-10v50H0z" fill="#4b6b56"/><path d="M36 46v-9l5-5 5 5v9z" fill="#fff"/></svg></div></div>
+<div class="ob mimo" style="left:36px;top:398px;width:150px;--z:20px;--n:4deg"><div class="r bi" style="border-width:11px;padding:12px"><svg viewBox="0 0 100 100" role="img" aria-label="Obrázek poskládaného puzzle"><path fill="#c6dadf" d="M0 0h100v100H0z"/><path d="M0 0h50v18a9 9 0 1 1 0 14v18H32a9 9 0 1 0-14 0H0z" fill="#d2a544"/><path d="M50 50h18a9 9 0 1 1 14 0h18v50H50V82a9 9 0 1 0 0-14z" fill="#8c3a45"/></svg></div></div>
+<div class="ob hlavni" style="--n:1.6deg"><div class="r zl"><h1>Zarámujeme to, na čem vám záleží</h1><p>Obrazy, fotografie, plakáty, puzzle i diplomy. V dílně na náměstí v Bystřici pod Hostýnem vám pomůžeme vybrat rám, paspartu i sklo.</p><a class="btn" href="#dilna">Vyzkoušet rám na svém obrázku</a></div></div>
+<div class="ob mimo" style="right:0;top:80px;width:170px;--z:72px;--n:5deg"><div class="r ce" style="border-width:10px;padding:20px"><svg viewBox="0 0 100 140" role="img" aria-label="Kresba portrétu"><path fill="#fff" d="M0 0h100v140H0z"/><g fill="none" stroke="#3b241c" stroke-width="2" stroke-linecap="round"><path d="M34 44q0-26 20-26t20 28q0 26-18 32-18-4-20-20"/><path d="M34 50q-10-30 18-38 30 0 26 40M46 76v14q-24 6-30 32M64 74v16q18 6 24 30M44 46h7M60 46h7M54 48l-2 12h5M48 66q6 4 12 0"/></g></svg></div></div>
+<div class="ob mimo" style="right:-14px;top:392px;width:216px;--z:14px;--n:-4deg"><div class="r zl" style="border-width:14px;padding:10px"><svg viewBox="0 0 170 116" role="img" aria-label="Zarámovaný diplom"><path fill="#fff" d="M0 0h170v116H0z"/><path d="M8 8h154v100H8z" fill="none" stroke="#d2a544" stroke-width="2"/><text x="85" y="42" text-anchor="middle" font-family="Bona Nova" font-size="22" font-weight="700" fill="#3b241c">Diplom</text><path d="M40 58h90M52 68h66M60 78h50" stroke="#b9a996" stroke-width="2"/><circle cx="85" cy="94" r="8" fill="#8c3a45"/></svg></div></div>
+</div></div>
+<div class="podlaha"></div>
+</div>
+
+<section class="dilna" id="dilna"><div class="w">
+<h2>Zkuste si rám nanečisto</h2>
+<p>Nahrajte vlastní fotku nebo použijte náš obrázek, nastavte rozměr a měňte lištu, paspartu i barvu zdi. Židle vedle je v měřítku, takže hned vidíte, jak velký obraz doma bude.</p>
+<div class="ponk">
+<svg id="scena" viewBox="0 0 220 190" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Náhled zarámovaného obrazu na zdi"></svg>
+<div class="volby">
+<fieldset><legend>Co rámujeme</legend><div class="rada" id="motiv"></div><input type="file" id="soubor" accept="image/*" aria-label="Nahrát vlastní fotku" tabindex="-1"></fieldset>
+<fieldset><legend>Rozměr obrázku</legend>
+<div class="pos"><label for="sir">Šířka</label><input type="range" id="sir" min="15" max="100" value="60"><output id="osir"></output></div>
+<div class="pos"><label for="vys">Výška</label><input type="range" id="vys" min="15" max="90" value="45"><output id="ovys"></output></div></fieldset>
+<fieldset><legend>Lišta</legend><div class="rada" id="lista"></div></fieldset>
+<fieldset><legend>Pasparta</legend><div class="rada" id="pasp"></div></fieldset>
+<fieldset><legend>Sklo</legend><div class="rada" id="sklo"></div></fieldset>
+<fieldset><legend>Barva vaší zdi</legend><div class="rada" id="zed"></div></fieldset>
+<div class="vys" aria-live="polite"><p>Celkový rozměr s rámem</p><b id="celk"></b><p id="popis"></p><button class="btn" id="dal" type="button">Poslat tenhle návrh do dílny</button></div>
+</div></div>
+<p style="font-size:.92rem;margin-bottom:0">Náhled je orientační a fotka zůstává jen ve vašem prohlížeči. Skutečné vzorky lišt a paspart vám ukážeme v dílně.</p>
+</div></section>
+
+<section class="dvoje" id="sluzby"><div class="w">
+<div><h2>Rámujeme a opravujeme</h2><ul>
+<li><b>Obrazy, fotografie, plakáty</b>I puzzle, diplomy a další umělecká díla.</li>
+<li><b>Paspartování</b>Široký výběr paspart, které obrázku dají prostor.</li>
+<li><b>Klipy na míru</b>Obrázek pod sklem bez rámu, případně v paspartě. Klasické i atypické rozměry.</li>
+<li><b>Staré rámy</b>Opravíme je a zrekonstruujeme, zvládneme i jednodušší restaurování obrazů.</li>
+<li><b>Drobné sklenářské práce</b>Ty, které souvisejí s rámy.</li></ul></div>
+<div class="art"><h2>A také malujeme</h2><ul>
+<li><b>Portréty podle fotografie</b>Kresba i malba, stejně tak krajiny.</li>
+<li><b>Malby na zeď pro děti</b>Motivy českých pohádek do pokojíčků, školek a škol.</li>
+<li><b>Nápisy a velkoplošné reklamy</b>Ručně malované přímo na fasádu.</li>
+<li><b>Malba na hovězí useň</b>Neobvyklý podklad, na kterém obraz získá úplně jiný charakter.</li>
+<li><b>Umělé vitráže</b>Barevné sklo do dveří, oken i na zeď.</li></ul></div>
+</div></section>
+
+<section class="sklicka"><div class="w"><h2>Které sklo vybrat</h2>
+<div class="tab">
+<article><div class="ukaz" style="--o:.42"></div><h3>Obyčejné</h3><p>Dobrá volba na místo, kam nesvítí přímo okno nebo lampa.</p></article>
+<article><div class="ukaz" style="--o:.14"></div><h3>Antireflexní</h3><p>Tlumí odlesky, takže na obraz dobře vidíte i proti světlu.</p></article>
+<article><div class="ukaz" style="--o:.04"></div><h3>Muzejní</h3><p>Pro díla, u kterých chcete, aby sklo skoro nebylo vidět. Poradíme, kdy se vyplatí.</p></article>
+</div></div></section>
+
+<section class="galerie"><div class="w"><h2>Sem přijdou fotky vašich zakázek</h2>
+<div class="sada"><div class="r zl"><div style="--a:1.2">Obrazy v&nbsp;rámu</div></div><div class="r bi"><div style="--a:.72">Portréty</div></div><div class="r or"><div style="--a:1.5">Malby na zeď v&nbsp;dětských pokojích</div></div><div class="r ce"><div style="--a:.8">Opravené staré rámy</div></div></div>
+</div></section>
+
+<section class="kontakt" id="kontakt"><div class="w">
+<div><h2>Přineste obrázek, zbytek vymyslíme spolu</h2>
+<dl><div><dt>Telefon (po 10. hodině)</dt><dd><a href="tel:+420602666549">+420 602 666 549</a></dd></div>
+<div><dt>E-mail</dt><dd><a class="m" href="mailto:amaliestan@seznam.cz">amaliestan@seznam.cz</a></dd></div>
+<div><dt>Dílna</dt><dd>Masarykovo náměstí 69, Bystřice pod Hostýnem<br>ve dvoře vedle Květinové síně</dd></div>
+<div><dt>Otevřeno</dt><dd>Pondělí až pátek 13.30 až 16.00<br>Jiný čas si můžete domluvit předem po telefonu.</dd></div></dl></div>
+<form id="f"><label>Jméno<input name="jmeno" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="kontakt" required></label><label>Co potřebujete zarámovat nebo namalovat<textarea id="zprava" rows="6" required></textarea></label><button class="btn">Odeslat zprávu</button><p id="ok" role="status" hidden></p></form>
+</div></section>
+<footer><div class="w"><span>© 2026 Rámování Lenka Stanovská</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const L={zlatá:['#ecc873','#b4862a','#9c7020','#d2a544',5],ořech:['#7a5140','#4b2e22','#3b241c','#63402f',4],bílá:['#ffffff','#ddd6cb','#cfc7ba','#f1ece3',4],černá:['#4a4646','#222222','#191818','#383535',2.4],stříbrná:['#e4e7ea','#9ba2a8','#858c92','#c0c6cb',6]};
+const P={'bez pasparty':null,krémová:'#F6EFDF',bílá:'#ffffff',modrošedá:'#8fa6b0',tmavě:'#3a3a40'};
+const Z=['#8C3A45','#E9E4DA','#6F8F86','#2F4A66','#E0B65A'];
+const M={Krajina:'<path fill="#f3d9a7" d="M0 0h100v100H0z"/><circle cx="70" cy="28" r="9" fill="#fff4d8"/><path d="M0 62 28 32l20 20 19-15 33 30v33H0z" fill="#7f9c8d"/><path d="M0 76q26-18 52-5t48-8v37H0z" fill="#4b6b56"/><path d="M0 90q40-14 100-4v14H0z" fill="#2f4a3f"/>',
+Kytice:'<path fill="#dfe8e4" d="M0 0h100v100H0z"/><path d="M50 92V40M50 70 30 38M50 70l22-34" stroke="#4b6b56" stroke-width="2.5" fill="none"/><path d="M38 66h24l-4 30H42z" fill="#2F4A66"/><g fill="#c0505c"><circle cx="50" cy="34" r="12"/><circle cx="30" cy="36" r="10"/></g><circle cx="73" cy="34" r="11" fill="#e0a13f"/><g fill="#fff"><circle cx="50" cy="34" r="4"/><circle cx="30" cy="36" r="3"/><circle cx="73" cy="34" r="3"/></g>'};
+const s={motiv:'Krajina',lista:'zlatá',pasp:'krémová',sklo:'antireflexní',zed:Z[0],foto:null};
+function kresli(){
+ const w=+$('sir').value,h=+$('vys').value,l=L[s.lista],r=l[4],pc=P[s.pasp],p=pc?Math.round(Math.max(4,Math.min(w,h)*.14)):0;
+ $('osir').textContent=w+' cm';$('ovys').textContent=h+' cm';
+ const W=w+2*p+2*r,H=h+2*p+2*r,x=88-W/2,y=Math.max(6,66-H/2),X=x+W,Y=y+H,a=x+r,b=y+r,A=X-r,B=Y-r;
+ const tm=parseInt(s.zed.slice(1,3),16)+parseInt(s.zed.slice(3,5),16)>330;
+ const obr=s.motiv==='Vlastní fotka'&&s.foto?`<image href="${s.foto}" x="${a+p}" y="${b+p}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`:`<svg x="${a+p}" y="${b+p}" width="${w}" height="${h}" viewBox="0 0 100 100" preserveAspectRatio="none">${M[s.motiv]||M.Krajina}</svg>`;
+ const o={obyčejné:.34,antireflexní:.1,muzejní:.02}[s.sklo],k=A-a;
+ $('scena').innerHTML=`<defs><filter id="st" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-opacity=".4"/></filter><clipPath id="c"><path d="M${a} ${b}H${A}V${B}H${a}z"/></clipPath></defs>
+ <path d="M-200-400h620v572h-620z" fill="${s.zed}"/><path d="M-200 164h620v8h-620z" fill="#fff"/><path d="M-200 172h620v60h-620z" fill="#a8744f"/><path d="M-200 172h620v1.4h-620z" fill="#7f5233"/>
+ <g filter="url(#st)"><path d="M${x} ${y}H${X}V${Y}H${x}z" fill="${l[0]}"/></g>
+ <path d="M${a} ${b}H${A}V${B}H${a}z" fill="${pc||'#fff'}"/>${p?`<path d="M${a+p-.7} ${b+p-.7}h${w+1.4}v${h+1.4}h${-w-1.4}z" fill="#fff" stroke="#0003" stroke-width=".25"/>`:''}${obr}
+ <path clip-path="url(#c)" d="M${a+k*.1} ${b}h${k*.22}L${a+k*.02} ${B}h${-k*.22}zM${a+k*.45} ${b}h${k*.09}L${a+k*.24} ${B}h${-k*.09}z" fill="#fff" opacity="${o}"/>
+ <path d="M${x} ${y}H${X}L${A} ${b}H${a}z" fill="${l[0]}"/><path d="M${X} ${y}V${Y}L${A} ${B}V${b}z" fill="${l[1]}"/><path d="M${X} ${Y}H${x}L${a} ${B}H${A}z" fill="${l[2]}"/><path d="M${x} ${Y}V${y}L${a} ${b}V${B}z" fill="${l[3]}"/>
+ <path d="M${x+r*.45} ${y+r*.45}H${X-r*.45}V${Y-r*.45}H${x+r*.45}z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width=".5"/>
+ <g fill="${tm?'#3b241c':'#efe4d3'}"><path d="M168 88q0-3 3-3h26q3 0 3 3l-1.500 36h-29z"/><path d="M165 125h38v6h-38zM167 131h3.500l-1 47h-3.500zM197.500 131h3.500l1 47h-3.500zM169 150h30v2.500h-30z"/></g>`;
+ const f=n=>(Math.round(n*10)/10).toString().replace('.',',');
+ $('celk').textContent=f(W)+' × '+f(H)+' cm';
+ $('popis').textContent=`Lišta ${s.lista}, ${pc?'pasparta '+(s.pasp=='tmavě'?'tmavě šedá':s.pasp)+' '+p+' cm':'bez pasparty'}, sklo ${s.sklo}.`;
+}
+function tl(id,pole,k,vz){$(id).innerHTML='';pole.forEach(n=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',s[k]===n);
+ if(vz){b.className='vz';b.style.background=vz(n);b.setAttribute('aria-label',k=='zed'?'Zeď '+['vínová','světlá','šalvějová','modrá','žlutá'][Z.indexOf(n)]:n);b.title=n[0]=='#'?'':n}else b.textContent=n;
+ b.onclick=()=>{if(n==='Vlastní fotka')$('soubor').click();else{s[k]=n;tl(id,pole,k,vz);kresli()}};$(id).append(b)})}
+const mot=['Krajina','Kytice','Vlastní fotka'];
+tl('motiv',mot,'motiv');tl('lista',Object.keys(L),'lista');
+tl('pasp',Object.keys(P),'pasp',n=>P[n]||'linear-gradient(45deg,#fff 47%,#8C3A45 47% 53%,#fff 53%)');
+tl('sklo',['obyčejné','antireflexní','muzejní'],'sklo');tl('zed',Z,'zed',n=>n);
+$('soubor').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{s.foto=u;s.motiv='Vlastní fotka';const q=i.width/i.height;q>1?($('sir').value=60,$('vys').value=60/q):($('vys').value=60,$('sir').value=60*q);tl('motiv',mot,'motiv');kresli()};i.src=u};
+$('sir').oninput=$('vys').oninput=kresli;
+$('dal').onclick=()=>{$('zprava').value=`Dobrý den, chci zarámovat obrázek ${$('sir').value} × ${$('vys').value} cm. ${$('popis').textContent} S rámem to vychází na ${$('celk').textContent}.`;$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+kresli();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=ramovani-lenka-stanovska&t='+Date.now();}catch(e){}})();</script>
+</body></html>
