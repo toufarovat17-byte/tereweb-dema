@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Restaurace Na Žebračce – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Denní i víkendové menu, oslavy, svatby, smuteční hostiny a catering v Hlinsku pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400&family=Sansita:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--slivka:#41162F;--horc:#F4B62C;--ubrus:#FBE2A3;--bila:#fff;--list:#2F6B3A;--rajce:#C93A1E}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.2rem/1.5 Arsenal,sans-serif;color:var(--slivka);background:#fff}
+h1,h2,h3,.f{font-family:Sansita,sans-serif;line-height:1.06;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.6vw,3.7rem)}h3{font-size:1.55rem;font-weight:700}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--slivka);outline-offset:3px}
+.q{width:min(1180px,100% - 44px);margin-inline:auto}
+.navrh{background:var(--slivka);color:#fff;text-align:center;padding:.45rem 1rem;font-size:1.02rem}
+.kostka{background-color:#fff;background-image:linear-gradient(90deg,rgba(244,182,44,.5) 50%,transparent 50%),linear-gradient(rgba(244,182,44,.5) 50%,transparent 50%);background-size:88px 88px;background-position:50% 0}
+.tl{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.35rem 1.7rem;background:var(--list);color:#fff;font-weight:700;border:0;border-radius:14px 14px 14px 4px;text-decoration:none;cursor:pointer}
+.tl:hover{background:#1f4d28}
+header{display:flex;align-items:center;gap:1.8rem;background:#fff;padding:.7rem 1.1rem .7rem 1.5rem;border-radius:18px;position:relative;z-index:3}
+.vrch{padding:1.2rem 0 0;overflow:hidden;position:relative}
+.jm{font-size:1.65rem;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:1.6rem}header nav a{text-decoration:none;font-weight:700}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.stul{position:relative;height:min(780px,60vw);min-height:640px}
+.talir{position:absolute;z-index:2;left:50%;top:50%;width:min(620px,96%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 3px #e7dccb,0 18px 0 -2px rgba(65,22,47,.16);display:grid;place-items:center;text-align:center}
+.talir::before{content:"";position:absolute;inset:9%;border-radius:50%;border:5px solid var(--list)}
+.talir::after{content:"";position:absolute;inset:11.5%;border-radius:50%;border:1.5px solid var(--list)}
+.talir>div{width:68%;position:relative;z-index:1}
+h1{font-size:clamp(2.35rem,5.6vw,4.3rem)}
+.talir p{margin:.9rem 0 1.2rem;font-size:1.25rem;line-height:1.35}
+.stul>svg{position:absolute;filter:drop-shadow(0 10px 0 rgba(65,22,47,.14))}
+.s1{width:270px;left:-3%;top:4%}.s2{width:250px;right:-1%;top:3%}.s3{width:270px;right:1%;bottom:3%}.s4{width:56px;left:19.5%;bottom:6%}.s5{width:46px;right:21%;bottom:14%;display:none}.s6{width:220px;left:-1%;bottom:8%}
+.stul>svg,.talir{animation:pol .6s cubic-bezier(.2,1.3,.4,1) backwards}
+.s1{animation-delay:.25s}.s2{animation-delay:.35s}.s3{animation-delay:.45s}.s6,.s4{animation-delay:.55s}
+@keyframes pol{from{opacity:0;scale:1.35}}
+.tyden{background:var(--slivka);color:#fff;padding:4.8rem 0}
+.tyden :focus-visible,.kon :focus-visible{outline-color:var(--horc)}
+.tyden .g{display:grid;grid-template-columns:5fr 7fr;gap:4rem;align-items:start}
+.tyden ul{list-style:none;padding:0}
+.tyden li{display:grid;grid-template-columns:7.2em 1fr 7.6em;gap:1rem;align-items:center;padding:.5rem .9rem;border-radius:10px}
+.tyden li i{height:14px;border-radius:9px;background:#673850;position:relative;display:block}.tyden li i::after{content:"";position:absolute;inset:0 var(--r) 0 var(--l);background:var(--horc);border-radius:9px}
+.tyden li b:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tyden li.dn{background:#fff;color:var(--slivka)}.tyden li.dn i{background:#ead9e2}
+.tyden p{margin-top:1.1rem;max-width:27em}
+.host{padding:5rem 0}
+.host .uv{max-width:36em;margin-top:.8rem}
+.vyb{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:2rem 0 1.4rem}
+.vyb button{background:var(--ubrus);border:0;border-radius:16px 16px 16px 4px;padding:1rem .8rem .9rem;cursor:pointer;font-family:Sansita;font-weight:700;font-size:1.3rem;line-height:1.1}
+.vyb svg{display:block;height:66px;margin:0 auto .6rem}
+.vyb button[aria-pressed=true]{background:var(--slivka);color:#fff}
+.plan{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);border-radius:24px;overflow:hidden}
+#sal{display:block;width:100%;height:100%;min-height:500px;max-height:560px;background:#8FB98F}
+.ov{background:var(--ubrus);padding:2rem 1.8rem;display:flex;flex-direction:column;gap:1.3rem;justify-content:center}
+.ov output{font-size:4.6rem;line-height:.9;display:block}
+input[type=range]{width:100%;accent-color:var(--list);height:34px}
+.roz{display:grid;gap:.45rem}.roz button{background:#fff;border:2px solid transparent;border-radius:10px;min-height:46px;text-align:left;padding:.2rem .9rem;cursor:pointer;font-weight:700}.roz button[aria-pressed=true]{border-color:var(--slivka)}
+.nab{padding:0 0 5rem;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.nab>div{padding:2rem 2rem 2.2rem;border-radius:24px}
+.nab p{margin-top:.5rem}
+.n1{background:var(--horc);grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}.n1 h3{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:800}.n1 svg{width:82%;align-self:center}
+.n2{background:var(--list);color:#fff}.n3{background:var(--ubrus)}
+.vyh{padding:3.6rem 0}
+.vyh .q{background:#fff;border-radius:24px;padding:2.6rem 2.4rem}
+.vyh ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem 1.4rem;margin-top:1.8rem}
+.vyh li{display:flex;gap:.8rem;align-items:center;font-weight:700;line-height:1.2}.vyh svg{width:46px;flex:none}
+.foto{padding:5rem 0}.foto .g{display:flex;gap:18px;margin:1.8rem 0 1rem}.foto svg{flex:1;min-width:0}
+.kon{background:var(--list);color:#fff;padding:5rem 0}
+.kon .g{display:grid;grid-template-columns:1fr 1fr;gap:4.4rem}
+.tel{font-size:clamp(2.6rem,5.8vw,4.5rem);text-decoration:none;color:var(--horc);display:block;margin:1rem 0 .5rem;white-space:nowrap}
+form{display:grid;gap:1rem;align-content:start}form label{font-weight:700}
+form input,form textarea{display:block;width:100%;margin-top:.2rem;min-height:54px;padding:.5rem 1rem;border:0;border-radius:12px;background:#fff;color:var(--slivka);font-weight:400}
+.kon .tl{background:var(--horc);color:var(--slivka)}.kon .tl:hover{background:#fff}
+.ok{background:var(--slivka);padding:.9rem 1.1rem;border-radius:12px;font-weight:700}
+footer{background:var(--slivka);color:#fff;padding:1.4rem 0}footer .q{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+@media(max-width:960px){header nav{display:none}.tyden .g,.plan,.kon .g{grid-template-columns:minmax(0,1fr);gap:2.2rem}.plan{gap:0}.vyh ul{grid-template-columns:1fr 1fr}.s6,.s4{display:none}.stul{height:auto;min-height:0;aspect-ratio:1/1.42;max-height:1000px;margin-inline:auto}.s1{width:34%;left:-4%;top:3%}.s2{width:32%;right:-2%;top:2%}.s3{width:38%;right:4%;bottom:0}.s6{display:block;width:32%;left:2%;bottom:2%}}
+@media(max-width:560px){.q{width:calc(100% - 28px)}.jm{font-size:1.3rem}header{padding:.5rem .5rem .5rem 1rem;gap:.6rem}header .tl{padding:.2rem 1rem;min-height:48px}.kostka{background-size:60px 60px}.talir{width:108%}.talir>div{width:72%}.talir p{font-size:1.1rem;margin:.6rem 0 .8rem}h1{font-size:2.3rem}.vyb{grid-template-columns:1fr 1fr}#sal{height:340px;min-height:0}.nab{grid-template-columns:1fr}.nab>div{padding:1.6rem 1.4rem}.vyh .q{padding:1.8rem 1.2rem}.vyh li{font-size:1.05rem;gap:.6rem}.vyh svg{width:38px}.tyden li{grid-template-columns:5.2em 1fr 6.4em;gap:.6rem;padding:.45rem .6rem;font-size:1.08rem}.foto .g{gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stul>svg,.talir{animation:none}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Restauraci Na Žebračce</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<section class="vrch kostka" id="top"><div class="q"><header><a class="jm f" href="#top">Na Žebračce</a><nav aria-label="Hlavní"><a href="#menu">Kdy vaříme</a><a href="#hostina">Oslavy a hostiny</a><a href="#kontakt">Kontakt</a></nav><a class="tl" href="tel:+420774649923">Zarezervovat</a></header>
+<div class="stul">
+<svg class="s1" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="122" fill="#fff"/><circle cx="130" cy="130" r="88" fill="#C93A1E"/><circle cx="130" cy="130" r="88" fill="none" stroke="#e7dccb" stroke-width="5"/><path d="M92 120q38-46 74 2-6 42-44 36-34-6-30-38z" fill="#fff"/><g fill="#2F6B3A"><path d="M78 98q14-10 22 4-14 10-22-4zM160 178q8-16 24-8-8 16-24 8zM170 90q14 2 12 18-14-4-12-18z"/></g><g fill="#F4B62C"><circle cx="110" cy="190" r="6"/><circle cx="76" cy="150" r="5"/><circle cx="196" cy="136" r="6"/></g></svg>
+<svg class="s2" viewBox="0 0 250 250" aria-hidden="true"><path d="M196 88h30q18 0 18 18v40q0 18-18 18h-30v-20h24v-36h-24z" fill="#e4eef0"/><circle cx="118" cy="126" r="100" fill="#e4eef0"/><circle cx="118" cy="126" r="84" fill="#D98A1F"/><path d="M118 44q26-2 40 14 30 6 34 34 18 22 4 46-4 34-34 40-18 24-46 14-30 8-46-18-30-10-28-42-16-24 4-46 6-34 38-36 14-10 34-6z" fill="#fffaf0"/><g fill="#f1e2c6"><circle cx="90" cy="100" r="11"/><circle cx="140" cy="86" r="8"/><circle cx="150" cy="150" r="12"/><circle cx="100" cy="164" r="8"/></g></svg>
+<svg class="s3" viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="132" fill="#fff"/><circle cx="140" cy="140" r="98" fill="none" stroke="#e7dccb" stroke-width="4"/><path d="m92 82 76 22-20 72-78-24z" fill="#D98A1F"/><path d="m102 92 56 17-14 54-58-18z" fill="#F4B62C"/><path d="M168 104q18 30 2 78-16 8-22-6z" fill="#FBE2A3"/><g fill="#F6D67F"><circle cx="176" cy="196" r="20"/><circle cx="146" cy="212" r="19"/><circle cx="206" cy="170" r="18"/></g><path d="M80 180q24-12 38 10-20 22-38-10z" fill="#2F6B3A"/><circle cx="98" cy="190" r="15" fill="#C93A1E"/></svg>
+<svg class="s6" viewBox="0 0 220 220" aria-hidden="true"><path d="M34 20h20v70q0 14-6 18v96q0 10-6 10t-6-10v-96q-10-4-14-18V20h5v60h7z" fill="#8d9aa0"/><path d="M96 20q30 14 26 96h-12v88q0 10-7 10t-7-10z" fill="#8d9aa0"/><path d="M176 20q24 0 24 36 0 26-15 34v114q0 10-8 10t-8-10V90q-16-8-16-34 0-36 23-36z" fill="#8d9aa0"/></svg>
+<div class="talir"><div><h1>K obědu na Žebračku</h1><p>Denní i víkendové menu v Hlinsku pod Hostýnem, hned vedle Bystřice.</p><a class="tl" href="#menu">Kdy vaříme</a></div></div></div></div></section>
+<main>
+<section class="tyden" id="menu"><div class="q g"><div><h2>Kdy máme otevřeno</h2><p>Přes týden na polední menu, ve středu, v pátek a v neděli i na večer. Na tomhle místě najdete na hotovém webu každý den aktuální jídelní lístek.</p><p>O svátcích se otevírací doba může lišit, raději zavolejte.</p><p style="margin-top:1.6rem"><a class="tl" style="background:var(--horc);color:var(--slivka)" href="tel:+420774649923">Zavolat 774 649 923</a></p></div><ul id="dny"></ul></div></section>
+
+<section class="host q" id="hostina"><h2>Prostřete si u nás</h2><p class="uv">Svatba, kulatiny nebo rozloučení. Vyberte příležitost a počet hostů a uvidíte, jak by mohl vypadat stůl.</p>
+<div class="vyb" role="group" aria-label="Příležitost" id="vyb"><button type="button" data-p="svatba"><svg viewBox="0 0 90 66" aria-hidden="true"><circle cx="34" cy="38" r="21" fill="none" stroke="#C93A1E" stroke-width="7"/><circle cx="56" cy="38" r="21" fill="none" stroke="#F4B62C" stroke-width="7"/></svg>Svatba</button><button type="button" data-p="oslava"><svg viewBox="0 0 90 66" aria-hidden="true"><path d="M12 36h66v26H12z" fill="#C93A1E"/><path d="M12 36q8 14 16 2 9 14 17 0 8 14 17 0 8 12 16-2z" fill="#fff"/><path d="M28 16v20M45 16v20M62 16v20" stroke="#2F6B3A" stroke-width="6"/><g fill="#F4B62C"><circle cx="28" cy="10" r="6"/><circle cx="45" cy="10" r="6"/><circle cx="62" cy="10" r="6"/></g></svg>Oslava</button><button type="button" data-p="smutecni"><svg viewBox="0 0 90 66" aria-hidden="true"><path d="M45 62V34" stroke="#2F6B3A" stroke-width="5"/><path d="M45 52q-16 0-20-14 16 0 20 14z" fill="#2F6B3A"/><path d="M27 4q9 0 12 8 2-10 6-10t6 10q3-8 12-8 0 32-18 32T27 4z" fill="#fff" stroke="#2F6B3A" stroke-width="2.5"/></svg>Smuteční hostina</button><button type="button" data-p="catering"><svg viewBox="0 0 90 66" aria-hidden="true"><path d="M13 50a32 32 0 0 1 64 0z" fill="#D98A1F"/><circle cx="45" cy="13" r="6" fill="#D98A1F"/><path d="M6 53h78v8H6z" fill="#2F6B3A"/></svg>Catering</button></div>
+<div class="plan"><svg id="sal" role="img" aria-label="Nákres prostřených stolů"></svg><div class="ov"><div><output class="f" id="poc" for="hos"></output><label for="hos" id="hoslab">hostů</label></div><input type="range" id="hos" min="8" max="72" step="2" value="28"><div class="roz" id="roz" role="group" aria-label="Rozestavení stolů"><button type="button" data-r="dlouhy">Dlouhé stoly</button><button type="button" data-r="u">Stůl do U</button><button type="button" data-r="ostrovy">Menší stoly po šesti</button></div><button class="tl" type="button" id="dal">Poptat termín</button><small style="font-size:1rem">Nákres je ilustrační, skutečné uspořádání domluvíme podle místa.</small></div></div></section>
+
+<section class="q nab"><div class="n1"><div><h3>Denní a víkendové menu</h3><p>Zastavte se na oběd přes týden nebo vezměte rodinu v neděli. Jídlo vám dáme i s sebou.</p></div><svg viewBox="0 0 400 210" aria-hidden="true"><path d="M50 110h300q-6 86-90 92H140q-84-6-90-92z" fill="#fff"/><ellipse cx="200" cy="110" rx="150" ry="24" fill="#C93A1E"/><path d="M50 110q0-24 150-24t150 24" fill="none" stroke="#fff" stroke-width="9"/><path d="m270 104 86-94" stroke="#41162F" stroke-width="12" stroke-linecap="round"/><path d="M150 66q-16-18 0-32t0-30M200 62q-16-18 0-32t0-28" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg></div><div class="n2"><h3>Oslavy, svatby, smuteční hostiny</h3><p>Řekněte nám datum, počet lidí a na co máte chuť. Zbytek spolu projdeme po telefonu.</p></div><div class="n3"><h3>Catering</h3><p>Slavíte jinde? Připravíme jídlo na vaši akci.</p></div></section>
+
+<section class="vyh kostka"><div class="q"><h2>Je to u nás pohodlné</h2><ul id="vyh"></ul></div></section>
+
+<section class="foto q"><h2>Co se vaří a kde se sedí</h2><div class="g" aria-hidden="true"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="#FBE2A3"/><circle cx="150" cy="150" r="108" fill="#fff"/><path d="M90 140q60-60 118 4-4 60-60 58-56-4-58-62z" fill="#8a4a22"/><path d="M80 176q30 34 70 30-10 24-40 14-30-12-30-44z" fill="#2F6B3A"/></svg><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="#2F6B3A"/><path d="M60 150h180v18H60zM84 168h14v64H84zM202 168h14v64h-14z" fill="#FBE2A3"/><path d="M150 54v96" stroke="#fff" stroke-width="8"/><path d="M54 96q96-86 192 0z" fill="#F4B62C"/></svg><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="#C93A1E"/><path d="M96 90h90v134H96z" fill="#F4B62C"/><path d="M186 116h28q16 0 16 16v36q0 16-16 16h-28v-18h24v-32h-24z" fill="#fff"/><path d="M88 96q-4-30 26-28 12-22 36-10 28-10 34 14 20 4 12 26z" fill="#fff"/></svg></div><p>Sem přijdou vaše fotky: jídlo, zahrádka a prostřené stoly.</p></section>
+
+<section class="kon" id="kontakt"><div class="q g"><div><h2>Zarezervujte si stůl</h2><a class="tel f" href="tel:+420774649923">774 649 923</a><p><a href="mailto:katka.ml@seznam.cz">katka.ml@seznam.cz</a></p><p style="margin-top:1rem">Restaurace Na Žebračce<br>Hlinsko pod Hostýnem 38<br>768 41 Bystřice pod Hostýnem</p><p style="margin-top:1rem"><a href="https://www.facebook.com/people/restaurace-Na-%C5%BDebra%C4%8Dce/100046602138307/" rel="noopener">Jsme i na Facebooku</a></p></div>
+<form id="f"><label>Jméno<input required autocomplete="name"></label><label>Telefon nebo e-mail<input required></label><label>Kdy a kolik vás přijde<textarea id="zpr" rows="5" required></textarea></label><button class="tl">Odeslat</button><p class="ok" id="ok" role="status" hidden></p></form></div></section>
+</main>
+<footer><div class="q"><span>© 2026 Restaurace Na Žebračce</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const OT=[['Pondělí',10,15],['Úterý',10,15],['Středa',10,21],['Čtvrtek',10,15],['Pátek',10,22],['Sobota',11,16],['Neděle',11,21]],dn=(new Date().getDay()+6)%7;
+$('dny').innerHTML=OT.map((d,i)=>`<li${i===dn?' class="dn"':''}><b>${d[0]}</b><i style="--l:${(d[1]-10)/12*100}%;--r:${(22-d[2])/12*100}%"></i><b>${d[1]} až ${d[2]} h</b></li>`).join('');
+const I=(b,c)=>`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="${b}"/>${c}</svg>`;
+$('vyh').innerHTML=[['Zahrádka',I('#2F6B3A','<path d="M9 21q15-16 30 0z" fill="#F4B62C"/><path d="M24 12v26M15 38h18" stroke="#fff" stroke-width="3"/>')],['Parkoviště',I('#41162F','<path d="M18 36V13h8a7 7 0 0 1 0 14h-8" fill="none" stroke="#fff" stroke-width="5"/>')],['Bezbariérový přístup',I('#C93A1E','<circle cx="21" cy="12" r="4" fill="#fff"/><path d="M21 18v11h9l4 8M29 34a9 9 0 1 1-10-10" fill="none" stroke="#fff" stroke-width="3.5"/>')],['Vítáme i psy',I('#F4B62C','<g fill="#41162F"><ellipse cx="24" cy="31" rx="8" ry="6.5"/><circle cx="13" cy="23" r="3.6"/><circle cx="20" cy="16" r="3.8"/><circle cx="28" cy="16" r="3.8"/><circle cx="35" cy="23" r="3.6"/></g>')],['Vhodné pro rodiny',I('#2F6B3A','<g fill="#fff"><circle cx="17" cy="15" r="5"/><path d="M9 37q0-15 8-15t8 15z"/><circle cx="32" cy="22" r="4"/><path d="M26 37q0-10 6-10t6 10z"/></g>')],['Wi-Fi',I('#41162F','<path d="M11 21q13-12 26 0M16 27q8-7 16 0" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="34" r="3" fill="#fff"/>')],['Stravenky',I('#C93A1E','<path d="M9 16h30v5a4 4 0 0 0 0 7v5H9v-5a4 4 0 0 0 0-7z" fill="#fff"/><path d="M28 17v15" stroke="#C93A1E" stroke-width="2" stroke-dasharray="3 2"/>')],['Jídlo s sebou',I('#F4B62C','<path d="M12 20h24l-3 18H15z" fill="#41162F"/><path d="M18 20q0-9 6-9t6 9" fill="none" stroke="#41162F" stroke-width="3"/>')]].map(x=>`<li>${x[1]}${x[0]}</li>`).join('');
+/* rozestavení stolů při pohledu shora */
+let pr='oslava',ro='u';const BAR={svatba:['#fff','#F3A9B4'],oslava:['#fff','#F4B62C'],smutecni:['#F4F0F2','#7C5A84'],catering:['#fff','#C93A1E']},NZ={svatba:'svatbu',oslava:'oslavu',smutecni:'smuteční hostinu',catering:'catering'},RN={dlouhy:'dlouhé stoly',u:'stůl do U',ostrovy:'menší stoly po šesti'};
+function sal(){const n=+$('hos').value,P=54,W=92,T=[],M=[],D=[];const misto=(x,y,a)=>M.push([x,y,a]),rad=(x,y,k,osa,sm)=>{for(let i=0;i<k;i++){const t=(i+.5)*P;osa==='x'?misto(x+t,y,sm):misto(x,y+t,sm)}};
+ if(pr==='catering'){const k=Math.ceil(n/8),c=Math.min(k,5),r=Math.ceil(k/5);for(let i=0;i<k;i++){const y=(i/5|0)*170,x=i%5*150;D.push([x,y,i%4])}for(let j=0;j<r;j++)T.push([-70,j*170-52,c*150-10,104])}
+ else if(ro==='dlouhy'){const s=Math.ceil(n/20);let z=n;for(let j=0;j<s;j++){const m=Math.min(z,2*Math.ceil(n/s/2));z-=m;const k=m/2,y=j*215;T.push([0,y,k*P,W]);rad(0,y,k,'x',0);rad(0,y+W,k,'x',180)}}
+ else if(ro==='u'){const h=Math.max(6,2*Math.round(n*.3/2)),zb=n-h,no=Math.ceil(zb/4),B=h*P;T.push([0,0,B,W]);rad(0,0,h,'x',0);const L=no*P,y=W;T.push([0,y,W,L],[B-W,y,W,L]);let c=zb;for(const[x,s]of[[0,270],[B,90],[W,90],[B-W,270]])for(let i=0;i<no&&c>0;i++,c--)misto(x,y+(i+.5)*P,s);}
+ else{const k=Math.ceil(n/6),c=Math.ceil(Math.sqrt(k*1.7));let z=n;for(let i=0;i<k;i++){const x=i%c*250,y=(i/c|0)*215,m=Math.min(6,z);z-=m;T.push([x,y,3*P,W]);rad(x,y,Math.ceil(m/2),'x',0);rad(x,y+W,m>>1,'x',180)}}
+ const[u,kv]=BAR[pr];let h='';const zid=a=>`<rect x="-17" y="-40" width="34" height="26" rx="8" fill="#41162F"/>`,tal=`<circle cy="22" r="17" fill="#fff" stroke="#d9cdbb" stroke-width="2"/><circle cy="22" r="10" fill="none" stroke="${kv}" stroke-width="2.5"/>`;
+ h+=M.map(m=>`<g transform="translate(${m[0]} ${m[1]}) rotate(${m[2]})">${zid()}</g>`).join('');h+=T.map(t=>`<rect x="${t[0]}" y="${t[1]+7}" width="${t[2]}" height="${t[3]}" fill="#5f8d62"/>`).join('')+T.map(t=>`<rect x="${t[0]}" y="${t[1]}" width="${t[2]}" height="${t[3]}" fill="${pr==='oslava'||pr==='catering'?'#FBE2A3':u}"/>`).join('');
+ h+=M.map(m=>`<g transform="translate(${m[0]} ${m[1]}) rotate(${m[2]})">${tal}</g>`).join('');
+ if(pr!=='catering')T.forEach(t=>{const vod=t[2]>=t[3],d=vod?t[2]:t[3],k=Math.max(1,Math.round(d/190));for(let i=0;i<k;i++){const q=(i+.5)*d/k,x=vod?t[0]+q:t[0]+t[2]/2,y=vod?t[1]+t[3]/2:t[1]+q;h+=`<g transform="translate(${x} ${y})"><g fill="${kv}"><circle cx="-5" cy="-3" r="5.5"/><circle cx="5" cy="-4" r="5.5"/><circle cy="5" r="5.5"/></g><circle r="3" fill="#2F6B3A"/></g>`}});
+ const mis=['<ellipse rx="50" ry="32" fill="#fff"/><ellipse rx="40" ry="23" fill="#8a4a22"/><path d="M-26-6h12v12h-12zM-6-8H6V4H-6zM14-5h12V7H14z" fill="#D98A1F"/>','<circle r="36" fill="#fff"/><circle r="28" fill="#2F6B3A"/><g fill="#C93A1E"><circle cx="-10" cy="-6" r="6"/><circle cx="9" cy="-9" r="6"/><circle cx="2" cy="11" r="6"/></g>','<rect x="-50" y="-30" width="100" height="60" rx="8" fill="#41162F"/><g fill="#F6D67F"><circle cx="-28" cy="-9" r="10"/><circle cx="-6" cy="-9" r="10"/><circle cx="16" cy="-9" r="10"/><circle cx="-17" cy="12" r="10"/><circle cx="6" cy="12" r="10"/><circle cx="28" cy="12" r="10"/></g>','<circle r="36" fill="#fff"/><circle r="27" fill="#C93A1E"/><circle r="27" fill="none" stroke="#D98A1F" stroke-width="5"/><path d="M-12-6q12-12 24 2-6 12-24-2z" fill="#fff"/>'];h+=D.map(d=>`<g transform="translate(${d[0]} ${d[1]})">${mis[d[2]]}</g>`).join('');
+ const x0=Math.min(...T.map(t=>t[0])),x1=Math.max(...T.map(t=>t[0]+t[2])),y0=Math.min(...T.map(t=>t[1])),y1=Math.max(...T.map(t=>t[1]+t[3]));const o=78,bw=Math.max(x1-x0,430)+2*o,cx=(x0+x1)/2;$('sal').setAttribute('viewBox',`${cx-bw/2} ${y0-o} ${bw} ${y1-y0+2*o}`);$('sal').innerHTML=h;$('sal').dataset.m=M.length;
+ $('poc').textContent=n;$('roz').style.display=pr==='catering'?'none':'';document.querySelectorAll('#vyb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===pr));document.querySelectorAll('#roz button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===ro))}
+document.querySelectorAll('#vyb button').forEach(b=>b.onclick=()=>{pr=b.dataset.p;sal()});document.querySelectorAll('#roz button').forEach(b=>b.onclick=()=>{ro=b.dataset.r;sal()});$('hos').oninput=sal;sal();
+$('dal').onclick=()=>{$('zpr').value=`Dobrý den, plánujeme ${NZ[pr]} pro ${$('hos').value} hostů${pr==='catering'?'. Místo konání: (doplním)':', líbí se nám '+RN[ro].replace('dlouhé stoly','rozestavení na dlouhé stoly').replace('menší stoly','rozestavení na menší stoly')}. Datum: (doplním).`;$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=restaurace-na-zebracce&t='+Date.now();}catch(e){}})();</script>
+</body></html>

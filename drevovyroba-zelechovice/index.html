@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dřevovýroba Želechovice, s.r.o. – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Trámy, desky a latě na stavby i pergoly, hoblování, pořez vlastní kulatiny a palivové dříví v Bystřici pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Holtwood+One+SC&family=Signika:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--papir:#F5F8FC;--smrk:#F1D59B;--let:#BE8240;--kura:#33231B;--snura:#1F4DB8;--svetla:#D9E5FA;
+--leta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='220'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0016 .075' numOctaves='4' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .38 0 0 0 0 .14 2.6 0 0 0 -1.12'/%3E%3C/filter%3E%3Crect width='1600' height='220' filter='url(%23a)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.08rem/1.58 Signika,sans-serif;color:var(--kura);background:var(--papir)}
+h1,h2,.p{font-family:"Holtwood One SC",serif;line-height:1.12;font-weight:400}
+h2{font-size:clamp(1.55rem,3.3vw,2.55rem);text-wrap:balance}
+h3{font-size:1.4rem;line-height:1.2;font-weight:700}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--snura);outline-offset:3px}
+.o{padding-inline:max(22px,calc((100vw - 1220px)/2))}
+.navrh{background:var(--kura);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.95rem}
+header{display:flex;align-items:center;gap:2rem;padding-block:1.1rem}
+.znacka{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-size:1.1rem;margin-right:auto;font-weight:400}
+.znacka svg{width:46px;flex:none}
+header nav{display:flex;gap:1.7rem}header nav a{font-weight:600;text-decoration:none}header nav a:hover{color:var(--snura)}
+.t{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.4rem 1.6rem;background:var(--snura);color:#fff;border:0;font-weight:700;text-decoration:none;cursor:pointer}
+.t:hover{background:#163a90}
+.hranice{padding:1rem 0 0;overflow:hidden}
+.kus{display:flex;align-items:center;justify-content:space-between;position:relative;background-color:var(--smrk);background-image:var(--leta);background-size:max(100%,900px) 100%;border-bottom:solid #B27A3A;animation:jede .9s cubic-bezier(.2,.8,.25,1) backwards}
+.kus .p{letter-spacing:.005em;color:var(--kura);text-transform:uppercase}
+.kus .s{font-weight:600;font-size:1.15rem;max-width:19em;text-align:right;background:var(--papir);padding:.5rem .9rem}
+.k1{height:clamp(150px,25vw,330px);margin-right:3vw;border-bottom-width:14px}.k1 .p{font-size:clamp(4rem,15.4vw,13.6rem);line-height:1;padding-top:.16em}
+.k2{height:clamp(84px,12.5vw,172px);margin:12px 11vw 0 0;border-bottom-width:9px;animation-delay:.18s;background-position:0 0}.k2 .p{font-size:clamp(3rem,8.4vw,7.2rem)}
+.k3{height:clamp(48px,6.4vw,88px);margin:12px 0 0;border-bottom-width:6px;animation-delay:.34s;background-position:0 0}.k3 .p{font-size:clamp(1.6rem,3.9vw,3.4rem)}
+.k1,.k2,.k3{padding-left:max(22px,calc((100vw - 1220px)/2))}.k1,.k2{padding-right:26px}.k3{padding-right:max(22px,calc((100vw - 1220px)/2))}
+.k1::after,.k2::after{content:"";position:absolute;right:0;top:0;bottom:0;width:10px;background:var(--let)}
+@keyframes jede{from{transform:translateX(105%)}}
+.pod{display:grid;grid-template-columns:7fr 5fr;gap:3rem;align-items:center;padding-block:2.4rem 4.6rem}
+.pod p{font-size:1.3rem;max-width:31em}.pod div{display:flex;gap:1rem;flex-wrap:wrap;justify-content:flex-end}
+.t.b{background:none;box-shadow:inset 0 0 0 2px var(--snura);color:var(--snura)}.t.b:hover{background:var(--svetla)}
+.porez{background:var(--snura);color:#fff;padding-block:5rem}
+.porez :focus-visible{outline-color:var(--smrk)}
+.porez .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:center;margin-top:1.4rem}
+.porez .uv{max-width:38em;margin-top:1rem;font-size:1.15rem}
+#cep{width:100%;display:block}
+.co{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 1.5rem;border:2px solid #fff}
+.co button{background:none;border:0;min-height:54px;font-weight:700;cursor:pointer;color:#fff}
+.co button+button{border-left:2px solid #fff}.co button[aria-pressed=true]{background:var(--smrk);color:var(--kura)}
+.porez label{display:flex;justify-content:space-between;font-weight:600}
+.porez input{width:100%;accent-color:var(--smrk);height:34px;margin-bottom:.8rem}
+.porez select{width:100%;min-height:50px;border:0;padding:0 .8rem;color:var(--kura);background:#fff;margin:.3rem 0 1.2rem;font-weight:600}
+.vy{display:flex;align-items:end;gap:1rem;margin:.8rem 0 .4rem}.vy .p{font-size:4.4rem;color:var(--smrk);line-height:.72}.vy span{font-size:1.2rem;font-weight:600;line-height:1.3}
+.porez small{font-size:1rem;display:block;margin:1rem 0 1.4rem}
+.porez .t{background:var(--smrk);color:var(--kura)}.porez .t:hover{background:#fff}
+.sl{display:grid;grid-template-columns:4fr 8fr;gap:4rem;padding-block:5.4rem}
+.sl dl{border-top:4px solid var(--kura)}
+.sl dl div{display:grid;grid-template-columns:5fr 7fr;gap:1.5rem;padding:1.35rem 0;border-bottom:1.5px solid #b9aca2}
+.sl dt{font-weight:700;font-size:1.4rem;line-height:1.2}.sl dd{margin:0}
+.pal{background:var(--kura);color:#fff;padding-block:5rem 0;overflow:hidden}
+.pal .h{display:grid;grid-template-columns:7fr 5fr;gap:3rem;align-items:end}
+.pal .h p{font-size:1.15rem}
+.pol{display:grid;grid-template-columns:25fr 33fr 50fr;gap:3.2vw;margin-top:3.2rem;align-items:end}
+.pol b{font-size:clamp(1.25rem,4.2vw,3.4rem);color:var(--smrk);display:block;margin-bottom:.9rem;white-space:nowrap}
+.pol i{display:block;height:clamp(52px,8vw,104px);background-color:var(--smrk);background-image:var(--leta);background-size:900px 260px;border-top:12px solid #6b4a33;position:relative}
+.pol i+i{margin-top:6px;background-position:-60px -90px}
+.fo{padding-block:5rem}
+.fo .g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2rem 0 1rem}
+.fo svg{display:block;width:100%}
+.kon{background:var(--smrk);padding-block:5rem}
+.kon .g{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem}
+.tel{font-size:clamp(1.9rem,4.3vw,3.3rem);text-decoration:none;display:block;margin:1.2rem 0 .4rem;white-space:nowrap;color:var(--snura)}
+.kon table{border-collapse:collapse;margin-top:1.5rem;font-size:1.12rem}.kon td{padding:.35rem 1.8rem .35rem 0}.kon td:first-child{font-weight:700}
+form{display:grid;gap:1rem;align-content:start}form label{font-weight:700}
+form input,form textarea{display:block;width:100%;margin-top:.25rem;min-height:52px;padding:.6rem .9rem;border:2px solid var(--kura);background:#fff;font-weight:400}
+.ok{background:var(--kura);color:#fff;padding:.9rem 1.1rem;font-weight:600}
+footer{background:var(--kura);color:#fff;padding-block:1.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:900px){header nav{display:none}.pod,.porez .g,.sl,.pal .h,.kon .g{grid-template-columns:minmax(0,1fr);gap:2rem}.pod div{justify-content:flex-start}.kus .s{display:none}.sl dl div{grid-template-columns:1fr;gap:.3rem}.k1{margin-right:0}.k1 .p{font-size:17.6vw}.k2 .p{font-size:12vw}.k3 .p{font-size:7.4vw}.k1{height:32vw}.k2{height:21vw}.k3{height:14vw}}
+@media(max-width:560px){.znacka{font-size:.82rem;gap:.5rem;line-height:1}.znacka svg{width:38px}header{gap:.8rem}header .t{padding:.3rem 1rem}.fo .g{grid-template-columns:1fr 1fr}.fo svg:first-child{grid-column:span 2}.pod p{font-size:1.18rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kus{animation:none}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Dřevovýrobu Želechovice, s.r.o.</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="o" id="top"><a class="znacka p" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#33231B"/><circle cx="24" cy="24" r="19" fill="#F1D59B"/><path d="M13 13h22v22H13z" fill="none" stroke="#1F4DB8" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="none" stroke="#BE8240" stroke-width="2"/></svg>Dřevovýroba Želechovice</a>
+<nav aria-label="Hlavní"><a href="#porez">Pořez kulatiny</a><a href="#nabidka">Co vyrábíme</a><a href="#palivo">Palivové dříví</a><a href="#kontakt">Kontakt</a></nav><a class="t" href="tel:+420603725148">Zavolat</a></header>
+<main>
+<section><h1 class="hranice" aria-label="Trámy, desky, latě">
+<span class="kus k1" aria-hidden="true"><span class="p">Trámy</span></span><span class="kus k2" aria-hidden="true"><span class="p">Desky</span></span><span class="kus k3" aria-hidden="true"><span class="p">Latě</span></span></h1>
+<div class="pod o"><p>Řežeme dřevo na stavby a pergoly v Bystřici pod Hostýnem. Máte vlastní kulatinu? Přivezte ji, pořežeme ji a ohoblujeme.</p><div><a class="t" href="#porez">Spočítat pořez</a><a class="t b" href="#palivo">Chci palivové dříví</a></div></div></section>
+
+<section class="porez o" id="porez"><h2>Co vyjde z vašeho kmene</h2><p class="uv">Nastavte průměr na tenčím konci a vyberte, co potřebujete. Nákres ukáže, jak se dá kmen rozřezat.</p>
+<div class="g"><svg id="cep" viewBox="-300 -300 600 600" role="img" aria-label="Řez kmenem s nákresem pořezu"></svg>
+<div><div class="co" role="group" aria-label="Co chcete nařezat"><button type="button" data-c="tram" aria-pressed="true">Trámy</button><button type="button" data-c="deska" aria-pressed="false">Desky</button><button type="button" data-c="lat" aria-pressed="false">Latě</button></div>
+<label for="roz" style="display:block">Rozměr</label><select id="roz"></select>
+<label for="pru"><span>Průměr kmene</span><output id="pruv"></output></label><input type="range" id="pru" min="18" max="60" value="38">
+<label for="del"><span>Délka kmene</span><output id="delv"></output></label><input type="range" id="del" min="2" max="6" step="0.5" value="4">
+<div class="vy" aria-live="polite"><b class="p" id="ks"></b><span id="popis"></span></div>
+<small>Orientační výpočet pro rovný kmen s řezem 4 mm. Přesně to řekneme, až dřevo uvidíme.</small>
+<button class="t" type="button" id="dal">Domluvit pořez</button></div></div></section>
+
+<section class="sl o" id="nabidka"><h2>Od kulatiny po hotový trám</h2><dl>
+<div><dt>Trámy, desky a latě</dt><dd>Řezivo na stavby a pergoly. Napište nám rozměry a počet kusů, nebo rovnou pošlete výpis od tesaře.</dd></div>
+<div><dt>Pořez vlastní kulatiny</dt><dd>Máte dřevo ze svého lesa? Nařežeme vám z něj, co potřebujete.</dd></div>
+<div><dt>Hoblování</dt><dd>Když má být dřevo vidět a má být hladké na dotek.</dd></div>
+<div><dt>Palivové dříví</dt><dd>Nařezané na 25, 33 nebo 50 cm, podle toho, co se vám vejde do kamen.</dd></div></dl></section>
+
+<section class="pal o" id="palivo"><div class="h"><h2>Jak dlouhé polínko se vám vejde do kamen?</h2><p>Změřte topeniště a vyberte délku. Kresba dole drží skutečný poměr délek.</p></div>
+<div class="pol"><div><b class="p">25 cm</b><i></i></div><div><b class="p">33 cm</b><i></i><i></i></div><div><b class="p">50 cm</b><i></i><i></i><i></i></div></div></section>
+
+<section class="fo o"><h2>Z pily</h2><div class="g" aria-hidden="true">
+<svg viewBox="0 0 400 300"><path d="M0 0h400v300H0z" fill="#D9E5FA"/><g stroke="#33231B" stroke-width="7" fill="#F1D59B"><circle cx="80" cy="235" r="56"/><circle cx="200" cy="235" r="56"/><circle cx="320" cy="235" r="56"/><circle cx="140" cy="133" r="56"/><circle cx="260" cy="133" r="56"/></g><g stroke="#BE8240" stroke-width="3" fill="none"><circle cx="80" cy="235" r="34"/><circle cx="200" cy="235" r="30"/><circle cx="320" cy="235" r="36"/><circle cx="140" cy="133" r="30"/><circle cx="260" cy="133" r="34"/><circle cx="80" cy="235" r="14"/><circle cx="200" cy="235" r="12"/><circle cx="320" cy="235" r="15"/><circle cx="140" cy="133" r="12"/><circle cx="260" cy="133" r="14"/></g></svg>
+<svg viewBox="0 0 400 300"><path d="M0 0h400v300H0z" fill="#1F4DB8"/><g fill="#F1D59B"><path d="M30 236h340v26H30zM30 190h340v26H30zM30 144h340v26H30zM30 98h340v26H30z"/></g><g fill="#33231B"><path d="M80 216h22v20H80zM296 216h22v20h-22zM80 170h22v20H80zM296 170h22v20h-22zM80 124h22v20H80zM296 124h22v20h-22zM80 262h22v38H80zM296 262h22v38h-22z"/></g></svg>
+<svg viewBox="0 0 400 300"><path d="M0 0h400v300H0z" fill="#33231B"/><path d="M50 110h300M90 110v190M310 110v190" stroke="#F1D59B" stroke-width="22"/><path d="M30 78h340" stroke="#BE8240" stroke-width="20"/><path d="M60 34v44M116 34v44M172 34v44M228 34v44M284 34v44M340 34v44" stroke="#F1D59B" stroke-width="16"/><path d="m90 170 56-56M310 170l-56-56" stroke="#BE8240" stroke-width="14"/></svg></div><p>Sem přijdou fotky vašich zakázek: řezivo, pila při práci a hotové pergoly.</p></section>
+
+<section class="kon o" id="kontakt"><div class="g"><div><h2>Řekněte nám, co stavíte</h2><a class="tel p" href="tel:+420603725148">603 725 148</a><p><a href="mailto:zdeneknovak123@seznam.cz">zdeneknovak123@seznam.cz</a></p><p>Na Nivách 1318, 768 61 Bystřice pod Hostýnem</p><table><tr><td>Pondělí až sobota</td><td>6.00 až 14.30</td></tr><tr><td>Neděle</td><td>zavřeno</td></tr></table></div>
+<form id="f"><label>Jméno<input required autocomplete="name"></label><label>Telefon nebo e-mail<input required></label><label>Co potřebujete<textarea id="zpr" rows="5" required placeholder="Rozměry, počet kusů, kdy to potřebujete"></textarea></label><button class="t">Odeslat poptávku</button><p class="ok" id="ok" role="status" hidden></p></form></div></section>
+</main>
+<footer class="o"><span>© 2026 Dřevovýroba Želechovice, s.r.o.</span><span>Návrh připravila Tereweb.cz</span></footer>
+<script>
+const $=i=>document.getElementById(i),RZ={tram:[[100,100],[120,120],[140,140],[160,160],[120,160]],deska:[[24],[30],[40],[50]],lat:[[40,60],[30,50],[50,50]]};
+let co='tram',vys;const REZ=4;
+function nabid(){$('roz').innerHTML=RZ[co].map((r,i)=>`<option value="${i}">${co==='deska'?'tloušťka '+r[0]+' mm':r[0]+' × '+r[1]+' mm'}</option>`).join('')}
+/* pravoúhlé kusy v kruhu: zkouší posuny řad a obě orientace */
+function mriz(R,a,b){let nej=[];for(const[w,h]of a===b?[[a,b]]:[[a,b],[b,a]])for(let s=0;s<14;s++){const k=[],y0=-(h+REZ)*s/14;for(let y=y0-Math.ceil(R/(h+REZ))*(h+REZ);y<R;y+=h+REZ){const m=Math.max(Math.abs(y),Math.abs(y+h));if(m>=R)continue;const c=2*Math.sqrt(R*R-m*m),n=Math.floor((c+REZ)/(w+REZ)),x0=-(n*(w+REZ)-REZ)/2;for(let i=0;i<n;i++)k.push([x0+i*(w+REZ),y,w,h])}if(k.length>nej.length)nej=k}return nej}
+function desky(R,t){let nej=[],pl=0;for(let s=0;s<10;s++){const k=[];let p=0;const y0=-(t+REZ)*s/10;for(let y=y0-Math.ceil(R/(t+REZ))*(t+REZ);y<R;y+=t+REZ){const m=Math.max(Math.abs(y),Math.abs(y+t));if(m>=R)continue;const w=Math.floor(2*Math.sqrt(R*R-m*m)/10)*10;if(w>=80){k.push([-w/2,y,w,t]);p+=w}}if(p>pl){pl=p;nej=k}}return nej}
+const skl=(n,a,b,c)=>n===1?a:n>1&&n<5?b:c;
+function kresli(){const D=+$('pru').value*10,R=D/2-6,L=+$('del').value,r=RZ[co][+$('roz').value],k=co==='deska'?desky(R,r[0]):mriz(R,r[0],r[1]),z=280/300;
+ $('pruv').textContent=D/10+' cm';$('delv').textContent=String(L).replace('.',',')+' m';
+ const obr=(q,a)=>{let d='';for(let i=0;i<=72;i++){const t=i/72*2*Math.PI,v=q*(1+a*(.012*Math.sin(3*t+1)+.008*Math.sin(7*t)));d+=(i?'L':'M')+(v*Math.cos(t)*z).toFixed(1)+' '+(v*Math.sin(t)*z).toFixed(1)}return d+'Z'};
+ let h=`<path d="${obr(D/2+13,2.4)}" fill="#33231B"/><path d="${obr(D/2,1)}" fill="#F1D59B"/>`;for(let q=D/2-9,i=0;q>5;q-=9+(i++%3)*3)h+=`<path d="${obr(q,1.6)}" fill="none" stroke="#BE8240" stroke-width="${i%4?1.2:2.4}" opacity=".6"/>`;
+ h+=k.map(([x,y,w,v])=>`<rect x="${x*z}" y="${y*z}" width="${w*z}" height="${v*z}" fill="#fff" fill-opacity=".5" stroke="#1F4DB8" stroke-width="3"/>`).join('');$('cep').innerHTML=h;
+ const n=k.length,m3=k.reduce((s,q)=>s+q[2]*q[3],0)*L/1e6;$('ks').textContent=n;
+ const nazev=co==='tram'?skl(n,'trám','trámy','trámů'):co==='lat'?skl(n,'lať','latě','latí'):skl(n,'deska','desky','desek');
+ const sir=co==='deska'&&n?`, šířka ${Math.min(...k.map(q=>q[2]))/10} až ${Math.max(...k.map(q=>q[2]))/10} cm`:'';
+ vys=n?`${n} ${nazev}`:'';$('popis').textContent=n?`${nazev} po ${$('delv').textContent}, dohromady ${m3.toFixed(2).replace('.',',')} m³${sir}`:'kusů. Kmen je na tenhle rozměr moc tenký, zkuste menší.'}
+document.querySelectorAll('.co button').forEach(b=>b.onclick=()=>{co=b.dataset.c;document.querySelectorAll('.co button').forEach(x=>x.setAttribute('aria-pressed',x===b));nabid();kresli()});
+['pru','del','roz'].forEach(i=>$(i).oninput=kresli);nabid();$('roz').value=1;kresli();
+$('dal').onclick=()=>{const r=RZ[co][+$('roz').value];$('zpr').value=`Dobrý den, mám vlastní kulatinu, průměr asi ${$('pruv').textContent}, délka ${$('delv').textContent}. Chtěl(a) bych z ní nařezat ${{tram:'trámy',deska:'desky',lat:'latě'}[co]} ${co==='deska'?'tloušťky '+r[0]:r.join(' × ')} mm. Počet kmenů: (doplním).`;$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=drevovyroba-zelechovice&t='+Date.now();}catch(e){}})();</script>
+</body></html>

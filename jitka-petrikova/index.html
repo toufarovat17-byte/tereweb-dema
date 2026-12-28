@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jitka Petříková – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Prodej a opravy hodin, hodinek, zlata a stříbra, výroba snubních prstenů a výkup zlata v Bystřici pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Limelight&display=swap" rel="stylesheet">
+<style>
+:root{--ocel:#DCE5E9;--ocel2:#C3D0D6;--inkoust:#16202A;--mosaz:#C39A3C;--rubin:#8E1236;--rubin2:#6A0A27;--sklo:#F7FAFB}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.18rem/1.55 Afacad,sans-serif;color:var(--inkoust);background:var(--sklo)}
+h1,h2,.l{font-family:Limelight,serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4vw,3.1rem)}
+h3{font-size:1.45rem;font-weight:700;line-height:1.2}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rubin);outline-offset:3px}
+.s{width:min(1180px,100% - 44px);margin-inline:auto}
+.navrh{background:var(--inkoust);color:#fff;text-align:center;padding:.45rem 1rem;font-size:1rem}
+.tl{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.4rem 1.7rem;border:0;background:var(--rubin);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;border-radius:99px}
+.tl:hover{background:var(--rubin2)}
+.stroj{position:relative;overflow:hidden;background:var(--ocel);min-height:min(860px,96vh)}
+#soukoli{position:absolute;inset:0;width:100%;height:100%}
+header{position:relative;z-index:2;display:flex;align-items:center;gap:1.8rem;padding:1.2rem 0}
+.znak{margin-right:auto;text-decoration:none;font-size:1.45rem;display:flex;align-items:center;gap:.7rem}
+.znak svg{width:42px}
+header nav{display:flex;gap:1.6rem}header nav a{text-decoration:none;font-weight:600}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+header nav a,header .tl{position:relative}
+header nav{background:rgba(247,250,251,.9);padding:.55rem 1.3rem;border-radius:99px}
+.uvod{position:relative;z-index:2;max-width:610px;padding:clamp(2rem,8vh,5.5rem) 0 5rem}
+h1{font-size:clamp(2.6rem,6.1vw,5.1rem)}
+.uvod p{font-size:1.35rem;margin:1.3rem 0 1.8rem;max-width:25em}
+.uvod .cas{font-size:1.1rem;margin:1.4rem 0 0;font-weight:500}
+.pult{padding:5.5rem 0 5rem}
+.pult .g{display:grid;grid-template-columns:repeat(12,1fr);gap:3.2rem 2.4rem;margin-top:3rem;align-items:start}
+.pult article{display:grid;grid-template-columns:118px 1fr;gap:1.4rem;align-items:center}
+.pult article:nth-child(1){grid-column:1/7}.pult article:nth-child(2){grid-column:7/13}.pult article:nth-child(3){grid-column:1/7}.pult article:nth-child(4){grid-column:7/13}
+.pult svg{width:100%}
+.prst{background:var(--rubin);color:#fff;padding:5rem 0}
+.prst :focus-visible{outline-color:#F0D48A}
+.prst .g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.5rem 4rem;align-items:center}
+.prst canvas{width:100%;display:block;aspect-ratio:700/560}
+.prst .uv{max-width:34em;margin-top:.9rem}
+fieldset{border:0;padding:0;margin:0 0 1.35rem}legend,.pl{font-weight:700;margin-bottom:.5rem;display:block;padding:0}
+.vol{display:flex;flex-wrap:wrap;gap:.5rem}
+.vol label{position:relative;cursor:pointer}
+.vol input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.vol span{display:flex;align-items:center;gap:.5rem;min-height:46px;padding:.3rem 1.05rem;border:1.5px solid #DDA3B2;border-radius:99px;font-weight:600}
+.vol i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.vol input:checked+span{background:#fff;color:var(--rubin2);border-color:#fff}
+.vol input:focus-visible+span{outline:3px solid #F0D48A;outline-offset:3px}
+input[type=range]{width:100%;accent-color:#F0D48A;height:32px}
+.prst input[type=text]{width:100%;min-height:50px;padding:.4rem 1.1rem;border:0;border-radius:99px;background:#fff;color:var(--inkoust)}
+.prst .tl{background:#F0D48A;color:var(--inkoust)}.prst .tl:hover{background:#fff}
+.ruka{padding:5rem 0;display:grid;grid-template-columns:5fr 7fr;gap:4rem;align-items:start}
+.ruka ol{padding:0;list-style:none;counter-reset:k}
+.ruka li{counter-increment:k;display:grid;grid-template-columns:74px 1fr;gap:0 1.2rem;padding:0 0 2rem;position:relative}
+.ruka li::before{content:counter(k,upper-roman);font:400 1.5rem/66px Limelight,serif;width:66px;height:66px;text-align:center;border-radius:50%;background:var(--sklo);border:3px solid var(--mosaz);z-index:1;grid-row:span 2}
+.ruka li:not(:last-child)::after{content:"";position:absolute;left:32px;top:60px;bottom:0;width:3px;background:var(--mosaz)}
+.ruka li h3{padding-top:.4rem}
+.vit{background:var(--ocel);padding:4.5rem 0}
+.skla{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;margin:2.2rem 0 1rem}
+.skla svg{width:100%;display:block}
+.kon{padding:5rem 0}
+.kon .g{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem}
+.tel{font-size:clamp(2.1rem,4.4vw,3.3rem);text-decoration:none;display:block;margin:1rem 0 .3rem;color:var(--rubin);white-space:nowrap}
+.dny{margin:1.8rem 0;display:grid;gap:.55rem}
+.dny div{display:grid;grid-template-columns:104px 1fr;gap:.2rem 1rem;align-items:center}
+.dny .o{grid-column:2;height:12px;background:var(--ocel);position:relative;border-radius:9px}
+.dny .o i{position:absolute;top:0;bottom:0;background:var(--mosaz);border-radius:9px}
+form{display:grid;gap:1rem;align-content:start}
+form label{font-weight:700}
+form input,form textarea{width:100%;display:block;margin-top:.25rem;min-height:52px;padding:.6rem 1.1rem;background:#fff;border:1.5px solid #7d8d96;border-radius:16px;font-weight:400}
+.ok{background:#F0D48A;padding:.9rem 1.2rem;border-radius:16px;font-weight:600}
+footer{background:var(--inkoust);color:#fff;padding:1.4rem 0}footer .s{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+@media(max-width:900px){header nav{display:none}.stroj{min-height:0}.uvod{padding:1.6rem 0 420px}.pult .g{display:grid;grid-template-columns:1fr;gap:2.2rem}.pult .g article:nth-child(n){grid-column:1}.prst .g,.ruka,.kon .g{grid-template-columns:minmax(0,1fr)}.ruka,.kon .g{gap:2.6rem}.skla{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.s{width:calc(100% - 34px)}.pult article{grid-template-columns:84px 1fr;gap:1rem}.znak{font-size:1.12rem;gap:.5rem}header .tl{padding:.3rem 1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Jitku Petříkovou</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<section class="stroj" id="top">
+<svg id="soukoli" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<div class="s">
+<header><a class="znak l" href="#top"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#16202A"/><circle cx="17" cy="24" r="9" fill="none" stroke="#E2BE66" stroke-width="3"/><circle cx="27" cy="20" r="9" fill="none" stroke="#fff" stroke-width="3"/></svg>Jitka Petříková</a>
+<nav aria-label="Hlavní"><a href="#sluzby">Co děláme</a><a href="#prsteny">Snubní prsteny</a><a href="#kontakt">Kde nás najdete</a></nav><a class="tl" href="tel:+420605218738">Zavolat</a></header>
+<div class="uvod"><h1>Hodiny, které zase jdou. Prsteny, které zůstanou.</h1><p>Hodinářství a zlatnictví v Bystřici pod Hostýnem. Opravujeme hodiny, hodinky, zlato i stříbro a vyrábíme snubní prsteny.</p><a class="tl" href="#prsteny">Navrhnout si prsteny</a>
+<p class="cas">Najdete nás na adrese 6. května 74.</p></div>
+</div></section>
+<main>
+<section class="pult" id="sluzby"><div class="s"><h2>S čím k nám můžete přijít</h2><div class="g">
+<article><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M44 6h32l5 28H39zM39 86h42l-5 28H44z" fill="#16202A"/><circle cx="60" cy="60" r="36" fill="#C39A3C"/><circle cx="60" cy="60" r="29" fill="#fff"/><path d="M60 60V39M60 60l14 9" stroke="#16202A" stroke-width="4" stroke-linecap="round"/><path d="M97 55h7v10h-7z" fill="#C39A3C"/></svg><div><h3>Opravy hodin a hodinek</h3><p>Stojí, zpožďují se, nebo potřebují prohlédnout? Přineste je a řekneme vám, co s nimi jde udělat.</p></div></article>
+<article><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M18 30q42 70 84 0" fill="none" stroke="#C39A3C" stroke-width="5" stroke-dasharray="9 5"/><path d="M60 66l17 18-17 26-17-26z" fill="#8E1236"/><path d="M43 84h34M60 66v44" stroke="#fff" stroke-width="2"/></svg><div><h3>Opravy zlata a stříbra</h3><p>Prasklý řetízek nebo šperk, který je škoda nechat ležet v krabičce. Podíváme se na něj.</p></div></article>
+<article><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 50h92v56H14z" fill="#DCE5E9"/><path d="M14 50h92v8H14z" fill="#16202A"/><circle cx="40" cy="82" r="13" fill="none" stroke="#C39A3C" stroke-width="5"/><circle cx="78" cy="82" r="15" fill="#fff" stroke="#8E1236" stroke-width="4"/><path d="M78 82v-9M78 82l6 3" stroke="#16202A" stroke-width="3"/><path d="M24 50 34 14h52l10 36z" fill="none" stroke="#16202A" stroke-width="3"/></svg><div><h3>Prodej</h3><p>Hodiny, hodinky, zlaté a stříbrné šperky. Vyberete si u nás v prodejně, kde si všechno vezmete do ruky.</p></div></article>
+<article><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14v88M34 106h52M18 34h84" stroke="#16202A" stroke-width="5" stroke-linecap="round"/><path d="M18 34 4 70h28zM102 34 88 70h28z" fill="none" stroke="#16202A" stroke-width="2.5"/><path d="M4 70h28q-2 14-14 14T4 70zM88 70h28q-2 14-14 14t-14-14z" fill="#C39A3C"/></svg><div><h3>Výkup zlata</h3><p>Máte doma zlato, které nenosíte? Přineste ho ukázat, domluvíme se na místě.</p></div></article>
+</div></div></section>
+
+<section class="prst" id="prsteny"><div class="s"><h2>Vaše snubní prsteny nanečisto</h2><p class="uv">Zkuste si, co se vám líbí. Kresba je orientační, skutečný tvar, materiál a velikost spolu doladíme v prodejně.</p>
+<div class="g"><canvas id="pl" width="1400" height="1120" role="img" aria-label="Náhled dvojice snubních prstenů"></canvas>
+<div><fieldset><legend>Materiál</legend><div class="vol" data-k="kov"><label><input type="radio" name="kov" value="zlute" checked><span><i style="background:#E8BE55"></i>Žluté zlato</span></label><label><input type="radio" name="kov" value="bile"><span><i style="background:#E6E3DA"></i>Bílé zlato</span></label><label><input type="radio" name="kov" value="cervene"><span><i style="background:#E39B78"></i>Červené zlato</span></label><label><input type="radio" name="kov" value="stribro"><span><i style="background:#CBD6DE"></i>Stříbro</span></label></div></fieldset>
+<fieldset><legend>Tvar</legend><div class="vol"><label><input type="radio" name="tvar" value="oble" checked><span>Oblý</span></label><label><input type="radio" name="tvar" value="ploche"><span>Rovný</span></label><label><input type="radio" name="tvar" value="drazka"><span>S drážkou</span></label></div></fieldset>
+<label class="pl" for="sir">Šířka <output id="sirv">5</output> mm</label><input type="range" id="sir" min="3" max="8" step="0.5" value="5">
+<label class="pl" for="ryt" style="margin-top:.9rem">Text dovnitř prstenu</label><input type="text" id="ryt" maxlength="22" value="navždy 12. 6. 2027">
+<p style="margin-top:1.6rem"><button class="tl" type="button" id="dal">Poslat návrh do zprávy</button></p></div></div></div></section>
+
+<section class="s ruka"><h2>Jak vznikají prsteny</h2><ol><li><h3>Přijdete se podívat</h3><p>Ukážete nám svůj návrh nebo jen řeknete, co se vám líbí.</p></li><li><h3>Změříme velikost</h3><p>Doladíme tvar, šířku, materiál i text dovnitř.</p></li><li><h3>Domluvíme cenu a termín</h3><p>Budete je znát předem, než se pustíme do práce.</p></li><li><h3>Vyrobíme a vyzkoušíte</h3><p>Prsteny si převezmete u nás v prodejně.</p></li></ol></section>
+
+<section class="vit"><div class="s"><h2>Z naší dílny</h2><div class="skla" aria-hidden="true">
+<svg viewBox="0 0 240 300"><path d="M0 300V120a120 120 0 0 1 240 0v180z" fill="#16202A"/><circle cx="120" cy="150" r="74" fill="#C39A3C"/><circle cx="120" cy="150" r="62" fill="#F7FAFB"/><path d="M120 150v-40M120 150l28 16" stroke="#16202A" stroke-width="6" stroke-linecap="round"/><path d="M116 224h8v40h-8z" fill="#C39A3C"/><circle cx="120" cy="270" r="14" fill="#C39A3C"/></svg>
+<svg viewBox="0 0 240 300"><path d="M0 300V120a120 120 0 0 1 240 0v180z" fill="#8E1236"/><circle cx="98" cy="170" r="50" fill="none" stroke="#F0D48A" stroke-width="15"/><circle cx="146" cy="150" r="50" fill="none" stroke="#fff" stroke-width="13"/></svg>
+<svg viewBox="0 0 240 300"><path d="M0 300V120a120 120 0 0 1 240 0v180z" fill="#C39A3C"/><path d="M50 60q70 170 140 0" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="13 7"/><path d="m120 148 34 36-34 62-34-62z" fill="#8E1236"/><path d="M86 184h68M120 148v98" stroke="#F0D48A" stroke-width="3"/></svg>
+<svg viewBox="0 0 240 300"><path d="M0 300V120a120 120 0 0 1 240 0v180z" fill="#fff"/><path d="M92 40h56l10 60H82zM82 210h76l-10 60H92z" fill="#8E1236"/><circle cx="120" cy="155" r="64" fill="#16202A"/><circle cx="120" cy="155" r="52" fill="#DCE5E9"/><path d="M120 155v-34M120 155l-22 14" stroke="#16202A" stroke-width="6" stroke-linecap="round"/></svg></div><p>Sem přijdou fotky vašich zakázek: opravené hodiny, prsteny a pohled do prodejny.</p></div></section>
+
+<section class="kon" id="kontakt"><div class="s g"><div><h2>Stavte se, nebo zavolejte</h2><a class="tel l" href="tel:+420605218738">605 218 738</a><p><a href="mailto:jitka.petrikova@yahoo.com">jitka.petrikova@yahoo.com</a></p><p>6. května 74, 768 61 Bystřice pod Hostýnem</p>
+<div class="dny"><div><b>Po až Pá</b><span>8.30 až 12.00 a 13.00 až 17.00</span><span class="o"><i style="left:5.5%;width:38.9%"></i><i style="left:55.5%;width:44.5%"></i></span></div><div><b>Sobota</b><span>8.30 až 11.00</span><span class="o"><i style="left:5.5%;width:27.8%"></i></span></div><div><b>Neděle</b><span>Zavřeno</span></div></div></div>
+<form id="f"><label>Jméno<input required autocomplete="name"></label><label>Telefon nebo e-mail<input required></label><label>S čím vám pomůžeme<textarea id="zpr" rows="5" required></textarea></label><button class="tl">Odeslat zprávu</button><p class="ok" id="ok" role="status" hidden></p></form></div></section>
+</main>
+<footer><div class="s"><span>© 2026 Jitka Petříková</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),tich=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* soukolí: kola do sebe opravdu zapadají */
+const M=7.2;
+function kolo(n){const r=n*M/2,o=r+M*.95,u=r-M*1.15,p=2*Math.PI/n;let d='';for(let i=0;i<n;i++){const a=i*p,f=(k,R)=>(R*Math.cos(a+k*p)).toFixed(1)+' '+(R*Math.sin(a+k*p)).toFixed(1);d+=(i?'L':'M')+f(-.27,u)+'L'+f(-.23,r)+'Q'+f(-.17,o)+' '+f(-.08,o)+'L'+f(.08,o)+'Q'+f(.17,o)+' '+f(.23,r)+'L'+f(.27,u)}
+ d+='Z';const v=u-M*2,h=r*.27;if(n>20){const c=n>60?6:5;for(let i=0;i<c;i++){const a=i*2*Math.PI/c,b=2*Math.PI/c,q=(k,R,w)=>{const x=a+k*b+(k?-1:1)*w/R;return (R*Math.cos(x)).toFixed(1)+' '+(R*Math.sin(x)).toFixed(1)};const w=r*.055;d+='M'+q(0,h,w)+'L'+q(0,v,w)+'A'+v+' '+v+' 0 0 1 '+q(1,v,w)+'L'+q(1,h,w)+'A'+h+' '+h+' 0 0 0 '+q(0,h,w)+'Z'}}return d}
+let K,uzky;
+function postav(){const s=$('soukoli'),b=s.getBoundingClientRect();uzky=innerWidth<=900;const W=1366,H=uzky?W*b.height/b.width:900;
+ const k0=uzky?{x:W*.66,y:H-560,n:90,z:1.62}:{x:1045,y:440,n:90,z:1};
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const D=[[90,null,0],[24,0,2.2],[64,1,1.05],[18,2,-.35],[52,3,.75],[30,0,-1.05]];K=[];
+ D.forEach(([n,p,a])=>{if(p===null){K.push({n,x:0,y:0,v:1,f:0});return}const q=K[p],d=(q.n+n)*M/2;const f=Math.PI+a-Math.PI/n+(a-q.f)*q.n/n;K.push({n,x:q.x+d*Math.cos(a),y:q.y+d*Math.sin(a),v:-q.v*q.n/n,f})});
+ let h='<defs><pattern id="ge" width="92" height="92" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="92" height="92" fill="#DCE5E9"/><rect width="46" height="92" fill="url(#gl)"/></pattern><linearGradient id="gl"><stop offset="0" stop-color="#C6D3D9"/><stop offset="1" stop-color="#EAF0F2"/></linearGradient><linearGradient id="mo" gradientUnits="userSpaceOnUse" x1="-250" y1="-250" x2="250" y2="250"><stop offset="0" stop-color="#EBCB7B"/><stop offset=".5" stop-color="#C39A3C"/><stop offset="1" stop-color="#96701F"/></linearGradient><linearGradient id="oc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA0AA"/><stop offset="1" stop-color="#41515D"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#ge)"/>'+`<g transform="translate(${k0.x} ${k0.y}) scale(${k0.z})">`;
+ K.forEach((k,i)=>{const m=k.n>25;h+=`<g transform="translate(${k.x} ${k.y})"><g class="kk"><path transform="translate(4 8)" d="${kolo(k.n)}" fill="#16202A" opacity=".16" fill-rule="evenodd"/><path d="${kolo(k.n)}" fill="url(#${m?'mo':'oc'})" fill-rule="evenodd"/></g><circle r="${m?24:15}" fill="#16202A" opacity=".28"/><circle r="${m?21:12}" fill="#8E1236"/><circle r="${m?14:8}" fill="#C2224E"/><circle r="${m?5:3}" fill="#EBCB7B"/></g>`});
+ h+='</g>';s.innerHTML=h;toc(0)}
+function toc(t){document.querySelectorAll('.kk').forEach((g,i)=>g.setAttribute('transform',`rotate(${((t*K[i].v+K[i].f)*180/Math.PI).toFixed(3)})`))}
+postav();addEventListener('resize',postav);
+if(!tich){let vid=true;new IntersectionObserver(e=>vid=e[0].isIntersecting).observe($('soukoli'));const T=t=>{if(vid){const s=t/250,c=Math.floor(s),f=Math.min(1,(s-c)*2.6),e=1-(1-f)**3;toc((c+e)*.0262)}requestAnimationFrame(T)};requestAnimationFrame(T)}
+/* prsteny */
+const KOV={zlute:[232,182,72],bile:[226,222,210],cervene:[226,146,108],stribro:[198,211,221]},JM={zlute:'žluté zlato',bile:'bílé zlato',cervene:'červené zlato',stribro:'stříbro'},JT={oble:'oblý',ploche:'rovný',drazka:'s drážkou'};
+const pl=$('pl'),c=pl.getContext('2d');
+function prsten(cx,cy,R,w,al,be,kov,tvar,txt){const ca=Math.cos(al),sa=Math.sin(al),cb=Math.cos(be),sb=Math.sin(be);const T=R*.13,P=[],h=w/2;
+ for(let i=0;i<=16;i++){const u=i/16*2-1;let r=R;if(tvar==='oble')r=R-T*.62*u*u;else{r=R-(Math.abs(u)>.88?T*.25*((Math.abs(u)-.88)/.12):0);if(tvar==='drazka'&&Math.abs(u)<.14)r=R-T*.42}P.push([r,u*h])}
+ for(let i=0;i<=8;i++){const u=1-i/8*2;P.push([R-T-(1-u*u)*T*.12,u*h])}P.push(P[0]);
+ const pr=(r,z,t)=>{const X=r*Math.cos(t),Y=r*Math.sin(t),y=Y*ca+z*sa,d=z*ca-Y*sa;return[cx+X*cb-y*sb,cy-(X*sb+y*cb),d]};
+ const N=220,Q=[];for(let j=0;j<P.length-1;j++){const[a,b]=[P[j],P[j+1]];let nr=b[1]-a[1],nz=-(b[0]-a[0]);const l=Math.hypot(nr,nz)||1;nr/=l;nz/=l;
+  for(let i=0;i<N;i++){const t0=i/N*2*Math.PI,t1=(i+1.25)/N*2*Math.PI,tm=(t0+t1)/2;const nx=nr*Math.cos(tm),nY=nr*Math.sin(tm),ny=nY*ca+nz*sa,nd=nz*ca-nY*sa;if(nd<-.02)continue;const A=pr(a[0],a[1],t0),B=pr(b[0],b[1],t0),C=pr(b[0],b[1],t1),D=pr(a[0],a[1],t1);
+   const rx=2*nd*nx,ry=2*nd*ny,e=.5+.5*Math.sin(rx*3.1+ry*4.2+.6),hl=Math.pow(Math.max(0,nx*-.42+ny*.62+nd*.66),26);let s=.44+.62*e*(.55+.45*Math.max(0,ny*.7+.5));if(j>16)s*=.95;Q.push([(A[2]+C[2])/2,A,B,C,D,s,hl])}}
+ Q.sort((a,b)=>a[0]-b[0]);let psat=false;const pis=()=>{psat=true;if(!txt)return;const r=R-T*1.12,vel=Math.min(w*.56,R*.2);c.font=`600 ${vel}px Afacad`;c.fillStyle='rgba(50,25,10,.78)';c.textAlign='center';c.textBaseline='middle';const sir=[...txt].map(z=>c.measureText(z).width*1.08),cel=sir.reduce((a,b)=>a+b,0),zm=Math.min(1,r*1.9/cel);let q=-cel*zm/2;[...txt].forEach((z,i)=>{const t=Math.PI/2-(q+sir[i]*zm/2)/r;q+=sir[i]*zm;const o=pr(r,0,t),x=pr(r,0,t-.01),y=pr(r,-1,t);c.save();c.transform((x[0]-o[0])/(.01*r)*zm,(x[1]-o[1])/(.01*r)*zm,y[0]-o[0],y[1]-o[1],o[0],o[1]);c.fillText(z,0,0);c.restore()})};
+ Q.forEach(q=>{const[r,g,b]=kov.map(v=>Math.min(255,v*q[5]*1.12+q[6]*170));c.fillStyle=c.strokeStyle=`rgb(${r|0},${g|0},${b|0})`;c.beginPath();c.moveTo(q[1][0],q[1][1]);for(let i=2;i<5;i++)c.lineTo(q[i][0],q[i][1]);c.closePath();c.fill();c.lineWidth=.7;c.stroke()});
+ pis()}
+const ho=n=>document.querySelector(`input[name=${n}]:checked`).value;
+function kresli(){const w=+$('sir').value,k=KOV[ho('kov')],t=ho('tvar');$('sirv').textContent=String(w).replace('.',',');c.clearRect(0,0,1400,1120);
+ [[430,800,330],[930,830,400]].forEach(([x,y,r])=>{const g=c.createRadialGradient(x,0,10,x,0,r);g.addColorStop(0,'rgba(40,0,14,.6)');g.addColorStop(1,'rgba(40,0,14,0)');c.save();c.translate(0,y);c.scale(1,.26);c.fillStyle=g;c.fillRect(x-r,-r,r*2,r*2);c.restore()});
+ prsten(425,480,280,w*21,.98,.2,k,t,'');prsten(890,580,350,w*26,.96,-.1,k,t,$('ryt').value)}
+document.querySelectorAll('#prsteny input').forEach(i=>i.oninput=kresli);kresli();document.fonts.load('600 40px Afacad').then(kresli);
+$('dal').onclick=()=>{const r=$('ryt').value.trim();$('zpr').value=`Dobrý den, líbily by se nám snubní prsteny: ${JM[ho('kov')]}, tvar ${JT[ho('tvar')]}, šířka ${$('sirv').textContent} mm${r?', dovnitř text „'+r+'“':''}. Kdy se můžeme zastavit?`;$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=jitka-petrikova&t='+Date.now();}catch(e){}})();</script>
+</body></html>

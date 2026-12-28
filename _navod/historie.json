@@ -2425,5 +2425,100 @@
     "hero": "pistáciový split: nadpis a volby vlevo, vpravo rozložené vrstvy zdi, které se při načtení rozjedou",
     "interakce": "vrstvy práce: 4 konstrukce, posuvník složit a rozložit, klikací vrstvy s vysvětlením; navíc porovnání koupelny před a po",
     "layout": "tmavý pás s vrstvami pod hero, služby ve 2 sloupcích, celoplošné porovnání, postup pod metrem, galerie z omítkových vzorníků, cihlový kontakt"
+  },
+  {
+    "slug": "jitka-petrikova",
+    "datum": "2026-12-28",
+    "obor": "hodinářství a zlatnictví, snubní prsteny",
+    "pisma": [
+      "Limelight",
+      "Afacad"
+    ],
+    "paleta": [
+      "#DCE5E9",
+      "#16202A",
+      "#C39A3C",
+      "#8E1236",
+      "#F7FAFB"
+    ],
+    "hero": "ocelová plocha s broušenými pruhy, vpravo velké mosazné soukolí, které do sebe opravdu zapadá a tiká, art deco nadpis vlevo",
+    "interakce": "návrhář snubních prstenů: materiál, tvar, šířka a text dovnitř, dvojice prstenů počítaná ve 3D na canvasu, přenos do zprávy",
+    "layout": "služby 2x2 s ikonami, rubínová sekce s prsteny, kroky s římskými číslicemi na mosazné ose, obloukové výkladní skříně, otevírací doba jako pruhy"
+  },
+  {
+    "slug": "drevovyroba-zelechovice",
+    "datum": "2026-12-28",
+    "obor": "pila, řezivo, pořez kulatiny, palivové dříví",
+    "pisma": [
+      "Holtwood One SC",
+      "Signika"
+    ],
+    "paleta": [
+      "#F5F8FC",
+      "#F1D59B",
+      "#33231B",
+      "#1F4DB8",
+      "#BE8240"
+    ],
+    "hero": "tři dřevěné kusy různé tloušťky přes celou šířku s nápisy Trámy, Desky, Latě, které přijedou zprava",
+    "interakce": "pořez kmene: průměr, délka a rozměr, nákres řezu na letokruzích, počet kusů a kubíky, přenos do poptávky",
+    "layout": "modrá sekce s kmenem, definiční seznam s linkami, tmavé schodiště polínek ve skutečném poměru délek, žlutý kontakt"
+  },
+  {
+    "slug": "autoservis-sanitrak",
+    "datum": "2026-12-28",
+    "obor": "servis osobních, nákladních vozidel a traktorů",
+    "pisma": [
+      "Bevan",
+      "Mukta"
+    ],
+    "paleta": [
+      "#46562B",
+      "#1A1F12",
+      "#E7EBDD",
+      "#FFCF33",
+      "#C5221C"
+    ],
+    "hero": "olivová plocha s centrovaným nadpisem, pod ním celošířková kolona pěti vozidel od osobáku po Zetor jako výběr",
+    "interakce": "válcová zkušebna brzd: posuvník pedálu, tři stavy, dva budíky levého a pravého kola s vysvětlením, vybrané vozidlo na válcích, přenos do zprávy",
+    "layout": "tmavá zkušebna, sticky nadpis vedle dvousloupcového seznamu, žlutý pás zákazníků s letopočty, olivový kontakt"
+  },
+  {
+    "slug": "ing-zdenek-malek",
+    "datum": "2026-12-28",
+    "obor": "účetnictví, daňová evidence, mzdy",
+    "pisma": [
+      "Rozha One",
+      "Encode Sans"
+    ],
+    "paleta": [
+      "#15233B",
+      "#FFEB3D",
+      "#FF9FCD",
+      "#83EDBF",
+      "#E9F0F8"
+    ],
+    "hero": "bílá plocha, vpravo velký trhací kalendář s nejbližším skutečným daňovým termínem",
+    "interakce": "daňový rok na míru: forma, DPH a zaměstnanci zvýrazní termíny ve 12 měsíčních kalendářích včetně posunu přes svátky, přenos do zprávy",
+    "layout": "mřížka 12 měsíců, služby jako velký odstavec se zvýrazňovačem, 3 sloupce postupu, mátový kontakt"
+  },
+  {
+    "slug": "restaurace-na-zebracce",
+    "datum": "2026-12-28",
+    "obor": "restaurace, oslavy, svatby, catering",
+    "pisma": [
+      "Sansita",
+      "Arsenal"
+    ],
+    "paleta": [
+      "#41162F",
+      "#F4B62C",
+      "#FBE2A3",
+      "#2F6B3A",
+      "#C93A1E"
+    ],
+    "hero": "kostkovaný ubrus shora, uprostřed velký talíř s nadpisem, kolem polévka, pivo, smažený sýr a příbor",
+    "interakce": "prostírání hostiny: příležitost, počet hostů a rozestavení stolů, nákres shora s přesným počtem míst, přenos do poptávky",
+    "layout": "tmavá sekce s otevírací dobou jako pruhy a zvýrazněným dneškem, panel stolů, barevné bloky, výhody na kostkovaném ubrusu, kruhová galerie, zelený kontakt"
   }
 ]

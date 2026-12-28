@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ing. Zdeněk Málek – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Vedení účetnictví a daňové evidence, mzdy a daňová přiznání v Bystřici pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15233B;--zl:#FFEB3D;--ru:#FF9FCD;--ma:#83EDBF;--led:#E9F0F8;--seda:#56647B}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.02rem/1.65 "Encode Sans",sans-serif;color:var(--ink);background:#fff}
+h1,h2,.z{font-family:"Rozha One",serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2rem,4.4vw,3.5rem)}
+h3{font-size:1.15rem;font-weight:800;line-height:1.35}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.d{width:min(1160px,100% - 44px);margin-inline:auto}
+.navrh{background:var(--zl);text-align:center;padding:.5rem 1rem;font-size:.92rem}
+header{display:flex;align-items:baseline;gap:2rem;padding:1.5rem 0 1rem;border-bottom:2px solid var(--ink)}
+.jm{font-size:1.6rem;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:1.7rem}header nav a,header .v{text-decoration:none;font-weight:600}
+header nav a:hover,header .v,.e{background:linear-gradient(transparent 52%,var(--zl) 52% 92%,transparent 92%)}
+header .v{font-weight:800;padding:.4rem .3rem;white-space:nowrap}
+.uv{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:4rem;align-items:center;padding:3.6rem 0 5rem}
+h1{font-size:clamp(2.7rem,6.3vw,5.2rem)}
+.uv p.per{font-size:1.2rem;margin:1.4rem 0 2rem;max-width:28em}
+.tl{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.4rem 1.7rem;background:var(--ink);color:#fff;border:0;font-weight:700;text-decoration:none;cursor:pointer}
+.tl:hover{background:#2b4067}
+.trh{position:relative;perspective:1400px;max-width:470px;width:100%;justify-self:end}
+.trh::before,.trh::after{content:"";position:absolute;inset:14px -8px -14px 8px;background:#fff;border:2px solid var(--ink)}
+.trh::before{inset:26px -16px -26px 16px}
+.list{position:relative;z-index:1;background:#fff;border:2px solid var(--ink);text-align:center;transform-origin:50% 0;padding-bottom:1.5rem}
+.list .m{background:var(--ink);color:#fff;font-weight:700;padding:.75rem;font-size:1.12rem;display:block}
+.list .c{font-size:clamp(11rem,24vw,18.5rem);line-height:.98;display:block;letter-spacing:-.03em;margin:.02em 0 0}
+.list .t{font-weight:700;display:block;font-size:1.1rem}
+.list .co{display:inline-block;margin:.8rem 1.2rem 0;padding:.3rem .9rem;font-weight:600;line-height:1.45}
+.list.pad{animation:pad .55s ease-in}
+@keyframes pad{40%{transform:rotateX(-60deg);opacity:.4}41%{transform:rotateX(50deg)}100%{transform:none}}
+.rok{background:var(--led);padding:4.8rem 0}
+.rok .uvod{max-width:42em;margin-top:.9rem}
+.vol{display:flex;flex-wrap:wrap;gap:1.2rem 3rem;margin:2rem 0}
+fieldset{border:0;padding:0}legend{font-weight:800;padding:0;margin-bottom:.4rem}
+fieldset div{display:flex;flex-wrap:wrap;border:2px solid var(--ink);background:#fff;width:fit-content}
+fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+fieldset span{display:flex;align-items:center;min-height:46px;padding:.2rem 1.05rem;font-weight:600}
+fieldset input:checked+span{background:var(--ink);color:#fff}fieldset input:focus-visible+span{outline:3px solid var(--ink);outline-offset:4px}
+.leg{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-bottom:1.4rem;font-weight:600}.leg i{display:inline-block;width:34px;height:15px;margin-right:.5rem;vertical-align:-1px}
+.mes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mes>div{background:#fff;padding:1rem .9rem .9rem}
+.mes h3{font-size:1.02rem;margin-bottom:.5rem;display:flex;justify-content:space-between}.mes h3 small{font-weight:500;color:var(--seda);font-size:.95rem}
+.mes table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.86rem;text-align:center;font-variant-numeric:tabular-nums}
+.mes td{height:27px;padding:0;color:var(--seda)}
+.mes td button{border:0;width:100%;height:27px;padding:0;font-weight:800;color:var(--ink);cursor:pointer;transform:skewX(-8deg)}
+.mes td button[aria-pressed=true]{outline:3px solid var(--ink)}
+.det{display:grid;grid-template-columns:1fr auto;gap:1rem 2rem;align-items:center;background:#fff;border:2px solid var(--ink);padding:1.1rem 1.4rem;margin-top:16px;min-height:92px}
+.rok small.p{display:block;margin-top:1rem;font-size:.95rem;color:#3d4a60}
+.co2{padding:5.6rem 0}
+.co2 p.vel{font-size:clamp(1.45rem,3.15vw,2.45rem);line-height:1.62;font-weight:500;letter-spacing:-.01em}
+.co2 mark{color:inherit;font-weight:700;padding:.02em .18em;margin:0 -.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(100deg,transparent .3em,var(--b) .5em calc(100% - .4em),transparent calc(100% - .15em)) 0 60%/100% 78% no-repeat}
+.jak{border-top:2px solid var(--ink);padding:4.6rem 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.4rem 3rem}
+.jak h2{grid-column:1/-1}
+.jak h3{margin-bottom:.4rem;font-size:1.25rem}
+.fo{display:grid;grid-template-columns:5fr 7fr;gap:16px;margin-bottom:1rem}.fo svg{width:100%;height:320px;display:block}
+.kon{background:var(--ma);padding:5rem 0;margin-top:4.6rem}
+.kon .d{display:grid;grid-template-columns:1fr 1fr;gap:4.4rem}
+.tel{font-size:clamp(2.3rem,5.2vw,4rem);text-decoration:none;display:block;margin:1.2rem 0 .6rem;white-space:nowrap}
+form{display:grid;gap:1rem;align-content:start}form label{font-weight:700}
+form input,form textarea{display:block;width:100%;margin-top:.25rem;min-height:52px;padding:.6rem .9rem;border:2px solid var(--ink);background:#fff;font-weight:400}
+.ok{background:var(--zl);padding:.9rem 1.1rem;font-weight:600}
+footer{background:var(--ink);color:#fff;padding:1.4rem 0}footer .d{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+@media(max-width:960px){header nav{display:none}.uv{grid-template-columns:minmax(0,1fr);padding:2.2rem 0 4.6rem;gap:2.6rem}.trh{justify-self:start;width:calc(100% - 18px)}.mes{grid-template-columns:repeat(2,1fr)}.jak,.kon .d{grid-template-columns:1fr}}
+@media(max-width:520px){.d{width:calc(100% - 32px)}.jm{font-size:1.22rem}header{gap:.8rem}.mes{gap:8px}.mes>div{padding:.7rem .45rem}.mes table{font-size:.78rem}.mes h3{font-size:.95rem;padding:0 .2rem}.list .c{font-size:60vw}.det{grid-template-columns:1fr}.fo svg{height:190px}fieldset span{padding:.2rem .8rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.list.pad{animation:none}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Ing. Zdeňka Málka</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="d" id="top"><header><a class="jm z" href="#top">Ing. Zdeněk Málek</a><nav aria-label="Hlavní"><a href="#rok">Váš daňový rok</a><a href="#sluzby">S čím pomůžeme</a><a href="#kontakt">Kontakt</a></nav><a class="v" href="tel:+420601323101">601 323 101</a></header>
+<section class="uv"><div><h1>Úřady mají termíny.<br>Vy máte nás.</h1><p class="per">Vedeme účetnictví a daňovou evidenci pro živnostníky a firmy v Bystřici pod Hostýnem. Zpracujeme mzdy i daňová přiznání a jednáme za vás s úřady.</p><a class="tl" href="#rok">Zobrazit moje termíny</a></div>
+<div class="trh" aria-live="polite"><div class="list" id="list"><span class="m" id="lm"></span><span class="c z" id="lc"></span><span class="t" id="lt"></span><span class="co" id="lo"></span></div></div></section></div>
+<main>
+<section class="rok" id="rok"><div class="d"><h2>Co vás čeká v příštích 12 měsících</h2><p class="uvod">Řekněte nám, jak podnikáte, a zvýrazníme vám v kalendáři dny, na které se nesmí zapomenout.</p>
+<div class="vol"><fieldset><legend>Podnikám jako</legend><div><label><input type="radio" name="kdo" value="o" checked><span>OSVČ</span></label><label><input type="radio" name="kdo" value="s"><span>Firma</span></label></div></fieldset>
+<fieldset><legend>Plátce DPH</legend><div><label><input type="radio" name="dph" value="0"><span>Ne</span></label><label><input type="radio" name="dph" value="3" checked><span>Čtvrtletně</span></label><label><input type="radio" name="dph" value="1"><span>Měsíčně</span></label></div></fieldset>
+<fieldset><legend>Zaměstnanci</legend><div><label><input type="radio" name="zam" value="0"><span>Nemám</span></label><label><input type="radio" name="zam" value="1" checked><span>Mám</span></label></div></fieldset></div>
+<div class="leg"><span><i style="background:var(--zl)"></i>DPH</span><span><i style="background:var(--ru)"></i>Mzdy</span><span><i style="background:var(--ma)"></i>Daň z příjmů a přehledy</span></div>
+<div class="mes" id="mes"></div>
+<div class="det" id="det" aria-live="polite"><p id="dt"></p><button class="tl" type="button" id="dal">Tohle chci předat vám</button></div>
+<small class="p">Orientační přehled hlavních termínů podle obecných pravidel, víkendy a svátky se posouvají na další pracovní den. Vaši situaci vždycky projdeme zvlášť.</small></div></section>
+
+<section class="co2 d" id="sluzby"><h2 style="margin-bottom:1.6rem">S čím pomůžeme</h2><p class="vel">Povedeme vám <mark style="--b:var(--zl)">účetnictví</mark> nebo <mark style="--b:var(--zl)">daňovou evidenci</mark>, zpracujeme <mark style="--b:var(--ru)">mzdy a personální agendu</mark> a připravíme <mark style="--b:var(--ma)">daňová přiznání</mark> k DPH i k dani z příjmů. <mark style="--b:var(--ma)">S úřady</mark> budeme komunikovat za vás. Poradíme, když <mark style="--b:var(--ru)">zakládáte firmu</mark>, sepíšeme <mark style="--b:var(--zl)">vnitřní směrnice</mark>, uděláme <mark style="--b:var(--ru)">účetní audit</mark> a pomůžeme s <mark style="--b:var(--ma)">controllingem</mark>. A když potřebujete jen <mark style="--b:var(--zl)">konzultaci</mark>, stačí zavolat.</p></section>
+
+<section class="d"><div class="jak"><h2>Jak začneme</h2><div><h3>Popovídáme si</h3><p>Řeknete nám, jak podnikáte, kolik máte dokladů a co vás na papírech nejvíc zdržuje.</p></div><div><h3>Dostanete nabídku na míru</h3><p>Cena se odvíjí od rozsahu agendy, počtu dokladů a služeb, které opravdu potřebujete.</p></div><div><h3>Předáte doklady</h3><p>Domluvíme se, jak a kdy nám je budete dávat, a o zbytek se postaráme.</p></div></div>
+<div class="fo" aria-hidden="true"><svg viewBox="0 0 440 320" preserveAspectRatio="xMidYMid slice"><path d="M0 0h440v320H0z" fill="#FFEB3D"/><circle cx="220" cy="130" r="62" fill="#15233B"/><path d="M90 320q0-110 130-110t130 110z" fill="#15233B"/><path d="m200 212 20 26 20-26-8 108h-24z" fill="#fff"/></svg><svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice"><path d="M0 0h640v320H0z" fill="#E9F0F8"/><path d="M0 262h640v58H0z" fill="#15233B"/><path d="M70 62h52v200H70zM128 62h52v200h-52zM244 62h52v200h-52z" fill="#FF9FCD"/><path d="M186 62h52v200h-52z" fill="#FFEB3D"/><path d="m306 72 50-14 52 193-50 14z" fill="#83EDBF"/><path d="M82 92h28v44H82zM140 92h28v44h-28zM198 92h28v44h-28zM256 92h28v44h-28z" fill="#fff"/><path d="M452 238h130v24H452zM460 214h116v20H460zM446 190h130v20H446z" fill="#fff" stroke="#15233B" stroke-width="3"/></svg></div><p>Sem přijdou vaše fotky: portrét a pohled do kanceláře.</p></section>
+
+<section class="kon" id="kontakt"><div class="d"><div><h2>Zavolejte dřív, než přijde termín</h2><a class="tel z" href="tel:+420601323101">601 323 101</a><p><a href="mailto:zdenekmalek@volny.cz">zdenekmalek@volny.cz</a></p><p style="margin-top:1rem">Ing. Zdeněk Málek<br>Nádražní 532<br>768 61 Bystřice pod Hostýnem</p><p style="margin-top:1rem">V oboru podnikáme od roku 1998.</p></div>
+<form id="f"><label>Jméno nebo firma<input required autocomplete="name"></label><label>Telefon nebo e-mail<input required></label><label>S čím potřebujete pomoct<textarea id="zpr" rows="5" required></textarea></label><button class="tl">Odeslat zprávu</button><p class="ok" id="ok" role="status" hidden></p></form></div></section>
+</main>
+<footer><div class="d"><span>© 2026 Ing. Zdeněk Málek</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),MM=['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'],MG=['ledna','února','března','dubna','května','června','července','srpna','září','října','listopadu','prosince'],DD=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
+const dnes=new Date();dnes.setHours(0,0,0,0);
+function velik(y){const a=y%19,b=y/100|0,c=y%100,d=b>>2,e=b%4,g=(8*b+13)/25|0,h=(19*a+b-d-g+15)%30,i=c>>2,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return new Date(y,(n/31|0)-1,n%31+1)}
+const SV=['1-1','1-5','8-5','5-7','6-7','28-9','28-10','17-11','24-12','25-12','26-12'];
+function volno(d){if(d.getDay()%6===0||SV.includes(d.getDate()+'-'+(d.getMonth()+1)))return true;const r=Math.round((d-velik(d.getFullYear()))/864e5);return r===-2||r===1}
+function prac(y,m,d){const x=new Date(y,m,d);while(volno(x))x.setDate(x.getDate()+1);return x}
+const v=n=>document.querySelector(`[name=${n}]:checked`).value,kl=d=>d.getFullYear()*1e4+d.getMonth()*100+d.getDate();
+let ter=new Map(),vyb,poprve=true;
+function pocitej(){ter=new Map();const y0=dnes.getFullYear(),m0=dnes.getMonth(),od=dnes,az=new Date(y0,m0+12,0);const p=(d,b,t)=>{if(d<od||d>az)return;const k=kl(d);if(!ter.has(k))ter.set(k,{d,x:[]});ter.get(k).x.push([b,t])};
+ for(let i=0;i<13;i++){const m=new Date(y0,m0+i,1),y=m.getFullYear(),n=m.getMonth(),pr=MM[(n+11)%12];
+  if(v('zam')==='1')p(prac(y,n,20),'ru','mzdy, odvod pojistného a daně za '+pr);
+  if(v('dph')==='1')p(prac(y,n,25),'zl','přiznání a platba DPH za '+pr);
+  if(v('dph')==='3'&&n%3===0)p(prac(y,n,25),'zl','přiznání a platba DPH za '+[4,1,2,3][n/3]+'. čtvrtletí')}
+ for(const y of[y0,y0+1]){const e=prac(y,4,1);if(v('kdo')==='o')p(prac(y,3,1),'ma','přiznání k dani z příjmů na papíře');p(e,'ma','přiznání k dani z příjmů elektronicky');p(prac(y,6,1),'ma','přiznání k dani z příjmů s daňovým poradcem');if(v('kdo')==='o')p(prac(y,e.getMonth()+1,e.getDate()),'ma','přehledy pro ČSSZ a zdravotní pojišťovnu při elektronickém přiznání')}
+ return [...ter.keys()].sort((a,b)=>a-b)}
+const velke=s=>s[0].toUpperCase()+s.slice(1);
+function ukaz(k){vyb=k;const t=ter.get(k);document.querySelectorAll('#mes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));const s=t.x.map(q=>q[1]);$('dt').innerHTML=`<b>${velke(DD[t.d.getDay()])} ${t.d.getDate()}. ${MG[t.d.getMonth()]} ${t.d.getFullYear()}</b><br>${velke(s.join(', '))}`}
+function kresli(){const ks=pocitej(),prv=ks[0];let h='';for(let i=0;i<12;i++){const a=new Date(dnes.getFullYear(),dnes.getMonth()+i,1),y=a.getFullYear(),m=a.getMonth(),n=new Date(y,m+1,0).getDate();let r='<tr>',s=(a.getDay()+6)%7;r+='<td></td>'.repeat(s);for(let d=1;d<=n;d++,s++){if(s===7){r+='</tr><tr>';s=0}const k=y*1e4+m*100+d,t=ter.get(k);if(t){const b=[...new Set(t.x.map(q=>q[0]))];r+=`<td><button type="button" data-k="${k}" aria-label="${d}. ${MG[m]}: ${t.x.map(q=>q[1]).join(', ')}" style="background:${b.length>1?`linear-gradient(var(--${b[0]}) 50%,var(--${b[1]}) 50%)`:`var(--${b[0]})`}">${d}</button></td>`}else r+=`<td>${d}</td>`}h+=`<div><h3>${velke(MM[m])} <small>${y}</small></h3><table role="presentation">${r}</tr></table></div>`}
+ $('mes').innerHTML=h;document.querySelectorAll('#mes button').forEach(b=>b.onclick=()=>ukaz(+b.dataset.k));
+ ukaz(ter.has(vyb)?vyb:prv);const t=ter.get(prv);$('lm').textContent=velke(MM[t.d.getMonth()])+' '+t.d.getFullYear();$('lc').textContent=t.d.getDate();const zb=Math.round((t.d-dnes)/864e5);$('lt').textContent=velke(DD[t.d.getDay()])+(zb?`, zbývá ${zb} ${zb===1?'den':zb<5?'dny':'dní'}`:', to je dnes');$('lo').textContent=velke(t.x[0][1]);$('lo').style.background=`var(--${t.x[0][0]})`;
+ if(!poprve){const l=$('list');l.classList.remove('pad');void l.offsetWidth;l.classList.add('pad')}poprve=false}
+document.querySelectorAll('.vol input').forEach(i=>i.onchange=kresli);kresli();$('list').classList.add('pad');
+$('dal').onclick=()=>{$('zpr').value=`Dobrý den, podnikám jako ${v('kdo')==='o'?'OSVČ':'firma'}, ${{0:'nejsem plátce DPH',3:'DPH platím čtvrtletně',1:'DPH platím měsíčně'}[v('dph')]}, ${v('zam')==='1'?'mám zaměstnance':'zaměstnance nemám'}. Měsíčně mám asi (doplním) dokladů. Mám zájem o nabídku.`;$('kontakt').scrollIntoView();$('f').querySelector('input').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=ing-zdenek-malek&t='+Date.now();}catch(e){}})();</script>
+</body></html>
