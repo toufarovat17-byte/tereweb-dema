@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cukrárna Vendula – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Cukrárna v Obchodní ulici v Bystřici pod Hostýnem. Zákusky, zmrzlina, teplé i studené nápoje. Otevřeno denně od 8 do 18.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cok:#3F1D17;--mal:#CF1F57;--led:#BDE6F2;--pis:#C3DC7E;--van:#FFF3C9;--bi:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.08rem/1.65 Andika,sans-serif;color:var(--cok);background:var(--bi);overflow-x:hidden}
+h1,h2,h3{font-family:Shrikhand,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,3.8rem)}h3{font-size:1.5rem}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1c5fd0;outline-offset:3px}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--cok);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
+.btn{display:inline-block;background:var(--mal);color:#fff;font-weight:700;padding:.8rem 1.5rem;border:0;border-radius:12px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#a51443}
+.mark{height:84px;background:repeating-linear-gradient(90deg,var(--mal) 0 56px,#fff 56px 112px);-webkit-mask:radial-gradient(circle at 28px 56px,#000 27.5px,#0000 28px) 0 0/56px 84px repeat-x,linear-gradient(#000 0 0) 0 0/100% 56px no-repeat;mask:radial-gradient(circle at 28px 56px,#000 27.5px,#0000 28px) 0 0/56px 84px repeat-x,linear-gradient(#000 0 0) 0 0/100% 56px no-repeat}
+.hero{background:var(--led);position:relative}
+header{display:flex;align-items:center;gap:1.7rem;padding:.6rem 0}
+header .zn{font:400 1.7rem/1 Shrikhand;text-decoration:none;margin-right:auto;color:var(--mal)}
+header nav{display:flex;gap:1.4rem}header nav a{text-decoration:none;font-weight:700}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.vyl{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 3rem;align-items:end}
+.vyl .txt{padding:2.6rem 0 4rem;align-self:center}
+h1{font-size:clamp(2.7rem,6.6vw,5.4rem);margin-left:-3px}
+.txt p{font-size:1.2rem;margin:1.1rem 0 1.4rem;max-width:27em}
+.ote{font-weight:700}
+.zmr{display:block;width:100%;height:auto;cursor:pointer;background:none;border:0;padding:0}
+.zmr svg{display:block;width:100%;overflow:visible}
+.kop{animation:pad .7s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes pad{from{transform:translateY(-420px)}}
+.tip{text-align:center;font-weight:700;padding:.4rem 0 1rem}
+.krab{padding:5.5rem 0}
+.krab .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:2rem 4rem;margin-top:2rem;align-items:start}
+.vyb{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem 1rem}
+.vyb button{background:none;border:0;padding:.5rem .3rem .7rem;cursor:pointer;font-weight:700;line-height:1.25;border-bottom:5px solid var(--led)}
+.vyb button:hover{border-color:var(--mal)}.vyb svg{width:100%;max-width:120px;display:block;margin:0 auto .3rem;transition:transform .2s}.vyb button:hover svg{transform:translateY(-6px)}
+.box{background:var(--mal);padding:22px;border-radius:14px;position:relative}
+.box::before{content:"";position:absolute;left:22px;right:22px;top:-26px;height:26px;background:#a51443;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+#sit{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;padding:10px;border-radius:4px}
+#sit button{aspect-ratio:1;border:2px dashed #cf1f5755;background:none;border-radius:50%;padding:0;min-width:0}
+#sit button.p{border:0;cursor:pointer;animation:hop .3s}
+@keyframes hop{from{transform:scale(.4)}}
+.sou{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;margin-top:1.3rem}
+.sou p{font-weight:700;flex:1 1 16em;min-height:3.3em}
+.poz{margin-top:1.6rem;max-width:46em}
+.co{background:var(--van);padding:5rem 0}
+.co .in{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.co .in>div{padding:.5rem 2.2rem;border-left:4px dotted var(--mal)}.co .in>div:first-child{border:0;padding-left:0}
+.co svg{height:150px;display:block;margin-bottom:1rem}.co h2{margin-bottom:2.4rem}
+.den{padding:5.5rem 0;display:grid;grid-template-columns:1.1fr 1fr;gap:2rem 4rem;align-items:center}
+.den svg{width:100%;max-width:430px;justify-self:center}
+.den .vel{font:400 clamp(2.3rem,5.4vw,4.2rem)/1.1 Shrikhand;color:var(--mal);margin:.6rem 0 1rem}
+.gal{background:var(--pis);padding:5rem 0}
+.gal .in{display:flex;align-items:flex-end;justify-content:center;gap:24px;margin-top:2.6rem;border-bottom:16px solid #fff}
+.gal .in div{display:grid;place-content:center;text-align:center;padding:1.2rem;background:#fff;font-weight:700;border-radius:50% 50% 0 0/36% 36% 0 0;flex:1;height:280px}
+.gal .in div:nth-child(2){flex:1.5;height:350px;background:var(--mal);color:#fff}.gal .in div:nth-child(3){background:var(--led)}
+.kon{padding:5.5rem 0;display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem}
+.kon .tel{font:400 clamp(2rem,4.6vw,3.2rem)/1.1 Shrikhand;color:var(--mal);text-decoration:none;display:inline-block;margin:1.1rem 0 .5rem}
+.kon address{font-style:normal;margin-top:1rem}
+.kon form{display:grid;gap:.9rem;align-content:start}.kon label{font-weight:700;display:grid;gap:.25rem}
+.kon input,.kon textarea{background:#EEF9FC;border:2px solid var(--cok);border-radius:10px;padding:.7rem .9rem;width:100%}.kon textarea{min-height:150px}
+#ok{background:var(--van);padding:.9rem;border-radius:10px;font-weight:700}
+footer{background:var(--cok);color:#fff;padding:1.3rem 0}footer .w{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+@media(max-width:860px){
+header{flex-wrap:wrap;gap:.7rem}header nav{order:3;width:100%;justify-content:space-between}header .zn{font-size:1.3rem}header .btn{padding:.65rem .9rem}
+.vyl,.krab .in,.den,.kon{grid-template-columns:minmax(0,1fr)}.vyl .txt{padding:1.6rem 0 1rem}.vyl .kor{max-width:290px;margin:0 auto}
+.krab,.den,.kon{padding:3.6rem 0}.krab .in{gap:3.4rem}
+.co .in{grid-template-columns:1fr;gap:2rem}.co .in>div{border:0;padding:0}
+.gal .in{gap:10px}.gal .in div{height:190px;font-size:.85rem;padding:.5rem}.gal .in div:nth-child(2){height:240px}
+}
+@media(prefers-reduced-motion:reduce){.kop,#sit button.p{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Cukrárnu Vendula</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<section class="hero" id="top"><div class="mark" aria-hidden="true"></div>
+<header class="w"><a class="zn" href="#top">Cukrárna Vendula</a><nav aria-label="Hlavní"><a href="#krabicka">Krabička</a><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a></nav><a class="btn" href="tel:+420724996355">724 996 355</a></header>
+<div class="w vyl"><div class="txt"><h1>Dneska si dáme něco sladkého</h1><p>Zákusky, zmrzlina a k tomu něco teplého nebo studeného k pití. Najdete nás v Obchodní ulici v Bystřici pod Hostýnem.</p><p class="ote" id="ote" role="status"></p><a class="btn" href="#krabicka">Vybrat zákusky domů</a></div>
+<div class="kor"><button class="zmr" id="zmr" type="button" aria-label="Zmrzlina, kliknutím vyměníte kopečky"></button><p class="tip">Klikněte a kopečky se vymění</p></div></div></section>
+<main>
+<section class="krab w" id="krabicka"><h2>Naskládejte si krabičku</h2><p style="max-width:40em;margin-top:.8rem">Klikněte na zákusek a přidá se do krabičky. Když si to rozmyslíte, kliknutím ho zase vyndáte.</p>
+<div class="in"><div class="vyb" id="vyb"></div><div><div class="box"><div id="sit"></div></div><div class="sou"><p id="sou" aria-live="polite"></p><button class="btn" id="posl">Zeptat se na objednávku</button></div></div></div>
+<p class="poz">Zákusky na obrázku jsou příklad. Co je zrovna ve vitríně, vám řekneme po telefonu nebo na místě.</p></section>
+
+<section class="co" id="nabidka"><div class="w"><h2>Co u nás dostanete</h2><div class="in"><div><svg viewBox="0 0 150 150" aria-hidden="true"><use href="#z0" transform="translate(5 25) scale(1.35)"/></svg><h3>Zákusky</h3><p>K odpolední kávě, na oslavu nebo jen tak pro radost.</p></div><div><svg viewBox="0 0 150 150" aria-hidden="true"><path d="M44 70H106L75 146Z" fill="#E2A458"/><path d="M56 70L88 114M94 70L62 114" stroke="#B97930" stroke-width="3"/><circle cx="56" cy="54" r="26" fill="#C3DC7E"/><circle cx="96" cy="54" r="26" fill="#CF1F57"/><circle cx="76" cy="30" r="26" fill="#fff"/></svg><h3>Zmrzlina</h3><p>Do kornoutu na procházku po městě.</p></div><div><svg viewBox="0 0 150 150" aria-hidden="true"><path d="M22 54H112V96Q112 130 78 130H56Q22 130 22 96Z" fill="#CF1F57"/><path d="M112 66H122Q138 66 138 82T112 100" fill="none" stroke="#CF1F57" stroke-width="10"/><ellipse cx="67" cy="54" rx="45" ry="11" fill="#3F1D17"/><path d="M48 34Q40 24 48 12M68 34Q60 24 68 12M88 34Q80 24 88 12" stroke="#3F1D17" stroke-width="5" fill="none" stroke-linecap="round"/></svg><h3>Teplé i studené nápoje</h3><p>V zimě na zahřátí, v létě na osvěžení.</p></div></div></div></section>
+
+<section class="den w"><div><h2>Každý den v týdnu</h2><p class="vel">8.00 až 18.00</p><p>Otevřeno máme i v sobotu a v neděli. O svátcích se otevírací doba může lišit, raději zavolejte.</p></div><svg viewBox="0 0 400 300" aria-hidden="true"><path d="M30 290V80H370V290Z" fill="#FFF3C9"/><path d="M50 130H230V250H50Z" fill="#BDE6F2"/><path d="M260 130H345V290H260Z" fill="#3F1D17"/><path d="M272 144H333V220H272Z" fill="#BDE6F2"/><circle cx="332" cy="238" r="5" fill="#C3DC7E"/><g><path d="M20 66H336V104H20Z" fill="#CF1F57"/><path d="M65 66H110V104H65ZM155 66H200V104H155ZM245 66H290V104H245ZM335 66H380V104H335Z" fill="#fff"/><path d="M20 104a22.5 20 0 0 0 45 0ZM110 104a22.5 20 0 0 0 45 0ZM200 104a22.5 20 0 0 0 45 0ZM290 104a22.5 20 0 0 0 45 0Z" fill="#CF1F57"/><path d="M65 104a22.5 20 0 0 0 45 0ZM155 104a22.5 20 0 0 0 45 0ZM245 104a22.5 20 0 0 0 45 0ZM335 104a22.5 20 0 0 0 45 0Z" fill="#fff"/></g><use href="#z1" transform="translate(58 186) scale(.6)"/><use href="#z3" transform="translate(112 186) scale(.6)"/><use href="#z4" transform="translate(166 186) scale(.6)"/><path d="M44 246H236V258H44Z" fill="#3F1D17"/><text x="200" y="52" text-anchor="middle" font-family="Shrikhand" font-size="40" fill="#CF1F57">Vendula</text><path d="M10 290H390" stroke="#3F1D17" stroke-width="6"/></svg></section>
+
+<section class="gal"><div class="w"><h2>Nahlédněte do vitríny</h2><div class="in"><div>Zákusky</div><div>Sem přijdou fotky z vaší cukrárny</div><div>Zmrzlina</div></div></div></section>
+
+<section class="kon w" id="kontakt"><div><h2>Stavte se, nebo zavolejte</h2><a class="tel" href="tel:+420724996355">724 996 355</a><br><a href="mailto:cylindr.prerov@email.cz">cylindr.prerov@email.cz</a><address>Cukrárna Vendula<br>Obchodní 1573<br>768 61 Bystřice pod Hostýnem</address></div>
+<form id="f"><label>Jméno<input name="j" autocomplete="name" required></label><label>Telefon<input name="t" type="tel" autocomplete="tel" required></label><label>Zpráva<textarea id="msg" name="m" required></textarea></label><button class="btn">Odeslat zprávu</button><p id="ok" role="status" hidden></p></form></section>
+</main>
+<footer><div class="w"><span>© 2026 Cukrárna Vendula</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="z0"><ellipse cx="50" cy="80" rx="42" ry="8" fill="#3F1D1722"/><path d="M12 62Q10 82 50 82T88 62L84 56H16Z" fill="#D8954A"/><path d="M14 58Q22 38 50 40T86 58Q70 68 50 66T14 58Z" fill="#FFF3C9"/><path d="M16 46Q14 14 50 14T84 46Q72 54 50 53T16 46Z" fill="#E0A057"/><path d="M20 36Q22 14 50 14T80 36Q74 44 68 37T56 40T44 38T32 41T20 36Z" fill="#6B3325"/></g>
+<g id="z1"><ellipse cx="50" cy="80" rx="42" ry="8" fill="#3F1D1722"/><path d="M10 58A40 22 0 0 0 90 58V52H10Z" fill="#D8954A"/><ellipse cx="50" cy="50" rx="40" ry="21" fill="#E8B06B"/><path d="M12 46Q18 28 50 28T88 46Q84 56 76 50T62 58T48 57T32 58T20 51T12 46Z" fill="#fff"/><ellipse cx="50" cy="46" rx="14" ry="6.5" fill="#A86A2C"/></g>
+<g id="z2"><ellipse cx="50" cy="80" rx="42" ry="8" fill="#3F1D1722"/><rect x="10" y="68" width="80" height="13" rx="6" fill="#E5BE86"/><path d="M16 68Q14 16 50 14Q86 16 84 68Z" fill="#3F1D17"/><path d="M28 48Q30 26 46 23" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g>
+<g id="z3"><ellipse cx="50" cy="80" rx="42" ry="8" fill="#3F1D1722"/><path d="M10 70Q50 90 90 70Q92 58 82 56H18Q8 58 10 70Z" fill="#F3D9A8"/><path d="M14 44H86V60H14Z" fill="#CF1F57"/><path d="M12 44Q8 26 30 25Q50 16 70 25Q92 26 88 44Q50 54 12 44Z" fill="#F7E4BC"/><circle cx="34" cy="34" r="3" fill="#D8A860"/><circle cx="54" cy="29" r="3" fill="#D8A860"/><circle cx="70" cy="36" r="3" fill="#D8A860"/></g>
+<g id="z4"><ellipse cx="50" cy="80" rx="42" ry="8" fill="#3F1D1722"/><path d="M12 68H88V80H12Z" fill="#8A4A2E"/><path d="M12 54H88V68H12Z" fill="#fff"/><path d="M12 42H88V54H12Z" fill="#8A4A2E"/><path d="M10 30H90V42Q84 50 78 42T64 43T50 42T36 44T22 42T10 40Z" fill="#CF1F57"/><circle cx="50" cy="22" r="10" fill="#A51443"/><path d="M50 13Q54 4 62 5" stroke="#55702a" stroke-width="3" fill="none"/></g>
+<g id="z5"><ellipse cx="50" cy="80" rx="42" ry="8" fill="#3F1D1722"/><path d="M14 40Q50 22 88 34V68Q50 86 14 74Z" fill="#DDA055"/><path d="M28 34L38 80M46 30L57 80M64 30L76 75" stroke="#A96C2D" stroke-width="5"/><ellipse cx="15" cy="57" rx="11" ry="18" fill="#fff"/><path d="M15 46Q22 57 14 66" stroke="#CDE6EE" stroke-width="4" fill="none"/></g>
+</defs></svg>
+<script>
+const $=i=>document.getElementById(i);
+{const n=new Date(),h=n.getHours();$('ote').textContent=h<8?'Dnes otevíráme v 8.00.':h<18?'Právě máme otevřeno, dnes do 18.00.':'Zítra otevíráme v 8.00.'}
+/* zmrzlina */
+const PR=[['#CF1F57','#FFF3C9','#C3DC7E'],['#6B3325','#fff','#F29BB5'],['#FFD866','#CF1F57','#fff'],['#C3DC7E','#6B3325','#FFF3C9'],['#8E7CC3','#FFD866','#CF1F57']];let pi=0;
+function zmr(){const c=PR[pi],K=(x,y,f,i)=>`<g class="kop" style="animation-delay:${i*.16}s"><path d="M${x-88} ${y+18}A88 88 0 1 1 ${x+88} ${y+18}Q${x+82} ${y+44} ${x+60} ${y+30}Q${x+42} ${y+50} ${x+20} ${y+32}Q${x} ${y+52} ${x-22} ${y+32}Q${x-44} ${y+50} ${x-60} ${y+30}Q${x-84} ${y+42} ${x-88} ${y+18}Z" fill="${f}" stroke="#3F1D17" stroke-width="5"/><path d="M${x-54} ${y-12}Q${x-46} ${y-48} ${x-14} ${y-56}" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".6"/></g>`;
+$('zmr').innerHTML=`<svg viewBox="0 0 400 560"><path d="M104 300H296L200 552Z" fill="#E2A458" stroke="#3F1D17" stroke-width="5" stroke-linejoin="round"/><path d="M130 302L242 440M178 302L262 392M226 302L278 350M270 302L158 440M222 302L138 392M174 302L122 350" stroke="#B97930" stroke-width="5"/>${K(134,262,c[0],0)}${K(266,262,c[1],1)}${K(200,150,c[2],2)}<g class="kop" style="animation-delay:.55s"><circle cx="200" cy="52" r="17" fill="#CF1F57" stroke="#3F1D17" stroke-width="5"/><path d="M203 36Q212 10 236 12" stroke="#3F1D17" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>`}
+$('zmr').onclick=()=>{pi=(pi+1)%PR.length;zmr()};zmr();
+/* krabička */
+const Z=['Větrník','Věneček','Indiánek','Laskonka','Řez','Kremrole'],MN=[['větrník','větrníky','větrníků'],['věneček','věnečky','věnečků'],['indiánek','indiánky','indiánků'],['laskonka','laskonky','laskonek'],['řez','řezy','řezů'],['kremrole','kremrole','kremrolí']];
+let B=[0,0,1,3],nove=-1;const ik=i=>`<svg viewBox="0 0 100 92" aria-hidden="true"><use href="#z${i}"/></svg>`;
+const sk=(n,f)=>f[n===1?0:n<5&&n>0?1:2];
+$('vyb').innerHTML=Z.map((z,i)=>`<button type="button" data-i="${i}">${ik(i)}${z}</button>`).join('');
+function obsah(){return Z.map((_,i)=>{const n=B.filter(x=>x===i).length;return n?`${n} ${sk(n,MN[i])}`:''}).filter(Boolean).join(', ')}
+function box(){$('sit').innerHTML=Array.from({length:12},(_,i)=>i<B.length?`<button type="button" class="p" ${i===nove?'':'style="animation:none"'} data-k="${i}" aria-label="Vyndat: ${Z[B[i]]}">${ik(B[i])}</button>`:'<button type="button" disabled aria-hidden="true" tabindex="-1"></button>').join('');nove=-1;
+$('sou').textContent=B.length===12?`Krabička je plná: ${obsah()}.`:B.length?`V krabičce: ${obsah()}. Vejde se ještě ${12-B.length}.`:'Krabička je zatím prázdná.'}
+$('vyb').onclick=e=>{const b=e.target.closest('button');if(b&&B.length<12){nove=B.length;B.push(+b.dataset.i);box()}};
+$('sit').onclick=e=>{const b=e.target.closest('.p');if(b){B.splice(+b.dataset.k,1);box()}};box();
+$('posl').onclick=()=>{$('msg').value=B.length?`Dobrý den, dá se u vás objednat krabička zákusků? Líbilo by se nám: ${obsah()}. Vyzvednutí: `:'Dobrý den, dají se u vás objednat zákusky? Vyzvednutí: ';$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=cukrarna-vendula&t='+Date.now();}catch(e){}})();</script>
+</body></html>

@@ -2520,5 +2520,100 @@
     "hero": "kostkovaný ubrus shora, uprostřed velký talíř s nadpisem, kolem polévka, pivo, smažený sýr a příbor",
     "interakce": "prostírání hostiny: příležitost, počet hostů a rozestavení stolů, nákres shora s přesným počtem míst, přenos do poptávky",
     "layout": "tmavá sekce s otevírací dobou jako pruhy a zvýrazněným dneškem, panel stolů, barevné bloky, výhody na kostkovaném ubrusu, kruhová galerie, zelený kontakt"
+  },
+  {
+    "slug": "jibos",
+    "datum": "2026-12-29",
+    "obor": "prodej a pořez molitanu, čalounické materiály",
+    "pisma": [
+      "Rammetto One",
+      "Maven Pro"
+    ],
+    "paleta": [
+      "#2B2170",
+      "#FFD95A",
+      "#FFA9B8",
+      "#A6E3CB",
+      "#A9C8FF"
+    ],
+    "hero": "bílá plocha s baculatým nadpisem, pod ním celošířkový řez čtyřmi vrstvami pěny, do kterých se boří koule za kurzorem podle tuhosti",
+    "interakce": "pořez na míru: tvar, rozměry a počet kusů, axonometrický nákres s kótami, objem v m³, přenos do poptávky",
+    "layout": "ovládání vedle nákresu, mátový definiční seznam, tři stupňované bloky pěny jako postup, galerie ve tvarech pořezu, žlutý kontakt"
+  },
+  {
+    "slug": "dodo-the-pub",
+    "datum": "2026-12-29",
+    "obor": "bar, pizza, pivo",
+    "pisma": [
+      "Grenze Gotisch",
+      "Merriweather Sans"
+    ],
+    "paleta": [
+      "#B5121B",
+      "#22171A",
+      "#F0A81E",
+      "#E9DEC7",
+      "#2E4A5E"
+    ],
+    "hero": "červená plocha s houpajícím se vývěsním štítem s ptákem dodo uprostřed, nadpis vlevo dole, stav otevřeno vpravo",
+    "interakce": "hospodský lísteček: klikání přidává čárky, den a čas se kontroluje proti otevírací době, přenos do rezervace stolu",
+    "layout": "modrošedá sekce s natočenou účtenkou, orámovaná tabule nabídky z nestejných polí, tabulka otevírací doby, pivní tácky jako galerie, tmavý kontakt"
+  },
+  {
+    "slug": "alepo-hoblina",
+    "datum": "2026-12-29",
+    "obor": "výroba nábytku na míru, kuchyně, schodiště, špaletová okna",
+    "pisma": [
+      "Red Rose",
+      "Faustina"
+    ],
+    "paleta": [
+      "#103E47",
+      "#D5E6E6",
+      "#C4161C",
+      "#DDA768",
+      "#4B2A1B"
+    ],
+    "hero": "světlá plocha, přes celou šířku stoupá schodiště, jehož stupně jsou odkazy na jednotlivé výrobky",
+    "interakce": "výpočet schodiště: výška podlaží, místo na délku, dřevo a zábradlí, boční nákres v měřítku s postavou, sklon a kontrola, jestli se vejde",
+    "layout": "nákres vedle ovládání, petrolejové střídavé řádky s ilustracemi, odstavec velkým písmem, dubový postup v řádcích, mozaika ploch"
+  },
+  {
+    "slug": "milan-hanacek",
+    "datum": "2026-12-29",
+    "obor": "kamenické práce",
+    "pisma": [
+      "Cinzel",
+      "Livvic"
+    ],
+    "paleta": [
+      "#23292E",
+      "#C9CFD3",
+      "#EDF0F1",
+      "#56662A",
+      "#E9972F"
+    ],
+    "hero": "tmavá plocha, pod nadpisem celošířkový generovaný kámen s vytesaným nápisem, světlo se hýbe s kurzorem",
+    "interakce": "kámen na canvasu: vlastní nápis, čtyři druhy kamene, tahem se hrubý povrch leští, přenos do zprávy",
+    "layout": "ovládací pult pod kamenem, služby jako zeď z nepravidelných kvádrů, postup vedle ilustrace dláta a palice, mechově zelený kontakt"
+  },
+  {
+    "slug": "cukrarna-vendula",
+    "datum": "2026-12-29",
+    "obor": "cukrárna, zákusky a zmrzlina",
+    "pisma": [
+      "Shrikhand",
+      "Andika"
+    ],
+    "paleta": [
+      "#3F1D17",
+      "#CF1F57",
+      "#BDE6F2",
+      "#C3DC7E",
+      "#FFF3C9"
+    ],
+    "hero": "pruhovaná markýza přes celou šířku, ledově modrá plocha, vpravo obří kornout s padajícími kopečky",
+    "interakce": "skládání krabičky zákusků po dvanácti, kliknutí přidá nebo vyndá, správně skloňovaný souhrn, přenos do zprávy",
+    "layout": "mřížka zákusků vedle krabičky, vanilkové tři sloupce, kreslený obchod s otevírací dobou, poklopy na poličce jako galerie, bílý kontakt"
   }
 ]

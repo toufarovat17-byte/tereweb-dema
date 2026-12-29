@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Milan Hanáček – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Kamenické práce Milan Hanáček, Rychlov, Bystřice pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Livvic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--tm:#23292E;--sed:#C9CFD3;--sv:#EDF0F1;--mech:#56662A;--lis:#E9972F}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.12rem/1.6 Livvic,sans-serif;color:var(--tm);background:var(--sv);overflow-x:hidden}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:800;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,3rem)}h3{font-size:1.3rem}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1667d9;outline-offset:3px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--mech);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.95rem}
+.btn{display:inline-block;background:var(--lis);color:#23180a;font-weight:700;padding:.85rem 1.5rem;border:0;clip-path:polygon(0 8%,97% 0,100% 90%,3% 100%);text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffb458}
+.hero{background:var(--tm);color:#fff}
+header{display:flex;align-items:center;gap:1.7rem;padding:1.1rem 0}
+header .zn{display:flex;align-items:center;gap:.7rem;font:800 1.2rem Cinzel;text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:1.5rem}header nav a{text-decoration:none;font-weight:600}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.nad{display:flex;flex-wrap:wrap;gap:1rem 4rem;align-items:end;justify-content:space-between;padding:2.2rem 0 1.8rem}
+h1{font-size:clamp(2.1rem,5vw,4rem);max-width:13em}
+.nad p{max-width:25em}
+.kam{position:relative}
+#k{display:block;width:100%;height:clamp(300px,42vw,540px);touch-action:pan-y;cursor:crosshair;clip-path:polygon(0 5%,9% 0,24% 3.5%,41% .5%,58% 4%,77% 0,91% 3%,100% .5%,100% 94%,88% 100%,71% 96.5%,52% 100%,33% 97%,15% 100%,0 95%)}
+.pult{display:grid;grid-template-columns:1.3fr auto auto;gap:1.4rem 2.6rem;padding:1.7rem 0 3.4rem;align-items:end}
+.pult label,.pult legend{font-weight:700;display:block;margin-bottom:.4rem}
+.pult input{width:100%;background:#fff;color:var(--tm);border:0;padding:.75rem .9rem;font-weight:600;font-size:1.1rem}
+fieldset{border:0;padding:0}
+.vz{display:flex;flex-wrap:wrap;gap:.45rem}
+.vz button{background:none;border:2px solid #ffffff70;padding:.55rem .9rem;cursor:pointer;min-height:48px;font-weight:600}
+.vz button[aria-pressed=true]{background:#fff;color:var(--tm);border-color:#fff}
+.pult .dol{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;justify-content:space-between}
+.pr{padding:5.5rem 0}
+.zed{display:grid;grid-template-columns:repeat(12,1fr);gap:9px;margin-top:2.2rem}
+.zed div{background:var(--sed);padding:1.8rem 1.6rem 2rem}
+.zed div:nth-child(1){grid-column:span 5;clip-path:polygon(1% 2%,99% 0,100% 97%,0 100%)}.zed div:nth-child(2){grid-column:span 7;background:#B4BCC1;clip-path:polygon(0 0,99% 3%,100% 100%,1% 97%)}
+.zed div:nth-child(3){grid-column:span 4;background:#D9CDB6;clip-path:polygon(0 3%,100% 0,98% 100%,1% 98%)}.zed div:nth-child(4){grid-column:span 3;clip-path:polygon(2% 0,100% 2%,99% 98%,0 100%)}.zed div:nth-child(5){grid-column:span 5;background:var(--mech);color:#fff;clip-path:polygon(0 1%,99% 0,100% 100%,1% 97%)}
+.zed p{margin-top:.5rem}
+.poz{margin-top:1.4rem;font-weight:600}
+.jak{background:#fff;padding:5.5rem 0}
+.jak .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.5rem 5rem;align-items:center}
+.jak ol{padding:0;list-style:none;display:grid;gap:1.6rem;margin-top:1.8rem}
+.jak li{border-left:8px solid var(--lis);padding-left:1.2rem}
+.jak svg{width:100%}
+.gal{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:12px;padding:5rem 0}
+.gal h2{grid-column:1/-1;margin-bottom:1rem}
+.gal div{min-height:280px;display:grid;place-content:end start;padding:1.3rem;font-weight:700;background:radial-gradient(#23292e55 1px,transparent 1.6px) 0 0/7px 9px,radial-gradient(#ffffff90 1px,transparent 1.8px) 3px 4px/11px 8px,#A7B0B6;clip-path:polygon(2% 0,98% 2%,100% 98%,0 100%)}
+.gal div:nth-of-type(2){background-color:#D3C3A4;clip-path:polygon(0 2%,99% 0,98% 100%,1% 97%)}.gal div:nth-of-type(3){background-color:#8E9A9F}
+.gal span{background:#fff;padding:.3rem .7rem}
+.kon{background:var(--mech);color:#fff;padding:5rem 0}
+.kon .in{display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem}
+.kon .tel{font:800 clamp(1.9rem,4.4vw,3.2rem)/1.1 Cinzel;text-decoration:none;display:inline-block;margin:1.3rem 0 .6rem}
+.kon address{font-style:normal;margin-top:1rem}
+.kon form{display:grid;gap:.9rem;align-content:start}.kon label{font-weight:700;display:grid;gap:.25rem}
+.kon input,.kon textarea{background:#fff;color:var(--tm);border:0;padding:.75rem .9rem;width:100%}.kon textarea{min-height:150px}
+#ok{background:#fff;color:var(--tm);padding:.9rem;font-weight:600}
+footer{background:var(--tm);color:#fff;padding:1.3rem 0}footer .w{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+@media(max-width:860px){
+header{flex-wrap:wrap;gap:.8rem}header nav{order:3;width:100%;justify-content:space-between}header .zn{font-size:1rem}header .btn{padding:.7rem 1rem}
+.pult,.jak .in,.kon .in{grid-template-columns:minmax(0,1fr)}
+.zed div:nth-child(n){grid-column:1/-1}.gal{grid-template-columns:1fr 1fr}.gal div{min-height:180px}.gal div:nth-of-type(2){grid-column:1/-1;grid-row:2}
+.pr,.jak,.gal,.kon{padding:3.6rem 0}
+}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Milana Hanáčka</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<section class="hero" id="top"><header class="w"><a class="zn" href="#top"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><path d="M2 5L38 1L41 38L4 41Z" fill="#C9CFD3"/><path d="M10 31V12L21 23L32 12V31" fill="none" stroke="#23292E" stroke-width="5"/></svg>Milan Hanáček</a><nav aria-label="Hlavní"><a href="#prace">Práce</a><a href="#jak">Postup</a><a href="#kontakt">Kontakt</a></nav><a class="btn" href="tel:+420773248472">773 248 472</a></header>
+<div class="w nad"><h1>Kamenické práce z Rychlova</h1><p>Přejeďte po kameni prstem nebo myší a hrubý povrch se vyleští. Nápis si napište vlastní.</p></div>
+<div class="kam"><canvas id="k" role="img" aria-label="Kámen s vytesaným nápisem, povrch se tahem leští"></canvas></div>
+<div class="w pult"><div><label for="t">Co má být v kameni</label><input id="t" maxlength="16" value="Kámen" autocomplete="off"></div>
+<fieldset><legend>Kámen</legend><div class="vz" id="dr"></div></fieldset>
+<fieldset><legend>Povrch</legend><div class="vz" id="po"><button type="button" data-p="1">Vyleštit celý</button><button type="button" data-p="0">Nechat hrubý</button></div></fieldset>
+<div class="dol"><span id="sou" aria-live="polite"></span><button class="btn" id="posl">Zeptat se na podobnou práci</button></div></div></section>
+<main>
+<section class="pr w" id="prace"><h2>S čím za mnou můžete přijít</h2><div class="zed"><div><h3>Schody a dlažba</h3><p>Nové stupně, prahy a dlažba k domu nebo na zahradu.</p></div><div><h3>Desky a parapety</h3><p>Kámen řezaný na rozměr podle okna, kuchyně nebo zídky.</p></div><div><h3>Zídky a sokly</h3><p>Obklad z kamene i skládané zdivo.</p></div><div><h3>Nápisy</h3><p>Písmo a číslo domu do kamene.</p></div><div><h3>Opravy starého kamene</h3><p>Prasklý stupeň, uražená hrana nebo zašlý povrch. Pošlete fotku a řeknu vám, co se s tím dá dělat.</p></div></div>
+<p class="poz">Výčet je příklad. V hotovém webu tu bude přesně to, co děláte a co chcete nabízet.</p></section>
+
+<section class="jak" id="jak"><div class="w in"><div><h2>Jak se domluvíme</h2><ol><li><h3>Zavoláte nebo pošlete fotku</h3><p>Stačí pár slov o tom, co potřebujete, a přibližný rozměr.</p></li><li><h3>Probereme kámen a provedení</h3><p>Druh kamene, povrch, hrany a místo, kam práce přijde.</p></li><li><h3>Opracuji a předám</h3><p>Termín i cenu si řekneme předem.</p></li></ol></div>
+<svg viewBox="0 0 520 420" aria-hidden="true"><path d="M20 400L48 236L190 214L352 226L500 250L510 400Z" fill="#A7B0B6"/><path d="M48 236L190 214L352 226L500 250L330 272L170 262Z" fill="#C9CFD3"/><path d="M170 262L190 400M330 272L322 400" stroke="#8E9A9F" stroke-width="4"/><g transform="rotate(28 250 160)"><path d="M241 60H263V214L252 236L241 214Z" fill="#23292E"/><path d="M236 52H268V68H236Z" fill="#56662A"/></g><g transform="translate(300 34) rotate(-24)"><path d="M-26 -8H44V34H-26Z" fill="#23292E"/><path d="M2 34H18V150H2Z" fill="#E9972F"/></g><g fill="#C9CFD3"><path d="M170 190L186 178L192 196ZM136 208L146 192L160 206ZM232 196L246 186L250 202ZM120 176L132 170L134 184Z"/></g></svg></div></section>
+
+<section class="gal w"><h2>Hotové práce</h2><div><span>Před opravou</span></div><div><span>Sem přijdou fotky vašich zakázek</span></div><div><span>Po opravě</span></div></section>
+
+<section class="kon" id="kontakt"><div class="w in"><div><h2>Popište mi, co potřebujete</h2><a class="tel" href="tel:+420773248472">773 248 472</a><br><a href="mailto:57milan@email.cz">57milan@email.cz</a><address>Milan Hanáček<br>Přerovská 211, Rychlov<br>768 61 Bystřice pod Hostýnem</address></div>
+<form id="f"><label>Jméno<input name="j" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="t" required></label><label>Zpráva<textarea id="msg" name="m" required></textarea></label><button class="btn">Odeslat zprávu</button><p id="ok" role="status" hidden></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Milan Hanáček</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const DR={'šedá žula':{c:[158,166,172],z:46},'tmavá žula':{c:[70,76,82],z:30},'pískovec':{c:[212,183,136],z:16,p:1},'mramor':{c:[226,226,222],z:5,m:1}};
+let dr='šedá žula',podil=0;const cv=$('k'),cx=cv.getContext('2d');let W,H,hr,hl,ma,pis,sx=.35,sy=.2;
+const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+/* hodnotový šum */
+const P=new Uint8Array(65536);let r=9;for(let i=0;i<65536;i++){r=(r*16807)%2147483647;P[i]=r&255}
+const hs=(x,y)=>P[((x&255)<<8)|(y&255)]/255,sm=t=>t*t*(3-2*t);
+function su(x,y){const i=Math.floor(x),j=Math.floor(y),a=sm(x-i),b=sm(y-j);return(hs(i,j)*(1-a)+hs(i+1,j)*a)*(1-b)+(hs(i,j+1)*(1-a)+hs(i+1,j+1)*a)*b}
+function kamen(){const d=DR[dr],A=new Float32Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++)A[y*W+x]=su(x/70,y/60)*30+su(x/24,y/20)*15+su(x/9,y/8)*7+su(x/3.4,y/3.2)*3;
+ hr=mk();hl=mk();const a=hr.getContext('2d').createImageData(W,H),b=hl.getContext('2d').createImageData(W,H);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,q=i*4,X=Math.min(x+2,W-1),Y=Math.min(y+2,H-1);let g=(su(x/1.7+9,y/1.7)-.5)*d.z+(su(x/4.5,y/4.5+40)-.5)*d.z*.9,t=0;
+  if(d.p)t=Math.sin(y/13+su(x/90,y/30)*7)*7;if(d.m){const v=Math.abs(Math.sin(x/210+y/120+su(x/190,y/150)*5+su(x/38,y/38)*.7));t=v<.1?-(.1-v)*(300+su(x/70,y/70)*500):0;t+=(su(x/80,y/80)-.5)*16}
+  const l=((A[i]-A[y*W+X])+(A[i]-A[Y*W+x]))*7;
+  for(let c=0;c<3;c++){a.data[q+c]=d.c[c]*.93+g*.6+t*.6+l;b.data[q+c]=d.c[c]*(d.m||d.p?1:.9)+g+t}a.data[q+3]=b.data[q+3]=255}
+ hr.getContext('2d').putImageData(a,0,0);const B=hl.getContext('2d');B.putImageData(b,0,0);const G=B.createLinearGradient(0,0,W,H);G.addColorStop(0,'#ffffff00');G.addColorStop(.38,'#ffffff18');G.addColorStop(.46,'#ffffff55');G.addColorStop(.54,'#ffffff18');G.addColorStop(1,'#ffffff00');B.fillStyle=G;B.fillRect(0,0,W,H)}
+function pismo(){pis=mk();const c=pis.getContext('2d'),t=($('t').value.trim()||'Kámen').toUpperCase();let s=H*.46;c.textAlign='center';c.textBaseline='middle';do{c.font=`800 ${s}px Cinzel`;s*=.95}while(c.measureText(t).width>W*.86);c.fillText(t,W/2,H*.52)}
+const V=[];function vrs(i,f){const c=V[i]&&V[i].width===W&&V[i].height===H?V[i]:(V[i]=mk()),x=c.getContext('2d');x.globalCompositeOperation='source-over';x.filter='none';x.clearRect(0,0,W,H);f(x);return c}
+function kresli(){const k=Math.max(2,H/95),lx=(sx-.5)*2.6*k,ly=(sy-.75)*2.6*k;
+ const v=vrs(0,x=>{x.drawImage(hr,0,0);x.globalCompositeOperation='destination-out';x.drawImage(ma,0,0)});
+ cx.drawImage(hl,0,0);cx.drawImage(v,0,0);
+ cx.globalAlpha=.6;cx.drawImage(vrs(1,x=>{x.drawImage(pis,-lx*.42,-ly*.42);x.globalCompositeOperation='source-in';x.fillStyle='#fff';x.fillRect(0,0,W,H)}),0,0);
+ cx.globalAlpha=1;cx.drawImage(vrs(2,x=>{x.drawImage(pis,0,0);x.globalCompositeOperation='source-in';x.drawImage(hr,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(0,0,0,.38)';x.fillRect(0,0,W,H)}),0,0);
+ cx.drawImage(vrs(3,x=>{x.drawImage(pis,0,0);x.globalCompositeOperation='source-in';x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,0,W,H);x.globalCompositeOperation='destination-out';x.filter=`blur(${k*.5}px)`;x.drawImage(pis,-lx,-ly)}),0,0)}
+function sou(){$('sou').textContent=`Nápis ${($('t').value.trim()||'Kámen')}, ${dr}, ${podil===1?'leštěný':podil?'zčásti leštěný':'hrubý'} povrch. Vyobrazení je orientační.`;document.querySelectorAll('#dr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===dr));document.querySelectorAll('#po button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===podil))}
+function brus(x,y,R){const m=ma.getContext('2d'),g=m.createRadialGradient(x,y,R*.45,x,y,R);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');m.fillStyle=g;m.fillRect(x-R,y-R,2*R,2*R)}
+function vse(n){ma=mk();if(n){const m=ma.getContext('2d');m.fillRect(0,0,W,H)}podil=n}
+function stav(){const b=cv.getBoundingClientRect(),w=Math.min(1100,Math.round(b.width*Math.min(devicePixelRatio,1.5)));W=cv.width=w;H=cv.height=Math.round(w*b.height/b.width);kamen();vse(0);
+ for(let i=0;i<26;i++)brus(W*(.1+i*.017),H*(.5+Math.sin(i/3)*.24),H*.17);podil=.3;pismo();kresli();sou()}
+let ceka=0,pre;const plan=()=>{if(!ceka)ceka=requestAnimationFrame(()=>{ceka=0;kresli()})};
+cv.onpointermove=e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;sx=x;sy=y;const n=pre?Math.min(20,Math.ceil(Math.hypot((x-pre[0])*W,(y-pre[1])*H)/(H*.06)))||1:1;for(let i=1;i<=n;i++){const t=i/n,q=pre||[x,y];brus((q[0]+(x-q[0])*t)*W,(q[1]+(y-q[1])*t)*H,H*.15)}pre=[x,y];if(podil!==1&&podil!==.3){podil=.3;sou()}plan()};
+cv.onpointerleave=()=>pre=null;
+$('dr').innerHTML=Object.keys(DR).map(d=>`<button type="button" data-d="${d}">${d[0].toUpperCase()+d.slice(1)}</button>`).join('');
+$('dr').onclick=e=>{const d=e.target.dataset.d;if(d){dr=d;kamen();kresli();sou()}};
+$('po').onclick=e=>{const p=e.target.dataset.p;if(p){vse(+p);kresli();sou()}};
+$('t').oninput=()=>{pismo();kresli();sou()};
+document.fonts.load('800 80px Cinzel','KÁMENŠ').then(stav,stav);
+let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth!==ow){ow=innerWidth;stav()}});
+$('posl').onclick=()=>{$('msg').value=`Dobrý den, zajímala by mě kamenická práce s nápisem „${$('t').value.trim()||'Kámen'}“, materiál ${dr}, povrch ${podil===1?'leštěný':podil?'kombinovaný':'hrubý'}. Přibližný rozměr: `;$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=milan-hanacek&t='+Date.now();}catch(e){}})();</script>
+</body></html>

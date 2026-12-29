@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alepo hoblina – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Kuchyně, vestavěné skříně, schodiště a nábytek na míru. Nábytek Pořízek, dílna v Bystřici pod Hostýnem, studio v Přerově.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Rose:wght@500;700&family=Faustina:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pet:#103E47;--sv:#D5E6E6;--cer:#C4161C;--dub:#DDA768;--tm:#4B2A1B;--bi:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.18rem/1.55 Faustina,serif;color:var(--pet);background:var(--bi);overflow-x:hidden}
+h1,h2,h3,.btn,nav,.st,legend,.rada,.cis{font-family:"Red Rose",sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}h3{font-size:1.45rem}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1667d9;outline-offset:3px}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--cer);color:#fff;text-align:center;padding:.45rem 1rem;font-size:1rem}
+.btn{display:inline-block;background:var(--cer);color:#fff;font-weight:700;font-size:1.05rem;padding:.85rem 1.5rem;border:0;text-decoration:none;cursor:pointer}
+.btn:hover{background:#9b0f14}
+.hero{background:var(--sv);position:relative}
+header{display:flex;align-items:center;gap:1.8rem}
+.logo{background:#1b1b1d;padding:16px 20px 18px;margin-right:auto;align-self:flex-start}
+.logo img{display:block;width:118px;height:97px}
+nav{display:flex;gap:1.6rem;font-weight:500}nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.uv{padding:2.4rem 0 0;max-width:640px;position:relative;z-index:2}
+h1{font-size:clamp(2.6rem,5.2vw,4.6rem)}
+.uv p{font-size:1.28rem;margin:1rem 0 1.5rem;max-width:23em}
+.sch{display:grid;grid-template-columns:repeat(8,1fr);align-items:end;height:440px;margin-top:-290px;list-style:none;padding:0;position:relative}
+.sch li{height:calc(66px + var(--i)*52px);position:relative;animation:vyr .6s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*80ms);transform-origin:bottom}
+@keyframes vyr{from{transform:scaleY(0)}}
+.st{display:block;height:100%;background:var(--pet);color:#fff;text-decoration:none;padding:34px 14px 10px;font-weight:700;font-size:1.05rem;line-height:1.2;position:relative}
+.st::before{content:"";position:absolute;left:-10px;right:0;top:0;height:20px;background:repeating-linear-gradient(92deg,#0000 0 34px,#4b2a1b2e 35px 36px,#0000 37px 61px,#4b2a1b22 62px 63px),var(--dub);box-shadow:0 5px 0 #0002}
+.st:hover{background:var(--cer)}
+.kal{padding:5.5rem 0}
+.kal .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:2rem 3.5rem;margin-top:2.2rem}
+.kal figure{background:linear-gradient(#EEF5F5,#EEF5F5);align-self:start}
+.kal svg{display:block;width:100%}
+.cis{display:grid;grid-template-columns:repeat(4,1fr);background:var(--pet);color:#fff}
+.cis div{padding:.9rem 1rem;font-weight:500;font-size:.93rem;border-left:1px solid #ffffff30}.cis b{display:block;font-size:1.5rem}
+fieldset{border:0;padding:0;margin-bottom:1.2rem}legend{font-weight:700;margin-bottom:.5rem;padding:0}
+.rada{display:grid;grid-template-columns:1fr auto;font-weight:700;margin-bottom:.8rem}.rada input{grid-column:1/-1;width:100%;accent-color:var(--cer);height:32px}
+.vz{display:flex;flex-wrap:wrap;gap:.5rem}
+.vz button{border:2px solid var(--pet);background:#fff;padding:.45rem .8rem;cursor:pointer;min-height:46px;display:flex;align-items:center;gap:.5rem}
+.vz button[aria-pressed=true]{background:var(--pet);color:#fff}
+.vz i{width:22px;height:22px;display:block}
+#rad{margin:0 0 1.2rem;min-height:4.7em}
+.slu{background:var(--pet);color:#fff}
+.slu .w>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) ;gap:1.5rem 4rem;padding:3.6rem 0;border-bottom:1px solid #ffffff40;align-items:center}
+.slu .w>div:last-child{border:0}.slu .w>div:nth-child(even) svg{order:2}
+.slu svg{width:100%;max-height:260px}.slu p{margin-top:.8rem;max-width:34em}
+.dal{padding:5.5rem 0}.dal p{font:700 clamp(1.5rem,3.2vw,2.5rem)/1.35 "Red Rose";margin:1.5rem 0 1rem;max-width:22em}.dal small{font-size:1.15rem}
+.post{background:var(--dub);color:#2b170d;padding:5rem 0}
+.post ol{padding:0;list-style:none;margin-top:2rem}
+.post li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1rem 3rem;padding:1.3rem 0;border-top:3px solid #2b170d}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:10px;padding:5rem 0}
+.gal div{background:var(--sv);display:grid;place-content:center;text-align:center;padding:1rem;font-weight:700}
+.gal div:nth-child(1){grid-column:span 3;grid-row:span 2;border-bottom:26px solid var(--dub)}.gal div:nth-child(2){grid-column:span 3;border-right:26px solid var(--cer)}.gal div:nth-child(3){grid-column:span 2;background:var(--tm);color:#fff}.gal div:nth-child(4){grid-column:span 1;background:var(--pet)}
+.kon{background:var(--sv);padding:5rem 0}
+.kon .in{display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem}
+.kon .tel{font:700 clamp(2rem,4.4vw,3.1rem)/1.1 "Red Rose";color:var(--cer);text-decoration:none;display:inline-block;margin:1.2rem 0 .4rem}
+.adr{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.6rem;font-style:normal}
+.kon form{display:grid;gap:.9rem;align-content:start}.kon label{font-weight:700;display:grid;gap:.25rem}
+.kon input,.kon textarea{border:2px solid var(--pet);background:#fff;padding:.7rem .85rem;width:100%;border-radius:0}.kon textarea{min-height:160px}
+#ok{background:#fff;padding:.9rem;border-left:8px solid var(--cer)}
+footer{background:#1b1b1d;color:#fff;padding:1.3rem 0}footer .w{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+@media(max-width:1000px){.sch{margin-top:-120px}.st{font-size:.9rem;padding-inline:8px}.uv{padding-bottom:3rem}}
+@media(max-width:860px){
+header{flex-wrap:wrap;gap:.9rem}header .btn{margin-right:0;padding:.7rem 1rem}.logo{padding:10px 13px}.logo img{width:80px;height:66px}nav{order:3;width:100%;justify-content:space-between;gap:.8rem}
+.uv{padding:1.6rem 0 2rem}
+.sch{display:block;height:auto;margin:0}.sch li{height:auto;width:calc(44% + var(--i)*8%);animation-name:vyx;transform-origin:left}
+@keyframes vyx{from{transform:scaleX(0)}}
+.st{height:52px;padding:14px 26px 0 20px;font-size:1rem;white-space:nowrap}.st::before{left:auto;right:0;top:0;bottom:0;height:auto;width:12px}
+.kal .in,.kon .in,.slu .w>div,.post li{grid-template-columns:minmax(0,1fr)}.slu .w>div:nth-child(even) svg{order:0}
+.post li{gap:.3rem}.kal,.dal{padding:3.6rem 0}.post,.kon,.gal{padding:3.6rem 0}
+.cis{grid-template-columns:1fr 1fr}.gal{grid-auto-rows:110px}.adr{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.sch li{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Alepo hoblina</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="hero" id="top"><div class="w"><header><a class="logo" href="#top"><img src="https://www.nabytekporizek.cz/design/logo_porizek.png" alt="Petr Pořízek" width="118" height="97"></a><nav aria-label="Hlavní"><a href="#schody">Schodiště</a><a href="#sluzby">Výroba</a><a href="#kontakt">Kontakt</a></nav><a class="btn" href="tel:+420724950445">724 950 445</a></header>
+<div class="uv"><h1>Nábytek i schody přesně do vašeho domu</h1><p>Vyrábíme kuchyně, skříně a schodiště na míru. Dílnu máme v Bystřici pod Hostýnem, studio v Přerově.</p><a class="btn" href="#schody">Spočítat si schodiště</a></div></div>
+<ul class="sch" aria-label="Co vyrábíme"><li style="--i:0"><a class="st" href="#dalsi">Podlahy</a></li><li style="--i:1"><a class="st" href="#dalsi">Dveře</a></li><li style="--i:2"><a class="st" href="#dalsi">Kanceláře</a></li><li style="--i:3"><a class="st" href="#dalsi">Koupelny</a></li><li style="--i:4"><a class="st" href="#okna">Špaletová okna</a></li><li style="--i:5"><a class="st" href="#skrine">Skříně</a></li><li style="--i:6"><a class="st" href="#kuchyne">Kuchyně</a></li><li style="--i:7"><a class="st" href="#schody">Schodiště</a></li></ul></div>
+<main>
+<section class="kal w" id="schody"><h2>Vejde se k vám schodiště?</h2><p style="max-width:38em;margin-top:.8rem">Zadejte výšku podlaží a místo, které máte k dispozici. Nákres dopočítá stupně tak, aby se po nich dobře chodilo.</p>
+<div class="in"><figure><svg id="nak" viewBox="0 0 760 470" role="img" aria-label="Boční nákres schodiště v měřítku"></svg><div class="cis" id="cis" aria-live="polite"></div></figure>
+<div><label class="rada">Výška od podlahy k podlaze<output id="ov"></output><input type="range" id="v" min="220" max="360" value="285"></label>
+<label class="rada">Místo na délku<output id="od"></output><input type="range" id="d" min="200" max="600" step="5" value="450"></label>
+<fieldset><legend>Dřevo</legend><div class="vz" id="dr"></div></fieldset>
+<fieldset><legend>Zábradlí</legend><div class="vz" id="za"></div></fieldset>
+<p id="rad" aria-live="polite"></p><button class="btn" id="posl">Poptat tohle schodiště</button></div></div></section>
+
+<section class="slu" id="sluzby"><div class="w">
+<div id="kuchyne"><svg viewBox="0 0 520 240" aria-hidden="true"><path d="M20 226H500" stroke="#fff" stroke-width="3"/><g fill="#D5E6E6"><path d="M40 20H136V84H40ZM142 20H238V84H142ZM382 20H478V226H382Z"/></g><g fill="#DDA768"><path d="M34 138H376V150H34Z"/></g><g fill="#fff"><path d="M40 154H120V222H40ZM126 154H206V175H126ZM126 179H206V199H126ZM126 203H206V222H126ZM212 154H292V222H212ZM298 154H372V222H298Z"/></g><path d="M262 20H354L340 84H276Z" fill="#C4161C"/><g stroke="#103E47" stroke-width="4" stroke-linecap="round"><path d="M100 162V184M152 162H180M152 187H180M152 210H180M272 162V184M352 162V184M392 100V140M122 58V76M156 58V76"/></g></svg><div><h3>Kuchyně</h3><p>Navrhneme linku podle prostoru i podle toho, jak vaříte. Myslíme na úložné místo, tiché dovírání i osvětlení a pomůžeme s výběrem vestavěných spotřebičů.</p></div></div>
+<div id="skrine"><svg viewBox="0 0 520 240" aria-hidden="true"><path d="M20 226H500" stroke="#fff" stroke-width="3"/><path d="M70 222V150L300 20H450V222Z" fill="#DDA768"/><path d="M166 222V98M262 222V44M356 222V22" stroke="#103E47" stroke-width="5"/><path d="M272 46L350 24V222H272Z" fill="#D5E6E6"/><path d="M290 120L330 70M290 150L338 90" stroke="#fff" stroke-width="5"/><path d="M152 160V186M248 150V186M370 110V150" stroke="#4B2A1B" stroke-width="6" stroke-linecap="round"/></svg><div><h3>Vestavěné skříně a bytový nábytek</h3><p>Využijeme i šikminu nebo výklenek, kam se běžná skříň nevejde. Vyrábíme také obývací stěny a koupelnový nábytek, z lamina, dýhy i masivu.</p></div></div>
+<div id="okna"><svg viewBox="0 0 520 240" aria-hidden="true"><path d="M130 14H390V226H130Z" fill="#DDA768"/><path d="M148 32H372V208H148Z" fill="#103E47"/><g fill="#D5E6E6"><path d="M156 40H254V86H156ZM266 40H364V86H266ZM156 96H254V200H156ZM266 96H364V200H266Z"/></g><path d="M130 14L60 44V214L130 226ZM390 14L460 44V214L390 226Z" fill="#4B2A1B"/><path d="M118 34L74 52V206L118 212ZM402 34L446 52V206L402 212Z" fill="#D5E6E6"/><path d="M114 226H406" stroke="#fff" stroke-width="7"/></svg><div><h3>Dřevěná špaletová okna</h3><p>Pro starší domy a rekonstrukce pod památkovou péčí. Okno si drží původní vzhled, venkovní křídlo má ale izolační dvojsklo.</p></div></div></div></section>
+
+<section class="dal w" id="dalsi"><h2>Zařídíme i zbytek interiéru</h2><p>Kancelářský nábytek, zahradní nábytek, podlahy, dveře a zárubně, žaluzie a plisé, tapety i dekorace.</p><small>K zakázce umíme zajistit i zednické, malířské, sádrokartonářské, elektrikářské a instalatérské práce. Nábytek přivezeme a smontujeme.</small></section>
+
+<section class="post"><div class="w"><h2>Od prvního měření po montáž</h2><ol><li><h3>Zaměříme prostor</h3><p>Přijedeme, změříme a zapíšeme si, co od nábytku čekáte. První měření a vizualizace jsou zdarma.</p></li><li><h3>Ukážeme vizualizaci</h3><p>Připravíme několik řešení, společně je projdeme a vybereme materiály a barvy.</p></li><li><h3>Vyrobíme a namontujeme</h3><p>Hotový nábytek přivezeme a sestavíme u vás doma, v kanceláři nebo v provozovně.</p></li></ol></div></section>
+
+<section class="gal w" aria-label="Galerie"><div>Sem přijdou fotky vašich zakázek</div><div>Kuchyně na míru</div><div>Schodiště</div><div aria-hidden="true"></div></section>
+
+<section class="kon" id="kontakt"><div class="w in"><div><h2>Domluvme si měření</h2><a class="tel" href="tel:+420724950445">724 950 445</a><br><a href="mailto:porizek@nabytekporizek.cz">porizek@nabytekporizek.cz</a>
+<address class="adr"><span><b>Dílna</b><br>Alepo hoblina, s.r.o.<br>Sušilova 677<br>768 61 Bystřice pod Hostýnem</span><span><b>Interiérové studio</b><br>Kratochvílova 117/8<br>750 02 Přerov<br>Po až pá 9.00 až 17.00</span></address></div>
+<form id="f"><label>Jméno<input name="j" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="t" required></label><label>Co chcete vyrobit<textarea id="msg" name="m" required></textarea></label><button class="btn">Odeslat poptávku</button><p id="ok" role="status" hidden></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Alepo hoblina, s.r.o.</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const DR={buk:'#D9A877',dub:'#C2935A',jasan:'#E3C796',javor:'#EBD5AE',třešeň:'#A9603A',borovice:'#E6B566',smrk:'#EACB8C'},ZA=['dřevěné','skleněné','kovové'];
+let dr='dub',za='skleněné';
+const vyb=(id,a,f)=>{$(id).innerHTML=a.map(x=>`<button type="button" data-x="${x}">${DR[x]?`<i style="background:${DR[x]}"></i>`:''}${x}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){f(b.dataset.x);kresli()}}};
+vyb('dr',Object.keys(DR),x=>dr=x);vyb('za',ZA,x=>za=x);
+const c1=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:1});
+function kresli(){const V=+$('v').value,D=+$('d').value,n=Math.round(V/17.6),h=V/n,b=Math.max(22,63-2*h),L=(n-1)*b,ok=L<=D,sk=Math.atan(h/b)*180/Math.PI;
+$('ov').textContent=V+' cm';$('od').textContent=D+' cm';
+for(const [id,x] of [['dr',dr],['za',za]])document.querySelectorAll('#'+id+' button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.x===x));
+const S=Math.min(560/Math.max(D,L),330/V*1,1.0),y0=415,x0=95,X=c=>x0+c*S,Y=c=>y0-c*S,f=DR[dr];let g='';
+g+=`<path d="M0 ${y0}H760V470H0Z" fill="#103E47"/><path d="M${X(L)} ${Y(V)}H760V${Y(V)+22*S+4}H${X(L)}Z" fill="#103E47"/>`;
+g+=`<path d="M${X(D)} ${y0}V${Y(V)+30*S}" stroke="${ok?'#103E47':'#C4161C'}" stroke-width="3" stroke-dasharray="4 7"/><path d="M${X(0)} ${y0+20}H${X(D)}M${X(0)} ${y0+13}V${y0+27}M${X(D)} ${y0+13}V${y0+27}" stroke="#fff" stroke-width="2"/><text x="${X(D/2)}" y="${y0+44}" fill="#fff" text-anchor="middle" font-size="17" font-family="Red Rose" font-weight="700">místo ${D} cm</text>`;
+g+=`<path d="M44 ${y0}V${Y(V)}M36 ${y0}H52M36 ${Y(V)}H52" stroke="#103E47" stroke-width="2"/><text transform="translate(32 ${(y0+Y(V))/2}) rotate(-90)" text-anchor="middle" font-size="17" font-family="Red Rose" font-weight="700" fill="#103E47">${V} cm</text>`;
+/* schodnice, stupně */
+g+=`<path d="M${X(0)} ${y0}L${X(L)} ${Y(V-h)}V${Y(V-h-26)}L${X(24)} ${y0}Z" fill="${f}" stroke="#4B2A1B" stroke-width="1.5"/>`;
+for(let i=1;i<n;i++)g+=`<path d="M${X((i-1)*b-3)} ${Y(i*h)}H${X(i*b)}V${Y(i*h-4)}H${X((i-1)*b-3)}Z" fill="${f}" stroke="#4B2A1B" stroke-width="1.5"/>`;
+/* zábradlí */
+const A=[X(b*.5),Y(h)],B=[X(L-b*.5),Y((n-1)*h)],z=92*S;
+if(za==='skleněné')g+=`<path d="M${A[0]} ${A[1]-6}L${B[0]} ${B[1]-6}V${B[1]-z}L${A[0]} ${A[1]-z}Z" fill="#8FC7CF" fill-opacity=".5" stroke="#4d939d" stroke-width="1.5"/>`;
+else for(let i=1;i<n;i++)for(const q of za==='kovové'?[.25,.75]:[.5]){const x=(i-1+q)*b;const t=(X(x)-A[0])/(B[0]-A[0]||1);g+=`<path d="M${X(x)} ${Y(i*h)}V${A[1]+(B[1]-A[1])*t-z}" stroke="${za==='kovové'?'#3b4347':f}" stroke-width="${za==='kovové'?2.5:6}"/>`}
+g+=`<path d="M${A[0]} ${A[1]}V${A[1]-z}L${B[0]} ${B[1]-z}V${B[1]}" fill="none" stroke="${za==='kovové'?'#3b4347':'#4B2A1B'}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`;
+/* postava 175 cm */
+const k=Math.min(n-2,4),px=X((k-.5)*b),py=Y(k*h),s=S*1.75;g+=`<g transform="translate(${px} ${py}) scale(${s})" fill="#C4161C"><circle cx="2" cy="-91" r="8"/><path d="M-9 -80Q2 -86 12 -80L10 -44L13 -${(h/1.75).toFixed(1)}H5L1 -40L-4 0H-12L-8 -44Z"/></g>`;
+$('nak').innerHTML=g;
+$('cis').innerHTML=`<div><b>${n}</b>stupňů</div><div><b>${c1(h)} cm</b>výška stupně</div><div><b>${c1(b)} cm</b>hloubka stupně</div><div><b>${Math.round(sk)}°</b>sklon</div>`;
+$('rad').textContent=ok?`Přímé schodiště zabere asi ${Math.round(L)} cm a do vašeho místa se vejde. Přesný návrh uděláme po zaměření.`:`Přímé schodiště by potřebovalo asi ${Math.round(L)} cm, takže o ${Math.round(L-D)} cm víc, než máte. Navrhneme vám lomené nebo točité.`;
+return `Dobrý den, mám zájem o schodiště na míru. Výška podlaží ${V} cm, místo na délku ${D} cm, dřevo: ${dr}, zábradlí: ${za}. Podle webu vychází ${n} stupňů${ok?'.':', přímé schodiště se nevejde.'}`}
+$('v').oninput=$('d').oninput=kresli;kresli();
+$('posl').onclick=()=>{$('msg').value=kresli();$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=alepo-hoblina&t='+Date.now();}catch(e){}})();</script>
+</body></html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JIBOS Martina Malíková – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Prodej a pořez molitanu na rozměr, čalounické materiály, molitanová drť, lepidla a laky. JIBOS, Bystřice pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rammetto+One&family=Maven+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B2170;--zl:#FFD95A;--ru:#FFA9B8;--ma:#A6E3CB;--mo:#A9C8FF;--bila:#fff;--sv:#F3F1FF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.08rem/1.6 "Maven Pro",sans-serif;color:var(--ink);background:var(--bila);overflow-x:hidden}
+h1,h2,h3{font-family:"Rammetto One",sans-serif;font-weight:400;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(1.65rem,3.7vw,2.9rem);line-height:1.2}h3{font-size:1.2rem}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #D81B60;outline-offset:3px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--ink);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.93rem}
+header{display:flex;align-items:center;gap:1.8rem;padding:1.1rem 0}
+header img{height:52px;display:block}
+.logo{margin-right:auto}
+header nav{display:flex;gap:1.5rem}header nav a{text-decoration:none;font-weight:600}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:800;padding:.85rem 1.5rem;border:0;border-radius:99px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#44379c}
+.hero .txt{display:grid;grid-template-columns:1.7fr 1fr;gap:1rem 3rem;align-items:end;padding:2rem 0 0}
+h1{font-size:clamp(2.3rem,6.1vw,5.2rem);line-height:1.18}
+.hero p{font-size:1.2rem;margin-bottom:1.2rem}
+.rez{position:relative;touch-action:pan-y;cursor:grab;margin-top:-70px}
+.rez svg{display:block;width:100%;height:clamp(330px,40vw,480px)}
+.tuh{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;border-radius:99px;padding:.35rem;display:flex;gap:.2rem;max-width:calc(100% - 24px)}
+.tuh button{border:0;background:none;border-radius:99px;padding:.55rem 1.1rem;font-weight:800;cursor:pointer;min-height:44px}
+.tuh button[aria-pressed=true]{background:var(--ink);color:#fff}
+.porez{padding:5.5rem 0}
+.porez .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2rem 4rem;align-items:center}
+.porez p.u{margin:1rem 0 1.6rem;max-width:34em}
+fieldset{border:0;padding:0;margin-bottom:1.3rem}legend{font-weight:800;margin-bottom:.5rem}
+.volby{display:flex;flex-wrap:wrap;gap:.5rem}
+.volby button{border:2.5px solid var(--ink);background:#fff;border-radius:14px;padding:.55rem 1rem;font-weight:600;cursor:pointer;min-height:46px}
+.volby button[aria-pressed=true]{background:var(--zl)}
+.rada{display:grid;grid-template-columns:5.5em 1fr 5.2em;align-items:center;gap:.8rem;margin:.55rem 0;font-weight:600}
+.rada output{text-align:right;font-weight:800}
+input[type=range]{width:100%;accent-color:var(--ink);height:30px}
+.kus{background:var(--sv);border-radius:36px;padding:1rem}
+.kus svg{width:100%;display:block;height:auto}
+.sou{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;justify-content:space-between;padding:.6rem 1rem 1rem}
+.sou p{font-weight:600;min-width:0}
+.zbozi{background:var(--ma)}
+.zbozi .in{padding:5rem 0;display:grid;grid-template-columns:1fr 2fr;gap:2rem 4rem}
+.zbozi dl{display:grid;gap:0}
+.zbozi dl div{display:grid;grid-template-columns:1fr 1.25fr;gap:1.5rem;padding:1.15rem 0;border-top:3px solid var(--ink)}
+.zbozi dt{font:400 1.1rem/1.3 "Rammetto One"}
+.jak{padding:5.5rem 0}
+.jak ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.6rem;align-items:end}
+.jak li{padding:1.6rem 1.7rem 2rem;border-radius:26px 26px 0 0}
+.jak li:nth-child(1){background:var(--mo);min-height:210px}.jak li:nth-child(2){background:var(--zl);min-height:265px}.jak li:nth-child(3){background:var(--ru);min-height:320px}
+.jak li p{margin-top:.6rem}
+.jak .kdo{background:var(--ink);color:#fff;padding:1.3rem 1.7rem;border-radius:0 0 26px 26px;font-weight:600}
+.gal{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:18px;margin-top:2rem;padding-bottom:5.5rem}
+.gal div{min-height:270px;display:grid;place-content:center;text-align:center;padding:1.4rem;font-weight:600;position:relative;overflow:hidden}
+.gal div:nth-child(1){background:var(--ru);border-radius:36px}.gal div:nth-child(2){background:var(--zl);border-radius:50%}.gal div:nth-child(3){background:var(--mo);clip-path:polygon(0 38%,100% 0,100% 100%,0 100%);padding-top:6rem}
+.gal div::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,#2b217022 0 3px,transparent 4px) 0 0/26px 22px,radial-gradient(circle at 60% 60%,#2b21701c 0 2px,transparent 3px) 0 0/17px 19px}
+.gal span{position:relative}
+.kon{background:var(--zl)}
+.kon .in{padding:5rem 0;display:grid;grid-template-columns:1fr 1.1fr;gap:3rem 5rem}
+.kon address{font-style:normal;margin-top:1.4rem;display:grid;gap:.9rem}
+.kon .tel{font:400 clamp(1.5rem,3.2vw,2.3rem)/1.1 "Rammetto One";text-decoration:none}
+.kon form{display:grid;gap:.9rem}
+.kon label{font-weight:800;display:grid;gap:.3rem}
+.kon input,.kon textarea{background:#fff;border:0;border-radius:14px;padding:.8rem 1rem;width:100%}
+.kon textarea{min-height:150px;resize:vertical}
+#ok{background:#fff;border-radius:14px;padding:1rem;font-weight:600}
+footer{background:var(--ink);color:#fff;padding:1.4rem 0}footer .w{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+@media(max-width:860px){
+header{flex-wrap:wrap;gap:.8rem}header nav{order:3;width:100%;justify-content:space-between;gap:1rem}header img{height:42px}
+.hero .txt,.porez .in,.zbozi .in,.kon .in{grid-template-columns:minmax(0,1fr)}
+.jak ol{grid-template-columns:1fr}.jak li{min-height:0!important;border-radius:0}.jak li:first-child{border-radius:26px 26px 0 0}
+.gal{grid-template-columns:1fr 1fr}.gal div:first-child{grid-column:1/-1}.gal div{min-height:190px;font-size:.93rem}
+.porez,.jak{padding:3.8rem 0}.zbozi .in,.kon .in{padding:3.8rem 0}
+.zbozi dl div{grid-template-columns:1fr;gap:.3rem}
+.tuh button{padding:.5rem .8rem}.rez{margin-top:-30px}
+}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>JIBOS</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<div class="hero">
+<header class="w"><a class="logo" href="#top"><img src="https://jibos.cz/wp-content/uploads/2016/01/logo.png" alt="JIBOS" width="165" height="52"></a>
+<nav aria-label="Hlavní"><a href="#porez">Pořez</a><a href="#zbozi">Sortiment</a><a href="#kontakt">Kontakt</a></nav><a class="btn" href="tel:+420603716385">603 716 385</a></header>
+<div class="w txt" id="top"><h1>Molitan nařezaný na váš rozměr</h1>
+<div><p>Prodáváme a řežeme molitanové pěny v Bystřici pod Hostýnem. Jeden sedák pro domácnost i materiál pro čalounickou dílnu, včetně dopravy.</p><a class="btn" href="#porez">Zadat rozměr</a></div></div>
+<div class="rez" id="rez"><svg id="pena" role="img" aria-label="Řez čtyřmi vrstvami molitanu, do kterých se zaboří koule podle zvolené tuhosti"></svg>
+<div class="tuh" role="group" aria-label="Tuhost pěny"><button data-t="150">Měkká</button><button data-t="92" aria-pressed="true">Střední</button><button data-t="38">Tuhá</button></div></div>
+</div>
+<main>
+<section class="porez w" id="porez"><h2>Jaký kus potřebujete?</h2><p class="u">Nastavte tvar a míry. Nákres se mění podle nich a hotové zadání nám pošlete jedním kliknutím.</p>
+<div class="in"><div>
+<fieldset><legend>Začít od</legend><div class="volby" id="pre"><button data-p="deska,200,90,14">Matrace</button><button data-p="deska,45,45,5">Sedák</button><button data-p="valec,50,50,15">Kulatý taburet</button><button data-p="klin,60,60,30">Klín pod záda</button></div></fieldset>
+<fieldset><legend>Tvar</legend><div class="volby" id="tv"><button data-v="deska">Deska</button><button data-v="valec">Válec</button><button data-v="klin">Klín</button><button data-v="roh">Deska s výřezem</button></div></fieldset>
+<fieldset><legend>Rozměry</legend>
+<label class="rada"><span id="la">Délka</span><input type="range" id="a" min="10" max="200" value="200"><output id="oa"></output></label>
+<label class="rada" id="rb"><span>Šířka</span><input type="range" id="b" min="10" max="200" value="90"><output id="ob"></output></label>
+<label class="rada"><span>Výška</span><input type="range" id="c" min="1" max="50" value="14"><output id="oc"></output></label>
+<label class="rada"><span>Kusů</span><input type="range" id="k" min="1" max="50" value="1"><output id="ok2"></output></label></fieldset>
+</div>
+<div class="kus"><svg id="kus" viewBox="0 0 620 460" role="img" aria-label="Nákres nastaveného kusu molitanu"></svg>
+<div class="sou"><p id="sou" aria-live="polite"></p><button class="btn" id="vlozit">Vložit do poptávky</button></div></div></div></section>
+
+<section class="zbozi" id="zbozi"><div class="w in"><div><h2>Co u nás koupíte</h2><p style="margin-top:1rem">Většinu zboží máme skladem. Co skladem není, dodáme obvykle do týdne od objednávky. Objednává se telefonicky nebo e-mailem.</p></div>
+<dl><div><dt>Molitanové a PUR pěny</dt><dd>Prodej i pořez na rozměr, včetně dopravy. Velkoobchod i maloobchod.</dd></div>
+<div><dt>Molitanová drť</dt><dd>Vlastní výroba. Hodí se jako výplň do polštářů a sedacích vaků.</dd></div>
+<div><dt>Čalounické materiály</dt><dd>Rouna a další materiál pro dílny i domácí opravy nábytku.</dd></div>
+<div><dt>Lepidla, laky a spony</dt><dd>Lepidla Saba a Doletak, laky Helios, spony Bea.</dd></div>
+<div><dt>Obalový materiál</dt><dd>Výplně a materiál na zabalení křehkého zboží.</dd></div>
+<div><dt>Likvidace odpadu</dt><dd>Zeptejte se nás, co odebereme a za jakých podmínek.</dd></div></dl></div></section>
+
+<section class="jak w"><h2>Od rozměru k hotovému kusu</h2>
+<ol><li><h3>Změříte</h3><p>Stačí délka, šířka a výška. U atypického tvaru pošlete náčrt nebo šablonu z papíru.</p></li>
+<li><h3>Poradíme pěnu</h3><p>Na sezení, na spaní nebo do obalu se hodí jiná tuhost. Řekněte nám, k čemu kus bude.</p></li>
+<li><h3>Nařežeme</h3><p>Kus si vyzvednete u nás Na Požáře, nebo se domluvíme na dopravě. Vozíme náklady do 3,5 tuny.</p></li></ol>
+<p class="kdo">Nakupují u nás domácnosti, živnostníci i firmy z okolí Kroměříže a Přerova.</p></section>
+
+<section class="w"><h2>Ukázky z dílny</h2><div class="gal"><div><span>Sem přijdou fotky vašich zakázek</span></div><div><span>Pořez na míru</span></div><div><span>Klíny a tvary</span></div></div></section>
+
+<section class="kon" id="kontakt"><div class="w in"><div><h2>Zavolejte, nebo pošlete rozměr</h2>
+<address><a class="tel" href="tel:+420603716385">603 716 385</a><span>Pevná linka <a href="tel:+420573381416">573 381 416</a></span><a href="mailto:jibos_chvalcov@volny.cz">jibos_chvalcov@volny.cz</a><span>JIBOS, Martina Malíková<br>Na Požáře 126<br>768 61 Bystřice pod Hostýnem</span><span><b>Pondělí až pátek 7.00 až 16.00</b><br>Mimo tuto dobu po telefonické domluvě.</span></address></div>
+<form id="f"><label>Jméno<input name="j" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="t" required></label><label>Co potřebujete<textarea id="msg" name="m" required></textarea></label><button class="btn">Odeslat poptávku</button><p id="ok" role="status" hidden></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 JIBOS</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+/* pruřez pěnou s koulí */
+(()=>{const s=$('pena'),box=$('rez'),cols=['#FFD95A','#FFA9B8','#A6E3CB','#A9C8FF'];
+let W=0,H=0,bx=.7,x=0,d=0,v=0,cil=92,run=false,por=[];const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);s.append(e);return e};
+let P=[],D=[],K,L;
+function stav(){W=box.clientWidth;H=s.clientHeight;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML='';P=cols.map(c=>el('path',{fill:c}));por=[];D=[];
+ let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;const n=Math.round(W/5);
+ for(let i=0;i<n;i++){por.push([rnd()*W,rnd(),1.5+rnd()*4.2]);D.push(el('ellipse',{fill:'#2B2170','fill-opacity':.13+rnd()*.1}))}
+ K=el('circle',{fill:'#2B2170'});L=el('ellipse',{fill:'#fff','fill-opacity':.85});x=bx*W;kresli()}
+function def(px,k){const R=Math.min(W*.11,72);const q=(px-x)/(R*(1.25+k*.35));return d*Math.exp(-q*q)*Math.pow(.62,k)}
+function kresli(){const top=H*.38,h=(H-top)/4,R=Math.min(W*.11,72);
+ P.forEach((p,k)=>{let q=`M0 ${H}`;for(let i=0;i<=W+12;i+=12)q+=`L${i} ${(top+k*h+def(i,k)).toFixed(1)}`;p.setAttribute('d',q+`L${W+12} ${H}Z`)});
+ por.forEach((o,i)=>{const y=top+o[1]*(H-top),k=o[1]*4,s1=1-Math.min(.6,def(o[0],k)/170),e=D[i];e.setAttribute('cx',o[0]);e.setAttribute('cy',y+def(o[0],k)+5);e.setAttribute('rx',o[2]*(1.6-s1*.6));e.setAttribute('ry',o[2]*s1)});
+ const cy=top+d-R;K.setAttribute('cx',x);K.setAttribute('cy',cy);K.setAttribute('r',R);L.setAttribute('cx',x-R*.36);L.setAttribute('cy',cy-R*.42);L.setAttribute('rx',R*.2);L.setAttribute('ry',R*.13)}
+function krok(){const f=(cil*Math.min(1,H/420)-d)*.09;v=(v+f)*.84;d+=v;const tx=bx*W;x+=(tx-x)*.12;kresli();if(Math.abs(v)>.05||Math.abs(tx-x)>.4||Math.abs(f)>.02)requestAnimationFrame(krok);else run=false}
+const jdi=()=>{if(calm){x=bx*W;d=cil*Math.min(1,H/420);kresli();return}if(!run){run=true;requestAnimationFrame(krok)}};
+box.onpointermove=e=>{const r=box.getBoundingClientRect();bx=Math.max(.08,Math.min(.92,(e.clientX-r.left)/r.width));jdi()};
+document.querySelectorAll('.tuh button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tuh button').forEach(q=>q.setAttribute('aria-pressed',q===b));cil=+b.dataset.t;jdi()});
+stav();jdi();let ow=W;addEventListener('resize',()=>{if(box.clientWidth!==ow){ow=box.clientWidth;stav();jdi()}});
+})();
+/* pořez */
+let tvar='deska';const jm={deska:'deska',valec:'válec',klin:'klín',roh:'deska s výřezem'};
+const cz=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:3});
+function kus(){let a=+$('a').value,b=+$('b').value,c=+$('c').value,k=+$('k').value;if(tvar==='valec')b=a;
+ $('la').textContent=tvar==='valec'?'Průměr':'Délka';$('rb').style.display=tvar==='valec'?'none':'';
+ $('oa').textContent=a+' cm';$('ob').textContent=b+' cm';$('oc').textContent=c+' cm';$('ok2').textContent=k+' ks';
+ document.querySelectorAll('#tv button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.v===tvar));
+ const cs=.866,raw=(x,y,z)=>[(x-y)*cs,(x+y)*.5-z];
+ const pts=[[0,0,0],[a,0,0],[0,b,0],[a,b,0],[0,0,c],[a,0,c],[0,b,c],[a,b,c]].map(p=>raw(...p));
+ const mx=Math.min(...pts.map(p=>p[0])),Mx=Math.max(...pts.map(p=>p[0])),my=Math.min(...pts.map(p=>p[1])),My=Math.max(...pts.map(p=>p[1]));
+ const S=Math.min(440/(Mx-mx),310/(My-my),7);const ox=310-S*(mx+Mx)/2,oy=222-S*(my+My)/2;
+ const p=(x,y,z)=>{const q=raw(x,y,z);return[(ox+q[0]*S).toFixed(1),(oy+q[1]*S).toFixed(1)]};
+ const pol=(l,f)=>`<polygon points="${l.map(q=>p(...q).join()).join(' ')}" fill="${f}" stroke="#2B2170" stroke-width="3" stroke-linejoin="round"/>`;
+ const T='#FFE27F',L='#F5C338',R='#E3A91F';let g='';
+ const kota=(A,B,dx,dy,t,an)=>{const m=[(+A[0]+ +B[0])/2+dx*1.9,(+A[1]+ +B[1])/2+dy*1.9];return`<path d="M${+A[0]+dx} ${+A[1]+dy}L${+B[0]+dx} ${+B[1]+dy}" stroke="#2B2170" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/><text x="${m[0]}" y="${m[1]+7}" text-anchor="${an}" font-weight="800" font-size="21" fill="#2B2170">${t} cm</text>`};
+ if(tvar==='deska')g=pol([[0,b,0],[a,b,0],[a,b,c],[0,b,c]],L)+pol([[a,0,0],[a,b,0],[a,b,c],[a,0,c]],R)+pol([[0,0,c],[a,0,c],[a,b,c],[0,b,c]],T);
+ if(tvar==='klin')g=pol([[0,0,0],[a,0,0],[a,b,0],[0,b,0]],R)+pol([[0,0,c],[a,0,0],[a,b,0],[0,b,c]],T)+pol([[0,b,0],[a,b,0],[0,b,c]],L);
+ if(tvar==='roh'){const u=a*.55,w=b*.55;g=pol([[a,0,0],[a,w,0],[a,w,c],[a,0,c]],R)+pol([[u,w,0],[a,w,0],[a,w,c],[u,w,c]],L)+pol([[u,w,0],[u,b,0],[u,b,c],[u,w,c]],R)+pol([[0,b,0],[u,b,0],[u,b,c],[0,b,c]],L)+pol([[0,0,c],[a,0,c],[a,w,c],[u,w,c],[u,b,c],[0,b,c]],T)}
+ if(tvar==='valec'){const q=p(a/2,a/2,0),h=p(a/2,a/2,c),rx=a/2*S*1.2247,ry=rx*.577;g=`<path d="M${h[0]-rx} ${h[1]}V${q[1]}A${rx} ${ry} 0 0 0 ${+h[0]+rx} ${q[1]}V${h[1]}Z" fill="${L}" stroke="#2B2170" stroke-width="3"/><ellipse cx="${h[0]}" cy="${h[1]}" rx="${rx}" ry="${ry}" fill="${T}" stroke="#2B2170" stroke-width="3"/><path d="M${h[0]-rx} ${h[1]}H${+h[0]+rx}" stroke="#2B2170" stroke-width="2.5" stroke-dasharray="2 6"/><text x="${h[0]}" y="${+h[1]-9}" text-anchor="middle" font-weight="800" font-size="21" fill="#2B2170">${a} cm</text><text x="${+h[0]+rx+12}" y="${(+h[1]+ +q[1])/2+7}" font-weight="800" font-size="21" fill="#2B2170">${c} cm</text>`}
+ else g+=kota(p(0,b,0),p(a,b,0),-13,20,a,'end')+kota(p(a,b,0),p(a,0,0),13,20,b,'start')+(tvar==='klin'?kota(p(0,b,0),p(0,b,c),-14,0,c,'end'):kota(p(0,b,0),p(0,b,c),-14,0,c,'end'));
+ $('kus').innerHTML=g;
+ let V=a*b*c/1e6;if(tvar==='valec')V=Math.PI*a*a/4*c/1e6;if(tvar==='klin')V/=2;if(tvar==='roh')V*=1-.45*.45;V*=k;
+ const r=tvar==='valec'?`průměr ${a} cm, výška ${c} cm`:`${a} × ${b} × ${c} cm`;
+ $('sou').textContent=`${jm[tvar][0].toUpperCase()+jm[tvar].slice(1)} ${r}, ${k} ks. Dohromady asi ${cz(V)} m³ pěny.`;return`Dobrý den, mám zájem o pořez molitanu: ${jm[tvar]} ${r}, počet kusů ${k}. Použití: `}
+document.querySelectorAll('#tv button').forEach(b=>b.onclick=()=>{tvar=b.dataset.v;kus()});
+document.querySelectorAll('#pre button').forEach(b=>b.onclick=()=>{const q=b.dataset.p.split(',');tvar=q[0];$('a').value=q[1];$('b').value=q[2];$('c').value=q[3];kus()});
+['a','b','c','k'].forEach(i=>$(i).oninput=kus);kus();
+$('vlozit').onclick=()=>{$('msg').value=kus();$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=jibos&t='+Date.now();}catch(e){}})();</script>
+</body></html>

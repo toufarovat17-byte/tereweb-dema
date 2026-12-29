@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dodo The Pub – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Bar na Masarykově náměstí v Bystřici pod Hostýnem. Pilsner Urquell a Svijany na čepu, pizza, těstoviny, tatarák, míchané nápoje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;800&family=Merriweather+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cer:#B5121B;--tm:#22171A;--zl:#F0A81E;--pap:#E9DEC7;--bi:#FFFDF8;--mod:#2E4A5E}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.02rem/1.65 "Merriweather Sans",sans-serif;color:var(--tm);background:var(--bi);overflow-x:hidden}
+h1,h2,h3{font-family:"Grenze Gotisch",serif;font-weight:800;line-height:.95;text-wrap:balance}
+h2{font-size:clamp(2.7rem,6vw,4.8rem)}h3{font-size:1.9rem;line-height:1}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1d6fd8;outline-offset:3px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--tm);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.88rem}
+.btn{display:inline-block;background:var(--zl);color:var(--tm);font-weight:800;padding:.85rem 1.4rem;border:0;border-radius:4px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffc14d}
+.hero{background:var(--cer);color:#fff;position:relative;overflow:hidden;min-height:760px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:1.6rem;padding:1.1rem 0;position:relative;z-index:3}
+header .zn{font:800 1.9rem/1 "Grenze Gotisch";text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:1.4rem}header nav a{text-decoration:none;font-weight:600}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.rameno{position:absolute;top:92px;left:50%;width:min(470px,84vw);transform:translateX(-50%);z-index:1}
+.stit{transform-origin:50% 3%;animation:hou 5s ease-in-out infinite}
+@keyframes hou{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+.hero .dole{margin-top:auto;position:relative;z-index:2;display:grid;grid-template-columns:1fr min(400px,36vw) 1fr;gap:1rem;align-items:end;padding-bottom:3.6rem}
+.hero h1{font-size:clamp(2.6rem,4.7vw,4.3rem);grid-column:1}
+.hero .vp{grid-column:3}
+.hero .vp p{margin-bottom:1.2rem}
+.stav{font-weight:800;display:flex;gap:.6rem;align-items:baseline}
+.stav::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;flex:none}.stav.ano::before{background:var(--zl)}
+.ucet{background:var(--mod);color:#fff;padding:5rem 0}
+.ucet .in{display:grid;grid-template-columns:1.25fr minmax(300px,.8fr);gap:3rem 4.5rem;align-items:start}
+.ucet .u{max-width:36em;margin:1rem 0 2rem}
+.sk{margin-bottom:1.6rem}.sk h3{margin-bottom:.7rem;color:var(--zl)}
+.sk div{display:flex;flex-wrap:wrap;gap:.55rem}
+.sk button{background:none;border:2px solid #ffffff80;border-radius:4px;padding:.55rem .95rem;cursor:pointer;font-weight:600;min-height:46px;text-align:left}
+.sk button:hover{background:#fff;color:var(--tm)}
+.list{background:var(--pap);color:var(--tm);padding:1.7rem 1.5rem 2.4rem;position:sticky;top:20px;transform:rotate(1.4deg);clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.list h3{font-size:2.3rem;border-bottom:3px solid var(--tm);padding-bottom:.5rem}
+#radky{list-style:none;padding:0;min-height:190px}
+#radky li{display:grid;grid-template-columns:1fr auto 44px;gap:.6rem;align-items:center;border-bottom:1px solid #22171a55;min-height:50px}
+#radky svg{height:28px;overflow:visible}
+#radky .m{border:0;background:none;width:44px;height:44px;cursor:pointer;font-size:1.3rem;font-weight:800;color:var(--cer)}
+.pr{color:#5d4c45;padding:1.4rem 0}
+.rz{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1.1rem 0}
+.rz label{font-weight:800;font-size:.9rem;display:grid;gap:.2rem;min-width:0}.rz label:last-child{grid-column:1/-1}
+.rz input,.rz select{background:var(--bi);border:2px solid var(--tm);border-radius:0;padding:.55rem .6rem;width:100%;min-width:0;min-height:46px}
+#hl{font-weight:600;margin-bottom:1rem;min-height:3.2em}
+.list .btn{background:var(--cer);color:#fff;width:100%;text-align:center}.list .btn:hover{background:#8f0d14}
+.nab{padding:5.5rem 0}
+.tab{display:grid;grid-template-columns:repeat(12,1fr);gap:0;margin-top:2.4rem;border:4px solid var(--tm)}
+.tab>div{padding:1.9rem 1.6rem 2rem;border:2px solid var(--tm)}
+.tab p{margin-top:.6rem}
+.t1{grid-column:span 7;background:var(--zl)}.t2{grid-column:span 5}.t3{grid-column:span 4}.t4{grid-column:span 4;background:var(--tm);color:#fff}.t5{grid-column:span 4}
+.t1 h3{font-size:clamp(2.4rem,4.4vw,3.7rem)}
+.hod{background:var(--pap);padding:5rem 0}
+.hod .in{display:grid;grid-template-columns:1fr 1.35fr;gap:2.5rem 5rem;align-items:center}
+.hod table{width:100%;border-collapse:collapse;font-size:1.15rem}
+.hod td{padding:.72rem .8rem;border-bottom:2px solid var(--tm)}.hod td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.hod tr.dnes td{background:var(--cer);color:#fff}
+.gal{display:flex;gap:26px;justify-content:center;padding:5rem 0;flex-wrap:wrap}
+.tac{width:min(300px,42vw);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;padding:2rem;font-weight:600;border:10px double var(--bi);outline-offset:0;background:var(--cer);color:#fff}
+.tac:nth-child(2){background:var(--mod);transform:translateY(34px)}.tac:nth-child(3){background:var(--zl);color:var(--tm)}
+.gal h2{width:100%;text-align:center;margin-bottom:1rem}
+.kon{background:var(--tm);color:#fff;padding:5rem 0}
+.kon .in{display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem}
+.kon address{font-style:normal;margin-top:1.5rem;display:grid;gap:.8rem}.kon .tel{font:800 clamp(2.4rem,5vw,3.6rem)/1 "Grenze Gotisch";text-decoration:none;color:var(--zl)}
+.kon form{display:grid;gap:.9rem}.kon label{display:grid;gap:.3rem;font-weight:600}
+.kon input,.kon textarea{background:var(--bi);color:var(--tm);border:0;padding:.8rem .9rem;width:100%;border-radius:4px}.kon textarea{min-height:170px}
+#ok{border:2px solid var(--zl);padding:.9rem}
+footer{background:var(--tm);color:#fff;border-top:1px solid #ffffff40;padding:1.3rem 0}footer .w{display:flex;flex-wrap:wrap;gap:.4rem 2rem;justify-content:space-between}
+@media(max-width:860px){
+header{flex-wrap:wrap;gap:.8rem}header nav{order:3;width:100%;justify-content:space-between}
+.rameno{position:relative;top:0;left:0;transform:none;margin:0 auto;width:min(330px,78vw)}
+.hero .dole{display:block;padding:1.2rem 0 2.6rem}.hero h1{margin-bottom:1rem}
+.ucet .in,.hod .in,.kon .in{grid-template-columns:minmax(0,1fr)}.ucet,.nab,.hod,.kon{padding:3.6rem 0}
+.tab{grid-template-columns:1fr}.tab>div{grid-column:1}
+.gal{gap:16px;padding:3.6rem 0 5rem}.tac{padding:1rem;font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){.stit{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Dodo The Pub</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<section class="hero" id="top">
+<header class="w"><a class="zn" href="#top">Dodo The Pub</a><nav aria-label="Hlavní"><a href="#ucet">Lísteček</a><a href="#nabidka">Nabídka</a><a href="#kontakt">Kontakt</a></nav><a class="btn" href="tel:+420573335994">573 335 994</a></header>
+<div class="rameno" aria-hidden="true"><svg viewBox="0 0 470 560" class="stit">
+<path d="M120 8V66M350 8V66" stroke="#22171A" stroke-width="7" stroke-dasharray="13 5"/><rect x="40" y="0" width="390" height="13" rx="6" fill="#22171A"/>
+<path d="M235 52C300 52 380 58 432 74C446 210 452 420 235 540C18 420 24 210 38 74C90 58 170 52 235 52Z" fill="#FFFDF8"/>
+<path d="M235 66C296 66 368 71 419 86C431 214 434 408 235 524C36 408 39 214 51 86C102 71 174 66 235 66Z" fill="#22171A"/>
+<path d="M54 238H416C413 160 422 120 419 86C368 71 296 66 235 66C174 66 102 71 51 86C48 120 57 160 54 238Z" fill="#F0A81E"/>
+<g><path d="M150 226C142 176 172 150 214 152C224 120 246 98 282 101C312 104 326 122 322 140C352 142 372 156 364 176C356 190 344 180 338 170C322 170 306 172 294 166C292 190 298 210 296 226Z" fill="#22171A"/><circle cx="289" cy="127" r="10" fill="#FFFDF8"/><circle cx="291" cy="127" r="4.5" fill="#22171A"/><path d="M322 140C352 142 372 156 364 176C356 190 344 180 338 170C322 170 306 172 296 160Z" fill="#B5121B"/><path d="M150 206C128 200 122 182 132 172C136 186 148 184 156 188Z" fill="#22171A"/><path d="M176 196C194 178 224 180 240 194C224 212 194 214 176 196Z" fill="#B5121B"/></g>
+<text x="235" y="352" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="138" fill="#FFFDF8">Dodo</text><text x="235" y="430" text-anchor="middle" font-family="Grenze Gotisch" font-weight="800" font-size="76" fill="#F0A81E">The Pub</text></svg></div>
+<div class="w dole"><h1>Na jedno na náměstí v Bystřici</h1><div class="vp"><p>Na čepu Pilsner Urquell a Svijany, k tomu pizza, těstoviny, tatarák nebo míchaný nápoj. A dobrá káva.</p><p class="stav" id="stav" role="status"></p><a class="btn" href="#ucet">Sestavit si večer</a></div></div>
+</section>
+<main>
+<section class="ucet" id="ucet"><div class="w in"><div><h2>Napište si lísteček předem</h2><p class="u">Klikejte na to, na co máte chuť, a čárky přibývají samy. Přidejte den a čas a pošlete nám to jako rezervaci stolu.</p>
+<div id="menu"></div></div>
+<div class="list"><h3>Váš lísteček</h3><ul id="radky" aria-live="polite"></ul>
+<div class="rz"><label>Den<input type="date" id="den"></label><label>Čas<input type="time" id="cas" value="18:00" step="900"></label><label>Kolik vás bude<select id="lidi"></select></label></div>
+<p id="hl" aria-live="polite"></p><button class="btn" id="posl">Rezervovat stůl</button></div></div></section>
+
+<section class="nab w" id="nabidka"><h2>Co u nás najdete</h2><div class="tab">
+<div class="t1"><h3>Pilsner Urquell a Svijany</h3><p>Dvě piva, která u nás čepujeme. Pro řidiče máme nealkoholický Birell.</p></div>
+<div class="t2"><h3>Pizza a těstoviny</h3><p>Pizza na talíř doprostřed stolu, těstoviny i zapékané brambory pro větší hlad.</p></div>
+<div class="t3"><h3>Tatarák a kuře</h3><p>Něco pořádného k pivu, když se večer protáhne.</p></div>
+<div class="t4"><h3>Míchané nápoje</h3><p>Od klasik po to, co vám namícháme podle chuti. Máme i nealkoholické.</p></div>
+<div class="t5"><h3>Lavazza a dezert</h3><p>Přes den se u nás dá v klidu sednout i na kávu a něco sladkého.</p></div></div>
+<p style="margin-top:1.4rem;font-weight:600">Wi-Fi, platba kartou a parkoviště jsou samozřejmost.</p></section>
+
+<section class="hod"><div class="w in"><div><h2>Kdy máme otevřeno</h2><p style="margin:1.2rem 0">V pátek a v sobotu zavíráme až ve dvě ráno. O svátcích si čas raději ověřte po telefonu.</p><h3 style="margin-top:2rem">Připravíme i raut</h3><p style="margin-top:.6rem">Chystáte oslavu nebo firemní setkání? Řekněte nám termín a počet hostů a domluvíme se.</p></div>
+<table id="tbl"><caption style="position:absolute;clip-path:inset(50%)">Otevírací doba</caption><tbody></tbody></table></div></section>
+
+<section class="gal w"><h2>Jak to u nás vypadá</h2><div class="tac">Sem přijdou fotky vašeho baru</div><div class="tac">Pizza a jídlo</div><div class="tac">Večer u stolu</div></section>
+
+<section class="kon" id="kontakt"><div class="w in"><div><h2>Stavte se</h2><address><a class="tel" href="tel:+420573335994">573 335 994</a><a href="mailto:dodo.pub@seznam.cz">dodo.pub@seznam.cz</a><span>Dodo The Pub<br>Masarykovo nám. 70<br>768 61 Bystřice pod Hostýnem</span><a href="https://www.facebook.com/DodoPub">Najdete nás na Facebooku</a></address></div>
+<form id="f"><label>Jméno<input name="j" autocomplete="name" required></label><label>Telefon<input name="t" type="tel" autocomplete="tel" required></label><label>Zpráva<textarea id="msg" name="m" required></textarea></label><button class="btn">Odeslat</button><p id="ok" role="status" hidden></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Dodo The Pub</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const DNY=['Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'],OD=[13,10,10,10,10,10,13],DO=[20,22,22,22,22,26,26];
+const hod=h=>(h%24)+'.00';
+$('tbl').tBodies[0].innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr${new Date().getDay()===d?' class="dnes"':''}><td>${DNY[d]}</td><td>${hod(OD[d])} až ${hod(DO[d])}</td></tr>`).join('');
+(()=>{const n=new Date(),h=n.getHours()+n.getMinutes()/60,d=n.getDay(),v=(d+6)%7;const o=(h>=OD[d]&&h<DO[d])||h+24<DO[v];$('stav').classList.toggle('ano',o);
+$('stav').textContent=o?`Právě máme otevřeno, dnes do ${hod(h+24<DO[v]?DO[v]:DO[d])}`:h<OD[d]?`Dnes otevíráme v ${hod(OD[d])}`:`Zítra otevíráme v ${hod(OD[(d+1)%7])}`})();
+const M={'K pití':['Pilsner Urquell','Svijany','Birell','Míchaný nápoj','Káva Lavazza'],'K jídlu':['Pizza','Těstoviny','Tatarák','Kuřecí maso','Zapékané brambory','Dezert']},U={'Pilsner Urquell':2,'Pizza':1};
+for(const s in M){const b=document.createElement('div');b.className='sk';b.innerHTML=`<h3>${s}</h3><div></div>`;M[s].forEach(x=>{const t=document.createElement('button');t.textContent=x;t.onclick=()=>{U[x]=Math.min(15,(U[x]||0)+1);lis()};b.lastChild.append(t)});$('menu').append(b)}
+/* čárky tužkou, každá pátá přeškrtne čtyři */
+function car(n){let p='',x=0;for(let i=1;i<=n;i++){if(i%5===0){p+=`M${x-33} 21L${x+1} 6`;x+=10}else{p+=`M${x+2} ${3+i%3}L${x+(i%2)} 25`;x+=8}}return`<svg width="${x+6}" height="28" viewBox="0 0 ${x+6} 28" aria-hidden="true"><path d="${p}" stroke="#2E4A5E" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`}
+function lis(){const r=Object.keys(U).filter(k=>U[k]);$('radky').innerHTML=r.length?r.map(k=>`<li><span>${k} <b>${U[k]}×</b></span>${car(U[k])}<button class="m" data-k="${k}" aria-label="Ubrat ${k}">−</button></li>`).join(''):'<li style="display:block;border:0" class="pr">Zatím prázdno. Začněte třeba pivem.</li>'}
+$('radky').onclick=e=>{const k=e.target.dataset.k;if(k){U[k]--;lis()}};lis();
+$('lidi').innerHTML=[1,2,3,4,5,6,7,8,'více než 8'].map(n=>`<option${n===4?' selected':''}>${n}</option>`).join('');
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);{const z=new Date();$('den').min=iso(z);z.setDate(z.getDate()+((5-z.getDay()+7)%7||7));if(z.getMonth()===0&&z.getDate()===1)z.setDate(2);$('den').value=iso(z)}
+function cas(){const v=$('den').value,t=$('cas').value;if(!v||!t){$('hl').textContent='Vyberte den a čas.';return null}
+const d=new Date(v+'T12:00').getDay(),[a,b]=t.split(':'),h=+a+b/60,vc=(d+6)%7,ok=(h>=OD[d]&&h<DO[d])||h+24<DO[vc];
+const dt=new Date(v+'T12:00').toLocaleDateString('cs-CZ',{day:'numeric',month:'numeric'});
+$('hl').textContent=ok?`${DNY[d]} ${dt} v ${+a}.${b}, to máme otevřeno.`:`V tu dobu máme zavřeno. ${DNY[d]}: ${hod(OD[d])} až ${hod(DO[d])}.`;$('posl').disabled=!ok;$('posl').style.opacity=ok?1:.5;return ok&&`${DNY[d].toLowerCase()} ${dt} v ${+a}.${b}`}
+$('den').oninput=$('cas').oninput=cas;cas();
+$('posl').onclick=()=>{const c=cas();if(!c)return;const r=Object.keys(U).filter(k=>U[k]).map(k=>`${U[k]}× ${k}`).join(', ');$('msg').value=`Dobrý den, chtěli bychom si u vás rezervovat stůl: ${c}, počet osob: ${$('lidi').value}.`+(r?` Dáme si asi: ${r}.`:'');$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false;$('ok').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=dodo-the-pub&t='+Date.now();}catch(e){}})();</script>
+</body></html>
