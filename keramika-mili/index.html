@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Keramika Mili – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Ručně dělaná autorská keramika a kamenina z Bystřice pod Hostýnem: sovy, čerti, skřítci, kočky a další figurky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@700;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--smrk:#EDBB63;--smrk2:#D99F42;--hlina:#2B1B15;--petr:#0F5963;--led:#CBE6E8;--bila:#FCFDFB}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 1.2rem/1.6 "Alegreya Sans",sans-serif;color:var(--hlina);background:var(--bila)}
+h1,h2,h3{font-family:"Playpen Sans",cursive;font-weight:800;line-height:1.16;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.3vw,3.2rem)}h3{font-size:1.4rem}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #0a4bb0;outline-offset:3px}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--petr);color:#fff;text-align:center;padding:.45rem 1rem;font-size:1.02rem}
+.hero{background:repeating-linear-gradient(90deg,var(--smrk) 0 88px,#c98d34 88px 91px,#f1c475 91px 178px,#c98d34 178px 181px);overflow:hidden}
+nav{display:flex;align-items:center;gap:1.7rem;padding:1.1rem 0}nav b{font:800 1.6rem/1 "Playpen Sans";margin-right:auto}
+nav a{font-weight:700;text-decoration:none}nav a:not(.btn):hover{text-decoration:underline}
+.btn{background:var(--hlina);color:#fff;border:0;padding:.75rem 1.4rem;border-radius:22px 26px 20px 28px/26px 20px 28px 22px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.btn:hover{background:#4d352b}
+.uv{text-align:center;padding:2rem 0 1.4rem}h1{font-size:clamp(2.3rem,6vw,4.9rem);max-width:15ch;margin:0 auto .8rem}.uv p{max-width:52ch;margin:0 auto;font-size:1.3rem;font-weight:500}
+.pol{display:flex;justify-content:center;align-items:end;gap:clamp(0px,1.5vw,26px);padding:0 10px;height:clamp(170px,27vw,360px)}
+.pol svg{height:100%;min-width:0;flex:0 1 auto;margin-bottom:-6px;cursor:pointer}
+.pol svg:nth-child(even){height:84%}
+.prk{height:30px;background:linear-gradient(#8a5a22,#b97a32 30%,#6f4517);box-shadow:0 14px 18px #0004;position:relative}
+.dil{background:var(--petr);color:#fff;padding:5.5rem 0 5rem}
+.dil .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:center}
+.stul{background:var(--led);border-radius:46% 54% 6% 5%/38% 34% 5% 6%;padding:2rem 1rem 0;text-align:center}
+.stul svg{height:440px;max-width:100%;display:block;margin:auto}
+fieldset{border:0;padding:0;margin:1.5rem 0 0}legend{font-weight:700;margin-bottom:.5rem;padding:0}
+.vb{display:flex;flex-wrap:wrap;gap:.5rem}.vb button{background:transparent;border:2px solid #fff8;color:#fff;padding:.4rem 1rem;border-radius:18px 22px 16px 24px;cursor:pointer}
+.vb button:hover{border-color:#fff}.vb button[aria-pressed=true]{background:var(--smrk);border-color:var(--smrk);color:var(--hlina);font-weight:700}
+.dil input[type=range]{width:100%;accent-color:var(--smrk);height:34px}.dil :focus-visible{outline-color:#fff}
+.dil .btn{background:#fff;color:var(--hlina);margin-top:1.6rem}.dil .btn:hover{background:var(--led)}
+.pri{padding:5.5rem 0;display:grid;grid-template-columns:1.5fr 1fr;gap:4rem}
+.pri p{margin-top:1rem;font-size:1.3rem}
+.fak{border-left:6px dotted var(--smrk2);padding-left:1.8rem;align-self:center}.fak h3{margin-top:1.5rem}.fak h3:first-child{margin-top:0}.fak p{font-size:1.15rem;margin-top:.3rem}
+.co{background:var(--led);padding:5rem 0}.co ul{columns:3;column-gap:2.5rem;list-style:none;padding:0;margin-top:1.8rem}.co li{font:700 clamp(1.25rem,2.4vw,1.8rem)/1.75 "Playpen Sans"}
+.gal{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:26px;padding:5.5rem 0}
+.gal div{height:300px;display:grid;place-items:center;text-align:center;padding:1.4rem;font-weight:700;background:var(--led);border-radius:58% 42% 47% 53%/44% 52% 48% 56%}
+.gal div:nth-child(2){background:var(--smrk);border-radius:44% 56% 52% 48%/54% 44% 56% 46%}.gal div:nth-child(3){background:var(--hlina);color:#fff;border-radius:52% 48% 58% 42%/48% 56% 44% 52%}
+.kon{background:var(--smrk);padding:5rem 0}.kon .w{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem}
+.tel{font:800 clamp(1.9rem,4.2vw,3rem)/1.1 "Playpen Sans";display:block;margin:1.1rem 0 .7rem;text-decoration:none}
+form label{display:block;font-weight:700;margin-bottom:1rem}form input,form textarea{display:block;width:100%;border:2px solid var(--hlina);background:#fff;border-radius:14px 18px 12px 20px;padding:.65rem .9rem;margin-top:.25rem}
+footer{background:var(--hlina);color:#fff;padding:1.2rem 0}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:860px){nav a:not(.btn){display:none}.dil .w,.pri,.kon .w{grid-template-columns:minmax(0,1fr);gap:2.2rem}.co ul{columns:2}.stul svg{height:330px}.gal{grid-template-columns:1fr}.gal div{height:200px}.pol svg:nth-child(5){display:none}.dil,.pri{padding:3.6rem 0}nav b{font-size:1.4rem}}
+@media(max-width:420px){.co ul{columns:1}}
+@media(prefers-reduced-motion:no-preference){.pol svg{animation:sk .7s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i)*110ms)}@keyframes sk{from{transform:translateY(105%)}}.mrk{animation:mr .28s}@keyframes mr{50%{transform:scaleY(.05)}}.mrk,.oko{transform-box:fill-box;transform-origin:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Keramika Mili</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero"><nav class="w" aria-label="Hlavní"><b>Keramika Mili</b><a href="#dilna">Vymyslete figurku</a><a href="#pribeh">O mně</a><a href="#kontakt">Kontakt</a><a class="btn" href="tel:+420731453460">Zavolat</a></nav>
+<div class="w uv"><h1>Každý kousek má vlastní povahu</h1><p>Ručně dělám autorskou keramiku a kameninu v Bystřici pod Hostýnem. Sovy, čerty, skřítky, kočky a spoustu dalších.</p></div>
+<div class="pol" id="pol" aria-hidden="true"></div><div class="prk"></div></header>
+
+<section class="dil" id="dilna"><div class="w"><div class="stul"><svg id="fig" viewBox="0 0 300 380" role="img" aria-label="Náčrt vaší figurky"></svg></div>
+<div><h2>Vymyslete si svoji figurku</h2><p style="margin-top:.7rem">Poskládejte náčrt a pošlete mi ho jako nápad. Hotový kousek vždycky vypadá trochu jinak, protože ho tvaruji rukama.</p>
+<fieldset><legend>Kdo to bude</legend><div class="vb" id="vk"></div></fieldset><fieldset><legend>Co drží v tlapkách</legend><div class="vb" id="vd"></div></fieldset>
+<fieldset><legend><label for="st">Stínování</label></legend><input type="range" id="st" min="0" max="100" value="60" aria-describedby="sp"><span id="sp"></span></fieldset>
+<button class="btn" id="prenes">Poslat nápad</button></div></div></section>
+
+<section class="w pri" id="pribeh"><div><h2>K hlíně jsem se dostala v těžké chvíli a už u ní zůstala</h2><p>Od dětství mě bavily ruční práce. Pletla jsem, háčkovala, šila, drátkovala i pletla z pedigu. Základy keramiky mi dal kurz, ostatní jsem se naučila zkoušením a chybami.</p><p>Když jsem poprvé vytáhla z pece keramiku, která měla přírodní barvu a vypadala jako ze dřeva, věděla jsem, že tohle chci dělat. Dnes moje figurky zdobí zahrady u nás i v zahraničí a někteří zákazníci je sbírají.</p><p><b>Milena Hošťálková</b></p></div>
+<div class="fak"><h3>Regionální značka</h3><p>V roce 2019 získala Podhostýnská keramika MILI certifikát MORAVSKÁ BRÁNA regionální produkt.</p><h3>Toulavá kamera</h3><p>O mé keramice si můžete <a href="https://www.ceskatelevize.cz/porady/1126666764-toulava-kamera/218562221500011/video/607828" target="_blank" rel="noopener">pustit pořad na webu České televize</a>.</p><h3>Vysoká teplota</h3><p>Keramiku i kameninu pálím při vysokých teplotách a každý kus ručně zdobím a stínuji.</p></div></section>
+
+<section class="co"><div class="w"><h2>Kdo všechno bydlí v dílně</h2><ul><li>sovičky</li><li>andílci</li><li>skřítci</li><li>čerti</li><li>ježibaby</li><li>vážky</li><li>včelky</li><li>ptáčci</li><li>vodníčci</li><li>žáby</li><li>kočičky</li><li>ovečky</li><li>lampičky</li><li>kytičky</li></ul></div></section>
+<section class="w gal" aria-label="Fotografie"><div>Figurky do zahrady</div><div>Sem přijdou fotky vašich zakázek</div><div>Pohled do dílny</div></section>
+<section class="kon" id="kontakt"><div class="w"><div><h2>Ozvěte se mi</h2><a class="tel" href="tel:+420731453460">731 453 460</a><p><a href="mailto:keramikamili@seznam.cz">keramikamili@seznam.cz</a></p><p>Trávníky 323, Rychlov<br>768 61 Bystřice pod Hostýnem</p><p>IČO 65831217</p></div>
+<form id="f"><label>Jméno<input name="j" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="k" required></label><label>Zpráva<textarea id="msg" rows="5" required></textarea></label><button class="btn">Odeslat</button><p id="hot" role="status" style="margin-top:.8rem"></p></form></div></section>
+<footer><div class="w"><span>© 2026 Keramika Mili</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);let uid=0;
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+const T="M150 372H72Q50 372 54 330Q58 214 92 168H208Q242 214 246 330Q250 372 228 372Z";
+function fig(k,d,s){const u='c'+(++uid);let z=uid*17;const r=()=>{z=(z*16807+11)%2147483647;return (z%10000)/10000};for(let i=0;i<5;i++)r();
+const sv=mix('#D49A68','#A8693C',s),tm=mix('#8B5836','#2C1A13',s),st=mix('#6B4128','#170C08',s);
+let g=`<defs><radialGradient id="${u}g" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="${mix(sv,'#ffffff',.16)}"/><stop offset=".6" stop-color="${sv}"/><stop offset="1" stop-color="${tm}"/></radialGradient><linearGradient id="${u}b"><stop offset="0" stop-color="${tm}"/><stop offset=".4" stop-color="${mix(tm,sv,.45)}"/><stop offset="1" stop-color="${st}"/></linearGradient><clipPath id="${u}t"><path d="${T}"/></clipPath></defs>`;
+const H=`url(#${u}g)`,B=`url(#${u}b)`,sr=`stroke="${st}" stroke-width="3" stroke-linejoin="round"`;
+if(k=='cert')g+=`<path d="M236 330q52 4 44-46q-4-22-20-14" fill="none" stroke="${tm}" stroke-width="10" stroke-linecap="round"/><path d="M262 276l-18-10 6 24z" fill="${st}"/>`;
+if(k=='kocka')g+=`<path d="M238 350q54-10 38-74q-8-26-22-10" fill="none" stroke="${tm}" stroke-width="17" stroke-linecap="round"/>`;
+g+=`<path d="${T}" fill="${B}" ${sr}/>`;
+g+=`<g clip-path="url(#${u}t)">`;if(k!='skritek')for(let y=186;y<360;y+=k=='ovce'?21:12)for(let x=66;x<236;x+=k=='ovce'?21:11){const w=(y-168)/200*22;if(x<88-w||x>212+w)continue;const X=x+r()*8-4,Y=y+r()*8;
+g+=k=='ovce'?`<path d="M${X} ${Y}q9-12 14-1q2 12-8 11q-9-3-3-9" fill="none" stroke="${mix(sv,'#fff3df',.35)}" stroke-width="4" stroke-linecap="round"/>`:k=='sova'?(r()<.55?`<path d="M${X-7} ${Y}q7 15 14 0" fill="none" stroke="${r()>.5?sv:st}" stroke-width="3"/>`:''):`<path d="M${X} ${Y}q${r()*6-3} 8 ${r()*8-4} ${13+r()*8}" fill="none" stroke="${r()>.45?mix(sv,tm,.3):st}" stroke-width="3" stroke-linecap="round"/>`}
+else{g+=`<path d="M70 240h160M62 290h176" stroke="${st}" stroke-width="3" stroke-dasharray="9 7"/><path d="M116 256h28v24h-28zM166 304h26v26h-26z" fill="${sv}" stroke="${st}" stroke-width="2.500" stroke-dasharray="4 3"/>`}
+g+='</g>';g+=`<ellipse cx="108" cy="368" rx="30" ry="11" fill="${sv}" ${sr}/><ellipse cx="192" cy="368" rx="30" ry="11" fill="${sv}" ${sr}/>`;
+// hlava
+if(k=='kocka')g+=`<path d="M84 92L78 22l50 36zM216 92l6-70-50 36z" fill="${H}" ${sr}/><path d="M92 74l-5-34 26 20zM208 74l5-34-26 20z" fill="${st}"/>`;
+if(k=='cert')g+=`<path d="M108 62Q74 48 84 8q22 14 44 42zM192 62q34-14 24-54q-22 14-44 42z" fill="${sv}" ${sr}/><path d="M86 28l16-3M92 42l18-7M214 28l-16-3M208 42l-18-7" stroke="${st}" stroke-width="3"/><path d="M74 104L42 92q4 30 34 36zM226 104l32-12q-4 30-34 36z" fill="${H}" ${sr}/>`;
+if(k=='ovce')g+=`<path d="M78 104Q36 96 36 124q18 16 46 6zM222 104q42-8 42 20q-18 16-46 6z" fill="${tm}" ${sr}/>`;
+if(k=='sova')g+=`<path d="M84 84Q70 52 74 26q30 14 48 36zM216 84q14-32 10-58q-30 14-48 36z" fill="${tm}" ${sr}/>`;
+if(k=='skritek')g+=`<path d="M78 118L44 104q6 32 36 34zM222 118l34-14q-6 32-36 34z" fill="${H}" ${sr}/>`;
+g+=`<path d="M150 44Q228 46 226 122Q222 192 150 194Q78 192 74 122Q72 46 150 44Z" fill="${H}" ${sr}/>`;
+if(k=='skritek')g+=`<path d="M70 92Q110 74 150 8q14-14 26-2q-14 6-12 18q26 48 68 68q-80 26-162 0z" fill="${tm}" ${sr}/><path d="M92 86q56 14 116 0" fill="none" stroke="${sv}" stroke-width="4" stroke-dasharray="8 6"/>`;
+if(k=='ovce')for(let i=0;i<9;i++)g+=`<circle cx="${92+i*14.500}" cy="${66-Math.sin(i/8*3.14)*24}" r="14" fill="${mix(sv,'#fff3df',.35)}" stroke="${st}" stroke-width="2.500"/>`;
+const ey=k=='skritek'?122:110;[116,184].forEach((x,i)=>{const R=k=='sova'?31:23+(i?0:3);g+=`<circle cx="${x}" cy="${ey}" r="${R}" fill="${mix(sv,'#ffffff',.25)}" ${sr}/><g class="oko"><circle cx="${x}" cy="${ey}" r="${R*.64}" fill="#fffaf0"/><circle class="zor" data-x="${x}" data-y="${ey}" data-r="${R*.26}" cx="${x}" cy="${ey}" r="${R*.36}" fill="#120a07"/></g>`});
+if(k=='sova')g+=`<path d="M138 128h24l-12 30z" fill="${tm}" ${sr}/>`;
+if(k=='kocka')g+=`<path d="M140 138h20l-10 11z" fill="${st}"/><path d="M150 149q-4 15-18 10M150 149q4 15 18 10M98 146l-46-8M98 154l-46 6M202 146l46-8M202 154l46 6" fill="none" stroke="${st}" stroke-width="3" stroke-linecap="round"/>`;
+if(k=='cert')g+=`<ellipse cx="150" cy="145" rx="19" ry="12" fill="${sv}" ${sr}/><circle cx="143" cy="145" r="3.500" fill="${st}"/><circle cx="157" cy="145" r="3.500" fill="${st}"/><path d="M116 162q34 24 68 0" fill="none" ${sr}/><path d="M150 173q0 22 10 20q10-2 4-23z" fill="#B23A2B" stroke="${st}" stroke-width="2"/>`;
+if(k=='ovce')g+=`<path d="M140 142q10 9 20 0M150 147v10M132 162q18 12 36 0" fill="none" ${sr} stroke-linecap="round"/>`;
+if(k=='skritek')g+=`<circle cx="150" cy="142" r="15" fill="${sv}" ${sr}/><path d="M112 162q38 28 76 0" fill="none" ${sr}/><path d="M138 172h10v10h-10z" fill="#fffaf0" stroke="${st}" stroke-width="2"/>`;
+// předmět a tlapky
+const my=k=='sova'?0:0;
+if(d=='srdce')g+=`<path d="M150 296q-44-28-34-54q14-22 34 0q20-22 34 0q10 26-34 54z" fill="#B23A2B" ${sr}/>`;
+if(d=='lucerna')g+=`<path d="M124 236h52v66h-52z" fill="#FFD36B" ${sr}/><path d="M118 236l32-22 32 22zM116 302h68v10h-68z" fill="${st}"/><path d="M150 236v66M124 268h52" stroke="${st}" stroke-width="4"/>`;
+if(d=='kvet')g+=`<path d="M150 312v-50" stroke="#4E7A3A" stroke-width="7"/>${[0,60,120,180,240,300].map(a=>`<ellipse cx="150" cy="226" rx="10" ry="17" fill="#fffaf0" stroke="${st}" stroke-width="2.500" transform="rotate(${a} 150 246)"/>`).join('')}<circle cx="150" cy="246" r="11" fill="#EDBB63" stroke="${st}" stroke-width="2.500"/>`;
+if(d=='cedule')g+=`<path d="M98 240h104v50H98z" fill="#EDBB63" ${sr}/><text x="150" y="273" text-anchor="middle" font-family="Playpen Sans" font-size="24" font-weight="700" fill="#2B1B15">Vítejte</text>`;
+const tx=d=='cedule'?50:d=='kvet'?14:32;
+g+=`<path d="M86 208q-20 50 ${64-tx-4} 62M214 208q20 50 ${-(64-tx-4)} 62" fill="none" stroke="${st}" stroke-width="25" stroke-linecap="round"/><path d="M86 208q-20 50 ${64-tx-4} 62M214 208q20 50 ${-(64-tx-4)} 62" fill="none" stroke="${mix(tm,sv,.45)}" stroke-width="19" stroke-linecap="round"/>`;
+return g}
+const K={sova:['Sova','sovu'],kocka:['Kočka','kočku'],cert:['Čert','čerta'],skritek:['Skřítek','skřítka'],ovce:['Ovečka','ovečku']},D={srdce:['Srdíčko','se srdíčkem'],lucerna:['Lucerna','s lucernou'],kvet:['Kytička','s kytičkou'],cedule:['Cedulka','s cedulkou Vítejte'],nic:['Nic','']};
+let k='cert',d='srdce';
+$('pol').innerHTML=[['sova','',.75],['skritek','lucerna',.45],['cert','srdce',.65],['kocka','',.55],['ovce','kvet',.35]].map((a,i)=>`<svg viewBox="0 0 300 380" style="--i:${i}">${fig(...a)}</svg>`).join('');
+const vb=(id,O,a)=>$(id).innerHTML=Object.entries(O).map(([x,v])=>`<button data-k="${x}" aria-pressed="${x==a}">${v[0]}</button>`).join('');
+const sn=()=>{const s=+$('st').value;return s<34?'světlé':s<67?'střední':'tmavé'};
+function kr(){uid=900;$('fig').innerHTML=fig(k,d,$('st').value/100);$('sp').textContent=sn();document.querySelectorAll('#vk button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));document.querySelectorAll('#vd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==d))}
+vb('vk',K,k);vb('vd',D,d);kr();
+$('vk').onclick=e=>{if(e.target.dataset.k){k=e.target.dataset.k;kr()}};$('vd').onclick=e=>{if(e.target.dataset.k){d=e.target.dataset.k;kr()}};$('st').oninput=kr;
+addEventListener('pointermove',e=>{document.querySelectorAll('.zor').forEach(z=>{const s=z.ownerSVGElement,b=s.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;const m=s.getScreenCTM(),x=+z.dataset.x,y=+z.dataset.y,dx=e.clientX-(m.a*x+m.e),dy=e.clientY-(m.d*y+m.f),l=Math.hypot(dx,dy)||1,r=+z.dataset.r*Math.min(1,l/90);z.setAttribute('cx',x+dx/l*r);z.setAttribute('cy',y+dy/l*r)})});
+$('pol').onclick=e=>{const s=e.target.closest('svg');if(s)s.querySelectorAll('.oko').forEach(o=>{o.classList.remove('mrk');o.getBoundingClientRect();o.classList.add('mrk')})};
+$('prenes').onclick=()=>{$('msg').value=`Dobrý den, líbila by se mi figurka na přání: ${[K[k][0].toLowerCase(),D[d][1]].filter(Boolean).join(' ')}, stínování ${sn()}. Přibližná výška: `;$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('hot').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=keramika-mili&t='+Date.now();}catch(e){}})();</script>
+</body></html>

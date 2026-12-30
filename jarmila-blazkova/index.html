@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jarmila Blažková – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Autodíly, autopotahy, autokosmetika, autoservis a pneuservis v Bystřici pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Niramit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--deska:#9ED8C6;--dira:#6DB5A0;--ink:#1C2440;--raj:#D93A2B;--bila:#fff;--led:#EEF7F4;--slon:#F7D9D2}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 1.08rem/1.55 Niramit,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Racing Sans One",sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4.2vw,3.2rem)}
+a{color:inherit}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{width:min(1240px,100% - 36px);margin-inline:auto}
+.navrh{background:var(--raj);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.93rem}
+.top{position:sticky;top:0;background:#fff;z-index:5;border-bottom:4px solid var(--ink)}
+.top .w{display:flex;align-items:center;gap:1.4rem;padding:.7rem 0}
+.logo{font:400 1.5rem/1 "Racing Sans One";text-decoration:none;margin-right:auto}
+.top a.o{font-weight:600;text-decoration:none}.top a.o:hover{text-decoration:underline}
+.btn{background:var(--ink);color:#fff;border:0;padding:.75rem 1.3rem;font-weight:700;text-decoration:none;cursor:pointer;display:inline-block;transform:skewX(-10deg)}
+.btn>span{display:inline-block;transform:skewX(10deg)}.btn:hover{background:#36426d}
+.btn.r{background:var(--raj)}.btn.r:hover{background:#b72b1e}
+.deska{background:radial-gradient(circle at 15px 15px,var(--dira) 4px,transparent 4.6px) 0 0/30px 30px var(--deska);padding:3rem 0 3.4rem}
+.deska .w{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:2.4rem;align-items:start}
+.cedule{background:#fff;padding:1.4rem 1.8rem 1.6rem;display:inline-block;max-width:760px;margin-bottom:1.8rem;border:4px solid var(--ink);position:relative}
+.cedule:before,.cedule:after{content:"";position:absolute;top:10px;width:12px;height:12px;border-radius:50%;background:var(--ink)}.cedule:before{left:10px}.cedule:after{right:10px}
+h1{font-size:clamp(2.1rem,5.2vw,4.3rem);margin:.4rem 0 .6rem}
+.veci{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 14px}
+.vec{background:none;border:0;cursor:pointer;padding:0 0 .3rem;text-align:center;font-weight:700;position:relative;line-height:1.2}
+.vec svg{width:100%;height:128px;display:block;transform-origin:50% 8px;transition:transform .2s;filter:drop-shadow(3px 5px 0 #1c244038)}
+.vec:hover svg{transform:rotate(-4deg)}
+.vec span{display:inline-block;background:#fff;padding:.2rem .6rem}
+.vec[aria-pressed=true] span{background:var(--raj);color:#fff}
+.vec[aria-pressed=true] svg{transform:translateY(-6px)}
+.vec[aria-pressed=true]:after{content:"✓";position:absolute;right:16%;top:6px;background:var(--raj);color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px}
+.sez{background:#fff;padding:1.4rem 1.4rem 1.6rem;position:sticky;top:96px;background-image:linear-gradient(#cfdcea 1px,transparent 1px);background-size:100% 2rem;background-position:0 4.1rem;line-height:2rem;box-shadow:6px 8px 0 #1c244030}
+.sez h2{font-size:1.6rem;line-height:2rem;margin-bottom:.7rem}
+.sez ul{list-style:none;padding:0;min-height:8rem}.sez li{display:flex;justify-content:space-between}.sez li button{border:0;background:none;cursor:pointer;color:var(--raj);font-weight:700;padding:0 .6rem}
+.sez label{display:block;font-weight:600}.sez input{width:100%;border:0;border-bottom:2px solid var(--ink);background:#fff;line-height:1.6rem;padding:.2rem 0;margin-bottom:.8rem}
+.dilna{padding:5rem 0;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.dilna svg{width:100%}
+.dilna p{margin-top:1rem}
+.radky{border-top:4px solid var(--ink)}
+.radky div{display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid #9aa5b8;align-items:baseline}
+.radky h3{font-size:1.6rem}
+.hodiny{background:var(--ink);color:#fff;padding:4.5rem 0;margin-top:5rem}
+.hodiny .w{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem}
+#stav{font-size:1.3rem;margin-top:1rem;font-weight:700;color:var(--deska)}
+.hodiny table{border-collapse:collapse;width:100%}.hodiny td{padding:.65rem .8rem;border-bottom:1px solid #ffffff33}.hodiny tr.d td{background:var(--deska);color:var(--ink);font-weight:700}.hodiny td+td{text-align:right}
+.gal{display:flex;gap:16px;padding:5rem 0}
+.gal div{flex:1;height:250px;background:var(--led);transform:skewX(-10deg);display:grid;place-items:center;border-left:10px solid var(--raj);overflow:hidden}
+.gal div:nth-child(2){flex:1.8;background:var(--deska);border-color:var(--ink)}.gal div:nth-child(3){background:var(--slon)}
+.gal span{transform:skewX(10deg);font-weight:700;text-align:center;padding:0 1.8rem}
+.kon{background:var(--deska);padding:4.8rem 0}.kon .w{display:grid;grid-template-columns:1.2fr 1fr;gap:3.5rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}form label{font-weight:700}form .c{grid-column:1/-1}
+form input,form textarea{display:block;width:100%;border:3px solid var(--ink);background:#fff;padding:.7rem;margin-top:.25rem}
+.tel{font:400 clamp(2.1rem,4.4vw,3.3rem)/1 "Racing Sans One";display:block;margin:1rem 0;text-decoration:none}
+footer{padding:1.3rem 0}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:920px){.deska .w,.dilna,.hodiny .w,.kon .w{grid-template-columns:minmax(0,1fr);gap:2rem}.sez{position:static}.top a.o{display:none}.veci{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.veci{grid-template-columns:1fr 1fr}.radky div{grid-template-columns:1fr;gap:.2rem}form{grid-template-columns:1fr}.gal{flex-direction:column}.gal div{flex:none!important;height:150px;transform:none}.gal span{transform:none}.logo{font-size:1.2rem}.cedule{padding:1.6rem 1.2rem 1.3rem}}
+@media(prefers-reduced-motion:no-preference){.veci .vec svg{animation:hou 1.3s ease-out backwards;animation-delay:calc(var(--i)*60ms)}@keyframes hou{0%{transform:translateY(-30px) rotate(12deg);opacity:0}35%{transform:rotate(-9deg);opacity:1}65%{transform:rotate(5deg)}100%{transform:none}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Jarmila Blažková</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="top"><div class="w"><a class="logo" href="#">Jarmila Blažková</a><a class="o" href="#dilna">Servis a pneu</a><a class="o" href="#hodiny">Provozní doba</a><a class="o" href="#kontakt">Kontakt</a><a class="btn" href="tel:+420603508042"><span>Zavolat</span></a></div></header>
+<main>
+<section class="deska"><div class="w"><div>
+<div class="cedule"><h1>Díly do auta koupíte i necháte namontovat</h1><p>Autodíly, autopotahy, autokosmetika a doplňky. K tomu autoservis a pneuservis na jednom místě v Bystřici pod Hostýnem.</p></div>
+<div class="veci" id="veci"></div><p style="background:#fff;display:inline-block;padding:.2rem .7rem;margin-top:1.4rem">Na stěně je jen pár příkladů. Zeptejte se i na jiné díly.</p></div>
+<aside class="sez" aria-labelledby="sh"><h2 id="sh">Co potřebuju</h2><ul id="list" aria-live="polite"></ul>
+<label for="auto">Jaké máte auto?</label><input id="auto" placeholder="značka, model, rok"><button class="btn r" id="prenes"><span>Zeptat se na dostupnost</span></button></aside></div></section>
+
+<section class="w dilna" id="dilna"><svg viewBox="0 0 560 360" role="img" aria-label="Auto na zvedáku v dílně"><path d="M0 330h560" stroke="#1C2440" stroke-width="6"/><path d="M60 330V40h26v290M474 330V40h26v290" fill="#D93A2B"/><path d="M86 214h90v14H86zM384 214h90v14h-90z" fill="#1C2440"/><path d="M118 196c0-34 12-46 46-52l44-8c24-34 46-48 86-48h48c34 0 54 16 74 48 24 4 34 16 34 40v20c0 8-6 12-14 12H130c-8 0-12-4-12-12z" fill="#9ED8C6"/><path d="M226 136c18-24 34-32 62-32h14v32zM316 104h28c22 0 36 10 50 32h-78z" fill="#1C2440"/><path d="M118 186h20v12h-20zM434 164h16v16h-16z" fill="#D93A2B"/><g fill="#1C2440"><circle cx="186" cy="212" r="34"/><circle cx="390" cy="212" r="34"/></g><g fill="#fff"><circle cx="186" cy="212" r="18"/><circle cx="390" cy="212" r="18"/></g><g fill="#1C2440"><circle cx="186" cy="212" r="6"/><circle cx="390" cy="212" r="6"/></g><path d="M236 330v-34h108v34zM250 296v-14h50v14z" fill="#1C2440"/><path d="M256 306h68M256 318h68" stroke="#9ED8C6" stroke-width="4"/></svg>
+<div><h2>Koupíte u pultu, vyměníme v dílně</h2><p>Když si na výměnu netroufáte sami, předáte nám auto rovnou. Provozujeme autoservis i pneuservis, takže díl nemusíte vozit jinam.</p><p>Nevíte přesně, který díl potřebujete? Zavolejte a připravte si velký technický průkaz. Podle něj se hledá nejsnáz.</p></div></section>
+<section class="w radky" aria-label="Co u nás pořídíte"><div><h3>Autodíly</h3><p>Náhradní díly pro opravu nebo běžnou údržbu.</p></div><div><h3>Autopotahy</h3><p>Ochrana sedaček, nebo nový vzhled pro ty starší.</p></div><div><h3>Autokosmetika</h3><p>Přípravky na mytí a péči o lak, plasty i interiér.</p></div><div><h3>Autodoplňky</h3><p>Drobnosti, které se v autě hodí.</p></div><div><h3>Autoservis a pneuservis</h3><p>Opravy a péče o pneumatiky přímo u nás.</p></div></section>
+
+<section class="hodiny" id="hodiny"><div class="w"><div><h2>Kdy máme otevřeno</h2><p id="stav" role="status"></p><p style="margin-top:1rem">O svátcích se provozní doba může lišit, raději předem zavolejte.</p></div><table><tbody id="tab"></tbody></table></div></section>
+<section class="w gal" aria-label="Fotografie"><div><span>Prodejna</span></div><div><span>Sem přijdou fotky vašich zakázek</span></div><div><span>Dílna</span></div></section>
+<section class="kon" id="kontakt"><div class="w"><form id="f"><h2 class="c">Napište, co sháníte</h2><label>Jméno<input name="j" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="k" required></label><label class="c">Zpráva<textarea id="msg" rows="6" required></textarea></label><div class="c"><button class="btn"><span>Odeslat dotaz</span></button><p id="hot" role="status" style="margin-top:.8rem;font-weight:600"></p></div></form>
+<div><h2>Nebo se stavte</h2><a class="tel" href="tel:+420603508042">603 508 042</a><p><a href="mailto:pneublazek@seznam.cz">pneublazek@seznam.cz</a></p><p>Dolní 53<br>768 61 Bystřice pod Hostýnem</p><p>IČO 46299700</p></div></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Jarmila Blažková</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),I='#1C2440',R='#D93A2B',B='#fff',S='#C9D3E0';
+const hak=`<path d="M60 0v14" stroke="${I}" stroke-width="4"/>`;
+const V=[
+['pneumatiky','Pneumatiky',`<circle cx="60" cy="66" r="52" fill="${I}"/><circle cx="60" cy="66" r="31" fill="${S}"/><circle cx="60" cy="66" r="10" fill="${I}"/>${[0,72,144,216,288].map(a=>`<path d="M57 40h6v18h-6z" fill="${I}" transform="rotate(${a} 60 66)"/>`).join('')}<circle cx="60" cy="66" r="44" fill="none" stroke="#4a5578" stroke-width="3" stroke-dasharray="6 5"/>`],
+['stěrače','Stěrače',`${hak}<path d="M56 12h8l4 60h-16z" fill="${I}"/><path d="M14 94Q60 62 106 94" fill="none" stroke="${I}" stroke-width="7"/><path d="M12 102Q60 70 108 102" fill="none" stroke="${R}" stroke-width="6"/>`],
+['brzdové destičky','Brzdové destičky',`${hak}<path d="M18 24q42-24 84 0l-6 34q-36-16-72 0z" fill="${R}"/><path d="M26 30q34-16 68 0l-4 20q-30-12-60 0z" fill="${I}"/><path d="M18 74q42-24 84 0l-6 34q-36-16-72 0z" fill="${R}"/><path d="M26 80q34-16 68 0l-4 20q-30-12-60 0z" fill="${I}"/>`],
+['autobaterie','Autobaterie',`<path d="M12 34h96v76H12z" fill="${I}"/><path d="M12 34h96v18H12z" fill="${R}"/><path d="M24 20h18v14H24zM78 20h18v14H78z" fill="${S}"/><path d="M26 74h16M80 74h16M88 66v16" stroke="#fff" stroke-width="5"/>`],
+['autopotahy','Autopotahy',`<rect x="42" y="6" width="36" height="24" rx="9" fill="${R}"/><path d="M52 30h4v8h-4zM64 30h4v8h-4z" fill="${I}"/><path d="M32 48q0-12 14-12h28q14 0 14 12l4 40H28z" fill="${R}"/><path d="M46 40h28v48H46z" fill="${B}"/><path d="M53 40v48M60 40v48M67 40v48" stroke="${I}" stroke-width="2.500"/><rect x="20" y="86" width="80" height="26" rx="11" fill="${I}"/><path d="M46 86h28v26H46z" fill="${B}"/>`],
+['autokosmetika','Autokosmetika',`<path d="M42 44h36q8 8 8 22v44H34V66q0-14 8-22z" fill="${B}"/><path d="M34 70h52v26H34z" fill="${R}"/><path d="M52 30h16v14H52zM40 14h36v16H46z" fill="${I}"/><path d="M40 14l-14 4v8l14-2z" fill="${I}"/><path d="M12 14h6M10 22h8M12 30h6" stroke="${B}" stroke-width="4"/>`],
+['motorový olej','Motorový olej',`<path d="M26 40l14-16h36l18 18v68H26z" fill="${I}"/><path d="M46 10h22v14H46z" fill="${R}"/><path d="M78 34l12 12v26H78z" fill="#9ED8C6"/><path d="M52 56q16 20 16 30a16 16 0 0 1-32 0q0-10 16-30z" fill="#F2B632"/>`],
+['žárovky','Žárovky',`${hak}<circle cx="60" cy="48" r="34" fill="#FBE08A"/><path d="M46 78h28v24H46z" fill="${S}"/><path d="M46 84h28M46 92h28" stroke="${I}" stroke-width="3"/><path d="M50 78V54l10 8 10-8v24" fill="none" stroke="${I}" stroke-width="4"/><path d="M52 102h16v8H52z" fill="${I}"/>`]];
+let vyb=new Set();
+$('veci').innerHTML=V.map((v,i)=>`<button class="vec" style="--i:${i}" data-i="${i}" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true">${v[2]}</svg><span>${v[1]}</span></button>`).join('');
+function sez(){$('list').innerHTML=vyb.size?[...vyb].map(i=>`<li>${V[i][1]}<button data-i="${i}" aria-label="Odebrat ${V[i][1]}">✕</button></li>`).join(''):'<li>Klikněte na věc na stěně a připíše se sem.</li>';document.querySelectorAll('.vec').forEach(b=>b.setAttribute('aria-pressed',vyb.has(+b.dataset.i)))}
+$('veci').onclick=e=>{const b=e.target.closest('.vec');if(!b)return;const i=+b.dataset.i;vyb.has(i)?vyb.delete(i):vyb.add(i);sez()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){vyb.delete(+b.dataset.i);sez()}};
+$('prenes').onclick=()=>{const a=$('auto').value.trim();$('msg').value=`Dobrý den, sháním ${vyb.size?[...vyb].map(i=>V[i][0]).join(', '):'díl do auta'}${a?` pro auto ${a}`:''}. Máte skladem, nebo by šlo objednat? Děkuji.`;$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('hot').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+const H={1:[[510,720],[780,960]],2:[[510,720],[780,960]],3:[[510,720],[780,960]],4:[[480,720],[780,960]],5:[[510,720],[780,960]],6:[[540,660]],0:[]},N=['Neděle','Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'],t=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const p=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'})),den=p.getDay(),mi=p.getHours()*60+p.getMinutes();
+$('tab').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d==den?'d':''}"><td>${N[d]}</td><td>${H[d].map(x=>t(x[0])+' až '+t(x[1])).join(', ')||'zavřeno'}</td></tr>`).join('');
+const ted=H[den].find(x=>mi>=x[0]&&mi<x[1]),pak=H[den].find(x=>mi<x[0]);
+$('stav').textContent=ted?`Teď máme obvykle otevřeno, do ${t(ted[1])}.`:pak?`Dnes obvykle otevíráme v ${t(pak[0])}.`:'Dnes už máme obvykle zavřeno.';
+sez();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=jarmila-blazkova&t='+Date.now();}catch(e){}})();</script>
+</body></html>

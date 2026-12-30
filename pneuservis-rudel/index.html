@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pneuservis Rudel – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Pneuservis a autoservis pro osobní i nákladní auta, motocykly, autobusy a traktory v Bystřici pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--noc:#1B1F33;--cer:#CB2733;--svet:#EDEFF6;--zlu:#FFCE3A;--asf:#5D6478;--tra:#A9C99A}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 1rem/1.65 Prompt,sans-serif;color:var(--noc);background:var(--svet)}
+h1,h2,h3{font-family:Teko,sans-serif;font-weight:700;line-height:.95;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(2.5rem,5.6vw,4.4rem)}h3{font-size:2rem}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--noc);outline-offset:0}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--zlu);text-align:center;padding:.5rem 1rem;font-size:.9rem}
+.hero{background:var(--cer);color:#fff}
+nav{display:flex;align-items:center;gap:1.8rem;padding:1rem 0}
+.znak{display:flex;gap:.7rem;align-items:center;margin-right:auto;font:700 1.9rem/.9 Teko;text-transform:uppercase;text-decoration:none}
+nav a{text-decoration:none;font-weight:600}nav a.o:hover{text-decoration:underline}
+.btn{background:var(--noc);color:#fff;border:0;padding:.8rem 1.4rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}.btn:hover{background:#343b5e}
+h1{font-size:clamp(3.4rem,9.2vw,7.8rem);line-height:1.02;padding:1.6rem 0 1rem}
+h1 span{display:block}h1 span+span{margin-left:.9em}@media(min-width:901px){h1 span{white-space:nowrap}}
+.pod{display:flex;justify-content:space-between;gap:2rem;align-items:end;padding-bottom:1.4rem;flex-wrap:wrap}.pod p{max-width:52ch}
+.volba{display:grid;grid-template-columns:repeat(5,1fr);background:var(--noc)}
+.volba button{background:none;border:0;border-right:1px solid #ffffff2e;color:#fff;padding:1rem .4rem .9rem;font:700 1.55rem/1 Teko;text-transform:uppercase;cursor:pointer}
+.volba button:hover{background:#2d3352}.volba button[aria-pressed=true]{background:var(--zlu);color:var(--noc)}
+.volba :focus-visible{outline-color:var(--zlu);outline-offset:-5px;box-shadow:none}
+.mapa{position:relative;background:var(--tra);overflow:hidden}
+.mapa svg{width:100%;display:block;height:min(62vh,600px);min-height:460px}
+.karta{position:absolute;right:max(20px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:360px;background:#fff;padding:1.5rem 1.6rem 1.7rem;border-top:10px solid var(--cer)}
+.karta h2{font-size:2.3rem}.karta .vj{font-weight:600;margin:.5rem 0 .8rem}.karta ul{padding-left:1.2rem;margin-bottom:1.1rem}
+.sl{padding:5.5rem 0}.sl .hl{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:end;margin-bottom:2.4rem}
+.sl ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 0}
+.sl li{font:500 clamp(1.8rem,3.9vw,3.2rem)/1.05 Teko;text-transform:uppercase;margin:.15rem 1.8rem .15rem 0;padding-left:.8rem;border-left:6px solid var(--cer)}
+.o{ }.onas{background:var(--noc);color:#fff}.onas .w{display:grid;grid-template-columns:auto 1fr;gap:4rem;align-items:center;padding:4.5rem 0}
+.onas svg{width:300px}.onas p{margin-top:1rem;font-size:1.12rem;max-width:56ch}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;padding:5rem 0}
+.gal div{aspect-ratio:1;border-radius:50%;border:clamp(24px,3.4vw,46px) solid var(--noc);display:grid;place-items:center;text-align:center;padding:1rem;background:#fff;font-weight:600;outline:4px dashed var(--asf);outline-offset:-14px}
+.kon{background:var(--zlu);padding:4.8rem 0}.kon .w{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.tel{font:700 clamp(3rem,6vw,4.6rem)/.9 Teko;display:block;text-decoration:none;margin-top:.8rem}
+.vjz{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.6rem}.vjz div{border-left:5px solid var(--noc);padding-left:.9rem}
+form label{display:block;font-weight:600;margin-bottom:1rem}form input,form textarea{display:block;width:100%;border:0;background:#fff;padding:.8rem;margin-top:.25rem}
+footer{background:var(--noc);color:#fff;padding:1.2rem 0;font-size:.92rem}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:900px){nav a.o{display:none}.karta{position:static;transform:none;width:auto}.mapa svg{height:auto;min-height:0;aspect-ratio:1/1}.sl .hl,.onas .w,.kon .w{grid-template-columns:minmax(0,1fr);gap:1.8rem}.onas svg{width:190px}.volba button{font-size:1.15rem;padding:.9rem .1rem}.gal{gap:1.4rem;grid-template-columns:1fr 1fr}.gal div{font-size:.85rem}.gal div:first-child{grid-column:1/-1;width:min(320px,100%);margin:auto}h1 span+span{margin-left:0}.znak{font-size:1.5rem}.sl{padding:3.6rem 0}}
+@media(max-width:480px){.volba{grid-template-columns:repeat(6,1fr)}.volba button{grid-column:span 2;border-bottom:1px solid #ffffff2e}.volba button:nth-child(n+4){grid-column:span 3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Pneuservis Rudel</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero"><div class="w"><nav aria-label="Hlavní"><a class="znak" href="#"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="18" fill="none" stroke="#fff" stroke-width="9"/><circle cx="23" cy="23" r="22" fill="none" stroke="#CB2733" stroke-width="3" stroke-dasharray="4 5"/><circle cx="23" cy="23" r="5" fill="#fff"/></svg>Pneuservis Rudel</a><a class="o" href="#sluzby">Služby</a><a class="o" href="#onas">O nás</a><a class="o" href="#kontakt">Kontakt</a><a class="btn" href="tel:+420776355466">Zavolat</a></nav>
+<h1><span>Nemožné na počkání,</span><span>zázraky do tří dnů</span></h1>
+<div class="pod"><p>Pneuservis a autoservis v Bystřici pod Hostýnem. Vyberte, čím přijedete, a ukážeme vám správný vjezd.</p><p><b>Pondělí až pátek</b> 7:30 až 12:00, 13:00 až 16:30</p></div></div>
+<div class="volba" id="volba" role="group" aria-label="Čím přijedete"></div></header>
+<section class="mapa" aria-label="Kudy k nám"><svg id="mapa" viewBox="0 0 1366 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schéma vjezdů do servisu">
+<g id="podklad"></g><g id="vuz"></g><g id="strecha"></g></svg>
+<div class="karta" aria-live="polite"><h2 id="kn"></h2><p class="vj" id="kv"></p><ul id="ks"></ul><button class="btn" id="prenes">Objednat se</button></div></section>
+
+<section class="w sl" id="sluzby"><div class="hl"><h2>Co na autě spravíme</h2><p>Poradíme, opravíme, nebo doporučíme, jak dál. Od pneumatik a kol až po motor.</p></div>
+<ul><li>Prodej a montáž pneumatik</li><li>Výměna oleje</li><li>Brzdové destičky</li><li>Tlumiče a silentbloky</li><li>Počítačová diagnostika</li><li>Převodovka a řazení</li><li>Rozvodový řemen</li><li>Nápravy a osy</li><li>Posilovač řízení</li><li>Turbodmychadlo</li><li>Test motoru</li></ul></section>
+
+<section class="onas" id="onas"><div class="w"><svg viewBox="0 0 300 300" aria-hidden="true" id="kolo"><g><circle cx="150" cy="150" r="140" fill="#0e1120"/><circle cx="150" cy="150" r="143" fill="none" stroke="#5D6478" stroke-width="10" stroke-dasharray="14 9"/><circle cx="150" cy="150" r="88" fill="#CB2733"/><circle cx="150" cy="150" r="76" fill="#1B1F33"/><g fill="#CB2733"><path id="pp" d="M138 72h24l-6 78h-12z"/><use href="#pp" transform="rotate(60 150 150)"/><use href="#pp" transform="rotate(120 150 150)"/><use href="#pp" transform="rotate(180 150 150)"/><use href="#pp" transform="rotate(240 150 150)"/><use href="#pp" transform="rotate(300 150 150)"/></g><circle cx="150" cy="150" r="24" fill="#FFCE3A"/></g></svg>
+<div><h2>Malý tým, od motorky po kamion</h2><p>Servis pro osobní a nákladní automobily, zemědělskou techniku a motocykly poskytujeme už více než 20 let. Za svou práci ručíme.</p></div></div></section>
+<section class="w gal" aria-label="Fotografie"><div>Sem přijdou fotky vašich zakázek</div><div>Osobní auta</div><div>Nákladní technika</div></section>
+
+<section class="kon" id="kontakt"><div class="w"><div><h2>Zavolejte, nebo rovnou přijeďte</h2><a class="tel" href="tel:+420776355466">776 355 466</a><a class="tel" style="font-size:2rem" href="tel:+420573379379">573 379 379</a><p style="margin-top:.8rem"><a href="mailto:pneu@bph.cz">pneu@bph.cz</a></p>
+<div class="vjz"><div><b>Osobní auta a motocykly</b><br>vjezd z ulice Kamenec</div><div><b>Nákladní auta</b><br>vjezd z ulice Čs. brigády</div></div><p style="margin-top:1.4rem">PNEU.BPH s.r.o., IČO 26723999<br>Čs. brigády 147, 768 61 Bystřice pod Hostýnem</p></div>
+<form id="f"><label>Jméno<input name="j" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="k" required></label><label>S čím potřebujete pomoct<textarea id="msg" rows="5" required></textarea></label><button class="btn">Odeslat</button><p id="hot" role="status" style="margin-top:.8rem;font-weight:600"></p></form></div></section>
+<footer><div class="w"><span>© 2026 Pneuservis Rudel</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const A={v:'Vjezd z ulice Kamenec',d:'M-120 512H470Q520 512 520 462V428',s:['Veškeré služby autoservisu a pneuservisu','Prodej a montáž pneumatik','Diagnostika, brzdy, tlumiče, olej']},B={v:'Vjezd z ulice Čs. brigády',d:'M-160 92H330Q390 92 390 152V168',s:['Pneumatiky','Podvozky','Klimatizace']};
+const okno='fill="#1B1F33"';
+const V={
+auto:['Osobní auto',A,`<rect x="-46" y="-21" width="92" height="42" rx="15" fill="#CB2733"/><path d="M8-16q14 16 0 32h12q12-16 0-32zM-30-15q-7 15 0 30h9q-5-15 0-30z" ${okno}/><path d="M40-17h5v8h-5zM40 9h5v8h-5z" fill="#fff"/>`,'osobní auto','osobním autem'],
+moto:['Motorka',A,`<rect x="-34" y="-5" width="24" height="10" rx="4" ${okno}/><rect x="14" y="-5" width="24" height="10" rx="4" ${okno}/><ellipse cx="0" cy="0" rx="22" ry="9" fill="#CB2733"/><path d="M14-18q-5 18 0 36" stroke="#1B1F33" stroke-width="5" fill="none"/><circle cx="-3" cy="0" r="9" fill="#fff" stroke="#1B1F33" stroke-width="3"/>`,'motorku','motorkou'],
+kamion:['Nákladní auto',B,`<rect x="-112" y="-29" width="142" height="58" rx="3" fill="#fff" stroke="#1B1F33" stroke-width="3"/><path d="M-100-14H18M-100 0H18M-100 14H18" stroke="#c9cede" stroke-width="3"/><rect x="38" y="-27" width="48" height="54" rx="8" fill="#CB2733"/><path d="M66-22h12v44H66z" ${okno}/><path d="M30-6h8V6h-8z" ${okno}/>`,'nákladní auto','nákladním autem'],
+bus:['Autobus',B,`<rect x="-96" y="-27" width="186" height="54" rx="9" fill="#2F6FB0"/><rect x="-66" y="-15" width="36" height="30" rx="4" fill="#fff"/><rect x="0" y="-15" width="36" height="30" rx="4" fill="#fff"/><path d="M76-22h9v44h-9z" ${okno}/>`,'autobus','autobusem'],
+traktor:['Traktor',B,`<g ${okno}><rect x="-46" y="-34" width="42" height="17" rx="5"/><rect x="-46" y="17" width="42" height="17" rx="5"/><rect x="18" y="-24" width="24" height="10" rx="4"/><rect x="18" y="14" width="24" height="10" rx="4"/></g><rect x="-8" y="-12" width="60" height="24" rx="5" fill="#CB2733"/><rect x="-40" y="-17" width="36" height="34" rx="5" fill="#fff" stroke="#1B1F33" stroke-width="3"/>`,'traktor','traktorem']};
+const st=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="#7FA872"/><circle cx="${-r*.25}" cy="${-r*.25}" r="${r*.6}" fill="#94BB86"/></g>`,dm=(x,y,w,h)=>`<g transform="translate(${x} ${y})"><path d="M0 0h${w}v${h}H0z" fill="#D9DCE8"/><path d="M0 ${h/2}h${w}V${h}H0z" fill="#C3C8D9"/></g>`;
+$('podklad').innerHTML=`<path d="M0 0h1366v600H0z" fill="#A9C99A"/><path d="M0 48h1366v88H0zM0 468h1366v88H0z" fill="#5D6478"/><path d="M340 130h100v92H340zM466 380h110v92H466z" fill="#5D6478"/><path d="M0 92h1366M0 512h1366" stroke="#fff" stroke-width="4" stroke-dasharray="30 24"/>
+${dm(60,190,110,80)}${dm(70,320,90,100)}${dm(900,180,130,90)}${dm(920,330,110,90)}${dm(1110,200,150,80)}${dm(1120,330,120,90)}${st(240,180,26)}${st(215,400,34)}${st(280,430,20)}${st(780,200,30)}${st(820,400,26)}${st(1060,300,28)}
+`;$('strecha').innerHTML=`<path d="M300 212h420v176H300z" fill="#1B1F33"/><path d="M300 212h420v88H300z" fill="#2B3152"/><path d="M340 212h100v16H340zM466 372h110v16H466z" fill="#FFCE3A"/>
+<text x="510" y="318" text-anchor="middle" font-family="Teko" font-weight="700" font-size="60" fill="#fff">SERVIS</text>
+<g font-family="Teko" font-weight="700" font-size="36" fill="#fff"><text x="470" y="84">ČS. BRIGÁDY</text><text x="240" y="503">KAMENEC</text></g>
+`;$('podklad').innerHTML+=`<path id="t" d="" fill="none" stroke="#FFCE3A" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round"/>`;
+$('volba').innerHTML=Object.entries(V).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');
+let ak,id=0;const klid=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function vyber(k){ak=k;const v=V[k];document.querySelectorAll('#volba button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));$('kn').textContent=v[0];$('kv').textContent=v[1].v;$('ks').innerHTML=v[1].s.map(x=>`<li>${x}</li>`).join('');
+const t=$('t');t.setAttribute('d',v[1].d);const L=t.getTotalLength(),me=++id,z=performance.now();$('vuz').innerHTML=v[2];
+const poz=p=>{const l=L*p,a=t.getPointAtLength(Math.max(0,l-9)),b=t.getPointAtLength(Math.min(L,l+9)),c=t.getPointAtLength(l);$('vuz').setAttribute('transform',`translate(${c.x} ${c.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI}) scale(${k=='moto'?1.15:1})`)};
+const cil=1;if(klid)return poz(cil);(function f(n){if(me!=id)return;const p=Math.max(0,Math.min(1,(n-z)/2200));poz((1-(1-p)**2.4)*cil);if(p<1)requestAnimationFrame(f)})(z)}
+$('volba').onclick=e=>{const b=e.target.closest('button');if(b)vyber(b.dataset.k)};
+const oz=()=>$('mapa').setAttribute('viewBox',innerWidth<=900?'130 0 600 600':'0 0 1366 600');addEventListener('resize',oz);oz();
+$('prenes').onclick=()=>{$('msg').value=`Dobrý den, potřebuji servis pro ${V[ak][3]}. Jde o: `;$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('hot').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+vyber('auto');
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=pneuservis-rudel&t='+Date.now();}catch(e){}})();</script>
+</body></html>

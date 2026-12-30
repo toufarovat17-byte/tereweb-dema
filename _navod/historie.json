@@ -2615,5 +2615,100 @@
     "hero": "pruhovaná markýza přes celou šířku, ledově modrá plocha, vpravo obří kornout s padajícími kopečky",
     "interakce": "skládání krabičky zákusků po dvanácti, kliknutí přidá nebo vyndá, správně skloňovaný souhrn, přenos do zprávy",
     "layout": "mřížka zákusků vedle krabičky, vanilkové tři sloupce, kreslený obchod s otevírací dobou, poklopy na poličce jako galerie, bílý kontakt"
+  },
+  {
+    "slug": "antonin-novak",
+    "datum": "2026-12-30",
+    "obor": "prodej střešních krytin, oken, okapů a izolací",
+    "pisma": [
+      "Lalezar",
+      "Istok Web"
+    ],
+    "paleta": [
+      "#27303B",
+      "#D7E8F4",
+      "#A93A22",
+      "#E8A04C",
+      "#FAFCFD"
+    ],
+    "hero": "nebeská plocha s hutným nadpisem, pod ním celošířková střešní plocha na canvasu, tašky při načtení přilétnou, dole okap",
+    "interakce": "vzorník 4 krytin a barev mění plochu i nákres domu, výpočet plochy střechy, okapů a hřebene podle délky, šířky a sklonu, přenos do poptávky",
+    "layout": "axonometrický dům vedle posuvníků, sortiment jako celošířkové barevné vrstvy, kroky v taškách, galerie ve tvaru bobrovky, cihlový kontakt"
+  },
+  {
+    "slug": "jarmila-blazkova",
+    "datum": "2026-12-30",
+    "obor": "autodíly, autopotahy, autokosmetika, autoservis a pneuservis",
+    "pisma": [
+      "Racing Sans One",
+      "Niramit"
+    ],
+    "paleta": [
+      "#9ED8C6",
+      "#1C2440",
+      "#D93A2B",
+      "#FFFFFF",
+      "#F7D9D2"
+    ],
+    "hero": "děrovaná dílenská stěna s cedulí a pověšenými díly, vpravo linkovaný nákupní lístek",
+    "interakce": "klikáním na díly na stěně vzniká lístek Co potřebuju, k tomu auto, přenos do dotazu na dostupnost",
+    "layout": "ilustrace auta na zvedáku vedle textu, řádky s linkami, tmavá provozní doba se zvýrazněným dneškem, zkosená galerie, mátový kontakt"
+  },
+  {
+    "slug": "ing-jaroslav-pikna",
+    "datum": "2026-12-30",
+    "obor": "projektová dokumentace, průzkumy, autorský a technický dozor",
+    "pisma": [
+      "Jura",
+      "Rokkitt"
+    ],
+    "paleta": [
+      "#DFE7EC",
+      "#15191C",
+      "#FFD21F",
+      "#D3261A",
+      "#FFFFFF"
+    ],
+    "hero": "výkres v rámu přes celou šířku: vlevo velký živý půdorys, vpravo nadpis, volby a razítko",
+    "interakce": "bourání a stavění stěn klikáním do půdorysu, místnosti a m² se samy přepočítají, barvy podle výkresů (černá, žlutá, červená), přenos do poptávky",
+    "layout": "tři fáze na kótovací čáře, žlutá sekce dvou dozorů, zaškrtávací seznam na schůzku, přeškrtnutá výkresová pole jako galerie, červený kontakt"
+  },
+  {
+    "slug": "keramika-mili",
+    "datum": "2026-12-30",
+    "obor": "ručně dělaná autorská keramika",
+    "pisma": [
+      "Playpen Sans",
+      "Alegreya Sans"
+    ],
+    "paleta": [
+      "#EDBB63",
+      "#2B1B15",
+      "#0F5963",
+      "#CBE6E8",
+      "#FCFDFB"
+    ],
+    "hero": "smrková palubková stěna s nadpisem uprostřed, pod ním police s pěti figurkami, které sledují kurzor očima",
+    "interakce": "skládání figurky: postava, předmět v tlapkách a stínování, kreslený náčrt, přenos do zprávy",
+    "layout": "petrolejová dílna s náčrtem v oblouku, příběh vedle faktů, trojsloupcový seznam figurek, oblé skvrny jako galerie, smrkový kontakt"
+  },
+  {
+    "slug": "pneuservis-rudel",
+    "datum": "2026-12-30",
+    "obor": "pneuservis a autoservis pro osobní i nákladní vozy a traktory",
+    "pisma": [
+      "Teko",
+      "Prompt"
+    ],
+    "paleta": [
+      "#1B1F33",
+      "#CB2733",
+      "#EDEFF6",
+      "#FFCE3A",
+      "#A9C99A"
+    ],
+    "hero": "červená plocha s obřím dvouřádkovým verzálkovým sloganem firmy, pod ním pás voleb a celošířková mapa shora",
+    "interakce": "kudy k nám: výběr z pěti vozidel, vozidlo dojede správným vjezdem do servisu, karta služeb, přenos do zprávy",
+    "layout": "mapa s kartou, služby jako velký text s červenými čarami, tmavý pás s kolem, kruhové pneumatiky jako galerie, žlutý kontakt"
   }
 ]

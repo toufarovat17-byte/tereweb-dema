@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Antonín Novák – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Střešní krytiny, střešní okna, okapy, fólie a tepelné izolace v Bystřici pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Istok+Web:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bridlice:#27303B;--nebe:#D7E8F4;--palena:#A93A22;--med:#E8A04C;--papir:#FAFCFD;--mlha:#B7CBDA}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.6 "Istok Web",sans-serif;color:var(--bridlice);background:var(--papir)}
+h1,h2,h3{font-family:"Lalezar",sans-serif;font-weight:400;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.2rem,5vw,3.7rem)}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #0b57c4;outline-offset:3px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--bridlice);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
+.hero{background:var(--nebe)}
+nav{display:flex;align-items:center;gap:1.6rem;padding:1rem 0}
+.znak{display:flex;align-items:center;gap:.6rem;font:400 1.6rem/1 "Lalezar";text-decoration:none;margin-right:auto}
+nav .o{text-decoration:none;font-weight:700}nav .o:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--palena);color:#fff;font-weight:700;padding:.8rem 1.4rem;border:0;border-radius:3px 3px 16px 16px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#8b2c18}
+.uvod{display:grid;grid-template-columns:1.55fr 1fr;gap:3rem;align-items:end;padding:2.4rem 0 2.6rem}
+h1{font-size:clamp(3.1rem,8.6vw,7.4rem);line-height:.95}
+.uvod p{margin-bottom:1.2rem;font-size:1.12rem}
+.plocha{position:relative;height:min(46vh,420px);min-height:290px;background:#222}
+.plocha canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.okap{height:26px;background:linear-gradient(#7d8b97,#dfe7ec 35%,#8996a1 75%,#55626d)}
+.vz{background:var(--bridlice);color:#fff;padding:1.3rem 0}
+.vz .w{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;align-items:center}
+.tl{display:flex;flex-wrap:wrap;gap:.4rem}
+.tl button{background:none;border:0;border-bottom:4px solid transparent;color:#fff;padding:.5rem .7rem;cursor:pointer;font-weight:700}
+.tl button:hover{border-color:#75848f}.tl button[aria-pressed=true]{border-color:var(--med)}
+.barvy{display:flex;gap:.7rem}
+.barvy button{width:44px;height:44px;border:3px solid #fff3;cursor:pointer;border-radius:3px 3px 22px 22px}
+.barvy button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--med)}
+.vypocet{padding:5.5rem 0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3.5rem;align-items:center}
+.dum svg{width:100%;display:block}
+.pole{margin:1.3rem 0}.pole label{display:flex;justify-content:space-between;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--palena);height:32px}
+.vysl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--bridlice);margin:1.6rem 0 1rem}
+.vysl div{padding:.8rem .6rem .8rem 0}.vysl b{display:block;font:400 2.3rem/1 "Lalezar";color:var(--palena)}
+@media(max-width:480px){.vysl b{font-size:1.75rem}}
+.gal div{min-width:0;overflow-wrap:break-word}
+.pozn{font-size:.92rem;margin-bottom:1.2rem}
+.sort{background:var(--nebe);padding:5rem 0 0}
+.rez{display:grid;gap:0;margin-top:2.6rem}
+.rez article{display:grid;grid-template-columns:minmax(210px,1fr) 2.2fr;gap:2rem;align-items:center;padding:1.5rem max(20px,calc((100vw - 1200px)/2));color:#fff}
+.rez h3{font-size:clamp(1.7rem,3vw,2.5rem)}
+.rez article:nth-child(1){background:#A93A22;margin-right:0}
+.rez article:nth-child(2){background:#3C5F7D}
+.rez article:nth-child(3){background:#56636E}
+.rez article:nth-child(4){background:#27303B}
+.rez article:nth-child(5){background:#F0C871;color:#27303B}
+.jak{padding:5.5rem 0;display:grid;grid-template-columns:1fr 1.4fr;gap:3.5rem}
+.jak ol{list-style:none;padding:0;counter-reset:k}
+.jak li{counter-increment:k;padding:0 0 1.7rem 4.6rem;position:relative}
+.jak li:before{content:counter(k);position:absolute;left:0;top:-.1rem;width:3rem;height:3.4rem;background:var(--palena);color:#fff;font:400 1.8rem/3rem "Lalezar";text-align:center;border-radius:2px 2px 24px 24px}
+.jak h3{font-size:1.7rem;margin-bottom:.3rem}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);padding:0 0 5.5rem;gap:10px}
+.gal div{aspect-ratio:3/4;display:flex;align-items:end;padding:1.2rem;color:#fff;font-weight:700;border-radius:3px 3px 140px 140px;justify-content:center;text-align:center;padding-bottom:3.4rem;background:var(--g)}
+.gal div:nth-child(even){margin-top:2.4rem}
+.kon{background:var(--palena);color:#fff;padding:5rem 0}
+.kon .w{display:grid;grid-template-columns:1fr 1.15fr;gap:3.5rem}
+.tel{font:400 clamp(2.4rem,5vw,3.6rem)/1 "Lalezar";display:block;margin:1.3rem 0 .8rem;text-decoration:none}
+form{background:#fff;color:var(--bridlice);padding:1.8rem;border-radius:3px 3px 34px 34px}
+form label{display:block;font-weight:700;margin-bottom:1rem}
+form input,form textarea{width:100%;display:block;margin-top:.3rem;padding:.7rem;border:2px solid #8a9aa7;border-radius:3px;background:#fff;font-weight:400}
+footer{background:var(--bridlice);color:#fff;padding:1.4rem 0;font-size:.95rem}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+@media(max-width:820px){.uvod,.vypocet,.jak,.kon .w{grid-template-columns:minmax(0,1fr);gap:1.8rem}nav .o{display:none}.rez article{grid-template-columns:1fr;gap:.4rem}.gal{grid-template-columns:1fr 1fr}.vypocet,.jak{padding:3.6rem 0}.plocha{min-height:250px;height:34vh}.znak{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Antonín Novák</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero">
+<nav class="w" aria-label="Hlavní"><a class="znak" href="#"><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M0 0h11v22a5.5 5.5 0 0 1-11 0zM13.500 0h11v28a5.5 5.500 0 0 1-11 0zM27 0h11v22a5.500 5.500 0 0 1-11 0z" fill="#A93A22"/></svg>Antonín Novák</a>
+<a class="o" href="#vypocet">Výpočet plochy</a><a class="o" href="#sortiment">Sortiment</a><a class="o" href="#kontakt">Kontakt</a><a class="btn" href="tel:+420604994780">Zavolat</a></nav>
+<div class="w uvod"><h1>Všechno, co patří na střechu</h1><div><p>Prodávám střešní krytiny, okna, okapy, fólie i tepelné izolace. Najdete mě v Bystřici pod Hostýnem.</p><a class="btn" href="#vypocet">Spočítat plochu střechy</a></div></div>
+</header>
+<div class="plocha"><canvas id="plocha" role="img" aria-label="Ukázka vybrané střešní krytiny"></canvas></div>
+<div class="okap" aria-hidden="true"></div>
+<section class="vz" aria-label="Vzorník krytin"><div class="w"><div class="tl" id="typy"></div><div class="barvy" id="barvy"></div><p id="popis" aria-live="polite"></p></div></section>
+
+<section class="w vypocet" id="vypocet">
+<div class="dum"><svg viewBox="0 0 640 460" id="dum" role="img" aria-label="Nákres domu se zadanými rozměry"></svg></div>
+<div><h2>Kolik krytiny budete potřebovat?</h2>
+<div class="pole"><label for="d"><span>Délka domu</span><span id="dv"></span></label><input type="range" id="d" min="6" max="24" step=".5" value="12"></div>
+<div class="pole"><label for="s"><span>Šířka domu</span><span id="sv"></span></label><input type="range" id="s" min="5" max="14" step=".5" value="9"></div>
+<div class="pole"><label for="u"><span>Sklon střechy</span><span id="uv"></span></label><input type="range" id="u" min="15" max="50" step="1" value="35"></div>
+<div class="vysl" aria-live="polite"><div><b id="m2"></b>plocha střechy</div><div><b id="ok"></b>délka okapů</div><div><b id="hr"></b>délka hřebene</div></div>
+<p class="pozn">Orientační výpočet pro sedlovou střechu s přesahem 50 cm u okapu a 30 cm ve štítu. Přesné množství se počítá podle projektu nebo zaměření.</p>
+<button class="btn" id="prenes">Poptat materiál na tuto střechu</button></div>
+</section>
+
+<section class="sort" id="sortiment"><div class="w"><h2>Od hřebene po izolaci</h2></div>
+<div class="rez">
+<article><h3>Střešní krytiny</h3><p>Taškové, plechové i asfaltové. Ze značek nabízím Bramac, Tondach, Mediterran a IBF.</p></article>
+<article><h3>Střešní okna</h3><p>Fakro, Velux, Roto a Alfalook.</p></article>
+<article><h3>Okapové systémy</h3><p>Žlaby, svody a doplňky, které odvedou vodu od domu.</p></article>
+<article><h3>Fólie</h3><p>Vrstva pod krytinu, která chrání konstrukci střechy.</p></article>
+<article><h3>Tepelné izolace</h3><p>Aby teplo zůstalo v zimě uvnitř a v létě venku.</p></article>
+</div></section>
+
+<section class="w jak"><h2>Jak poptávka probíhá</h2><ol>
+<li><h3>Zavoláte nebo napíšete</h3><p>Stačí rozměry domu, sklon střechy a představa o krytině. Když máte projekt, pošlete ho e-mailem.</p></li>
+<li><h3>Projdeme, co je potřeba</h3><p>Krytina sama nestačí. Společně doplníme okapy, fólie, okna a drobné doplňky.</p></li>
+<li><h3>Domluvíme se na dodání</h3><p>Potvrdíme množství, cenu a termín.</p></li></ol></section>
+<section class="w gal" aria-label="Ukázky"><div style="--g:#A93A22">Sem přijdou fotky vašich zakázek</div><div style="--g:#56636E">Vzorky krytin</div><div style="--g:#3C5F7D">Střešní okna</div><div style="--g:#27303B">Okapy a doplňky</div></section>
+
+<section class="kon" id="kontakt"><div class="w"><div><h2>Jakou střechu plánujete?</h2><a class="tel" href="tel:+420604994780">604 994 780</a><p><a href="mailto:novak.tesarstvi@seznam.cz">novak.tesarstvi@seznam.cz</a></p><p>Lázně 1701<br>768 61 Bystřice pod Hostýnem</p><p>IČO 69732132</p></div>
+<form id="f"><label>Jméno<input name="j" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="k" required></label><label>Co potřebujete<textarea id="msg" rows="5" required></textarea></label><button class="btn">Odeslat poptávku</button><p id="hot" role="status"></p></form></div></section>
+<footer><div class="w"><span>© 2026 Antonín Novák</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),K={
+palena:{n:'Pálená taška',p:'Teplé odstíny hlíny a oblý tvar.',b:[['#B4472B','cihlová'],['#7A2F22','tmavě červená'],['#4A3A34','hnědá'],['#2E3338','antracit']]},
+beton:{n:'Betonová taška',p:'Zvlněný profil a výrazná spára.',b:[['#8E3A2C','červená'],['#5B4338','hnědá'],['#3C434A','břidlicová'],['#6E7478','šedá']]},
+plech:{n:'Plechová krytina',p:'Dlouhé pásy se stojatou drážkou.',b:[['#3A4148','antracit'],['#6D2C26','tmavě červená'],['#7C868D','stříbrná'],['#4C5D43','zelená']]},
+asfalt:{n:'Asfaltová krytina',p:'Drobný členitý povrch, vhodná i na složitější tvary.',b:[['#43484D','šedá'],['#6A3A30','červená'],['#4A3C33','hnědá'],['#3F5143','zelená']]}};
+let typ='palena',bi=0,start=0;
+const cv=$('plocha'),cx=cv.getContext('2d');
+const sv=(h,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(h.substr(i,2),16)*k))).toString(16).padStart(2,'0')).join('');
+const rnd=(a,b)=>{const x=Math.sin(a*127.1+b*311.7)*43758.5;return x-Math.floor(x)};
+function kresli(p=1){const W=cv.clientWidth,H=cv.clientHeight,r=Math.min(2,devicePixelRatio||1);if(cv.width!=W*r||cv.height!=H*r){cv.width=W*r;cv.height=H*r}cx.setTransform(r,0,0,r,0,0);
+const c=K[typ].b[bi][0];cx.fillStyle='#C9A26B';cx.fillRect(0,0,W,H);cx.fillStyle='#8a693d';for(let y=H%38;y<H;y+=38)cx.fillRect(0,y,W,7);
+const tw={palena:44,beton:62,plech:96,asfalt:38}[typ],th={palena:58,beton:62,plech:H+20,asfalt:34}[typ],N=Math.ceil(H/th)+1;
+for(let i=0;i<N;i++){const y=H-(i+1)*th+6,dl=typ=='plech'?0:i/N*.6;
+for(let x=-tw,j=0;x<W+tw;x+=tw,j++){const t=typ=='plech'?Math.max(0,Math.min(1,p*2-j*tw/W)):Math.max(0,Math.min(1,(p-dl-rnd(j,i)*.12)/.28));if(!t)continue;
+const e=1-(1-t)**3,yy=y-(1-e)*H*.8,k=.9+rnd(i,j)*.2,xx=x+(i%2&&typ!='beton'&&typ!='plech'?tw/2:0);
+if(typ=='palena'){const g=cx.createLinearGradient(xx,0,xx+tw,0);g.addColorStop(0,sv(c,k*.72));g.addColorStop(.3,sv(c,k*1.15));g.addColorStop(1,sv(c,k*.8));cx.fillStyle='#0004';cx.beginPath();cx.roundRect(xx+2,yy-20,tw-2,th+27,[0,0,tw/2,tw/2]);cx.fill();cx.fillStyle=g;cx.beginPath();cx.roundRect(xx+1,yy-24,tw-3,th+24,[0,0,tw/2,tw/2]);cx.fill()}
+else if(typ=='beton'){const g=cx.createLinearGradient(xx,0,xx+tw,0);[[0,.62],[.18,1.18],[.4,.85],[.52,.62],[.7,1.18],[.92,.85],[1,.6]].forEach(q=>g.addColorStop(q[0],sv(c,k*q[1])));cx.fillStyle=g;cx.fillRect(xx,yy,tw+.5,th+1);cx.fillStyle='#0006';cx.fillRect(xx,yy+th-5,tw+.5,6)}
+else if(typ=='plech'){const g=cx.createLinearGradient(xx,0,xx+tw,0);g.addColorStop(0,sv(c,1.12));g.addColorStop(1,sv(c,.93));cx.fillStyle=g;cx.fillRect(xx,yy,tw+.5,th+20);cx.fillStyle=sv(c,1.6);cx.fillRect(xx,yy,4,th+20);cx.fillStyle='#0006';cx.fillRect(xx+4,yy,5,th+20)}
+else{cx.fillStyle=sv(c,.72+rnd(i*3,j*7)*.6);cx.fillRect(xx,yy,tw-1.5,th+1);cx.fillStyle='#0005';cx.fillRect(xx,yy+th-3,tw,4)}}}
+const s=cx.createLinearGradient(0,0,0,H);s.addColorStop(0,'#ffffff22');s.addColorStop(1,'#00000022');cx.fillStyle=s;cx.fillRect(0,0,W,H)}
+const klid=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function hraj(){if(klid)return kresli();start=performance.now();const me=start;(function f(n){if(me!=start)return;const p=Math.min(1,(n-start)/1300);kresli(Math.max(0,p));if(p<1)requestAnimationFrame(f)})(start)}
+function vzor(){$('typy').innerHTML=Object.entries(K).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==typ}">${v.n}</button>`).join('');
+$('barvy').innerHTML=K[typ].b.map((b,i)=>`<button data-i="${i}" style="background:${b[0]}" aria-label="Barva ${b[1]}" aria-pressed="${i==bi}"></button>`).join('');$('popis').textContent=K[typ].p}
+$('typy').onclick=e=>{const b=e.target.closest('button');if(!b)return;typ=b.dataset.k;bi=0;vzor();$('typy').querySelector(`[data-k=${typ}]`).focus();hraj();spocti()};
+$('barvy').onclick=e=>{const b=e.target.closest('button');if(!b)return;bi=+b.dataset.i;vzor();$('barvy').children[bi].focus();start=0;kresli();spocti()};
+const f1=n=>n.toLocaleString('cs-CZ',{maximumFractionDigits:1});let R={};
+function spocti(){const D=+$('d').value,S=+$('s').value,U=+$('u').value,a=U*Math.PI/180,sl=(S/2+.5)/Math.cos(a),L=D+.6;
+R={D,S,U,m:Math.round(2*sl*L),o:2*L,h:L};$('dv').textContent=f1(D)+' m';$('sv').textContent=f1(S)+' m';$('uv').textContent=U+'°';$('m2').textContent=R.m+' m²';$('ok').textContent=f1(R.o)+' m';$('hr').textContent=f1(L)+' m';
+const v=3,hr=S/2*Math.tan(a),px=(x,y,z)=>[x*.94-y*.46+0,-z+x*.12+y*.3],pts=[[0,0,0],[D+.3,0,0],[0,S+.5,0],[D+.3,S+.5,0],[0,S/2,v+hr+1.200],[D+.3,S/2,v+hr+.6]].map(q=>px(...q));
+const x0=Math.min(...pts.map(q=>q[0]))-.6,x1=Math.max(...pts.map(q=>q[0]))+.4,y0=Math.min(...pts.map(q=>q[1])),y1=Math.max(...pts.map(q=>q[1]))+1.3,sc=Math.min(600/(x1-x0),440/(y1-y0)),ox=320-(x0+x1)/2*sc,oy=230-(y0+y1)/2*sc;
+const P=(x,y,z)=>{const q=px(x,y,z);return (q[0]*sc+ox).toFixed(1)+','+(q[1]*sc+oy).toFixed(1)},pol=(a,f,x='')=>`<polygon points="${a.join(' ')}" fill="${f}" ${x}/>`;
+const c=K[typ].b[bi][0],pz=.5*Math.tan(a),yE=S+.5,zE=v-pz,zR=v+hr;let g='';
+g+=pol([P(-1,-1,0),P(D+2,-1,0),P(D+2,S+2,0),P(-1,S+2,0)],'#D7E8F4');
+g+=pol([P(D,0,0),P(D,S,0),P(D,S,v),P(D,S/2,v+hr),P(D,0,v)],'#C8D3DB')+pol([P(0,S,0),P(D,S,0),P(D,S,v),P(0,S,v)],'#EEF3F6');
+const n=Math.max(2,Math.floor(D/3.5));for(let i=0;i<n;i++){const x=D*(i+.5)/n,dv=i==(n>>1);g+=pol([P(x-.55,S,dv?0:.9),P(x+.55,S,dv?0:.9),P(x+.55,S,2.2),P(x-.55,S,2.2)],dv?'#A93A22':'#3C5F7D')}
+g+=pol([P(D,S/2-.6,1),P(D,S/2+.6,1),P(D,S/2+.6,2.2),P(D,S/2-.6,2.200)],'#3C5F7D');
+g+=pol([P(D+.3,-.5,zE),P(D+.3,S/2,zR),P(D+.3,S/2,zR-.25),P(D+.3,-.5,zE-.25)],sv(c,.6))+pol([P(-.3,S/2,zR),P(D+.3,S/2,zR),P(D+.3,yE,zE),P(-.3,yE,zE)],c)+pol([P(D+.3,yE,zE),P(D+.3,S/2,zR),P(D+.3,S/2,zR-.25),P(D+.3,yE,zE-.25)],sv(c,.7));
+if(typ!='plech')for(let i=1;i<14;i++){const t=i/14,y=S/2+t*(yE-S/2),z=zR+t*(zE-zR);g+=`<polyline points="${P(-.3,y,z)} ${P(D+.3,y,z)}" stroke="${sv(c,.7)}" stroke-width="2" fill="none"/>`}else for(let x=.3;x<D;x+=.6)g+=`<polyline points="${P(x,S/2,zR)} ${P(x,yE,zE)}" stroke="${sv(c,1.45)}" stroke-width="2"/>`;
+g+=`<polyline points="${P(-.3,S/2,zR)} ${P(D+.3,S/2,zR)}" stroke="${sv(c,.55)}" stroke-width="6" stroke-linecap="round"/><polyline points="${P(-.3,yE,zE)} ${P(D+.3,yE,zE)}" stroke="#7d8b97" stroke-width="7" stroke-linecap="round"/><polyline points="${P(D+.1,yE,zE)} ${P(D+.1,S,zE-.5)} ${P(D+.1,S,0)}" stroke="#7d8b97" stroke-width="5" fill="none"/>`;
+const k1=P(0,S+1.300,0).split(','),k2=P(D,S+1.300,0).split(','),k3=P(D+1.1,0,0).split(','),k4=P(D+1.1,S,0).split(',');
+g+=`<g stroke="#27303B" stroke-width="1.5"><path d="M${k1} L${k2} M${k3} L${k4}"/></g><g font-family="Istok Web" font-weight="700" font-size="17" fill="#27303B" text-anchor="middle"><text x="${(+k1[0]+ +k2[0])/2}" y="${(+k1[1]+ +k2[1])/2+22}">${f1(D)} m</text><text x="${(+k3[0]+ +k4[0])/2+26}" y="${(+k3[1]+ +k4[1])/2+16}">${f1(S)} m</text></g>`;
+$('dum').innerHTML=g}
+['d','s','u'].forEach(i=>$(i).oninput=spocti);
+$('prenes').onclick=()=>{$('msg').value=`Dobrý den, sháním materiál na sedlovou střechu domu ${f1(R.D)} × ${f1(R.S)} m se sklonem ${R.U}°. Orientačně ${R.m} m² krytiny (${K[typ].n.toLowerCase()}, ${K[typ].b[bi][1]}) a ${f1(R.o)} m okapů.`;$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('hot').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+vzor();spocti();hraj();addEventListener('resize',()=>{start=0;kresli()});
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=antonin-novak&t='+Date.now();}catch(e){}})();</script>
+</body></html>
