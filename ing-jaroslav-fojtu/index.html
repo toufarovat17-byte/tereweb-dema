@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ing. Jaroslav Fojtů – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Oceňování nemovitostí a služby soudního znalce v oblasti stavebnictví. Bílavsko, Bystřice pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Trirong:wght@600&family=K2D:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--nebe:#BCE0F0;--noc:#152A4A;--dum:#F7CF5E;--strecha:#94303C;--trava:#7FA65A;--papir:#F6FAFC}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 1.08rem/1.65 K2D,sans-serif;color:var(--noc);background:var(--papir)}
+h1,h2,h3{font-family:Trirong,serif;font-weight:600;line-height:1.14;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.3vw,3.9rem)}h2{font-size:clamp(1.9rem,3.5vw,3rem)}h3{font-size:1.45rem}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}b{font-weight:600}
+:focus-visible{outline:3px solid var(--strecha);outline-offset:3px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--strecha);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
+.hero{background:var(--nebe);position:relative}
+nav{display:flex;align-items:center;gap:1.8rem;padding:1.1rem 0}nav a{text-decoration:none;font-weight:600}nav a.o:hover{text-decoration:underline;text-underline-offset:5px}
+.znak{margin-right:auto;display:flex;align-items:center;gap:.8rem;line-height:1.2}.znak svg{width:42px}.znak b{font:600 1.2rem Trirong}
+.btn{display:inline-block;white-space:nowrap;background:var(--noc);color:#fff;border:0;border-radius:26px 26px 26px 4px;padding:.8rem 1.45rem;font-weight:600;text-decoration:none;cursor:pointer}.btn:hover{background:#29497a}
+.scena{position:relative;touch-action:pan-y;cursor:none;overflow:hidden}
+.scena svg{display:block;width:100%}
+.txt{position:absolute;left:max(20px,calc((100vw - 1200px)/2));top:1.4rem;width:min(500px,42vw);pointer-events:none}.txt p{margin-top:1rem;max-width:40ch}
+.mista{background:var(--noc);color:#fff}.mista .w{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center;padding:1.7rem 0}
+.mista :focus-visible{outline-color:var(--dum)}.tl{display:flex;flex-wrap:wrap;gap:.6rem}.tl button{background:none;border:2px solid #ffffff80;border-radius:24px;padding:.5rem 1.05rem;font-weight:600;cursor:pointer}.tl button:hover{border-color:var(--dum)}.tl button[aria-pressed=true]{background:var(--dum);border-color:var(--dum);color:var(--noc)}
+#co{min-height:5em}#co b{display:block;font:600 1.35rem Trirong}
+.duvod{padding:5.5rem 0}.duvod .uv{max-width:60ch;margin:1rem 0 2.4rem}
+.dg{display:grid;grid-template-columns:240px 1fr 1.15fr;gap:2.6rem;align-items:start}
+fieldset{border:0;padding:0}legend{font-weight:600;padding-bottom:.7rem}.vb label{display:block;cursor:pointer}.vb input{position:absolute;opacity:0}.vb span{display:block;padding:.62rem 0 .62rem 2.2rem;position:relative;border-top:1px solid #152a4a40}.vb span::before{content:"";position:absolute;left:0;top:.88rem;width:21px;height:21px;border:2px solid var(--noc);border-radius:50%}.vb input:checked+span{font-weight:600}.vb input:checked+span::before{background:radial-gradient(var(--strecha) 0 6px,transparent 6.8px)}.vb input:focus-visible+span{outline:3px solid var(--strecha)}
+.slozka{background:var(--dum);padding:2rem 2rem 2.1rem;position:relative;margin-top:26px}.slozka::before{content:"";position:absolute;left:0;top:-26px;height:26px;width:46%;background:var(--dum);clip-path:polygon(0 0,88% 0,100% 100%,0 100%)}
+.slozka ul{list-style:none;padding:0;margin:1rem 0 1.5rem}.slozka li{padding:.35rem 0 .35rem 2rem;position:relative}.slozka li::before{content:"";position:absolute;left:2px;top:.72rem;width:17px;height:9px;border:solid var(--strecha);border-width:0 0 4px 4px;transform:rotate(-45deg)}
+.sluz{background:var(--strecha);color:#fff;clip-path:polygon(0 70px,50% 0,100% 70px,100% 100%,0 100%);padding:9rem 0 5rem}.sluz .w{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem}.sluz p{margin-top:.8rem;max-width:48ch}.sluz h2{font-size:clamp(1.7rem,2.9vw,2.4rem)}
+.postup{padding:5.5rem 0;display:grid;grid-template-columns:1fr 1.5fr;gap:4rem}.postup ol{list-style:none;padding:0;counter-reset:a}.postup li{counter-increment:a;display:grid;grid-template-columns:64px 1fr;gap:1.2rem;padding-bottom:1.9rem}.postup li::before{content:counter(a);font:600 3.1rem/1 Trirong;color:var(--strecha)}
+.gal{background:var(--trava);padding:5rem 0 0;overflow:hidden}.ulice{display:flex;align-items:flex-end;gap:14px;margin-top:2.6rem}.ulice div{flex:1;background:#fff;height:190px;display:grid;place-items:center;text-align:center;padding:1rem;font-weight:600;position:relative;margin-top:90px}.ulice div::before{content:"";position:absolute;left:-7px;right:-7px;bottom:100%;height:80px;background:var(--noc);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ulice div:nth-child(2){flex:1.6;background:var(--dum);height:230px}.ulice div:nth-child(2)::before{background:var(--strecha)}.ulice div:nth-child(3){height:300px;flex:.8;background:var(--nebe)}.ulice div:nth-child(3)::before{height:26px;clip-path:none}.ulice div:nth-child(4){height:160px;flex:1.3}
+.kon{padding:5.5rem 0}.kon .w{display:grid;grid-template-columns:1fr 1.1fr;gap:4.5rem}
+.tel{display:block;font:600 clamp(2.2rem,4.4vw,3.4rem)/1.2 Trirong;text-decoration:none;margin:1rem 0 .2rem}
+form label{display:block;font-weight:600;margin-bottom:1rem}form input,form textarea{display:block;width:100%;background:#fff;border:2px solid #7f93b0;border-radius:4px;padding:.75rem;margin-top:.3rem}#hot{margin-top:1rem;font-weight:600}
+footer{background:var(--noc);color:#fff;padding:1.3rem 0;font-size:.95rem}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+@media(max-width:900px){nav a.o{display:none}.znak b{font-size:1rem}.txt{position:static;width:auto;padding:0 20px 1rem}.mista .w,.dg,.sluz .w,.postup,.kon .w{grid-template-columns:minmax(0,1fr);gap:1.8rem}.sluz{padding:7rem 0 4rem;clip-path:polygon(0 40px,50% 0,100% 40px,100% 100%,0 100%)}.ulice{flex-wrap:wrap;gap:0 16px}.ulice div:nth-child(n){flex:1 1 38%;height:150px}.scena{cursor:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Ing. Jaroslav Fojtů</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero"><nav class="w" aria-label="Hlavní"><a class="znak" href="#"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 3L2 19h5v18h16" fill="none" stroke="#152A4A" stroke-width="5" stroke-linejoin="round"/><circle cx="26" cy="25" r="9" fill="#F7CF5E" stroke="#94303C" stroke-width="4"/><path d="M33 32l7 7" stroke="#94303C" stroke-width="5" stroke-linecap="round"/></svg><span><b>Ing. Jaroslav Fojtů</b><br>oceňování nemovitostí</span></a><a class="o" href="#podklady">Co si připravit</a><a class="o" href="#sluzby">Služby</a><a class="o" href="#kontakt">Kontakt</a><a class="btn" href="tel:+420602750463">602 750 463</a></nav>
+<div class="scena" id="scena"><div class="txt"><h1>Cenu domu neurčuje jen fasáda</h1><p>Oceňujeme nemovitosti v Bystřici pod Hostýnem a okolí. Přejeďte lupou po domě a podívejte se na něj očima znalce.</p></div>
+<svg id="obr" viewBox="0 0 1366 600" role="img" aria-label="Dům, na kterém lupa ukazuje skrytou konstrukci">
+<defs><clipPath id="lk"><circle id="lc" cx="900" cy="250" r="105"/></clipPath><pattern id="ci" width="34" height="20" patternUnits="userSpaceOnUse"><path d="M0 0H34M0 10H34M8 0V10M25 10V20" stroke="#7FD6F2" stroke-width="1.6"/></pattern><pattern id="ze" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V16" stroke="#7FD6F2" stroke-width="2"/></pattern></defs>
+<g><path d="M0 420Q200 330 430 372T820 330 1366 380V600H0z" fill="#A9CBA0"/><path transform="translate(215 24)" d="M250 352l0-22 10-12 10 12v22zM272 352v-15h34v15z" fill="#F6FAFC"/><path d="M0 462Q500 432 1366 462V600H0z" fill="#7FA65A"/>
+<path d="M690 280H1130V480H690z" fill="#F7CF5E"/><path d="M650 290L910 110 1170 290z" fill="#94303C"/><path d="M1010 130h44v74l-44-30z" fill="#152A4A"/><path d="M690 456H1130V480H690z" fill="#8296ad"/>
+<path d="M880 192h60v52h-60z" fill="#F6FAFC"/><path d="M910 192v52M880 218h60" stroke="#94303C" stroke-width="5"/><g fill="#BCE0F0" stroke="#fff" stroke-width="8"><path d="M730 326h84v78h-84zM1006 326h84v78h-84z"/></g><path d="M772 326v78M1048 326v78" stroke="#fff" stroke-width="6"/><path d="M874 334h74v146h-74z" fill="#152A4A"/><circle cx="935" cy="410" r="5" fill="#F7CF5E"/>
+<path d="M1200 480V390" stroke="#152A4A" stroke-width="10"/><circle cx="1200" cy="350" r="58" fill="#56804a"/><path d="M560 486V440M590 486V440M620 486V440M650 486V440M548 452H664M548 472H664" stroke="#F6FAFC" stroke-width="7"/></g>
+<g clip-path="url(#lk)"><path d="M0 0H1366V600H0z" fill="#152A4A"/><g fill="none" stroke="#7FD6F2" stroke-width="3.5"><path d="M690 280H1130V480H690z" fill="url(#ci)"/><path d="M650 290L910 110 1170 290z"/><path d="M700 290L910 144 1120 290M790 290V228M1030 290V228M910 144V290M760 248H1060" stroke-width="8"/><path d="M700 262l8 5M745 232l8 5M800 193l8 5M1020 193l-8 5M1075 232l-8 5"/><path d="M1010 130h44v350h-44zM1024 130v350M1040 130v350"/><path d="M730 326h84v78h-84zM1006 326h84v78h-84zM874 334h74v146h-74z" fill="#152A4A"/><path d="M716 314h112M992 314h112M862 322h98" stroke="#F7CF5E" stroke-width="8"/><path d="M738 334h68v62h-68zM746 342h52v46h-52zM1014 334h68v62h-68zM1022 342h52v46h-52z" stroke-width="2"/><path d="M670 480H710V560H670zM1110 480H1150V560H1110zM890 480H930V560H890z" fill="url(#ze)"/><path d="M0 480H1366" stroke-dasharray="14 8"/><path d="M690 476H1130" stroke="#F7CF5E" stroke-width="6"/><path d="M700 470q12-30 4-52M722 470q10-20 4-36M1112 470q-12-30-4-50" stroke="#FF9D8A" stroke-width="5"/><path d="M880 192h60v52h-60z" fill="#152A4A"/><path d="M540 480v44M1290 480v44M540 512H1290" stroke="#F7CF5E"/><path d="M532 504l16 16M1282 504l16 16" stroke="#F7CF5E"/><path d="M1200 480q-30 30-50 32M1200 480q24 30 46 36M1200 480v46"/><circle cx="1200" cy="350" r="58" stroke-dasharray="6 7"/><path d="M1200 480V390"/></g></g>
+<g id="lupa" pointer-events="none"><path d="M76 76l66 66" stroke="#94303C" stroke-width="24" stroke-linecap="round"/><circle r="105" fill="none" stroke="#fff" stroke-width="16"/><circle r="112" fill="none" stroke="#152A4A" stroke-width="5"/></g></svg></div>
+<div class="mista"><div class="w"><div class="tl" id="tl" role="group" aria-label="Místa na domě"></div><p id="co" aria-live="polite"></p></div></div></header>
+<main>
+<section class="duvod w" id="podklady"><h2>Co si připravit, než zavoláte</h2><p class="uv">Vyberte, co chcete ocenit a proč. Podle toho poznáte, které podklady se vyplatí vyhledat předem. Když něco nenajdete, nevadí, domluvíme se.</p>
+<div class="dg"><fieldset class="vb"><legend>Co se oceňuje</legend><label><input type="radio" name="n" value="dum" checked><span>Rodinný dům</span></label><label><input type="radio" name="n" value="byt"><span>Byt</span></label><label><input type="radio" name="n" value="poz"><span>Pozemek</span></label><label><input type="radio" name="n" value="jin"><span>Chata nebo jiná stavba</span></label></fieldset>
+<fieldset class="vb"><legend>K čemu to potřebujete</legend><label><input type="radio" name="p" value="pro" checked><span>Prodej nebo koupě</span></label><label><input type="radio" name="p" value="ded"><span>Dědictví</span></label><label><input type="radio" name="p" value="vyp"><span>Majetkové vypořádání</span></label><label><input type="radio" name="p" value="uve"><span>Úvěr</span></label><label><input type="radio" name="p" value="spo"><span>Spor kolem stavby</span></label></fieldset>
+<div class="slozka" aria-live="polite"><h3 id="sn"></h3><ul id="sz"></ul><button class="btn" id="prenes">Přenést do zprávy</button></div></div></section>
+<section class="sluz" id="sluzby"><div class="w"><div><h2>Oceňování nemovitostí</h2><p>Prohlédneme nemovitost, projdeme podklady a zpracujeme její ocenění. Vysvětlíme vám, co cenu zvedá a co ji naopak sráží.</p></div><div><h2>Soudní znalec v oblasti stavebnictví</h2><p>Když je potřeba nezávislý odborný pohled na stavbu, její stav nebo provedení, můžete se na nás obrátit jako na znalce.</p></div></div></section>
+<section class="postup w"><h2>Od telefonu k hotovému ocenění</h2><ol><li><div><h3>Krátký hovor</h3><p>Řeknete, o jakou nemovitost jde a k čemu ocenění potřebujete.</p></div></li><li><div><h3>Prohlídka na místě</h3><p>Nemovitost si projdeme od základů po střechu a pořídíme potřebné záznamy.</p></div></li><li><div><h3>Zpracování</h3><p>Porovnáme zjištěné údaje s podklady a ocenění sepíšeme.</p></div></li><li><div><h3>Předání</h3><p>Dostanete hotový dokument a projdeme s vámi, co v něm stojí.</p></div></li></ol></section>
+<section class="gal"><div class="w"><h2>Ulice pro ukázky vaší práce</h2><div class="ulice"><div>Sem přijdou fotky vašich zakázek</div><div>Rodinné domy</div><div>Byty</div><div>Chaty a další stavby</div></div></div></section>
+<section class="kon" id="kontakt"><div class="w"><div><h2>Potřebujete znát cenu? Zavolejte</h2><a class="tel" href="tel:+420602750463">602 750 463</a><a href="mailto:j.fojtu@seznam.cz">j.fojtu@seznam.cz</a><p style="margin-top:1.4rem"><b>Ing. Jaroslav Fojtů</b><br>Bílavsko 31<br>768 61 Bystřice pod Hostýnem</p></div>
+<form id="f"><label>Jméno a telefon<input name="j" required autocomplete="name"></label><label>Kde nemovitost stojí<input name="o"></label><label>Zpráva<textarea id="msg" rows="6" required></textarea></label><button class="btn">Odeslat dotaz</button><p id="hot" role="status"></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Ing. Jaroslav Fojtů</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),klid=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const M=[['Krov',910,205,'Zjišťujeme, z čeho krov je, jestli není napadený a kdy se naposledy měnila krytina.'],['Komín',1032,250,'Díváme se na stav komína a na to, čím se v domě topí.'],['Okna',772,365,'Jiná okna znamenají jiné teplo v domě. Zajímá nás materiál, stáří i osazení.'],['Zdivo',985,430,'Podle zdiva a tloušťky stěn poznáme, jak byl dům postavený a jak drží teplo.'],['Vlhkost',712,440,'Vlhké mapy u podlahy mohou ukazovat na chybějící nebo starou izolaci.'],['Základy',910,515,'Praskliny ve stěnách často začínají dole. Proto si všímáme i toho, na čem dům stojí.'],['Pozemek',1200,455,'Velikost, tvar, přístup a sítě. I to, co je za plotem, se v ceně projeví.']];
+let P={x:1200,y:180},cil=null,ak=-1,raf;
+$('tl').innerHTML=M.map((m,i)=>`<button data-i="${i}">${m[0]}</button>`).join('');
+function kr(){$('lc').setAttribute('cx',P.x);$('lc').setAttribute('cy',P.y);$('lupa').setAttribute('transform',`translate(${P.x} ${P.y})`)}
+function popis(i){if(i==ak)return;ak=i;document.querySelectorAll('#tl button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('co').innerHTML=`<b>${M[i][0]}</b>${M[i][3]}`}
+function jdi(x,y){cil={x,y};if(klid){P={...cil};return kr()}cancelAnimationFrame(raf);(function f(){P.x+=(cil.x-P.x)*.14;P.y+=(cil.y-P.y)*.14;kr();if(Math.hypot(cil.x-P.x,cil.y-P.y)>.6)raf=requestAnimationFrame(f)})()}
+$('tl').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;popis(i);jdi(M[i][1],M[i][2])}};
+const pohyb=e=>{const s=$('obr'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());jdi(p.x,p.y);const d=M.map(m=>Math.hypot(m[1]-p.x,m[2]-p.y)),k=d.indexOf(Math.min(...d));if(d[k]<95)popis(k)};
+$('scena').onpointermove=pohyb;$('scena').onpointerdown=pohyb;
+const ot=()=>$('obr').setAttribute('viewBox',innerWidth<=900?'520 70 790 530':'0 0 1366 600');addEventListener('resize',ot);ot();
+kr();popis(0);setTimeout(()=>jdi(M[0][1],M[0][2]),500);
+const N={dum:['rodinného domu',['List vlastnictví nebo číslo popisné','Projekt nebo půdorysy domu','Přehled oprav a kdy se dělaly']],byt:['bytu',['List vlastnictví nebo číslo bytu','Prohlášení vlastníka, pokud ho máte','Půdorys bytu a informace o opravách domu']],poz:['pozemku',['Číslo parcely a katastrální území','Informaci o využití podle územního plánu','Údaje o sítích a příjezdu']],jin:['chaty nebo jiné stavby',['List vlastnictví nebo číslo parcely','Projekt nebo jednoduchý náčrt','Informaci, komu patří pozemek pod stavbou']]},
+Q={pro:['při prodeji nebo koupi',['Kupní nebo rezervační smlouvu, pokud už existuje']],ded:['kvůli dědictví',['Kontakt na notáře a datum, ke kterému se oceňuje']],vyp:['kvůli majetkovému vypořádání',['Datum, ke kterému má být cena stanovena','Nájemní smlouvy, pokud je nemovitost pronajatá']],uve:['kvůli úvěru',['Požadavky banky, ověřte si, zda přijme ocenění od námi vybraného znalce']],spo:['kvůli sporu kolem stavby',['Smlouvu o dílo, fotky a dosavadní korespondenci']]};
+Q.uve[1]=['Požadavky banky. Ověřte si u ní předem, jaké ocenění přijme'];
+const g=n=>document.querySelector(`[name=${n}]:checked`).value;
+function sl(){const a=N[g('n')],b=Q[g('p')];$('sn').textContent=`Ocenění ${a[0]} ${b[0]}`;$('sz').innerHTML=[...a[1],...b[1]].map(x=>`<li>${x}</li>`).join('')}
+document.querySelector('.dg').onchange=sl;sl();
+$('prenes').onclick=()=>{$('msg').value=`Dobrý den, potřebuji ocenění ${N[g('n')][0]} ${Q[g('p')][0]}. Prosím o zavolání, abychom se domluvili na dalším postupu.`;$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('hot').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=ing-jaroslav-fojtu&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Truhlářství Ctibor Bílek – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Zakázková výroba nábytku v Bystřici pod Hostýnem: kuchyně, stoly, vestavěné skříně, postele, dětské pokoje, stěny do předsíně a pergoly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kreon:wght@500;700&family=Ruda:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--stena:#D3CEE6;--dub:#CC9C5B;--tma:#2A2340;--kabat:#D9452F;--mech:#56704B;--bila:#FBFAFE}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:500 1.04rem/1.65 Ruda,sans-serif;color:var(--tma);background:var(--bila)}
+h1,h2,h3{font-family:Kreon,serif;font-weight:700;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6vw,5.2rem)}h2{font-size:clamp(2.1rem,4.2vw,3.5rem)}h3{font-size:1.6rem}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--kabat);outline-offset:3px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--mech);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
+.hero{background:var(--stena)}
+nav{display:flex;align-items:center;gap:1.8rem;padding:1.1rem 0}
+.znak{margin-right:auto;display:flex;align-items:center;gap:.8rem;text-decoration:none;font:700 1.35rem/1 Kreon}.znak svg{width:46px}
+nav a{text-decoration:none;font-weight:700}nav a.o:hover{color:#a52c19}
+.btn{display:inline-block;background:var(--tma);color:#fff;border:0;border-radius:4px;padding:.85rem 1.35rem;font-weight:700;text-decoration:none;cursor:pointer}.btn:hover{background:#463b69}
+.nad{text-align:center;padding:2.2rem 0 1.6rem}.nad p{max-width:54ch;margin:1.1rem auto 0;font-size:1.12rem}
+.rez{display:block;width:100%}.rez a{cursor:pointer}.rez a rect.p{transition:fill .25s}.rez a:hover rect.p,.rez a:focus rect.p{fill:#fff}.rez a:focus{outline:none}
+.rez text{font:700 17px Ruda;fill:var(--tma)}
+.obal{overflow:hidden}
+.pred{padding:5.5rem 0;scroll-margin-top:0}.pred .uv{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:end;margin-bottom:2.2rem}
+.scena{background:var(--stena);border-bottom:14px solid var(--dub)}.scena svg{display:block;width:100%;max-height:480px}
+.ovl{display:grid;grid-template-columns:1fr 1.3fr 1.2fr;gap:2.4rem;padding:1.8rem 0 0}
+.poc{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0}.poc div{display:flex;align-items:center;gap:.8rem}.poc output{font:700 1.7rem/1 Kreon;min-width:1.2ch;text-align:center}
+.poc button{width:44px;height:44px;border-radius:50%;border:2px solid var(--tma);background:none;font-size:1.4rem;line-height:1;cursor:pointer}.poc button:hover{background:var(--stena)}
+.vec{display:flex;flex-wrap:wrap;gap:.6rem;align-content:start}.vec button{border:2px solid var(--tma);background:none;border-radius:4px;padding:.55rem .9rem;cursor:pointer;font-weight:700}.vec button[aria-pressed=true]{background:var(--dub)}
+.sou b{font:700 2.3rem/1 Kreon;display:block}.sou p{margin:.5rem 0 1rem}.sou input{width:100%;accent-color:var(--kabat);margin:.4rem 0 .2rem}
+.vyr{background:var(--mech);color:#fff;padding:5.5rem 0}.vyr .w{display:grid;grid-template-columns:1fr 1fr;gap:0 5rem}.vyr h2{grid-column:1/-1;margin-bottom:2rem}
+.vyr article{padding:1.5rem 0;border-top:2px dashed #ffffff70}.vyr p{margin-top:.35rem}.vyr :focus-visible{outline-color:#fff}
+.cesta{padding:5.5rem 0}.cesta ol{list-style:none;padding:0;margin-top:2.6rem;display:grid;grid-template-columns:repeat(4,1fr)}
+.cesta li{position:relative;padding:2.1rem 1.6rem 0 0;border-top:18px solid var(--dub)}
+.cesta li::before{content:"";position:absolute;top:-18px;right:0;width:22px;height:18px;background:var(--bila);clip-path:polygon(0 25%,100% 0,100% 100%,0 75%)}
+.cesta li:last-child::before{display:none}.cesta li:nth-child(even){border-color:#8d6330}
+.bishop{background:var(--dub)}.bishop .w{display:grid;grid-template-columns:auto 1fr;gap:3.5rem;align-items:center;padding:3.6rem 0}.bishop svg{width:270px}.bishop p{margin-top:.8rem;max-width:56ch}
+.gal{padding:5.5rem 0}.skr{margin-top:2rem;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.7fr;grid-template-rows:170px 110px 150px;gap:10px;background:#8d6330;padding:10px}
+.skr div{background:var(--stena);display:grid;place-items:center;text-align:center;padding:.8rem;font-weight:700;position:relative}
+.skr div:nth-child(1){grid-row:1/4}.skr div:nth-child(2){grid-column:2/4;background:#efe1cb}.skr div:nth-child(3){grid-row:1/4;grid-column:4;background:#c4d1bc}.skr div:nth-child(4){grid-row:2/4;grid-column:2}.skr div:nth-child(5){grid-row:2/4;grid-column:3;background:#efe1cb}
+.skr div::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:34px;border-radius:4px;background:var(--tma);margin-top:-17px}
+.kon{background:var(--tma);color:#fff;padding:5rem 0}.kon .w{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem}.kon :focus-visible{outline-color:var(--dub)}
+.tel{font:700 clamp(2.2rem,4.4vw,3.4rem)/1.2 Kreon;display:block;text-decoration:none;margin:1rem 0 .3rem;color:#F1CB95}
+.kon dl{margin-top:1.4rem}.kon dt{color:#c9c0e4}.kon dd{margin:0 0 .8rem;font-weight:700}
+form label{display:block;font-weight:700;margin-bottom:1rem}form input,form textarea{display:block;width:100%;background:#fff;color:var(--tma);border:0;border-radius:4px;padding:.8rem;margin-top:.3rem}form .btn{background:var(--dub);color:var(--tma)}form .btn:hover{background:#e3b678}
+#hot{margin-top:1rem;font-weight:700}
+footer{padding:1.2rem 0;font-size:.93rem}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+@media(max-width:860px){nav a.o{display:none}.znak{font-size:1.1rem}.obal{overflow-x:auto}.rez{width:880px}.pred .uv,.ovl,.vyr .w,.bishop .w,.kon .w{grid-template-columns:minmax(0,1fr);gap:1.6rem}.vyr .w{gap:0}.cesta ol{grid-template-columns:1fr;gap:1.6rem}.cesta li{padding-top:1.1rem}.cesta li::before{display:none}.skr{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:140px}.skr div:nth-child(n){grid-area:auto}.skr div:nth-child(3){grid-row:span 2}.kon .w{gap:2.6rem}.posun{display:block!important}}
+.posun{display:none;font-size:.93rem;padding:.7rem 20px;background:var(--stena)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.kus{animation:pad .5s both}@keyframes pad{from{transform:translateY(-22px);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Truhlářství Ctibor Bílek</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero"><nav class="w" aria-label="Hlavní"><a class="znak" href="#"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="M2 2h42v14H32v14h12v14H2V30h12V16H2z" fill="#2A2340"/><path d="M17 16h12v14H17z" fill="#CC9C5B"/></svg><span>Truhlářství<br>Ctibor Bílek</span></a><a class="o" href="#predsin">Stěna do předsíně</a><a class="o" href="#vyroba">Co vyrábíme</a><a class="o" href="#kontakt">Kontakt</a><a class="btn" href="tel:+420777143189">777 143 189</a></nav>
+<div class="nad w"><h1>Nábytek pro celý dům, vyrobený v Bystřici</h1><p>Od lavice u vchodu po pergolu na zahradě. Každý kus děláme na zakázku podle vašeho domu a toho, jak v něm žijete.</p></div>
+<span class="posun">Dům si můžete posunout do strany.</span>
+<div class="obal" tabindex="0" role="region" aria-label="Řez domem s nábytkem"><svg class="rez" viewBox="0 0 1366 470" role="group" aria-label="Místnosti domu, odkazy na výrobky">
+<path d="M0 456h1366v14H0z" fill="#56704B"/><path d="M168 196L560 18l392 178z" fill="#2A2340"/><path d="M200 190h720v270H200z" fill="#2A2340"/>
+<g>
+<a href="#v-detsky" aria-label="Dětské pokoje"><rect class="p" x="330" y="112" width="222" height="102" fill="#F6E4BF"/><path d="M346 212v-76h92v76M346 168h92M346 204h92" stroke="#CC9C5B" stroke-width="8" fill="none"/><path d="M352 154h80v12h-80zM352 190h80v12h-80z" fill="#D9452F"/><path d="M448 212l14-76M466 212l14-76M450 194h18M454 174h18M458 154h18" stroke="#CC9C5B" stroke-width="5"/><text x="488" y="148">dětský</text><text x="488" y="168">pokoj</text></a>
+<a href="#v-postele" aria-label="Postele"><rect class="p" x="560" y="112" width="222" height="102" fill="#DDE8D6"/><path d="M576 212v-54h14v26h108v28h-10v-12H588v12z" fill="#CC9C5B"/><path d="M590 170h106v14H590z" fill="#fff"/><path d="M592 160h30v11h-30z" fill="#D9452F"/><text x="640" y="140">ložnice</text></a>
+<a href="#predsin" aria-label="Odkládací stěna do předsíně"><rect class="p" x="208" y="224" width="170" height="232" fill="#E9E5F6"/><path d="M222 456V268h58v188z" fill="#8d6330"/><circle cx="270" cy="366" r="4" fill="#fff"/><path d="M296 296h72v8h-72zM296 412h72v8h-72zM300 420v36M364 420v36" fill="#CC9C5B" stroke="#CC9C5B" stroke-width="5"/><path d="M304 304q10 6 20 0l5 66h-30z" fill="#D9452F"/><path d="M338 304q10 6 20 0l3 52h-26z" fill="#56704B"/><path d="M304 456v-12h10l12 12z" fill="#2A2340"/><text x="294" y="256">předsíň</text></a>
+<a href="#v-kuchyne" aria-label="Kuchyňské linky"><rect class="p" x="386" y="224" width="246" height="232" fill="#FBFAFE"/><path d="M400 262h100v64H400zM548 262h70v64h-70z" fill="#CC9C5B"/><path d="M450 262v64M583 262v64" stroke="#fff" stroke-width="3"/><path d="M506 262h36l10 40h-56z" fill="#2A2340"/><path d="M400 378h218v78H400z" fill="#56704B"/><path d="M394 370h230v9H394z" fill="#8d6330"/><path d="M454 380v76M508 380v76M562 380v76" stroke="#FBFAFE" stroke-width="3"/><path d="M432 370v-26q12-10 18 4" stroke="#2A2340" stroke-width="5" fill="none"/><text x="400" y="250">kuchyň</text></a>
+<a href="#v-stoly" aria-label="Dřevěné stoly"><rect class="p" x="640" y="224" width="272" height="232" fill="#F3D9D3"/><path d="M776 224v52" stroke="#2A2340" stroke-width="3"/><path d="M746 300q30-50 60 0z" fill="#D9452F"/><path d="M682 384h188v12H682zM698 396h12v60h-12zM842 396h12v60h-12z" fill="#CC9C5B"/><path d="M660 456v-98M660 416h28v40M892 456v-98M892 416h-28v40" stroke="#8d6330" stroke-width="7" fill="none"/><path d="M760 384q0-20 16-20t16 20z" fill="#2A2340"/><text x="654" y="250">jídelna</text></a>
+<a href="#v-pergola" aria-label="Pergoly"><rect class="p" x="950" y="226" width="336" height="230" fill="#D3CEE6"/><path d="M968 456V262M1118 456V262M1268 456V262" stroke="#8d6330" stroke-width="13"/><path d="M944 250h350v14H944z" fill="#CC9C5B"/><path d="M964 250v-16M1004 250v-16M1044 250v-16M1084 250v-16M1124 250v-16M1164 250v-16M1204 250v-16M1244 250v-16M1276 250v-16" stroke="#8d6330" stroke-width="11"/><path d="M1000 416h90v9h-90zM1010 425v31M1080 425v31" fill="#CC9C5B" stroke="#CC9C5B" stroke-width="5"/><path d="M1274 262q-22 40-6 80t-8 70" stroke="#56704B" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="2 17"/><text x="1142" y="300">pergola</text></a>
+</g><path d="M20 456q-6-130 60-150t70 150z" fill="#56704B"/><path d="M84 456V360" stroke="#2A2340" stroke-width="8"/></svg></div></header>
+<main>
+<section class="pred w" id="predsin"><div class="uv"><h2>Kolik lidí se u vás ráno obouvá?</h2><p>Vyberte, kdo u vás bydlí a co se má do předsíně vejít. Hned uvidíte, jak široká by odkládací stěna u dveří mohla být. Přesné rozměry doladíme u vás doma.</p></div>
+<div class="scena"><svg id="sc" viewBox="0 0 1000 400" role="img" aria-label="Nákres odkládací stěny"></svg></div>
+<div class="ovl"><div><div class="poc"><span>Dospělí</span><div><button data-k="d" data-o="-1" aria-label="Ubrat dospělého">&minus;</button><output id="od">2</output><button data-k="d" data-o="1" aria-label="Přidat dospělého">+</button></div></div><div class="poc"><span>Děti</span><div><button data-k="c" data-o="-1" aria-label="Ubrat dítě">&minus;</button><output id="oc">2</output><button data-k="c" data-o="1" aria-label="Přidat dítě">+</button></div></div></div>
+<div class="vec" id="vec"></div>
+<div class="sou" ><b id="sir" aria-live="polite"></b><label for="zed">Volná stěna u dveří: <span id="zv"></span></label><input type="range" id="zed" min="120" max="450" step="10" value="300"><p id="vejde" aria-live="polite"></p><button class="btn" id="prenes">Poslat návrh truhláři</button></div></div></section>
+<section class="vyr" id="vyroba"><div class="w"><h2>Co u nás vzniká</h2>
+<article id="v-kuchyne"><h3>Kuchyňské linky</h3><p>Podle půdorysu vaší kuchyně a toho, jak vaříte.</p></article><article id="v-stoly"><h3>Dřevěné stoly</h3><p>Velikostí přesně pro vaši rodinu i místo, kam přijdou.</p></article>
+<article id="v-skrine"><h3>Vestavěné skříně</h3><p>Od zdi ke zdi a od podlahy ke stropu, bez prachu nad skříní.</p></article><article id="v-postele"><h3>Postele</h3><p>V rozměru podle vaší matrace a ložnice.</p></article>
+<article id="v-detsky"><h3>Dětské pokoje</h3><p>Postel, stůl i skříňky, které k sobě patří a využijí každý kout.</p></article><article id="v-steny"><h3>Stěny</h3><p>Sestavy do obývacího pokoje i odkládací stěny ke vchodovým dveřím.</p></article>
+<article id="v-pergola"><h3>Pergoly</h3><p>Dřevěný přístřešek k domu nebo na zahradu.</p></article><article><h3>Něco jiného?</h3><p>Vyrábíme podle zadání zákazníka. Stačí popsat, co potřebujete.</p></article></div></section>
+<section class="cesta w"><h2>Od prvního telefonátu po hotový kus</h2><ol><li><h3>Zavoláte</h3><p>Řeknete nám, co chcete a kam to přijde. Pomůže i fotka místnosti.</p></li><li><h3>Zaměříme</h3><p>Domluvíme rozměry, dřevo, barvu a vnitřní uspořádání.</p></li><li><h3>Vyrobíme</h3><p>Nábytek vznikne na zakázku podle toho, na čem jsme se dohodli.</p></li><li><h3>Předáme</h3><p>Domluvíme termín, kdy bude nábytek stát na svém místě.</p></li></ol></section>
+<section class="bishop"><div class="w"><svg viewBox="0 0 270 130" aria-hidden="true"><path d="M20 96h220v18H20z" fill="#2A2340"/><path d="M36 96V70q0-10 14-10h150q30 0 34 36z" fill="#FBFAFE"/><path d="M60 60q-6-34 14-36 18 0 14 36z" fill="#D9452F"/><path d="M122 96l26-66 14 6-22 60z" fill="#56704B"/><path d="M182 60a15 15 0 1 1 30 4z" fill="#D9452F"/><path d="M126 30q18-30 44-20-22 0-26 30" fill="none" stroke="#CC9C5B" stroke-width="0"/></svg><div><h2>Prodáváme i truhlářské nářadí</h2><p>V prodejně Bishop na Mlýnské 1731 koupíte veškeré truhlářské nářadí. Když si nebudete jistí výběrem, zeptejte se, sami s ním pracujeme.</p></div></div></section>
+<section class="gal w"><h2>Tady otevřete dvířka k hotovým zakázkám</h2><div class="skr"><div>Sem přijdou fotky vašich zakázek</div><div>Kuchyně</div><div>Vestavěné skříně</div><div>Stoly a postele</div><div>Pergoly</div></div></section>
+<section class="kon" id="kontakt"><div class="w"><div><h2>Řekněte nám, co potřebujete vyrobit</h2><a class="tel" href="tel:+420777143189">777 143 189</a><a href="mailto:bishop.truhlarstvi@seznam.cz">bishop.truhlarstvi@seznam.cz</a><dl><dt>Truhlářství</dt><dd>Novoveská 1601, 768 61 Bystřice pod Hostýnem</dd><dt>Prodejna nářadí Bishop</dt><dd>Mlýnská 1731, 768 61 Bystřice pod Hostýnem</dd></dl></div>
+<form id="f"><label>Jméno a telefon<input name="j" required autocomplete="name"></label><label>Obec<input name="o"></label><label>Co byste chtěli vyrobit<textarea id="msg" rows="6" required></textarea></label><button class="btn">Odeslat poptávku</button><p id="hot" role="status"></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Truhlářství Ctibor Bílek</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),S={d:2,c:2,v:{lavice:1,zrcadlo:1,skrin:0,police:1,pes:0}},V={lavice:'Lavice na obouvání',zrcadlo:'Zrcadlo',skrin:'Skříň na zimní bundy',police:'Police na čepice',pes:'Místo pro psa'};
+const B=['#D9452F','#56704B','#2A2340','#5E7FB8','#8d6330','#B5487F'];
+Object.keys(V).forEach(k=>{const b=document.createElement('button');b.textContent=V[k];b.onclick=()=>{S.v[k]=1-S.v[k];kres(k)};b.dataset.v=k;$('vec').append(b)});
+document.querySelectorAll('.poc button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=Math.max(k=='d'?1:0,Math.min(k=='d'?4:4,S[k]+ +b.dataset.o));kres()});
+$('zed').oninput=()=>kres();
+function kres(nov){$('od').textContent=S.d;$('oc').textContent=S.c;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',!!S.v[b.dataset.v]));
+const v=S.v,ves=S.d*32+S.c*25+16,W=ves+(v.zrcadlo?45:0)+(v.skrin?70:0)+(v.pes?60:0),z=+$('zed').value;
+// 1 cm = 1.3 px, podlaha y=400
+const m=Math.min(1.3,900/Math.max(W,z)),f=400,y=c=>f-c*m;let x=500-W*m/2,h='';const kl=k=>k==nov?' class="kus"':'';
+const zx=500-z*m/2;h+=`<rect x="${zx}" y="${y(262)}" width="${z*m}" height="${262*m}" fill="#E9E5F6"/><path d="M${zx} ${y(268)}v-10M${zx} ${y(272)}H${zx+z*m}M${zx+z*m} ${y(268)}v-10" stroke="#2A2340" stroke-width="2"/><text x="500" y="${y(278)}" text-anchor="middle" font-family="Ruda" font-weight="700" font-size="17" fill="#2A2340">volná stěna ${z} cm</text>`;
+if(v.skrin){h+=`<g${kl('skrin')}><rect x="${x}" y="${y(215)}" width="${70*m}" height="${215*m}" fill="#CC9C5B"/><path d="M${x+35*m} ${y(211)}V${y(6)}" stroke="#8d6330" stroke-width="3"/><path d="M${x+31*m} ${y(115)}v${22*m}M${x+39*m} ${y(115)}v${22*m}" stroke="#2A2340" stroke-width="4"/></g>`;x+=70*m}
+const vw=ves*m;h+=`<rect x="${x}" y="${y(195)}" width="${vw}" height="${195*m}" fill="#F0DDBf"/>`;for(let i=1;i<ves/14;i++)h+=`<path d="M${x+i*14*m} ${y(195)}V${f}" stroke="#CC9C5B" stroke-width="1.5"/>`;
+if(v.police)h+=`<g${kl('police')}><rect x="${x}" y="${y(199)}" width="${vw}" height="${4*m}" fill="#8d6330"/>${[...Array(S.d+S.c)].map((_,i)=>`<path d="M${x+(16+i*27)*m} ${y(199)}q0-${14*m} ${10*m}-${14*m}t${10*m} ${14*m}z" fill="${B[(i+2)%6]}"/>`).join('')}</g>`;
+h+=`<rect x="${x}" y="${y(172)}" width="${vw}" height="${7*m}" fill="#8d6330"/>`;
+if(S.c)h+=`<rect x="${x+(S.d*32+8)*m}" y="${y(118)}" width="${(S.c*25)*m}" height="${6*m}" fill="#8d6330"/>`;
+const kab=(cx,t,s,b)=>`<path d="M${cx-11*s*m} ${y(t)}q${11*s*m} ${6*m} ${22*s*m} 0l${4*s*m} ${20*s*m}-${3*s*m} ${52*s*m}h-${24*s*m}l-${3*s*m}-${52*s*m}z" fill="${b}"/><path d="M${cx} ${y(t-3)}v${68*s*m}" stroke="#ffffff90" stroke-width="2"/>`;
+for(let i=0;i<S.d;i++)h+=kab(x+(24+i*32)*m,166,1.05,B[i]);for(let i=0;i<S.c;i++)h+=kab(x+(S.d*32+20+i*25)*m,113,.66,B[(i+3)%6]);
+if(v.lavice)h+=`<g${kl('lavice')}><rect x="${x}" y="${y(45)}" width="${vw}" height="${5*m}" fill="#8d6330"/><path d="M${x+3} ${y(40)}V${f}M${x+vw-3} ${y(40)}V${f}" stroke="#8d6330" stroke-width="6"/></g>`;
+for(let i=0;i<S.d+S.c;i++){const s=i<S.d?1:.7,X=x+(i<S.d?12+i*32:S.d*32+10+(i-S.d)*25)*m;h+=`<path d="M${X} ${f}v-${11*s*m}h${7*s*m}l${15*s*m} ${7*s*m}v${4*s*m}z" fill="${B[(i+1)%6]}"/>`}
+x+=vw;if(v.zrcadlo){h+=`<g${kl('zrcadlo')}><rect x="${x+6*m}" y="${y(192)}" width="${34*m}" height="${160*m}" fill="#fff" stroke="#8d6330" stroke-width="${3*m}"/><path d="M${x+14*m} ${y(120)}l${18*m}-${30*m}M${x+14*m} ${y(100)}l${18*m}-${30*m}" stroke="#D3CEE6" stroke-width="4"/></g>`;x+=45*m}
+if(v.pes)h+=`<g${kl('pes')}><path d="M${x+4*m} ${f}q-2-${16*m} ${8*m}-${16*m}h${36*m}q${10*m} 0 ${8*m} ${16*m}z" fill="#56704B"/><path d="M${x+12*m} ${y(12)}q${2*m}-${24*m} ${20*m}-${20*m}l${4*m}-${8*m} ${4*m} ${7*m}q${10*m} ${2*m} ${11*m} ${9*m}l-${10*m} ${3*m}q${3*m} ${9*m}-${2*m} ${9*m}z" fill="#2A2340"/><path d="M${x+30*m} ${y(160)}q${12*m} ${40*m} 0 ${60*m}" stroke="#D9452F" stroke-width="4" fill="none"/><circle cx="${x+30*m}" cy="${y(160)}" r="5" fill="#8d6330"/></g>`;
+$('sc').innerHTML=h;$('sir').textContent='asi '+W+' cm';$('zv').textContent=z+' cm';$('vejde').textContent=W<=z?`Vejde se, zbývá ${z-W} cm.`:`Chybí ${W-z} cm. Zkuste něco ubrat, nebo to vymyslíme do výšky.`;S.W=W}
+const skl=(n,a,b,c)=>n+' '+(n==1?a:n<5&&n?b:c);
+$('prenes').onclick=()=>{const v=Object.keys(V).filter(k=>S.v[k]).map(k=>V[k].toLowerCase());$('msg').value=`Dobrý den, chtěli bychom odkládací stěnu do předsíně. Bydlí nás ${skl(S.d,'dospělý','dospělí','dospělých')}${S.c?' a '+skl(S.c,'dítě','děti','dětí'):''}. Šířka asi ${S.W} cm, volná stěna má ${$('zed').value} cm.${v.length?' Chceme: '+v.join(', ')+'.':''}`;$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('hot').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+kres();
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=truhlarstvi-ctibor-bilek&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

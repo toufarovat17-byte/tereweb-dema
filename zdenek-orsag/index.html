@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zdeněk Orság – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Výroba rozvaděčů, elektromontážní a elektroinstalační práce v Bystřici pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;700&family=Sometype+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--oranz:#F5772A;--graf:#20262A;--plech:#E4E8E3;--nula:#1F6FBF;--zem:#3E9B4F;--zl:#F2DB2E;--bila:#fff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:500 1.05rem/1.6 "Bai Jamjuree",sans-serif;color:var(--graf);background:var(--plech)}
+h1,h2,h3{font-weight:700;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6.6vw,6rem)}h2{font-size:clamp(2rem,4vw,3.3rem)}h3{font-size:1.45rem}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--graf);outline-offset:3px}
+.m{font-family:"Sometype Mono",monospace}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--graf);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
+.hero{background:var(--oranz);overflow:hidden}
+nav{display:flex;align-items:center;gap:1.8rem;padding:1.1rem 0}nav a{text-decoration:none;font-weight:700}nav a.o:hover{text-decoration:underline;text-underline-offset:5px}
+.znak{margin-right:auto;display:flex;gap:.7rem;align-items:center;font-size:1.2rem;line-height:1.1}.znak svg{width:40px}
+.btn{white-space:nowrap;display:inline-block;background:var(--graf);color:#fff;border:0;padding:.85rem 1.4rem;border-radius:99px;font-weight:700;text-decoration:none;cursor:pointer}.btn:hover{background:#414b52}
+.hl{padding:2.4rem 0 0}.hl p{font-size:1.18rem;max-width:44ch;margin:1.2rem 0 1.4rem}
+.btn.l{background:none;border:2px solid var(--graf);color:var(--graf)}.btn.l:hover{background:var(--graf);color:#fff}
+.vrst{display:block;width:100%;margin-top:-34px}.vr{transition:transform 1.3s cubic-bezier(.3,0,.1,1)}
+.vrst text{font:700 17px "Sometype Mono";fill:var(--graf)}.vrst .pop{transition:opacity .5s}
+.vrst.zav .pop{opacity:0}
+.kalk{padding:5.5rem 0}.kalk>div>p{max-width:58ch;margin:1rem 0 2.4rem}
+.kg{display:grid;grid-template-columns:350px 1fr;gap:3rem;align-items:start}
+.r{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.55rem 0;border-bottom:1px solid #20262a40}.r span small{display:block;font-size:.88rem;opacity:.8}
+.r div{display:flex;align-items:center;gap:.5rem}.r button{width:44px;height:44px;border:0;background:#fff;border-radius:6px;font-size:1.3rem;line-height:1;cursor:pointer}.r button:hover{background:var(--zl)}.r output{width:2ch;text-align:center;font-weight:700}
+.skrin{background:#fff;border:12px solid #c9cfc8;border-radius:10px;padding:1.2rem 1.2rem 1rem}
+.skrin svg{display:block;width:100%}
+.faze{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}.faze div{font-size:.92rem}.faze i{display:block;height:12px;background:var(--plech);margin-top:.3rem}.faze b{display:block;height:100%;transition:width .4s}
+.vysl{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;align-items:center;margin-top:1.4rem}.vysl b{font-size:1.5rem;display:block;line-height:1.2}.vysl .btn{margin-left:auto}
+.draty{background:var(--graf);color:#fff;padding:5rem 0}.draty :focus-visible{outline-color:var(--zl)}
+.sluz{display:grid;grid-template-columns:repeat(3,1fr);margin-top:0}.sluz article{padding:0 2rem 0 0}.sluz p{margin-top:.6rem;max-width:36ch}.draty svg{width:100%;display:block;margin:1.8rem 0 1.4rem;height:120px}
+.jak{padding:5.5rem 0;display:grid;grid-template-columns:1fr 1.4fr;gap:4rem}.jak dl{border-left:14px solid;border-image:repeating-linear-gradient(135deg,var(--zem) 0 16px,var(--zl) 16px 32px) 14;padding-left:2rem}.jak dt{font-size:1.4rem;font-weight:700}.jak dd{margin:.2rem 0 1.6rem}.jak dd:last-child{margin:0}
+.gal{background:#c9cfc8;padding:5rem 0}.dv{display:flex;gap:16px;align-items:flex-end;margin-top:2.2rem}.dv div{background:var(--plech);border:2px solid #97a19a;border-radius:6px;flex:1;padding:1.1rem;position:relative;font-weight:700}
+.dv div:nth-child(1){height:210px}.dv div:nth-child(2){height:300px;flex:1.3}.dv div:nth-child(3){height:390px;flex:1.7}.dv div:nth-child(4){height:250px}
+.dv div::before{content:"";position:absolute;right:14px;top:50%;width:17px;height:17px;border-radius:50%;border:4px solid var(--graf)}.dv div::after{content:"";position:absolute;left:1.1rem;bottom:1.1rem;border:19px solid transparent;border-top:0;border-bottom:33px solid var(--zl)}
+.kon{background:var(--nula);color:#fff;padding:5rem 0}.kon .w{display:grid;grid-template-columns:1fr 1fr;gap:4rem}.kon :focus-visible{outline-color:var(--zl)}
+.tel{display:block;font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:700;letter-spacing:-.02em;text-decoration:none;margin:1rem 0 .2rem}
+form label{display:block;font-weight:700;margin-bottom:1rem}form input,form textarea{display:block;width:100%;background:#fff;color:var(--graf);border:0;border-radius:6px;padding:.8rem;margin-top:.3rem}#hot{margin-top:1rem;font-weight:700}
+footer{background:var(--graf);color:#fff;padding:1.3rem 0;font-size:.93rem}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+@media(max-width:900px){nav a.o{display:none}.vrst text{font-size:27px}.hl{padding-top:1rem}.vrst{margin-top:0}.kg,.jak,.kon .w{grid-template-columns:minmax(0,1fr);gap:2.2rem}.sluz{grid-template-columns:1fr;gap:1.4rem}.sluz article{border-left:6px solid var(--c);padding-left:1rem}.draty svg{display:none}.draty h2{margin-bottom:1.6rem}.skrin{padding:.7rem;border-width:8px}.vysl .btn{margin-left:0}.dv{flex-wrap:wrap}.dv div:nth-child(n){flex:1 1 40%;height:200px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Zdeněk Orság</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero"><div class="w"><nav aria-label="Hlavní"><a class="znak" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#20262A"/><path d="M8 8h24v5H8zM8 27h24v5H8z" fill="#F5772A"/><path d="M11 15h5v10h-5zM18 15h5v10h-5zM25 15h5v10h-5z" fill="#fff"/></svg><span>Zdeněk Orság</span></a><a class="o" href="#kalk">Velikost rozvaděče</a><a class="o" href="#sluzby">Služby</a><a class="o" href="#kontakt">Kontakt</a><a class="btn" href="tel:+420602789244">602 789 244</a></nav>
+<div class="hl"><h1>Vyrábíme rozvaděče a&nbsp;zapojíme je</h1><p>Elektromontáže, elektroinstalace a rozvaděče na zakázku. Bystřice pod Hostýnem a okolí.</p><button class="btn l" id="zavri" aria-pressed="false">Zavřít rozvaděč</button></div></div>
+<svg class="vrst" id="vrst" viewBox="0 0 1366 500" role="img" aria-label="Rozvaděč rozložený na vrstvy: skříň, lišty s přístroji, krycí deska a dvířka"></svg></header>
+<main>
+<section class="kalk" id="kalk"><div class="w"><h2>Jak velký rozvaděč potřebujete?</h2><p>Naklikejte, co bude v domě nebo dílně zapojené. Přístroje se poskládají na lišty a rozdělí mezi tři fáze. Výsledek je orientační, přesný návrh připravíme podle projektu nebo po domluvě.</p>
+<div class="kg"><div id="rad"></div><div><div class="skrin"><svg id="sk" role="img" aria-label="Nákres osazení rozvaděče"></svg><div class="faze m" id="faze"></div></div><div class="vysl" ><div aria-live="polite"><b id="mod"></b><span id="skr"></span></div><button class="btn" id="prenes">Poptat takový rozvaděč</button></div></div></div></div></section>
+<section class="draty" id="sluzby"><div class="w"><h2>Tři práce, jeden elektrikář</h2><svg viewBox="0 0 1240 120" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="9"><path d="M0 14H300Q330 14 330 44T300 74H40Q16 74 16 98V120" stroke="#A5683B"/><path d="M0 34H560Q590 34 590 60T560 86H452Q430 86 430 104V120" stroke="#4F9BE8"/><path d="M0 54H820Q844 54 844 78V120" stroke="#3E9B4F"/><path d="M0 54H820Q844 54 844 78V120" stroke="#F2DB2E" stroke-dasharray="22 22"/></svg>
+<div class="sluz"><article style="--c:#A5683B"><h3>Výroba rozvaděčů</h3><p>Skříň osadíme přístroji, zapojíme a popíšeme tak, aby se v ní vyznal i někdo další.</p></article><article style="--c:#4F9BE8"><h3>Elektroinstalace</h3><p>Zásuvky, světla a přívody ke spotřebičům v nových i starších domech.</p></article><article style="--c:#F2DB2E"><h3>Elektromontáže</h3><p>Montáž elektrických zařízení a jejich připojení na místě.</p></article></div></div></section>
+<section class="jak w"><h2>Co nám pomůže, když zavoláte</h2><dl><dt>K čemu to bude</dt><dd>Rodinný dům, chata, garáž nebo dílna. Každé místo potřebuje něco jiného.</dd><dt>Co chcete zapojit</dt><dd>Hlavně velké spotřebiče: varná deska, bojler, tepelné čerpadlo, nabíječka auta.</dd><dt>Projekt nebo fotka</dt><dd>Máte projekt? Pošlete ho. Když ne, stačí pro začátek fotka současného rozvaděče.</dd></dl></section>
+<section class="gal"><div class="w"><h2>Za těmito dvířky budou vaše zakázky</h2><div class="dv"><div>Chata</div><div>Rodinný dům</div><div>Sem přijdou fotky vašich zakázek</div><div>Dílna</div></div></div></section>
+<section class="kon" id="kontakt"><div class="w"><div><h2>Zavolejte přímo Zdeňku Orságovi</h2><a class="tel" href="tel:+420602789244">602 789 244</a><a href="mailto:zdenekorsag@seznam.cz">zdenekorsag@seznam.cz</a><p style="margin-top:1.4rem">Hostýnská 344<br>768 61 Bystřice pod Hostýnem</p></div>
+<form id="f"><label>Jméno a telefon<input name="j" required autocomplete="name"></label><label>Obec<input name="o"></label><label>Co potřebujete<textarea id="msg" rows="6" required></textarea></label><button class="btn">Odeslat poptávku</button><p id="hot" role="status"></p></form></div></section>
+</main>
+<footer><div class="w"><span>© 2026 Zdeněk Orság</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+// přístroj: x,y,šířka v modulech, barva, popisek
+const U=22,pr=(x,y,n,c,t='',f='')=>`<g transform="translate(${x} ${y})"><rect width="${U*n-1.5}" height="74" rx="2" fill="#F7F9F6" stroke="#8d9790"/><rect y="22" width="${U*n-1.5}" height="30" fill="#dfe4de"/>${[...Array(n)].map((_,i)=>`<rect x="${U*i+6}" y="29" width="9" height="15" rx="1.5" fill="${c}"/><circle cx="${U*i+10.5}" cy="11" r="4" fill="#97a19a"/><circle cx="${U*i+10.5}" cy="63" r="4" fill="${f?f[i%f.length]:'#97a19a'}"/>`).join('')}</g>`;
+/* hero: čtyři vrstvy v kosém promítání */
+const sk='matrix(.82 .24 0 1 0 0)',O=[70,370,690,1010],Z=[560,575,590,605];
+const ram=(f,i)=>`<rect width="290" height="300" rx="8" fill="${f}"/>${i}`;
+let li='';for(let r=0;r<3;r++){li+=`<rect x="14" y="${48+r*88}" width="262" height="13" fill="#97a19a"/>`;const s=[[[3,'#D8322A'],[4,'#1F6FBF'],[1,'#20262A'],[1,'#20262A'],[1,'#20262A'],[1,'#20262A']],[[4,'#1F6FBF'],[1,'#20262A'],[1,'#20262A'],[3,'#20262A'],[2,'#3E9B4F']],[[3,'#20262A'],[1,'#20262A'],[1,'#20262A'],[1,'#20262A'],[1,'#20262A']]][r];let x=16;s.forEach(([n,c])=>{li+=pr(x,18+r*88,n,c);x+=n*U})}
+const vs=[['skříň',ram('#C5CCC5','<rect x="10" y="10" width="270" height="280" fill="#9aa49c"/><path d="M40 10v30M70 10v30M100 10v30" stroke="#20262A" stroke-width="7"/><path d="M40 40v230M70 40v230" stroke="#1F6FBF" stroke-width="6"/><path d="M100 40v230" stroke="#F2DB2E" stroke-width="6"/><path d="M100 40v230" stroke="#3E9B4F" stroke-width="6" stroke-dasharray="14 14"/>')],['přístroje',li],['krycí deska','<path fill-rule="evenodd" d="M0 0h290v300H0zM14 38h262v34H14zM14 126h262v34H14zM14 214h262v34H14z" fill="#F7F9F6"/><path d="M16 84h200M16 172h170M16 260h190" stroke="#97a19a" stroke-width="4" stroke-dasharray="16 6"/>'],['dvířka',ram('#EDF0EC','<rect x="9" y="9" width="272" height="282" rx="4" fill="none" stroke="#b5beb6" stroke-width="2"/><circle cx="262" cy="150" r="9" fill="none" stroke="#20262A" stroke-width="5"/><path d="M145 104l34 58h-68z" fill="#F2DB2E" stroke="#20262A" stroke-width="5" stroke-linejoin="round"/><path d="M148 122l-9 18h12l-6 14" fill="none" stroke="#20262A" stroke-width="4"/>')]];
+$('vrst').innerHTML=vs.map((v,i)=>`<g class="vr" data-i="${i}"><g transform="translate(0 100) ${sk}">${v[1]}</g><text class="pop" x="4" y="88">${v[0]}</text></g>`).join('');
+const G=[...document.querySelectorAll('.vr')];let zav=true;
+const mo=()=>innerWidth<700;function sl(){G.forEach((g,i)=>g.style.transform=`translate(${mo()?(zav?200+i*13:[20,370][i%2]):(zav?Z:O)[i]}px,${mo()?(zav?200:i<2?0:450):zav?0:[14,8,2,-4][i]}px)`);$('vrst').setAttribute('viewBox',mo()?'0 50 680 860':'0 0 1366 500');$('vrst').classList.toggle('zav',zav);$('zavri').textContent=zav?'Rozložit rozvaděč':'Zavřít rozvaděč';$('zavri').setAttribute('aria-pressed',zav)}
+sl();setTimeout(()=>{zav=false;sl()},500);$('zavri').onclick=()=>{zav=!zav;sl()};
+/* výpočet */
+const R=[['sv','Světelné okruhy','jistič 1 modul',2,1,.8],['za','Zásuvkové okruhy','jistič 1 modul',4,1,1.6],['bo','Bojler nebo pračka','jistič 1 modul',1,1,2],['va','Varná deska','třífázový jistič',1,3,2.4],['tc','Tepelné čerpadlo','třífázový jistič',0,3,1.6],['au','Nabíječka auta','třífázový jistič',0,3,3.7],['di','Zásuvka 400 V do dílny','třífázový jistič',0,3,2]],S={};
+$('rad').innerHTML=R.map(r=>{S[r[0]]=r[3];return`<div class="r"><span>${r[1]}<small>${r[2]}</small></span><div><button data-k="${r[0]}" data-o="-1" aria-label="Ubrat: ${r[1]}">&minus;</button><output class="m" id="o-${r[0]}"></output><button data-k="${r[0]}" data-o="1" aria-label="Přidat: ${r[1]}">+</button></div></div>`}).join('');
+$('rad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;S[k]=Math.max(0,Math.min(k=='za'?12:k=='sv'?8:3,S[k]+ +b.dataset.o));poc()};
+const FB=['#8A5229','#111','#8f989c'];
+function poc(){const P=[[3,'#D8322A','hlavní vypínač',FB],[4,'#3E9B4F','přepěťová ochrana',0]];const ok=[];let f=[0,0,0];
+R.forEach(r=>{$('o-'+r[0]).textContent=S[r[0]];for(let i=0;i<S[r[0]];i++){if(r[4]==3){f=f.map(x=>x+r[5]);ok.push([3,'#20262A',r[1],FB])}else{const j=f.indexOf(Math.min(...f));f[j]+=r[5];ok.push([1,'#20262A',r[1],[FB[j]]])}}});
+ok.forEach((o,i)=>{if(i%6==0)P.push([4,'#1F6FBF','proudový chránič',0]);P.push(o)});
+const mod=P.reduce((a,p)=>a+p[0],0),cil=Math.ceil(mod*1.2),N=innerWidth<700?12:24;let rad=[[]],x=0;P.forEach(p=>{if(x+p[0]>N){rad.push([]);x=0}rad[rad.length-1].push([x,...p]);x+=p[0]});
+while(rad.length*N<cil)rad.push([]);
+const H=112;$('sk').setAttribute('viewBox',`0 0 ${N*U+8} ${rad.length*H}`);
+$('sk').innerHTML=rad.map((r,i)=>`<rect x="0" y="${i*H+44}" width="${N*U+8}" height="13" fill="#b5beb6"/>`+[...Array(N)].map((_,q)=>`<rect x="${4+q*U}" y="${i*H+36}" width="${U-1.5}" height="30" fill="#EEF1ED"/>`).join('')+r.map(p=>pr(4+p[0]*U,i*H+14,p[1],p[2],'',p[4])).join('')).join('');
+const M=Math.max(...f,1);$('faze').innerHTML=f.map((v,i)=>`<div>Fáze L${i+1}<i><b style="width:${v/M*100}%;background:${FB[i]}"></b></i></div>`).join('');
+$('mod').textContent=mod+(mod<5?' moduly':' modulů')+' na lištách';const vel=[12,24,36,48,72,96,144].find(v=>v>=cil)||cil;$('skr').textContent=`S rezervou doporučujeme skříň pro ${vel} modulů.`;S.t=`${mod} modulů, skříň pro ${vel}`}
+addEventListener('resize',()=>{poc();sl()});poc();
+$('prenes').onclick=()=>{$('msg').value='Dobrý den, poptávám rozvaděč. Zapojit chci: '+R.filter(r=>S[r[0]]).map(r=>r[1].toLowerCase().replace('400 v','400 V')+' '+S[r[0]]+'x').join(', ')+`. Orientačně vychází ${S.t}.`;$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('hot').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=zdenek-orsag&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

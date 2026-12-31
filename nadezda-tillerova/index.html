@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Účetnictví Naděžda Tillerová – Bystřice pod Hostýnem (návrh webu)</title>
+<meta name="description" content="Vedení účetnictví a daňové evidence v Bystřici pod Hostýnem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Krub:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#143A2B;--pruh:#D9EEDB;--cer:#C92F2B;--modra:#2B4FC4;--bila:#fff;--svet:#F3FAF3}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 1.06rem/1.65 Krub,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:"Paytone One",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.1vw,3.7rem)}h2{font-size:clamp(1.8rem,3.2vw,2.7rem)}h3{font-size:1.4rem}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}b{font-weight:600}
+:focus-visible{outline:3px solid var(--modra);outline-offset:3px}
+.navrh{background:var(--ink);color:#fff;text-align:center;padding:.5rem 1rem;font-size:.92rem}
+/* skládaný tabelační papír s perforací */
+.papir{background:repeating-linear-gradient(#fff 0 56px,var(--pruh) 56px 112px);position:relative;padding:0 64px}
+.papir::before,.papir::after{content:"";position:absolute;top:0;bottom:0;width:42px;background:radial-gradient(circle at 21px 14px,#b4cfb9 7px,transparent 7.6px) 0 0/42px 28px,#fff}
+.papir::before{left:0;border-right:2px dashed #b4cfb9}.papir::after{right:0;border-left:2px dashed #b4cfb9}
+.w{width:min(1180px,100%);margin-inline:auto}.w2{width:min(1180px,100% - 40px);margin-inline:auto}
+nav{display:flex;align-items:center;gap:1.8rem;height:112px}nav a{text-decoration:none;font-weight:600}nav a.o:hover{text-decoration:underline}
+.znak{margin-right:auto;display:flex;align-items:center;gap:.8rem;line-height:1.2}.znak svg{width:44px}.znak b{display:block;font:400 1.2rem/1.1 "Paytone One"}
+.btn{display:inline-block;background:var(--modra);color:#fff;border:0;padding:.85rem 1.4rem;font-weight:600;text-decoration:none;cursor:pointer}.btn:hover{background:#1d3896}
+/* účet ve tvaru T */
+.te{border-top:16px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;position:relative}
+.te::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;margin-left:-8px;background:var(--ink)}
+.te>div{padding:2.2rem 3.2rem 3rem 0}.te>div:nth-child(even){padding:2.2rem 0 3rem 3.2rem}
+.str{font-weight:600;display:flex;justify-content:space-between}
+.te h1{margin-bottom:1.2rem}.te p{max-width:46ch}
+.dokl{display:grid;gap:.55rem;margin-top:1rem}
+.dokl button{display:grid;grid-template-columns:1fr auto;gap:1rem;text-align:left;background:#fff;border:2px solid var(--ink);padding:.62rem 1rem;cursor:pointer;font-weight:600;align-items:center}.dokl button:hover{background:var(--ink);color:#fff}
+.denik{background:var(--ink);color:#fff;padding:5rem 0}.denik :focus-visible{outline-color:#fff}
+.denik .hl{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:2.2rem}
+.ucty{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem 2rem;min-height:215px;align-content:start}
+.uc h3{font:600 1rem/1.3 Krub;text-align:center;padding-bottom:.4rem;border-bottom:4px solid #fff}
+.uc div{display:grid;grid-template-columns:1fr 1fr;min-height:92px}.uc ul{list-style:none;padding:.4rem .6rem;margin:0;text-align:right;font-variant-numeric:tabular-nums}.uc ul+ul{border-left:4px solid #fff}
+.uc li{animation:zap .45s both}.uc li.n{color:#FFE48A;font-weight:600}@keyframes zap{from{opacity:0;transform:translateY(-14px)}}
+.vaha{display:flex;align-items:center;gap:1.4rem 2.6rem;margin-top:2rem;flex-wrap:wrap}.vaha b{font:400 1.9rem/1.1 "Paytone One";display:block}.vaha button{margin-left:auto;background:none;border:2px solid #fff;color:#fff;padding:.6rem 1.1rem;cursor:pointer;font-weight:600}.vaha button:hover{background:#fff;color:var(--ink)}
+#vy{min-height:3.4em;max-width:52ch}
+.kdo{padding:5.5rem 0}.kdo h2{margin-bottom:2.4rem;max-width:20ch}
+.kdo .te{border-color:var(--cer)}.kdo .te::before{background:var(--cer)}.kdo ul{padding-left:1.2rem;margin-top:.8rem}.kdo li{margin-bottom:.55rem}
+.vol{background:var(--pruh);padding:5rem 0}.vol .g{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem}
+fieldset{border:0;padding:0;margin-top:1.8rem}legend{font-weight:600;margin-bottom:.6rem}.vyb{display:flex;flex-wrap:wrap;gap:.6rem}.vyb label{cursor:pointer}.vyb input{position:absolute;opacity:0}.vyb span{display:block;border:2px solid var(--ink);padding:.6rem 1rem;font-weight:600;background:#fff}.vyb input:checked+span{background:var(--ink);color:#fff}.vyb input:focus-visible+span{outline:3px solid var(--modra);outline-offset:3px}
+.list{background:#fff;padding:2rem;border-top:16px solid var(--cer);align-self:start}.list ul{padding-left:1.1rem;margin:.9rem 0 1.5rem}
+.gal{padding:5.5rem 0}.san{display:flex;gap:10px;align-items:flex-end;margin-top:2.2rem;border-bottom:16px solid var(--ink)}
+.san div{flex:1;height:310px;background:var(--ink);color:var(--ink);padding:1.1rem .7rem;position:relative}.san div b{display:block;background:#fff;padding:.8rem .5rem;text-align:center;line-height:1.25;min-height:112px;font-size:.95rem}
+.san div::after{content:"";position:absolute;bottom:30px;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50%;border:6px solid #fff}
+.san div:nth-child(2){background:var(--cer);height:290px}.san div:nth-child(3){background:var(--modra)}.san div:nth-child(4){background:#7FB98B;height:296px}.san div:nth-child(5){transform:rotate(5deg);transform-origin:0 100%;margin-left:16px;margin-right:26px;background:var(--cer)}
+.kon{padding:4.5rem 64px 5rem}.kon .te>div{padding-bottom:0}
+.tel{display:block;font:400 clamp(2rem,4vw,3.2rem)/1.2 "Paytone One";text-decoration:none;margin:.9rem 0 .2rem}
+form label{display:block;font-weight:600;margin-bottom:1rem}form input,form textarea{display:block;width:100%;background:#fff;border:2px solid var(--ink);padding:.75rem;margin-top:.3rem}#hot{margin-top:1rem;font-weight:600}
+footer{background:var(--ink);color:#fff;padding:1.3rem 0;font-size:.93rem}footer .w2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+@media(max-width:860px){.papir{padding:0 34px}.kon{padding:3rem 34px}.papir::before,.papir::after{width:22px;background:radial-gradient(circle at 11px 14px,#b4cfb9 5px,transparent 5.6px) 0 0/22px 28px,#fff}nav a.o{display:none}nav{gap:.6rem}.znak svg{display:none}.znak{font-size:.9rem}.znak b{font-size:1rem}.btn{padding:.75rem .9rem}.te{grid-template-columns:minmax(0,1fr)}.te::before{display:none}.te>div,.te>div:nth-child(even){padding:1.4rem 0 1.8rem}.te>div+div{border-top:8px solid var(--ink)}.kdo .te>div+div{border-color:var(--cer)}.denik .hl,.vol .g{grid-template-columns:minmax(0,1fr);gap:1.2rem}.ucty{grid-template-columns:1fr 1fr;gap:1.2rem}.uc ul{padding:.4rem .3rem}.vaha button{margin-left:0}.san div{height:230px;padding:.5rem .25rem}.san div:nth-child(n){height:230px}.san div b{font-size:.74rem;padding:.5rem .1rem;min-height:96px;overflow-wrap:anywhere}.san{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Účetnictví Naděžda Tillerová</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="papir"><div class="w"><nav aria-label="Hlavní"><a class="znak" href="#"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M2 4h40v9H26.500v27h-9V13H2z" fill="#143A2B"/><path d="M4 20h9M4 27h9M31 20h9M31 27h9" stroke="#C92F2B" stroke-width="4"/></svg><span><b>Naděžda Tillerová</b>účetnictví</span></a><a class="o" href="#kdo">Kdo co dělá</a><a class="o" href="#poptavka">Nezávazný dotaz</a><a class="o" href="#kontakt">Kontakt</a><a class="btn" href="tel:+420602532314">602 532 314</a></nav>
+<div class="te"><div><h1>Aby vaše účty seděly na obou stranách</h1><p>Vedeme účetnictví a daňovou evidenci pro podnikatele a firmy z Bystřice pod Hostýnem a okolí. Vy podnikáte, my zapisujeme.</p></div>
+<div><p><b>Zkuste si zaúčtovat jeden den.</b> Klikněte na doklad a sledujte, kam patří.</p><div class="dokl" id="dokl"></div></div></div></div></header>
+<main>
+<section class="denik" id="denik"><div class="w2"><div class="hl"><h2>Každý doklad se zapíše dvakrát</h2><p id="vy" aria-live="polite">Vlevo je strana Má dáti, vpravo strana Dal. Zatím je deník prázdný.</p></div><div class="ucty" id="ucty"></div><div class="vaha"><div>Má dáti<b id="md">0 Kč</b></div><svg width="150" height="74" viewBox="0 0 150 74" aria-hidden="true"><path d="M75 16V68M52 70h46" stroke="#fff" stroke-width="6"/><g id="ram" style="transform-origin:75px 16px;transition:transform .5s"><path d="M14 16h122" stroke="#fff" stroke-width="6"/><path d="M2 34h28q-3 14-14 14T2 34zM120 34h28q-3 14-14 14t-14-14z" fill="#FFE48A"/><path d="M16 16v18M134 16v18" stroke="#fff" stroke-width="2"/></g></svg><div>Dal<b id="dal">0 Kč</b></div><button id="znovu">Začít znovu</button></div><p style="margin-top:1.4rem;font-size:.95rem">Zjednodušený příklad s vymyšlenými částkami pro neplátce DPH.</p></div></section>
+<section class="kdo w2" id="kdo"><h2>Co zůstane na vás a co uděláme my</h2><div class="te"><div><h3>Vy</h3><ul><li>Vystavujete faktury a schováváte účtenky.</li><li>V domluveném termínu nám doklady předáte.</li><li>Dáte vědět, když se chystá něco většího, třeba nákup auta.</li></ul></div><div><h3>My</h3><ul><li>Doklady roztřídíme, zkontrolujeme a zapíšeme.</li><li>Vedeme účetnictví nebo daňovou evidenci, podle toho, co potřebujete.</li><li>Ozveme se, když v dokladech něco chybí nebo nesedí.</li></ul></div></div></section>
+<section class="vol" id="poptavka"><div class="w2 g"><div><h2>Řekněte nám, jak podnikáte</h2><fieldset><legend>Podnikám jako</legend><div class="vyb"><label><input type="radio" name="k" value="OSVČ" checked><span>OSVČ</span></label><label><input type="radio" name="k" value="s.r.o."><span>s.r.o.</span></label><label><input type="radio" name="k" value="spolek"><span>Spolek</span></label><label><input type="radio" name="k" value="začínající podnikatel"><span>Teprve začínám</span></label></div></fieldset><fieldset><legend>Dokladů za měsíc mám</legend><div class="vyb"><label><input type="radio" name="d" value="do 20" checked><span>do 20</span></label><label><input type="radio" name="d" value="20 až 60"><span>20 až 60</span></label><label><input type="radio" name="d" value="přes 60"><span>přes 60</span></label></div></fieldset><fieldset><legend>Doklady mám</legend><div class="vyb"><label><input type="radio" name="s" value="srovnané v šanonu" checked><span>V šanonu</span></label><label><input type="radio" name="s" value="v počítači"><span>V počítači</span></label><label><input type="radio" name="s" value="v krabici"><span>V krabici</span></label></div></fieldset></div>
+<div class="list" aria-live="polite"><h3>Na první schůzku vezměte</h3><ul id="vem"></ul><button class="btn" id="prenes">Přenést do zprávy</button></div></div></section>
+<section class="gal w2"><h2>Místo pro fotky z kanceláře</h2><div class="san"><div><b>Sem přijdou vaše fotky</b></div><div><b>Naše kancelář</b></div><div><b>Kdo účty vede</b></div><div><b>Kudy k nám</b></div><div><b>Jak předat doklady</b></div></div></section>
+<section class="papir kon" id="kontakt"><div class="w te"><div><h2>Zavolejte nebo se zastavte</h2><a class="tel" href="tel:+420602532314">602 532 314</a><a href="mailto:tillerova@seznam.cz">tillerova@seznam.cz</a><p style="margin-top:1.3rem"><b>Meziříčská 1384</b><br>768 61 Bystřice pod Hostýnem</p><p style="margin-top:1rem">Pondělí až pátek<br><b>8:00 až 16:00</b></p></div>
+<div><form id="f"><label>Jméno a telefon<input name="j" required autocomplete="name"></label><label>S čím vám můžeme pomoct<textarea id="msg" rows="6" required></textarea></label><button class="btn">Odeslat dotaz</button><p id="hot" role="status"></p></form></div></div></section>
+</main>
+<footer><div class="w2"><span>© 2026 Účetnictví Naděžda Tillerová</span><span>Návrh připravila Tereweb.cz</span></div></footer>
+<script>
+const $=i=>document.getElementById(i),kc=n=>n.toLocaleString('cs-CZ')+' Kč';
+const D=[['Vystavili jste fakturu za práci',12000,'Pohledávky','Tržby za služby','Zákazník vám dluží 12 000 Kč a vy máte stejně velkou tržbu.'],['Zákazník fakturu zaplatil',12000,'Bankovní účet','Pohledávky','Peníze přišly na účet a dluh zákazníka je pryč.'],['Koupili jste papír do tiskárny',240,'Spotřeba materiálu','Pokladna','V pokladně ubylo 240 Kč a stejná částka je náklad.'],['Přišla faktura za telefon',600,'Ostatní služby','Závazky','Máte náklad 600 Kč a zároveň závazek, že ho zaplatíte.'],['Zaplatili jste telefon z účtu',600,'Závazky','Bankovní účet','Závazek zmizel a na účtu ubylo 600 Kč.']];
+let Z=[];
+$('dokl').innerHTML=D.map((d,i)=>`<button data-i="${i}"><span>${d[0]}</span><span>${kc(d[1])}</span></button>`).join('');
+function kr(){const u={};Z.forEach((i,p)=>{const d=D[i],n=p==Z.length-1;(u[d[2]]??=[[],[]])[0].push([d[1],n]);(u[d[3]]??=[[],[]])[1].push([d[1],n])});
+const k=Object.keys(u);$('ucty').innerHTML=(k.length?k:['Bankovní účet','Pokladna','Pohledávky','Závazky']).map(n=>`<div class="uc"><h3>${n}</h3><div>${(u[n]||[[],[]]).map(s=>'<ul>'+s.slice(-4).map(x=>`<li class="${x[1]?'n':''}">${x[0].toLocaleString('cs-CZ')}</li>`).join('')+'</ul>').join('')}</div></div>`).join('');
+const s=Z.reduce((a,i)=>a+D[i][1],0);$('md').textContent=kc(s);$('dal').textContent=kc(s)}
+$('dokl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=D[b.dataset.i];Z.push(+b.dataset.i);kr();$('vy').textContent=d[4]+` Má dáti: ${d[2].toLowerCase()}. Dal: ${d[3].toLowerCase()}.`;$('ram').style.transform='rotate(-9deg)';setTimeout(()=>$('ram').style.transform='',430);const r=$('denik').getBoundingClientRect();if(r.top>innerHeight*.62)scrollBy({top:r.top-innerHeight*.45})};
+$('znovu').onclick=()=>{Z=[];kr();$('vy').textContent='Deník je zase prázdný. Klikněte nahoře na některý doklad.'};
+const g=n=>document.querySelector(`[name=${n}]:checked`).value;
+function vem(){const k=g('k'),s=g('s'),L=[];L.push({'OSVČ':'Živnostenské oprávnění a poslední daňové přiznání','s.r.o.':'Výpis z obchodního rejstříku a poslední účetní závěrku','spolek':'Stanovy spolku a přehled příjmů a výdajů','začínající podnikatel':'Živnostenské oprávnění, pokud ho už máte'}[k]);L.push({'srovnané v šanonu':'Šanon s letošními doklady','v počítači':'Doklady na flashce, nebo je pošlete e-mailem','v krabici':'Klidně celou krabici, srovnáme ji'}[s]);L.push('Výpisy z podnikatelského účtu');if(g('d')=='přes 60')L.push('Seznam programů, ve kterých fakturujete');$('vem').innerHTML=L.map(x=>`<li>${x}</li>`).join('')}
+document.querySelector('.vol').onchange=vem;vem();kr();
+$('prenes').onclick=()=>{$('msg').value=`Dobrý den, mám zájem o vedení účetnictví. Podnikám jako ${g('k')}, dokladů za měsíc mám ${g('d')} a mám je ${g('s')}.`.replace('Podnikám jako začínající podnikatel','S podnikáním teprve začínám').replace('Podnikám jako spolek','Jsme spolek');$('kontakt').scrollIntoView();$('f').j.focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('hot').textContent='Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.'};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=nadezda-tillerova&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

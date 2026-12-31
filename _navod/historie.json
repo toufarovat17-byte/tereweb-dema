@@ -2710,5 +2710,101 @@
     "hero": "červená plocha s obřím dvouřádkovým verzálkovým sloganem firmy, pod ním pás voleb a celošířková mapa shora",
     "interakce": "kudy k nám: výběr z pěti vozidel, vozidlo dojede správným vjezdem do servisu, karta služeb, přenos do zprávy",
     "layout": "mapa s kartou, služby jako velký text s červenými čarami, tmavý pás s kolem, kruhové pneumatiky jako galerie, žlutý kontakt"
+  },
+  {
+    "slug": "autoservis-goralik",
+    "datum": "2026-12-31",
+    "obor": "autoservis, karosárna, lakovna, autoskla, pneuservis, prodej ojetých vozů",
+    "pisma": [
+      "Tektur",
+      "Fira Sans"
+    ],
+    "paleta": [
+      "#DCE1E5",
+      "#1D2226",
+      "#C2121B",
+      "#FFB648",
+      "#1F5C8B"
+    ],
+    "hero": "stříbrná plocha, krátký nadpis nad celošířkovým bílým plátnem s autem rozloženým do pohledu shora a z obou stran",
+    "interakce": "klikání na díly auta značí křížkem závady a třídí je do dílen v zápisu, volba barvy laku, náhradní vůz, odtah a pojišťovna, přenos do zprávy",
+    "layout": "tmavý zápis vedle nákresu, čtyři linkované řádky dílen, jantarový pás, modrý pás se siluetami vozů, galerie jako vějíř vzorníku laků"
+  },
+  {
+    "slug": "truhlarstvi-ctibor-bilek",
+    "datum": "2026-12-31",
+    "obor": "zakázková výroba nábytku, pergoly, prodej truhlářského nářadí",
+    "pisma": [
+      "Kreon",
+      "Ruda"
+    ],
+    "paleta": [
+      "#D3CEE6",
+      "#CC9C5B",
+      "#2A2340",
+      "#D9452F",
+      "#56704B"
+    ],
+    "hero": "šeříková plocha, vycentrovaný nadpis a pod ním celošířkový řez domem, místnosti s nábytkem jsou odkazy",
+    "interakce": "odkládací stěna do předsíně podle počtu dospělých a dětí, volba lavice, zrcadla, skříně, místa pro psa, šířka proti volné stěně, přenos do poptávky",
+    "layout": "nákres s ovládáním ve třech sloupcích pod ním, zelený dvousloupcový seznam, postup jako spojená prkna, galerie jako dvířka skříně"
+  },
+  {
+    "slug": "zdenek-orsag",
+    "datum": "2026-12-31",
+    "obor": "výroba rozvaděčů, elektromontáže a elektroinstalace",
+    "pisma": [
+      "Bai Jamjuree",
+      "Sometype Mono"
+    ],
+    "paleta": [
+      "#F5772A",
+      "#20262A",
+      "#E4E8E3",
+      "#1F6FBF",
+      "#3E9B4F",
+      "#F2DB2E"
+    ],
+    "hero": "oranžová plocha s velkým nadpisem, pod ním rozvaděč, který se rozloží na čtyři vrstvy v kosém promítání",
+    "interakce": "velikost rozvaděče: počítadla okruhů a spotřebičů osazují lišty, rozdělení mezi tři fáze, počet modulů s rezervou, přenos do poptávky",
+    "layout": "počítadla vedle skříně, tmavý pás se třemi vodiči vedoucími ke službám, zelenožlutá linka, dvířka různých velikostí jako galerie, modrý kontakt"
+  },
+  {
+    "slug": "nadezda-tillerova",
+    "datum": "2026-12-31",
+    "obor": "vedení účetnictví a daňové evidence",
+    "pisma": [
+      "Paytone One",
+      "Krub"
+    ],
+    "paleta": [
+      "#143A2B",
+      "#D9EEDB",
+      "#C92F2B",
+      "#2B4FC4",
+      "#FFFFFF"
+    ],
+    "hero": "pruhovaný tabelační papír s perforací, stránku dělí obří účet ve tvaru T, vlevo nadpis, vpravo doklady",
+    "interakce": "podvojný zápis: kliknutí na doklad ho zapíše na Má dáti a Dal, součty a váhy se vyrovnají, dotazník skládá seznam na první schůzku",
+    "layout": "motiv účtu T se opakuje v sekci kdo co dělá i v kontaktu, tmavý deník, šanony na polici jako galerie"
+  },
+  {
+    "slug": "ing-jaroslav-fojtu",
+    "datum": "2026-12-31",
+    "obor": "oceňování nemovitostí, soudní znalec ve stavebnictví",
+    "pisma": [
+      "Trirong",
+      "K2D"
+    ],
+    "paleta": [
+      "#BCE0F0",
+      "#152A4A",
+      "#F7CF5E",
+      "#94303C",
+      "#7FA65A"
+    ],
+    "hero": "celošířková krajina se žlutým domem, nad ním pohyblivá lupa, která ukazuje skrytou konstrukci",
+    "interakce": "lupa myší nebo tlačítky na sedm míst domu s vysvětlením, výběr nemovitosti a důvodu skládá složku podkladů, přenos do zprávy",
+    "layout": "tmavý pás popisků pod scénou, dva výběry vedle žluté složky, vínová sekce se střechou, číslovaný postup, ulice domů jako galerie"
   }
 ]
