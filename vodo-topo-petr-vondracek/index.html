@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vodo - Topo Petr Vondráček – Bzenec (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Modak&family=SUSE:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--hlub:#08283A;--voda:#22B8CC;--pena:#E2F6F6;--teplo:#FF7557;--pisek:#F3D79F;--bila:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{font:400 1.1rem/1.6 SUSE,sans-serif;color:var(--hlub);background:var(--bila)}
+h2{font:800 clamp(2rem,4.8vw,3.5rem)/1.06 SUSE,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+h3{font:800 1.42rem/1.2 SUSE,sans-serif;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--hlub);outline-offset:3px}
+.o{width:min(1160px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--hlub);color:#fff;text-align:center;padding:8px 16px;font-size:.9rem}
+.uvod{background:var(--pena);overflow:hidden}
+nav{display:flex;align-items:center;gap:28px;padding:18px 0}
+.zn{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-weight:800;line-height:1.05}
+.zn svg{width:36px;height:44px;flex:none}
+.zn small{display:block;font-weight:600;font-size:.86rem}
+nav .od{font-weight:600;text-decoration:none}nav .od:hover{text-decoration:underline}
+.kn{display:inline-block;cursor:pointer;border:0;border-radius:99px;background:var(--teplo);color:var(--hlub);font:800 1.05rem/1.2 SUSE,sans-serif;padding:15px 26px;text-decoration:none}
+.kn:hover{background:var(--hlub);color:#fff}
+h1{font-weight:400;position:relative}
+h1 svg{display:block;width:100%;height:auto;overflow:visible}
+h1 .v{font-family:Modak,sans-serif;font-size:520px}
+h1 b{display:block;font:800 clamp(1.8rem,4.9vw,3.9rem)/1.04 SUSE,sans-serif;letter-spacing:-.03em;margin-top:clamp(4px,1vw,14px)}
+.pods{display:grid;grid-template-columns:1fr auto;gap:24px 60px;align-items:end;padding:20px 0 60px}
+.pods p{max-width:52ch;font-size:1.2rem}
+.pods div{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+
+/* studna */
+.studna{background:var(--hlub);color:#fff;padding:clamp(64px,8vw,110px) 0}
+.studna .per{max-width:60ch;margin:16px 0 34px}
+.rez{display:block;width:100%;height:auto;border-radius:26px 26px 0 0}
+.ovl{background:#fff;color:var(--hlub);border-radius:0 0 26px 26px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:26px 44px}
+.ovl label.r{display:block;margin-bottom:16px;font-weight:600}
+.ovl output{float:right;font-weight:800}
+.ovl input[type=range]{width:100%;height:32px;accent-color:#0B7F91;display:block}
+fieldset{border:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.cip{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
+.cip input{width:22px;height:22px;accent-color:#0B7F91;flex:none}
+.rada b{display:block;font-size:1.4rem;line-height:1.2;margin-bottom:8px;letter-spacing:-.01em}
+.rada p{margin-bottom:18px}
+.ovl .poz{grid-column:1/-1;font-size:.95rem;border-top:2px solid var(--pena);padding-top:14px}
+.ovl .kn:hover{background:var(--hlub)}
+
+/* potrubí se službami */
+.sluz{padding:clamp(64px,8vw,110px) 0}
+.potr{position:relative;margin-top:46px;padding-left:92px}
+.potr:before{content:"";position:absolute;left:22px;top:-46px;bottom:-130px;width:26px;background:linear-gradient(90deg,#1593a5,#7fe0ec 38%,#22B8CC 62%,#0f8293)}
+.potr article{position:relative;padding:0 0 44px;display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:6px 50px}
+.potr article:before{content:"";position:absolute;left:-48px;top:2px;width:34px;height:26px;background:linear-gradient(#1593a5,#7fe0ec 38%,#22B8CC 62%,#0f8293)}
+.potr article:after{content:"";position:absolute;left:-80px;top:-6px;width:46px;height:42px;border-radius:7px;background:#0B7F91}
+.potr .h:before{background:linear-gradient(#d9482b,#ffc0b0 38%,#FF7557 62%,#c23d22)}
+.potr .h:after{background:#C6452A}
+.potr article:last-child{padding-bottom:0}
+
+.koup{background:var(--pisek);position:relative;z-index:1;padding:clamp(64px,8vw,110px) 0}
+.koup .o{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.koup p{margin:18px 0 24px;max-width:50ch}
+.koup ol{padding-left:1.3em}.koup li{padding:5px 0}.koup li::marker{font-weight:800}
+.koup svg{width:100%;height:auto;display:block}
+
+.tece{background:var(--teplo);padding:44px 0;position:relative;z-index:1}
+.tece .o{display:grid;grid-template-columns:auto 1fr auto;gap:20px 46px;align-items:center}
+.tece .kn{justify-self:start}
+.tece h2{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.tece .kn{background:var(--hlub);color:#fff}.tece .kn:hover{background:#fff;color:var(--hlub)}
+
+.gal{overflow:hidden;padding:clamp(64px,8vw,110px) 0}
+.kapky{display:flex;gap:22px;align-items:center;margin-top:36px;flex-wrap:wrap}
+.kapky div{aspect-ratio:1;border-radius:0 50% 50% 50%;transform:rotate(45deg);background:var(--voda);flex:1 1 180px;max-width:250px;margin:30px 12px 10px;display:grid;place-items:center}
+.kapky span{transform:rotate(-45deg);text-align:center;font-weight:600;line-height:1.3;padding:0 22px}
+.kapky div:nth-child(2){background:var(--pena)}.kapky div:nth-child(3){background:var(--pisek)}.kapky div:nth-child(4){background:#9FDFE8}
+
+.kon{background:var(--voda);padding:clamp(64px,8vw,110px) 0;position:relative}
+.kon .o{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.tel{display:inline-block;font:800 clamp(2.3rem,5.4vw,4.1rem)/1.1 SUSE,sans-serif;letter-spacing:-.03em;margin:18px 0;text-decoration:none;white-space:nowrap}
+.tel:hover{text-decoration:underline;text-decoration-thickness:4px}
+address{font-style:normal;margin-top:16px}
+form{background:#fff;border-radius:26px;padding:clamp(22px,3.4vw,38px)}
+form label{display:block;font-weight:600;margin-bottom:15px}
+form input,form textarea{width:100%;display:block;margin-top:5px;padding:12px 15px;border:2px solid #7FB9C2;border-radius:12px;font:400 1rem/1.5 SUSE,sans-serif;color:inherit}
+.ok{background:var(--pena);border-radius:12px;padding:14px;margin-top:16px}
+footer{background:var(--hlub);color:#fff;padding:22px 0;font-size:.96rem}
+footer .o{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}
+@media(max-width:860px){
+ nav .od{display:none}
+ .pods,.ovl,.koup .o,.tece .o,.kon .o{grid-template-columns:minmax(0,1fr)}
+ .potr{padding-left:74px}.potr:before{left:8px}.potr article{grid-template-columns:1fr}.potr article:before{left:-44px}.potr article:after{left:-76px}
+ .kapky div{flex:1 1 36%;margin:22px 8px}.kapky{gap:12px}.kapky span{font-size:.92rem;padding:0 10px}
+ h1{padding-top:12px}.pods{padding-bottom:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Vodo - Topo Petr Vondráček</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="uvod" id="top"><div class="o">
+ <nav aria-label="Hlavní">
+  <a class="zn" href="#top"><svg viewBox="0 0 36 44" aria-hidden="true"><path d="M18 1C26 13 34 20 34 28a16 15 0 0 1-32 0C2 20 10 13 18 1z" fill="#22B8CC"/><path d="M18 43a16 15 0 0 0 16-15C34 20 26 13 18 1z" fill="#FF7557"/></svg><span>Vodo - Topo<small>Petr Vondráček</small></span></a>
+  <a class="od" href="#studna">Voda ze studny</a><a class="od" href="#sluzby">Co děláme</a><a class="od" href="#kontakt">Kontakt</a>
+  <a class="kn" href="tel:+420732363374">Zavolat</a>
+ </nav>
+ <h1 aria-label="Voda a všechno, co k ní patří">
+  <svg viewBox="0 0 1160 380" aria-hidden="true">
+   <defs><clipPath id="pism"><text class="v" x="580" y="362" text-anchor="middle" textLength="1130" lengthAdjust="spacingAndGlyphs">Voda</text></clipPath></defs>
+   <text class="v" x="580" y="362" text-anchor="middle" textLength="1130" lengthAdjust="spacingAndGlyphs" fill="#fff" stroke="#08283A" stroke-width="9" paint-order="stroke">Voda</text>
+   <g clip-path="url(#pism)"><path id="vl2" fill="#9FDFE8"/><path id="vl1" fill="#22B8CC"/><g id="bub" fill="#E2F6F6"></g></g>
+  </svg><b>a všechno, co k ní patří</b></h1>
+ <div class="pods"><p>Rozvody vody a topení, odpady, čerpadla i celé koupelny. Instalatér z Bzence pro novou stavbu, rekonstrukci i kapající kohoutek.</p>
+ <div><a class="kn" href="tel:+420732363374">732 363 374</a><a href="#studna" style="font-weight:600">Chci vodu ze studny</a></div></div>
+</div></header>
+
+<main>
+<section class="studna" id="studna"><div class="o">
+ <h2>Jak dostat vodu ze studny do domu</h2>
+ <p class="per">Rozhoduje hlavně to, jak hluboko je hladina. Nastavte svoji studnu a uvidíte, kam patří čerpadlo.</p>
+ <svg class="rez" id="rez" viewBox="0 -34 1160 554" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Řez zahradou se studnou, čerpadlem a domem">
+  <rect y="-40" width="1160" height="192" fill="#BFEAF0"/><rect y="150" width="1160" height="40" fill="#7B9A4E"/><rect y="164" width="1160" height="130" fill="#B98A53"/><path d="M0 250Q300 226 600 252T1160 246V520H0z" fill="#E3BF83"/><path d="M0 400Q280 376 620 404T1160 392V520H0z" fill="#9C9A8E"/>
+  <g id="dum"><path d="M800 60h250v150H800z" fill="#fff"/><path d="M775 66 925-14l150 80z" fill="#FF7557"/><path d="M800 164h250v92H800z" fill="#D9E6E8"/><path d="M800 164h250" stroke="#08283A" stroke-width="5"/><path d="M800 60v196h250V60" fill="none" stroke="#08283A" stroke-width="5"/>
+   <g id="d-dum"><path d="M835 110h52v20q0 14-26 14t-26-14z" fill="#fff" stroke="#08283A" stroke-width="4"/><path d="M861 106V90h-16" fill="none" stroke="#08283A" stroke-width="5"/><path d="M960 78v66M942 84h36M948 94v8M960 94v12M972 94v8" stroke="#08283A" stroke-width="4" fill="none"/></g></g>
+  <g id="d-zah" transform="translate(-512 0)"><path d="M560 150q-4-36-28-44M560 150q4-40 30-52M560 150v-54" stroke="#35703A" stroke-width="6" fill="none"/><path d="M640 150v-22M616 118q24-22 48 0M606 128q0-14 10-16M674 128q0-14-10-16" stroke="#0B7F91" stroke-width="5" fill="none"/></g>
+  <g id="d-baz"><path d="M1082 138h66v34h-66z" fill="#22B8CC" stroke="#08283A" stroke-width="4"/></g>
+  <g id="st"></g>
+ </svg>
+ <div class="ovl">
+  <div><label class="r">Hloubka hladiny <output id="oh"></output><input type="range" id="h" min="1" max="30" value="5"></label>
+   <label class="r">Od studny k domu <output id="ov"></output><input type="range" id="v" min="3" max="60" value="15"></label></div>
+  <fieldset><legend>Kam má voda téct</legend><label class="cip"><input type="checkbox" value="dum" checked>do domu</label><label class="cip"><input type="checkbox" value="zah" checked>na zalévání zahrady</label><label class="cip"><input type="checkbox" value="baz">do bazénu</label></fieldset>
+  <div class="rada" aria-live="polite"><b id="rn"></b><p id="rt"></p><button class="kn" id="poslat">Poslat, ať se mi ozvete</button></div>
+  <p class="poz">Je to orientační pomůcka. Konkrétní čerpadlo se vybírá až podle vydatnosti studny, převýšení a spotřeby.</p>
+ </div>
+</div></section>
+
+<section class="sluz" id="sluzby"><div class="o"><h2>Kde všude to u vás teče</h2>
+ <div class="potr">
+  <article><h3>Rozvody vody</h3><p>Nové rozvody v domě i bytě a výměna těch, které už dosloužily.</p></article>
+  <article class="h"><h3>Topení</h3><p>Rozvody topení v novostavbě i při rekonstrukci.</p></article>
+  <article><h3>Odpady a kanalizace</h3><p>Aby voda odtekla, kam má. Odpady od umyvadla, sprchy, pračky i celá kanalizace domu.</p></article>
+  <article><h3>Domácí vodárny a čerpadla</h3><p>Voda z vlastní studny pro dům i zahradu.</p></article>
+  <article class="h"><h3>Drobné opravy</h3><p>Kapající baterie, protékající splachovač nebo netěsný sifon. Ozvěte se i s maličkostí.</p></article>
+ </div>
+</div></section>
+
+<section class="koup"><div class="o">
+ <div><h2>Koupelna na klíč</h2><p>Od staré koupelny po novou. Řeknete nám, jak ji chcete používat, a my se postaráme o to ostatní.</p>
+ <ol><li>Přijedeme, změříme a probereme rozvržení</li><li>Dostanete cenu a termín</li><li>Připravíme nové rozvody vody a odpadů</li><li>Osadíme vanu, sprchu, umyvadlo a baterie</li><li>Všechno společně vyzkoušíme</li></ol></div>
+ <svg viewBox="0 0 540 420" role="img" aria-label="Kresba koupelny s vanou, umyvadlem a viditelnými rozvody za stěnou">
+  <rect width="540" height="420" fill="#fff"/><path d="M0 0h540v330H0z" fill="#E2F6F6"/><path d="M0 66h540M0 132h540M0 198h540M0 264h540M66 0v330M132 0v330M198 0v330M264 0v330M330 0v330M396 0v330M462 0v330" stroke="#bfe3e6" stroke-width="2"/><path d="M0 330h540v90H0z" fill="#08283A"/>
+  <path d="M0 40h410v130M130 40v120" fill="none" stroke="#22B8CC" stroke-width="9" stroke-dasharray="18 9"/><path d="M0 62h386v108M154 62v98" fill="none" stroke="#FF7557" stroke-width="9" stroke-dasharray="18 9"/>
+  <path d="M116 158h52v14h-52z" fill="#08283A"/><path d="M142 170v22h-22" fill="none" stroke="#08283A" stroke-width="9"/>
+  <path d="M36 226h230v26q0 78-58 78H94q-58 0-58-78z" fill="#fff" stroke="#08283A" stroke-width="6"/><path d="M24 226h254" stroke="#08283A" stroke-width="12" stroke-linecap="round"/><path d="M84 330v16M218 330v16" stroke="#F3D79F" stroke-width="11"/>
+  <circle cx="98" cy="214" r="13" fill="#9FDFE8"/><circle cx="122" cy="208" r="17" fill="#fff"/><circle cx="150" cy="213" r="13" fill="#9FDFE8"/>
+  <path d="M340 222h118q0 46-42 46h-34q-42 0-42-46z" fill="#fff" stroke="#08283A" stroke-width="6"/><path d="M398 222v-32h-24" fill="none" stroke="#08283A" stroke-width="9"/><path d="M398 268v28q0 14 14 14t14-14v-8h60" fill="none" stroke="#08283A" stroke-width="8"/>
+  <rect x="346" y="82" width="106" height="88" rx="44" fill="#fff" stroke="#08283A" stroke-width="6"/><path d="M374 142l34-38M392 148l24-27" stroke="#9FDFE8" stroke-width="6"/>
+ </svg>
+</div></section>
+
+<section class="tece"><div class="o"><h2>Teče vám voda?</h2><p>Nejdřív zavřete hlavní uzávěr, bývá u vodoměru. Potom zavolejte a popište, odkud to teče.</p><a class="kn" href="tel:+420732363374">732 363 374</a></div></section>
+
+<section class="gal"><div class="o"><h2>Naše práce</h2><div class="kapky"><div><span>Sem přijdou fotky vašich zakázek</span></div><div><span>Koupelny</span></div><div><span>Čerpadla a&nbsp;vodárny</span></div><div><span>Rozvody a&nbsp;topení</span></div></div></div></section>
+
+<section class="kon" id="kontakt"><div class="o">
+ <div><h2>Zavolejte nebo napište</h2><a class="tel" href="tel:+420732363374">732 363 374</a><p><a href="mailto:vondracekvtp@gmail.com">vondracekvtp@gmail.com</a></p><address>Vodo - Topo Petr Vondráček<br>Na Vyhlídce 1244, 696 81 Bzenec<br>IČO 07434430</address></div>
+ <form id="f"><label>Jméno<input name="jmeno" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="kontakt" required></label><label>S čím potřebujete pomoct<textarea name="zprava" id="zprava" rows="5"></textarea></label><button class="kn">Odeslat zprávu</button><p class="ok" id="ok" role="status" hidden>Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p></form>
+</div></section>
+</main>
+<footer><div class="o"><span>© 2027 Vodo - Topo Petr Vondráček</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+/* hladina v písmenech: stoupne při načtení, čeří se za kurzorem */
+const klid=matchMedia('(prefers-reduced-motion:reduce)').matches;let amp=9,cil=9,nak=0,nc=0,t0=performance.now(),vid=true;
+$('bub').innerHTML=[[150,300,9],[420,330,13],[455,290,7],[700,318,10],[985,335,12],[1020,280,7]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}"/>`).join('');const bb=[...$('bub').children].map((c,i)=>({c,y:+c.getAttribute('cy'),v:.35+i%3*.15}));
+function vlna(t){const s=(t-t0)/1000,up=klid?1:Math.min(1,s/2.2),hl=400-(1-Math.pow(1-up,3))*232;amp+=(cil-amp)*.04;cil+=(9-cil)*.02;nak+=(nc-nak)*.05;nc*=.985;
+ const d=(f,k,o)=>{let p='M-20 420';for(let x=-20;x<=1180;x+=20)p+=`L${x} ${(hl+o+nak*(x-580)/580+Math.sin(x/k+s*f)*amp+Math.sin(x/47-s*1.7)*amp*.3).toFixed(1)}`;return p+'L1180 420Z'};
+ $('vl1').setAttribute('d',d(1.6,105,14));$('vl2').setAttribute('d',d(-1.2,140,0));
+ if(!klid){for(const b of bb){b.y-=b.v;if(b.y<hl+34)b.y=375;b.c.setAttribute('cy',b.y)}if(vid)requestAnimationFrame(vlna)}}
+requestAnimationFrame(vlna);
+document.querySelector('.uvod').addEventListener('pointermove',e=>{cil=Math.min(26,cil+Math.abs(e.movementX||0)*.25);nc=Math.max(-46,Math.min(46,nc+(e.movementX||0)*.35))});
+new IntersectionObserver(e=>{const z=e[0].isIntersecting;if(z&&!vid&&!klid){vid=true;requestAnimationFrame(vlna)}vid=z}).observe($('top'));
+
+/* studna */
+const mt=n=>n==1?'1 metr':n<5?n+' metry':n+' metrů';
+function studna(){const h=+$('h').value,v=+$('v').value,ma=[...document.querySelectorAll('.cip input:checked')].map(i=>i.value),mel=h<=7;
+ $('oh').textContent=h+' m';$('ov').textContent=v+' m';
+ const x=Math.round(700-(v-3)/57*480),hy=164+18+h/30*270,dno=Math.min(510,hy+62);
+ for(const k of['dum','zah','baz'])$('d-'+k).style.opacity=ma.includes(k)?1:.12;
+ const tr='#0B7F91';
+ let s=`<path d="M${x-42} 120h84v${dno-120}h-84z" fill="#08283A"/><path d="M${x-42} ${hy}h84V${dno}h-84z" fill="#22B8CC"/><path d="M${x-42} ${hy}q21-9 42 0t42 0" fill="none" stroke="#fff" stroke-width="4"/>`;
+ for(let y=150;y<dno;y+=26)s+=`<path d="M${x-50} ${y}h12M${x+38} ${y}h12" stroke="#D9E6E8" stroke-width="19"/>`;
+ s+=`<path d="M${x-58} 108h116v16h-116z" fill="#C7D6D8" stroke="#08283A" stroke-width="4"/>`;
+ const sp=hy+32;
+ s+=`<path d="M${x} ${sp}V212H${mel?850:850}" fill="none" stroke="#08283A" stroke-width="15" stroke-linejoin="round"/><path class="tok" d="M${x} ${sp}V212H850" fill="none" stroke="#7FE0EC" stroke-width="7" stroke-linejoin="round" stroke-dasharray="16 10"/>`;
+ if(ma.includes('dum'))s+=`<path d="M880 200V144M880 180h80V146" fill="none" stroke="${tr}" stroke-width="6"/>`;
+ if(ma.includes('baz'))s+=`<path d="M900 226H1115V174" fill="none" stroke="${tr}" stroke-width="6"/>`;
+ if(ma.includes('zah'))s+=`<path d="M${x} 212V164H128V146" fill="none" stroke="${tr}" stroke-width="6"/>`;
+ s+=mel?`<g><path d="M842 196h74v44h-74z" rx="20" fill="#FF7557" stroke="#08283A" stroke-width="5"/><path d="M852 196v-14h34v14" fill="#F3D79F" stroke="#08283A" stroke-width="5"/><path d="M852 240v10M906 240v10" stroke="#08283A" stroke-width="6"/></g>`
+ :`<path d="M${x-13} ${sp-8}h26v36h-26z" fill="#FF7557" stroke="#08283A" stroke-width="5"/><path d="M846 186h42v62h-42z" fill="#F3D79F" stroke="#08283A" stroke-width="5"/>`;
+ s+=`<path d="M${x-76} 150V${hy}M${x-84} 150h16M${x-84} ${hy}h16" stroke="#08283A" stroke-width="3"/><text x="${x-88}" y="${Math.max(206,(150+hy)/2+8)}" text-anchor="end" font-family="SUSE" font-weight="800" font-size="27" fill="#08283A">${h} m</text>`;
+ $('st').innerHTML=s;
+ $('rn').textContent=mel?'Domácí vodárna v domě':'Ponorné čerpadlo ve studni';
+ $('rt').textContent=mel?(v>25?`Hladina v hloubce ${h} m se ještě dá nasát shora. Trasa ${v} m je ale dlouhá, proto může být lepší ponorné čerpadlo. To posoudíme na místě.`:`Hladina v hloubce ${h} m se dá nasát shora. Čerpadlo s tlakovou nádobou může stát ve sklepě nebo v technické místnosti.`):`Nasát vodu shora jde prakticky jen asi ze sedmi metrů. Při hladině ${h} m proto čerpadlo patří dolů do vody a v domě stačí tlaková nádoba.`;
+ return {h,v,ma,mel}}
+document.querySelectorAll('.ovl input').forEach(i=>i.addEventListener('input',studna));studna();
+$('poslat').onclick=()=>{const s=studna(),k={dum:'do domu',zah:'na zahradu',baz:'do bazénu'};$('zprava').value=`Dobrý den, řeším vodu ze studny. Hladina je asi ${s.h} m hluboko, k domu je to asi ${s.v} m.${s.ma.length?' Vodu potřebuji '+s.ma.map(m=>k[m]).join(', ')+'.':''} Podle pomůcky na webu by se hodilo: ${$('rn').textContent.toLowerCase()}. Můžete se ozvat?`;$('kontakt').scrollIntoView();document.querySelector('[name=jmeno]').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false};
+if(!klid)setInterval(()=>{const t=document.querySelector('.tok');if(t)t.style.strokeDashoffset=-(performance.now()/40%26)},50);
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=vodo-topo-petr-vondracek&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

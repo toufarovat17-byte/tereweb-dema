@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radim Hejbal – Bzenec (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Pathway+Extreme:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--nebe:#A5D3EE;--zluta:#FFC21A;--cerna:#1D1B18;--pisek:#E9C683;--ornice:#5B3D28;--jil:#B06B38;--bila:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{font:400 1.04rem/1.62 "Pathway Extreme",sans-serif;color:var(--cerna);background:var(--bila)}
+h1,h2{font-family:"Black Ops One",sans-serif;font-weight:400;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4.4vw,3.2rem)}
+h3{font-size:1.2rem;font-weight:800;line-height:1.3}
+a{color:inherit;text-underline-offset:5px}
+:focus-visible{outline:3px solid #1447B8;outline-offset:3px}
+.r{width:min(1180px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--cerna);color:#fff;text-align:center;padding:8px 16px;font-size:.86rem}
+.hero{background:var(--nebe);position:relative}
+nav{display:flex;align-items:center;gap:26px;padding:16px 0}
+.zn{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font-weight:800;line-height:1.2}
+.zn i{display:block;background:var(--zluta);font:400 1.25rem/1 "Black Ops One",sans-serif;padding:11px 9px;border:3px solid var(--cerna)}
+.zn small{display:block;font-weight:400;font-size:.86rem}
+nav .p{font-weight:600}
+.b{display:inline-block;cursor:pointer;border:3px solid var(--cerna);background:var(--zluta);color:var(--cerna);font:800 1rem/1.2 "Pathway Extreme",sans-serif;padding:13px 20px;text-decoration:none}
+.b:hover{background:var(--cerna);color:var(--zluta)}
+.hl{display:grid;grid-template-columns:1.35fr 1fr;gap:20px 50px;align-items:end;padding-top:20px;position:relative;z-index:1}
+h1{font-size:clamp(2.5rem,7.2vw,6rem)}
+.hl p{font-size:1.12rem;max-width:42ch;padding-bottom:8px}
+#hriste{display:block;width:100%;touch-action:none;cursor:crosshair;margin-top:-30px}
+.pult{background:var(--cerna);color:#fff}
+.pult .r{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;padding:18px 0}
+.pult dl{display:flex;gap:12px 34px;margin-right:auto;flex-wrap:wrap}
+.pult dt{font-size:.9rem}
+.pult dd{margin:0;font:400 1.6rem/1.1 "Black Ops One",sans-serif;color:var(--zluta);font-variant-numeric:tabular-nums;min-width:4.6em}
+.pult .b.t{background:transparent;color:#fff;border-color:#fff}
+.pult .b.t:hover{background:#fff;color:var(--cerna)}
+
+.konce{padding:clamp(64px,9vw,116px) 0;background:var(--pisek)}
+.konce .uv{max-width:58ch;margin-top:16px}
+.stroj{display:grid;grid-template-columns:1fr minmax(0,2.1fr) 1fr;gap:30px;align-items:end;margin-top:30px}
+.stroj svg{width:100%;height:auto;display:block}
+.stroj ul{list-style:none;padding:0;margin-top:12px}
+.stroj li{border-top:2px solid var(--cerna);padding:9px 0}
+.konce .pz{margin-top:34px;max-width:64ch}
+
+.pred{padding:clamp(64px,9vw,116px) 0}
+.pred .r{display:grid;grid-template-columns:1fr 1.5fr;gap:60px}
+.pred p{margin-top:16px;max-width:44ch}
+.ck label{display:grid;grid-template-columns:38px 1fr;gap:4px 16px;padding:20px 0;border-bottom:2px solid var(--cerna);cursor:pointer}
+.ck label:first-child{border-top:2px solid var(--cerna)}
+.ck input{appearance:none;width:36px;height:36px;border:3px solid var(--cerna);margin:0;grid-row:span 2;cursor:pointer;background:#fff}
+.ck input:checked{background:var(--zluta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='m6 15 6 7L24 7' fill='none' stroke='%231D1B18' stroke-width='5'/%3E%3C/svg%3E") center/26px no-repeat}
+.ck b{font-weight:800;font-size:1.14rem}
+#stav{font-weight:800;margin-top:22px;max-width:none}
+
+.zakazky{background:var(--ornice);color:#fff;padding:clamp(64px,9vw,116px) 0}
+.jamy{display:grid;grid-template-columns:2fr 1fr 1.4fr;margin-top:40px;gap:0;align-items:start}
+.jamy div{background:var(--pisek);color:var(--cerna);padding:20px;font-weight:600;border-top:12px solid #7C9A4B}
+.jamy div:nth-child(1){min-height:290px}.jamy div:nth-child(2){min-height:170px;background:#8F5226;color:#fff}.jamy div:nth-child(3){min-height:235px;background:var(--nebe)}
+
+.kontakt{background:var(--zluta);padding:clamp(64px,9vw,110px) 0}
+.kontakt .r{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.tel{display:block;font:400 clamp(2rem,5.1vw,3.9rem)/1.1 "Black Ops One",sans-serif;margin:22px 0 16px;text-decoration:none;white-space:nowrap}
+.tel:hover{text-decoration:underline}
+address{font-style:normal;margin-top:14px}
+form{border:3px solid var(--cerna);background:#fff;padding:clamp(20px,3vw,34px)}
+form label{display:block;font-weight:800;margin-bottom:16px}
+form input,form textarea{display:block;width:100%;margin-top:6px;border:2px solid var(--cerna);padding:12px;font:400 1rem/1.5 "Pathway Extreme",sans-serif;color:inherit;border-radius:0}
+.ok{margin-top:16px;padding:13px;background:var(--nebe)}
+footer{background:var(--cerna);color:#fff;padding:22px 0;font-size:.92rem}
+footer .r{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}
+@media(max-width:860px){
+ nav .p{display:none}
+ .hl,.pred .r,.kontakt .r{grid-template-columns:minmax(0,1fr)}
+ .hl{padding-top:8px}#hriste{margin-top:0}
+ .stroj{grid-template-columns:1fr 1fr;align-items:start}.stroj svg{grid-column:1/-1;grid-row:1}
+ .pult dl{gap:12px 22px}.pult dd{font-size:1.25rem}.pult .b{padding:12px 14px;font-size:.94rem}.pult .r{gap:14px 10px}.pult dl{width:100%}
+ .jamy{grid-template-columns:1fr 1fr}.jamy div:nth-child(1){grid-column:1/-1;min-height:170px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Radim Hejbal</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<header class="hero" id="top">
+ <div class="r"><nav aria-label="Hlavní">
+  <a class="zn" href="#top"><i aria-hidden="true">RH</i><span>Radim Hejbal<small>zemní a výkopové práce</small></span></a>
+  <a class="p" href="#stroj">Co stroj umí</a><a class="p" href="#priprava">Než přijedeme</a><a class="p" href="#kontakt">Kontakt</a>
+  <a class="b" href="tel:+420739596281">Zavolat</a></nav>
+ <div class="hl"><h1>Vykopeme to za vás</h1><p>Zemní a výkopové práce strojem JCB 3CX, Bzenec. Jestli si chcete kopnout sami, chytněte lžíci a táhněte ji do země.</p></div></div>
+ <canvas id="hriste" tabindex="0" role="img" aria-label="Hra s bagrem: myší, prstem nebo šipkami ovládáte lžíci a kopete výkop"></canvas>
+</header>
+<div class="pult"><div class="r">
+ <dl><div><dt>Vykopáno</dt><dd id="m3">0,0 m³</dd></div><div><dt>Délka</dt><dd id="dl">0,0 m</dd></div><div><dt>Hloubka</dt><dd id="hl">0,0 m</dd></div></dl>
+ <button class="b t" id="sam">Vykopat za mě</button><button class="b t" id="zah">Zahrnout</button><button class="b" id="poslat">Poslat jako poptávku</button>
+</div></div>
+
+<main>
+<section class="konce" id="stroj"><div class="r">
+ <h2>Jeden stroj, dva konce</h2><p class="uv">JCB 3CX má vepředu širokou lopatu a vzadu rameno s podkopovou lžící. Co se vykope vzadu, dá se rovnou odvézt nebo rozhrnout vepředu.</p>
+ <div class="stroj">
+  <div><h3>Vepředu nakládá a rovná</h3><ul><li>srovnání pozemku</li><li>nakládání zeminy a písku</li><li>rozhrnutí štěrku</li><li>zasypání hotové rýhy</li></ul></div>
+  <svg viewBox="0 0 760 400" role="img" aria-label="Kresba rypadlonakladače z boku"><path d="M0 352h760v48H0z" fill="#5B3D28"/>
+   <g stroke="#1D1B18" stroke-width="6" stroke-linejoin="round"><path d="M40 262l-22 78h86l30-34-20-48z" fill="#4A453F"/><path d="M104 292 240 214l92 4-4 26-82-2-126 74z" fill="#FFC21A"/>
+   <path d="M196 200h170v96H212q-16 0-16-18z" fill="#FFC21A"/><path d="M214 222h60M214 240h60M214 258h60" stroke-width="5"/><path d="M350 92h158l14 204H350z" fill="#FFC21A"/><path d="M366 112h60v84h-60zM440 112h54l6 84h-60z" fill="#E3F3FB"/><path d="M336 78h186v18H336z" fill="#1D1B18"/><path d="M244 200v-52" stroke-width="10"/>
+   <path d="M500 262h54l10-60 26 4-8 90h-82z" fill="#1D1B18"/><path d="M566 214 600 74l26-34 20 14-18 34-32 130z" fill="#FFC21A"/><path d="M618 44l26-2 62 176-22 10z" fill="#FFC21A"/><path d="M682 212l34 0 22 44-26 44-56-20q28-14 26-68z" fill="#4A453F"/>
+   <circle cx="256" cy="304" r="48" fill="#1D1B18"/><circle cx="256" cy="304" r="20" fill="#FFC21A"/><circle cx="438" cy="282" r="71" fill="#1D1B18"/><circle cx="438" cy="282" r="33" fill="#FFC21A"/></g></svg>
+  <div><h3>Vzadu kope</h3><ul><li>rýhy pro vodu, elektřinu a kanalizaci</li><li>výkopy pro základy</li><li>jámy pro jímku nebo nádrž</li><li>odkopání zdi kvůli izolaci</li></ul></div>
+ </div>
+ <p class="pz">Jsou to příklady toho, na co se takový stroj hodí. Máte něco jiného? Zavolejte, řekneme vám, jestli to jde.</p>
+</div></section>
+
+<section class="pred" id="priprava"><div class="r">
+ <div><h2>Než přijedeme</h2><p>Čtyři věci, které ušetří nejvíc času. Odškrtněte, co už máte vyřešené. Zbytek probereme po telefonu.</p><p id="stav" aria-live="polite"></p></div>
+ <div class="ck" id="ck">
+  <label><input type="checkbox" value="příjezd pro stroj"><b>Projede stroj?</b><span>Změřte nejužší místo na cestě, hlavně bránu. Stroj je široký přibližně 2,4 metru a potřebuje rezervu.</span></label>
+  <label><input type="checkbox" value="vytyčené sítě"><b>Víte, co je v zemi?</b><span>Plyn, elektřina, voda a internet. Před kopáním je potřeba mít sítě od správců vytyčené.</span></label>
+  <label><input type="checkbox" value="místo pro zeminu"><b>Kam se zeminou?</b><span>Zůstane na hromadě na pozemku, rozhrne se, nebo musí pryč?</span></label>
+  <label><input type="checkbox" value="vyznačený výkop"><b>Je výkop vyznačený?</b><span>Stačí kolíky a provázek nebo čára sprejem.</span></label>
+ </div>
+</div></section>
+
+<section class="zakazky"><div class="r"><h2>Kde už jsme kopali</h2><div class="jamy"><div>Sem přijdou fotky vašich zakázek</div><div>Přípojky a&nbsp;rýhy</div><div>Základy a&nbsp;úpravy terénu</div></div></div></section>
+
+<section class="kontakt" id="kontakt"><div class="r">
+ <div><h2>Řekněte nám, kde kopat</h2><a class="tel" href="tel:+420739596281">739 596 281</a><p><a href="mailto:radim.hejbal@seznam.cz">radim.hejbal@seznam.cz</a></p><address>Radim Hejbal<br>Písecká 1378, 696 81 Bzenec<br>IČO 74874527</address></div>
+ <form id="f"><label>Jméno<input name="jmeno" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="kontakt" required></label><label>Co potřebujete vykopat<textarea name="zprava" id="zprava" rows="6"></textarea></label><button class="b">Odeslat poptávku</button><p class="ok" id="ok" role="status" hidden>Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p></form>
+</div></section>
+</main>
+<footer><div class="r"><span>© 2027 Radim Hejbal</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+<script>
+const $=i=>document.getElementById(i),cv=$('hriste'),g=cv.getContext('2d'),klid=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* všechno v metrech, y dolů, 0 = původní terén */
+const D=.08,BOOM=2.9,RUKA=2.25,SIR=.6,KAP=.62;let W,H,s,ox,N,T,Y0,MAXH=3.5,nalozeno=0,vyk=0,cast=[],P,L,akt=false,sc=[],hrom;
+function rozmer(){const w=cv.clientWidth,q=Math.min(devicePixelRatio||1,2);s=Math.max(31,Math.min(56,w/11));W=w/s;Y0=3.75;H=Y0+(w<700?3.1:3.5);cv.style.height=H*s+'px';cv.width=w*q;cv.height=H*s*q;g.setTransform(q*s,0,0,q*s,0,0);
+ ox=Math.max(0,Math.min(5,(W-11.4)*.42));N=Math.ceil(W/D)+2;T=new Float32Array(N);hrom=Math.min(W-.9,ox+13.4);vyk=nalozeno=0;cast=[];P={x:ox+8.4,y:-1.2};L={...P};MAXH=H-Y0-.35}
+const px=()=>ox+5.75,py=-1.05,ter=x=>T[Math.max(0,Math.min(N-1,Math.round(x/D)))];
+function omez(t){const dx=t.x-px(),dy=t.y-py;let d=Math.hypot(dx,dy),m=BOOM+RUKA-.05,n=1.35;t.x=Math.max(px()+1.5,t.x);t.y=Math.max(t.y,-1.5);if(d>m){t.x=px()+dx/d*m;t.y=py+dy/d*m}else if(d<n){t.x=px()+Math.max(.8,dx/d*n)}t.y=Math.min(t.y,MAXH-.55);t.x=Math.min(t.x,W-.5)}
+function krok(){
+ if(sc.length){const k=sc[0];P.x+=(k[0]-P.x)*.06;P.y+=(k[1]-P.y)*.06;if(Math.hypot(k[0]-P.x,k[1]-P.y)<.12)sc.shift()}
+ omez(P);L.x+=(P.x-L.x)*.16;let ny=L.y+(P.y-L.y)*.16;
+ const sp=ny+.55,a=Math.round((L.x-.34)/D),b=Math.round((L.x+.34)/D);let plno=nalozeno>=KAP;
+ if(plno)ny=Math.min(ny,ter(L.x)-.55);
+ else for(let i=a;i<=b;i++){if(i*D>hrom-1.3)continue;const c=sp-Math.abs(i*D-L.x)*.25;if(c>T[i]){const r=Math.min(c-T[i],.07);if(T[i]+r<MAXH){T[i]+=r;nalozeno+=r*D;vyk+=r*D}}}
+ if(ny+.55>ter(L.x)+.09)ny=ter(L.x)+.09-.55;L.y=ny;
+ /* sesuv */
+ for(let k=0;k<2;k++)for(let i=1;i<N-1;i++){const d=T[i+1]-T[i],m=i*D>hrom-1.9?.055:.3;if(Math.abs(d)>m){const p=(Math.abs(d)-m)*.25*Math.sign(d);T[i]+=p;T[i+1]-=p}}
+ /* vysypání */
+ if(nalozeno>.05&&L.y+.55<ter(L.x)-.75){for(let i=0;i<4&&nalozeno>0;i++){nalozeno-=.02;const dx=hrom-L.x+(Math.random()-.5)*.9,t=42;cast.push({x:L.x,y:L.y+.4,vx:dx/t,vy:-.085+(Math.random()-.5)*.02,b:['#5B3D28','#E9C683','#D9B06A'][i%3],r:.06+Math.random()*.07})}if(nalozeno<.03)nalozeno=0}
+ cast=cast.filter(c=>{c.x+=c.vx;c.vy+=.0052;c.y+=c.vy;if(c.y>ter(c.x)){const i=Math.round(c.x/D);if(i>0&&i<N-1&&c.x>hrom-1.6&&T[i]>-1.7)T[i]-=.13;return false}return c.x<W+1});
+}
+const pol=(b,f,l=.055)=>{g.beginPath();b.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=f;g.fill();if(l){g.lineWidth=l;g.strokeStyle='#1D1B18';g.stroke()}};
+const kolo=(x,y,r)=>{g.fillStyle='#1D1B18';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#FFC21A';g.beginPath();g.arc(x,y,r*.45,0,7);g.fill()};
+function tyc(a,b,w1,w2,f){const n=Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2,c=Math.cos(n),d=Math.sin(n);pol([[a[0]+c*w1,a[1]+d*w1],[b[0]+c*w2,b[1]+d*w2],[b[0]-c*w2,b[1]-d*w2],[a[0]-c*w1,a[1]-d*w1]],f)}
+function maluj(){g.clearRect(0,0,W,H);g.save();g.translate(0,Y0);g.lineJoin='round';
+ /* mraky a obzor */
+ g.fillStyle='rgba(255,255,255,.75)';[[W*.66,-2.2,.44],[W*.9,-2.6,.36]].forEach(([x,y,r])=>{g.beginPath();g.arc(x,y,r,0,7);g.arc(x+r,y+.08,r*.8,0,7);g.arc(x-r,y+.12,r*.7,0,7);g.fill()});
+ g.fillStyle='#8DB38B';g.beginPath();g.moveTo(0,0);for(let x=0;x<=W+.5;x+=.5)g.lineTo(x,-.55-.35*Math.sin(x*.33+1)-.12*Math.sin(x*.9));g.lineTo(W,0);g.fill();
+ /* řez zemí: vrstvy ořezané terénem */
+ g.save();g.beginPath();g.moveTo(0,H);for(let i=0;i<N;i++)g.lineTo(i*D,T[i]);g.lineTo(W+1,H);g.closePath();g.clip();
+ g.fillStyle='#5B3D28';g.fillRect(0,-3,W+1,H+4);
+ const vr=(y,f,k)=>{g.fillStyle=f;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+.5;x+=.25)g.lineTo(x,y+.1*Math.sin(x*k)+.05*Math.sin(x*2.1));g.lineTo(W+1,H);g.fill()};vr(.62,'#E9C683',.7);vr(1.95,'#B06B38',.5);
+ g.fillStyle='rgba(29,27,24,.2)';for(let i=0;i<W*7;i++){const x=(i*.737)%W,y=.15+(i*.413)%(H-Y0);g.fillRect(x,y,.05,.035)}g.restore();
+ g.lineWidth=.1;g.strokeStyle='#6F9440';g.beginPath();let on=false;for(let i=0;i<N;i++){if(Math.abs(T[i])<.06){on?g.lineTo(i*D,T[i]-.03):g.moveTo(i*D,T[i]-.03);on=true}else on=false}g.stroke();
+ cast.forEach(c=>{g.fillStyle=c.b;g.beginPath();g.arc(c.x,c.y,c.r,0,7);g.fill()});
+ /* stroj */
+ const o=ox;
+ pol([[o+.35,-.95],[o+.1,-.05],[o+1.05,-.05],[o+1.35,-.5],[o+1.1,-.98]],'#4A453F');
+ pol([[o+1,-.72],[o+2.35,-1.52],[o+3.4,-1.5],[o+3.4,-1.2],[o+2.45,-1.2],[o+1.15,-.42]],'#FFC21A');
+ pol([[o+1.95,-1.72],[o+3.7,-1.72],[o+3.7,-.68],[o+1.95,-.68]],'#FFC21A');g.fillStyle='#1D1B18';for(let i=0;i<4;i++)g.fillRect(o+2.12,-1.52+i*.17,.55,.07);g.fillRect(o+2.45,-2.3,.11,.6);
+ pol([[o+3.55,-2.95],[o+5.05,-2.95],[o+5.2,-.7],[o+3.55,-.7]],'#FFC21A');pol([[o+3.72,-2.75],[o+4.25,-2.75],[o+4.25,-1.8],[o+3.72,-1.8]],'#E3F3FB');pol([[o+4.4,-2.75],[o+4.92,-2.75],[o+4.98,-1.8],[o+4.4,-1.8]],'#E3F3FB');
+ g.fillStyle='#E0A78A';g.beginPath();g.arc(o+4.68,-2.28,.17,0,7);g.fill();g.fillStyle='#1447B8';g.fillRect(o+4.48,-2.12,.4,.32);g.fillStyle='#1D1B18';g.beginPath();g.arc(o+4.68,-2.33,.19,Math.PI,0);g.fill();
+ pol([[o+3.4,-3.1],[o+5.25,-3.1],[o+5.25,-2.93],[o+3.4,-2.93]],'#1D1B18',0);
+ pol([[o+5.1,-1.35],[o+5.95,-1.35],[o+5.95,-.5],[o+5.1,-.5]],'#1D1B18');pol([[o+5.55,-.6],[o+5.72,-.6],[o+5.95,-.04],[o+6.1,0],[o+5.5,0]],'#4A453F');
+ kolo(o+2.5,-.5,.5);kolo(o+4.45,-.74,.74);
+ /* rameno: dvě kosti */
+ const ax=px(),ay=py,dx=L.x-ax,dy=L.y-ay,d=Math.min(BOOM+RUKA-.01,Math.hypot(dx,dy)),u=Math.atan2(dy,dx)-Math.acos((BOOM*BOOM+d*d-RUKA*RUKA)/(2*BOOM*d)),ex=ax+Math.cos(u)*BOOM,ey=ay+Math.sin(u)*BOOM;
+ g.lineWidth=.1;g.strokeStyle='#1D1B18';g.beginPath();g.moveTo(ax+.15,ay-.25);g.lineTo(ax+(ex-ax)*.55,ay+(ey-ay)*.55+.3);g.stroke();
+ tyc([ax,ay],[ex,ey],.24,.16,'#FFC21A');tyc([ex+(ex-L.x)*.14,ey+(ey-L.y)*.14],[L.x,L.y],.2,.11,'#FFC21A');
+ g.fillStyle='#1D1B18';[[ax,ay],[ex,ey],[L.x,L.y]].forEach(p=>{g.beginPath();g.arc(p[0],p[1],.11,0,7);g.fill()});
+ const pl=nalozeno/KAP;g.save();g.translate(L.x,L.y);g.rotate(pl*.5-.1);if(pl>.08){g.fillStyle='#8A5F3A';g.beginPath();g.ellipse(-.08,.2,.36,.1+.18*Math.min(1,pl),0,0,7);g.fill()}
+ pol([[.12,-.08],[.36,.14],[.3,.5],[.02,.6],[-.38,.52],[-.44,.34],[-.12,.3]],'#4A453F');g.fillStyle='#fff';pol([[-.38,.52],[-.56,.5],[-.44,.34]],'#fff',.03);g.restore();
+ g.restore()}
+const cz=n=>n.toFixed(1).replace('.',',');let mer={v:0,d:0,h:0};
+function mereni(){let n=0,h=0;for(let i=0;i<N;i++)if(T[i]>.12){n++;h=Math.max(h,T[i])}mer={v:vyk*SIR,d:n*D,h};$('m3').textContent=cz(mer.v)+' m³';$('dl').textContent=cz(mer.d)+' m';$('hl').textContent=cz(mer.h)+' m'}
+function program(){const a=px()+1.9,r=[];for(let k=0;k<3;k++)for(let j=0;j<3;j++){const x=a+j*.75,h=.2+k*.45;r.push([x+.3,-.9],[x+.25,h],[x-.1,h+.15],[x,-1.45])}return r}
+let vid=true,fr=0;function smyc(){krok();maluj();if(++fr%6==0)mereni();if(vid)requestAnimationFrame(smyc)}
+rozmer();
+if(klid){sc=program();for(let i=0;i<6000&&sc.length;i++)krok();mereni()}else setTimeout(()=>{if(!akt)sc=program().slice(0,24)},500);
+smyc();new IntersectionObserver(e=>{const z=e[0].isIntersecting;if(z&&!vid){vid=true;smyc()}vid=z}).observe(cv);
+let pw=innerWidth;addEventListener('resize',()=>{if(innerWidth!=pw){pw=innerWidth;rozmer()}});
+const mys=e=>{const r=cv.getBoundingClientRect();akt=true;sc=[];P={x:(e.clientX-r.left)/s,y:(e.clientY-r.top)/s-Y0-.45}};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);mys(e)});cv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'&&(akt||e.buttons)||e.buttons)mys(e)});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.25],ArrowDown:[0,.25]}[e.key];if(k){e.preventDefault();akt=true;sc=[];P.x+=k[0];P.y+=k[1]}});
+$('sam').onclick=()=>{akt=true;sc=program()};$('zah').onclick=()=>{sc=[];akt=true;rozmer();mereni()};
+const hot=()=>[...document.querySelectorAll('#ck input')].filter(i=>i.checked).map(i=>i.value);
+function stav(){const n=hot().length;$('stav').textContent=n==4?'Hotovo, můžeme přijet.':n?`Vyřešeno ${n} ze 4.`:''}document.querySelectorAll('#ck input').forEach(i=>i.onchange=stav);
+$('poslat').onclick=()=>{mereni();$('zprava').value=`Dobrý den, potřebuji vykopat výkop${mer.d>.3?` dlouhý asi ${cz(mer.d)} m a hluboký asi ${cz(mer.h)} m`:''}.${hot().length?' Vyřešené mám: '+hot().join(', ')+'.':''}\nMísto: \nTermín: `;$('kontakt').scrollIntoView();document.querySelector('[name=jmeno]').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=radim-hejbal&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>

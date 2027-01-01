@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Čalounictví Čambal Jaromír – Bzenec (návrh webu)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalnia:wght@400;600&family=Anek+Latin:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--samet:#A3174A;--tma:#2E0A1B;--ruz:#FADFE6;--mosaz:#DDA63A;--pena:#F6E7A6;--bila:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font:400 1.14rem/1.55 "Anek Latin",sans-serif;color:var(--tma);background:var(--bila)}
+h1,h2{font-family:Kalnia,serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4.1vw,3.1rem)}
+h3{font-size:1.3rem;font-weight:700;line-height:1.25}
+a{color:inherit;text-underline-offset:5px}
+:focus-visible{outline:3px solid #0A5FD0;outline-offset:3px}
+.c{width:min(1140px,100% - 40px);margin-inline:auto}
+.navrh{background:var(--tma);color:#fff;text-align:center;padding:8px 16px;font-size:.94rem}
+nav.c{display:flex;align-items:center;gap:28px;padding:15px 0}
+.zn{display:flex;gap:12px;align-items:center;margin-right:auto;text-decoration:none;font:600 1.12rem/1.15 Kalnia,serif}
+.zn svg{width:42px;height:42px;flex:none}
+nav .p{font-weight:600;text-decoration:none}nav .p:hover{text-decoration:underline}
+.b{display:inline-block;cursor:pointer;border:0;background:var(--samet);color:#fff;font:700 1.1rem/1.15 "Anek Latin",sans-serif;padding:15px 24px 13px;border-radius:12px;text-decoration:none}
+.b:hover{background:var(--tma)}
+/* hero: jste usazení v obřím křesle */
+.kreslo{position:relative;overflow:hidden;background:#6d0c30;isolation:isolate}
+.operadlo{position:relative;height:clamp(200px,37vh,350px);background-color:var(--samet);background-size:168px 196px;background-position:50% 30px}
+.operadlo:after{content:"";position:absolute;inset:0;background:radial-gradient(520px 380px at var(--x,62%) var(--y,26%),rgba(255,190,210,.42),transparent 70%),linear-gradient(transparent 62%,rgba(46,10,27,.72))}
+.sedak{position:relative;z-index:1;width:min(1180px,100%);margin:-34px auto 0;padding:clamp(34px,4.6vw,60px) clamp(24px,6vw,84px) clamp(40px,5vw,64px);color:#fff;background:radial-gradient(90% 130% at 50% 0,#bd2a5f,#A3174A 55%,#86103a);border-radius:44px 44px 30px 30px;box-shadow:inset 0 0 0 7px rgba(46,10,27,.16),inset 0 9px 0 7px rgba(255,255,255,.13),0 -14px 34px rgba(46,10,27,.5);animation:dosed 1s cubic-bezier(.3,1.5,.5,1) .15s both}
+@keyframes dosed{0%{transform:translateY(-26px) scaleY(1.05)}55%{transform:translateY(9px) scaleY(.965)}100%{transform:none}}
+.sedak{transform-origin:50% 100%}
+.sedak h1{font-size:clamp(2.1rem,5.4vw,4.3rem);max-width:17ch}
+.sedak .dva{display:grid;grid-template-columns:1fr auto;gap:22px 50px;align-items:end;margin-top:18px}
+.dva .b{justify-self:start}
+.sedak p{max-width:48ch;font-size:1.22rem}
+.sedak .b{background:var(--mosaz);color:var(--tma)}.sedak .b:hover{background:#fff}
+.lem{height:54px;background:linear-gradient(#5c0a29,#86103a 40%,#5c0a29);margin-top:-12px}
+.opera{position:absolute;z-index:2;top:17vh;bottom:0;width:150px;background:linear-gradient(90deg,#86103a,#b9255a 45%,#7c0e36);border-radius:75px 75px 0 0;box-shadow:0 0 34px rgba(46,10,27,.65)}
+.opera:before{content:"";position:absolute;inset:16px 16px auto;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#8a1140 0 9deg,#b9255a 9deg 18deg)}
+.opera:after{content:"";position:absolute;top:61px;left:61px;width:28px;height:28px;border-radius:50%;background:var(--mosaz)}
+.opera.l{left:-70px}.opera.q{right:-70px}
+
+.rozb{background:var(--ruz);padding:clamp(64px,8vw,110px) 0}
+.rozb .uv{max-width:56ch;margin:14px 0 30px}
+.rm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:50px;align-items:center}
+.rm svg{display:block;width:100%;height:auto}
+.vr{transition:transform .8s cubic-bezier(.4,1.3,.5,1),opacity .4s}
+.vr.ne{opacity:.36}
+.vr text{font:600 21px "Anek Latin",sans-serif;fill:var(--tma)}
+.vr .zn2{opacity:0}.vr.jo .zn2{opacity:1}
+fieldset{border:0;padding:0;margin-bottom:24px}legend{font-weight:700;padding:0;margin-bottom:10px;font-size:1.2rem}
+.v{display:flex;flex-wrap:wrap;gap:8px}
+.v input{position:absolute;opacity:0}
+.v span{display:block;background:#fff;border-radius:12px;padding:11px 16px 9px;font-weight:600;cursor:pointer;box-shadow:inset 0 0 0 2px #dfa9b9}
+.v input:checked+span{background:var(--tma);color:#fff;box-shadow:none}
+.v input:focus-visible+span{outline:3px solid #0A5FD0;outline-offset:2px}
+.vy{background:#fff;border-radius:18px;padding:22px 24px;margin-bottom:22px;min-height:9.6em}
+.vy p+p{margin-top:8px}
+
+.co{padding:clamp(64px,8vw,110px) 0}
+.co .c>p{max-width:56ch;margin-top:14px}
+.sez{margin-top:34px;list-style:none;padding:0}
+.sez li{display:grid;grid-template-columns:1.1fr 1fr;gap:4px 50px;align-items:baseline;padding:15px 0;border-bottom:2px dashed var(--samet)}
+.sez b{font:600 clamp(1.5rem,3.7vw,2.7rem)/1.12 Kalnia,serif;letter-spacing:-.02em;color:var(--samet)}
+
+.moto{background:var(--tma);color:#fff;padding:clamp(64px,8vw,110px) 0}
+.moto .c{display:grid;grid-template-columns:1.25fr 1fr;gap:54px;align-items:center}
+.moto svg{width:100%;height:auto;display:block}
+.moto p{margin:16px 0 24px;max-width:46ch}
+.moto .b{background:var(--mosaz);color:var(--tma)}.moto .b:hover{background:#fff}
+
+.jak{background:var(--pena);padding:clamp(64px,8vw,100px) 0}
+.jak ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;counter-reset:k}
+.jak li{counter-increment:k;padding:0 34px 0 0;position:relative}
+.jak li:before{content:counter(k);display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#d94a7c,#A3174A 60%,#7c0e36);color:#fff;font:600 1.4rem/1 Kalnia,serif;margin-bottom:18px;position:relative;z-index:1}
+.jak li:after{content:"";position:absolute;left:58px;right:0;top:28px;border-top:3px dashed var(--samet)}
+.jak li:last-child:after{display:none}
+
+.gal{padding:clamp(64px,8vw,110px) 0}
+.op{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;gap:14px;align-items:end;margin-top:34px}
+.op div{border-radius:90px 90px 18px 18px;min-height:230px;background:var(--ruz);display:grid;place-items:end center;text-align:center;padding:26px 18px;font-weight:600;line-height:1.3;border-bottom:26px solid rgba(46,10,27,.16)}
+.op div:nth-child(2){min-height:300px;background:var(--samet);color:#fff}.op div:nth-child(3){background:var(--pena);min-height:255px}.op div:nth-child(4){background:var(--mosaz)}
+
+.kont{background:var(--ruz);padding:clamp(64px,8vw,110px) 0}
+.kont .c{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.tel{display:block;font:700 clamp(2.3rem,5vw,3.8rem)/1.1 "Anek Latin",sans-serif;letter-spacing:-.02em;color:var(--samet);margin:20px 0 14px;text-decoration:none;white-space:nowrap}
+.tel:hover{text-decoration:underline;text-decoration-thickness:3px}
+address{font-style:normal;margin-top:14px}
+form{background:#fff;border-radius:28px;padding:clamp(22px,3.4vw,38px)}
+form label{display:block;font-weight:700;margin-bottom:15px}
+form input,form textarea{display:block;width:100%;margin-top:5px;border:2px solid #c98a9d;border-radius:12px;padding:12px 14px;font:400 1.05rem/1.45 "Anek Latin",sans-serif;color:inherit}
+.ok{margin-top:16px;background:var(--pena);border-radius:12px;padding:14px}
+footer{background:var(--tma);color:#fff;padding:22px 0;font-size:1rem}
+footer .c{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:space-between}
+@media(max-width:1330px){.opera{width:110px}.opera.l{left:-68px}.opera.q{right:-68px}.opera:before,.opera:after{display:none}}
+@media(max-width:860px){
+ nav .p{display:none}.opera{display:none}
+ .sedak .dva,.rm,.moto .c,.kont .c{grid-template-columns:minmax(0,1fr)}
+ .operadlo{height:190px;background-size:126px 147px}
+ .sez li{grid-template-columns:1fr}
+ .jak ol{grid-template-columns:1fr;gap:26px}.jak li{padding:0 0 0 78px}.jak li:before{position:absolute;left:0;top:0}.jak li:after{left:28px;right:auto;top:58px;bottom:-26px;border-top:0;border-left:3px dashed var(--samet)}
+ .op{grid-template-columns:1fr 1fr}.op div:nth-child(n){min-height:210px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="navrh">Návrh nového webu pro <b>Čalounictví Čambal Jaromír</b>, připravila Tereza Toufarová z Tereweb.cz</div>
+<nav class="c" id="top" aria-label="Hlavní">
+ <a class="zn" href="#top"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 22V13Q8 4 21 4t13 9v9z" fill="#A3174A"/><path d="M3 20q0-4 4-4t4 4v5h20v-5q0-4 4-4t4 4v14H3z" fill="#2E0A1B"/><path d="M8 34v5M34 34v5" stroke="#DDA63A" stroke-width="4"/><circle cx="21" cy="13" r="2.3" fill="#DDA63A"/></svg><span>Čalounictví<br>Čambal</span></a>
+ <a class="p" href="#rozbor">Co s ním je</a><a class="p" href="#prace">Co čalouníme</a><a class="p" href="#kontakt">Kontakt</a>
+ <a class="b" href="tel:+420720383873">Zavolat</a>
+</nav>
+<header class="kreslo" id="kreslo">
+ <div class="operadlo" id="op"></div>
+ <div class="opera l" aria-hidden="true"></div><div class="opera q" aria-hidden="true"></div>
+ <div class="sedak"><h1>Do starého křesla si ještě rádi sednete</h1>
+  <div class="dva"><p>Opravujeme a vyrábíme čalouněný nábytek v Bzenci. Sedačky, křesla, židle, postele, dveře i sedla na motorku.</p><a class="b" href="#rozbor">Zjistit, co potřebuje</a></div></div>
+ <div class="lem"></div>
+</header>
+
+<main>
+<section class="rozb" id="rozbor"><div class="c"><h2>Co je pod látkou</h2><p class="uv">Vyberte kus a co vás na něm trápí. Ukážeme vám, které vrstvy se budou řešit a které můžou zůstat.</p>
+ <div class="rm"><svg id="sv" viewBox="0 0 600 520" role="img" aria-label="Sedák rozložený na vrstvy"></svg>
+ <div><fieldset><legend>O co jde</legend><div class="v" id="kusy"><label><input type="radio" name="k" value="kreslo" checked><span>Křeslo nebo sedačka</span></label><label><input type="radio" name="k" value="zidle"><span>Židle</span></label><label><input type="radio" name="k" value="moto"><span>Moto sedlo</span></label></div></fieldset>
+  <fieldset><legend>Co vás trápí</legend><div class="v" id="pot"></div></fieldset>
+  <div class="vy" aria-live="polite"><p id="r1"></p><p id="r2"></p></div>
+  <button class="b" id="poslat">Poslat popis čalouníkovi</button></div></div>
+</div></section>
+
+<section class="co" id="prace"><div class="c"><h2>Co čalouníme</h2><p>Opravíme, co máte doma, nebo vyrobíme nové. Standardní i nestandardní kusy.</p>
+ <ul class="sez"><li><b>Sedací soupravy</b><span>nový potah, výplň i celé přečalounění</span></li><li><b>Křesla</b><span>od ušáku po babičce po křeslo do čekárny</span></li><li><b>Židle</b><span>jedna oblíbená nebo celá sada k jídelnímu stolu</span></li><li><b>Postele</b><span>čalouněná čela, rámy a boky</span></li><li><b>Dveře</b><span>čalounění dveří nové i na výměnu</span></li></ul>
+</div></section>
+
+<section class="moto"><div class="c">
+ <svg viewBox="0 0 620 330" role="img" aria-label="Motorka se zvýrazněným čalouněným sedlem"><g fill="none" stroke="#FADFE6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="122" cy="232" r="76"/><circle cx="122" cy="232" r="22"/><circle cx="500" cy="232" r="76"/><circle cx="500" cy="232" r="22"/><path d="M500 232 428 74M414 74h44M436 92l-50 20M122 232l96-62 100 64-196-2M318 234l92-120"/><path d="M230 180h92v62h-92zM244 196h64M244 211h64M244 226h64"/><path d="M322 236q-60 46-190 30"/></g><path d="M300 122q18-40 74-40 44 0 50 34l-20 30H312z" fill="#DDA63A"/><circle cx="452" cy="94" r="19" fill="#FADFE6"/><path d="M76 120q-6-24 22-26 44 0 78 30 24 20 60 14 34-4 62-22l16 32q-40 24-96 24-92 0-142-52z" fill="#C5285F"/><path d="M98 112q60 52 124 52 50 0 84-20" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/></svg>
+ <div><h2>Opravujeme i moto sedadla</h2><p>Prasklý potah, do kterého teče, nebo výplň, která už neodpruží. Napište nám typ motorky a pošlete fotku sedla.</p><a class="b" href="#rozbor" id="mb">Vybrat moto sedlo</a></div>
+</div></section>
+
+<section class="jak"><div class="c"><h2>Začněte fotkou</h2><ol><li><h3>Pošlete fotku a rozměry</h3><p>Stačí z mobilu. Napište i to, co vás na kusu trápí.</p></li><li><h3>Domluvíme rozsah a cenu</h3><p>Řekneme, co opravit, co nechat a jaký potah se hodí.</p></li><li><h3>Pustíme se do práce</h3><p>Až bude hotovo, ozveme se a domluvíme předání.</p></li></ol></div></section>
+
+<section class="gal"><div class="c"><h2>Z naší dílny</h2><div class="op"><div>Křesla a&nbsp;židle</div><div>Sem přijdou fotky vašich zakázek</div><div>Sedací soupravy</div><div>Moto sedadla</div></div></div></section>
+
+<section class="kont" id="kontakt"><div class="c">
+ <div><h2>Co vám máme přečalounit?</h2><a class="tel" href="tel:+420720383873">720 383 873</a><p><a href="mailto:calounictvicambal@email.cz">calounictvicambal@email.cz</a></p><address>Čalounictví Čambal Jaromír<br>J. Wolkra 1033, 696 81 Bzenec<br>IČO 19066015</address></div>
+ <form id="f"><label>Jméno<input name="jmeno" autocomplete="name" required></label><label>Telefon nebo e-mail<input name="kontakt" required></label><label>O jaký kus jde<textarea name="zprava" id="zprava" rows="5"></textarea></label><button class="b">Odeslat zprávu</button><p class="ok" id="ok" role="status" hidden>Toto je ukázka formuláře. V hotovém webu by zpráva přišla rovnou na váš e-mail.</p></form>
+</div></section>
+</main>
+<footer><div class="c"><span>© 2027 Čalounictví Čambal Jaromír</span><span>Návrh připravila <a href="https://tereweb.cz">Tereweb.cz</a></span></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+/* prošívaný samet: jedna dlaždice spočítaná jako výšková mapa se světlem shora */
+(function(){const w=336,h=392,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),d=x.createImageData(w,h);
+ const v=(px,py)=>{const a=px/w,b=py/h,p=Math.abs(Math.sin(Math.PI*(a+b))),q=Math.abs(Math.sin(Math.PI*(a-b)));return Math.pow(p*q,.42)};
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const z=v(i,j),gx=(v(i+1.5,j)-v(i-1.5,j))*26,gy=(v(i,j+1.5)-v(i,j-1.5))*26,n=1/Math.hypot(gx,gy,1),l=Math.max(0,(-gx*-.25+gy*.72+.62)*n),s=Math.pow(1-n,2)*.28,k=.26+l*.86*(.45+.55*z)+s,o=(i+j*3)%5*.006;
+  const t=(j*w+i)*4;d.data[t]=Math.min(255,172*(k+o)+18*s*4);d.data[t+1]=Math.min(255,25*k+70*s+l*l*16);d.data[t+2]=Math.min(255,79*(k+o)+60*s);d.data[t+3]=255}
+ x.putImageData(d,0,0);
+ const kn=(a,b)=>{const g=x.createRadialGradient(a-4,b-7,1,a,b,17);g.addColorStop(0,'#F7D58B');g.addColorStop(.5,'#C98F26');g.addColorStop(1,'#6B4208');x.fillStyle='rgba(30,0,12,.55)';x.beginPath();x.arc(a,b+4,20,0,7);x.fill();x.fillStyle=g;x.beginPath();x.arc(a,b,15,0,7);x.fill()};
+ [[0,0],[w,0],[0,h],[w,h],[w/2,h/2]].forEach(p=>kn(...p));$('op').style.backgroundImage=`url(${c.toDataURL()})`})();
+$('kreslo').addEventListener('pointermove',e=>{const r=$('op').getBoundingClientRect();$('op').style.setProperty('--x',e.clientX-r.left+'px');$('op').style.setProperty('--y',e.clientY-r.top+'px')});
+
+/* vrstvy sedáku, shora dolů */
+const VR={kreslo:[['potah','Potah'],['vata','Vatelín'],['pena','Pěna'],['pruz','Pružiny a popruhy'],['ram','Dřevěná kostra']],zidle:[['potah','Potah'],['vata','Vatelín'],['pena','Pěna'],['deska','Deska sedáku'],['ram','Nohy a rám']],moto:[['potah','Potah'],['pena','Tvarovaná pěna'],['sko','Skořepina sedla']]};
+const PO={kreslo:[['Potah je prodřený',['potah','vata'],'Stačí nový potah. Při té příležitosti se vymění i vatelín, aby látka hezky seděla.'],['Je proseděné',['potah','vata','pena','pruz'],'Nejspíš je unavená pěna nebo povolené popruhy. Potah se musí sundat, a pokud je zachovalý, dá se zvážit jeho vrácení.'],['Vrže a viklá se',['pruz','ram'],'Chyba bývá v kostře nebo v pružinách. Nejdřív se zpevní spoje, teprve potom se čalouní.'],['Chci jen jinou látku',['potah'],'Výplň může zůstat, pokud je v pořádku. Ověříme to, až se starý potah sundá.']],
+ zidle:[['Potah je prodřený',['potah','vata'],'U židlí jde o rychlejší práci než u křesla. Nový potah dostane i nový vatelín.'],['Sedí se na tvrdém',['potah','vata','pena'],'Pěna se časem slehne. Vymění se za novou a sedák se potáhne.'],['Sedák je prasklý',['potah','vata','pena','deska'],'Vymění se deska sedáku a na ni přijde nové čalounění.'],['Chci jen jinou látku',['potah'],'Výplň může zůstat, pokud je v pořádku. Ověříme to, až se starý potah sundá.']],
+ moto:[['Potah je prasklý',['potah'],'Pokud je pěna suchá a drží tvar, stačí ušít nový potah.'],['Nasákne vodou',['potah','pena'],'Voda se drží v pěně. Musí se vysušit nebo vyměnit, a potom přijde nový potah.'],['Je proseděné',['potah','pena'],'Pěna se doplní nebo vymění a vytvaruje. Potom se sedlo potáhne.']]};
+const AKU={kreslo:'křeslo nebo sedačku',zidle:'židle',moto:'moto sedlo'};
+const B={potah:['#C5285F','#8c1242',22],vata:['#FFFFFF','#dcc6cd',24],pena:['#F3D96B','#c9a93a',62],pruz:['#8b6a55','#5d4334',16],deska:['#D9A96A','#a5763b',16],ram:['#B5793F','#7d4d20',30],sko:['#4b4550','#27222b',28]};
+/* oblá deska v kosém pohledu */
+function deska(t,y,moto){const [a,b,h]=B[t],X=40,w=330,tv=moto?`M${X+20} ${y+62}Q${X+24} ${y+30} ${X+90} ${y+26}Q${X+190} ${y+50} ${X+w} ${y+8}Q${X+w+26} ${y+14} ${X+w+6} ${y+62}Q${X+200} ${y+108} ${X+70} ${y+104}Q${X+10} ${y+98} ${X+20} ${y+62}Z`:`M${X+12} ${y+70}L${X+100} ${y+8}Q${X+112} ${y} ${X+128} ${y}H${X+w}Q${X+w+26} ${y} ${X+w+10} ${y+14}L${X+w-82} ${y+84}Q${X+w-96} ${y+94} ${X+w-114} ${y+94}H${X+18}Q${X-10} ${y+92} ${X+12} ${y+70}Z`;
+ let s='';for(let i=h;i>0;i-=4)s+=`<path d="${tv}" transform="translate(0 ${i})" fill="${b}"/>`;s+=`<path d="${tv}" fill="${a}"/>`;
+ if(t=='ram')s+=`<path d="M${X+72} ${y+72}L${X+132} ${y+22}H${X+288}L${X+232} ${y+72}Z" fill="#FADFE6"/><path d="M${X+72} ${y+72}L${X+132} ${y+22}v14l-48 36z" fill="${b}"/>`;
+ if(t=='pruz'){for(let i=0;i<4;i++)s+=`<path d="M${X+50+i*62} ${y+80}l84-66" stroke="#E5CFAE" stroke-width="17"/>`;for(let i=0;i<2;i++)s+=`<path d="M${X+80-i*-38} ${y+64-i*34}h206" stroke="#cdb389" stroke-width="13"/>`}
+ if(t=='potah')s+=`<path d="${tv}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-dasharray="8 6" transform="translate(${moto?20:19} ${moto?6:6}) scale(.92)" style="transform-origin:${X}px ${y}px"/>`;
+ if(t=='pena')for(let i=0;i<46;i++){const u=(i*.618)%1,v=(i*.377)%1;s+=`<circle cx="${X+60+u*200+(1-v)*48}" cy="${y+(moto?56:20)+v*(moto?30:60)}" r="${2+i%3}" fill="#dcbb45"/>`}
+ return s}
+function kus(){const k=document.querySelector('[name=k]:checked').value;$('pot').innerHTML=PO[k].map((p,i)=>`<label><input type="radio" name="p" value="${i}" ${i==1?'checked':''}><span>${p[0]}</span></label>`).join('');
+ const L=VR[k],kr=(540-110)/L.length;$('sv').innerHTML=L.map((l,i)=>[l,i]).reverse().map(([l,i])=>{const y=(k=='moto'?50:18)+i*kr+(i&&l[0]!='vata'?12:0);return `<g class="vr" data-t="${l[0]}" data-i="${i}">${deska(l[0],y,k=='moto')}<path d="M396 ${y+42}h34" stroke="#2E0A1B" stroke-width="2.5"/><text x="438" y="${y+49}">${l[1].split(' a ').map((t,n)=>`<tspan x="438" dy="${n?24:0}">${n?'a ':''}${t}</tspan>`).join('')}</text><g class="zn2"><circle cx="30" cy="${y+30}" r="18" fill="#2E0A1B"/><path d="M21 ${y+30}l7 8 12-15" fill="none" stroke="#DDA63A" stroke-width="5"/></g></g>`}).join('');
+ $('pot').querySelectorAll('input').forEach(i=>i.onchange=uka);uka();
+ document.querySelectorAll('.vr').forEach(g=>{g.style.transition='none';g.style.transform=`translateY(${(L.length/2-g.dataset.i)*38}px)`;g.getBoundingClientRect();g.style.transition='';g.style.transform=''})}
+function uka(){const k=document.querySelector('[name=k]:checked').value,p=PO[k][document.querySelector('[name=p]:checked').value];
+ document.querySelectorAll('.vr').forEach(g=>{const j=p[1].includes(g.dataset.t);g.classList.toggle('jo',j);g.classList.toggle('ne',!j)});
+ const j=VR[k].filter(l=>p[1].includes(l[0])).map(l=>l[1].toLowerCase()),n=VR[k].filter(l=>!p[1].includes(l[0])).map(l=>l[1].toLowerCase());
+ $('r1').innerHTML=`<b>Bude se řešit:</b> ${j.join(', ')}.${n.length?` <b>Může zůstat:</b> ${n.join(', ')}.`:''}`;$('r2').textContent=p[2]+' Jistotu dá až prohlídka.';return{k,p}}
+document.querySelectorAll('[name=k]').forEach(i=>i.onchange=kus);kus();
+$('mb').onclick=()=>{document.querySelector('[value=moto]').checked=true;kus()};
+$('poslat').onclick=()=>{const{k,p}=uka();$('zprava').value=`Dobrý den, potřebuji opravit ${AKU[k]}. Problém: ${p[0].charAt(0).toLowerCase()+p[0].slice(1)}.\nRozměry: \nFotky vám pošlu na e-mail.`;$('kontakt').scrollIntoView();document.querySelector('[name=jmeno]').focus({preventScroll:true})};
+$('f').onsubmit=e=>{e.preventDefault();$('ok').hidden=false};
+</script>
+<script>/*tereweb-beacon*/(function(){try{var i=new Image();i.src='https://script.google.com/macros/s/AKfycbxX6GuQIilUcgwAs8bPaBTVMWea3Y5AXfN-_3kRRIirxDiVmXL5tuuzh18k5cqgfeq_zA/exec?d=calounictvi-cambal&t='+Date.now();}catch(e){}})();</script>
+</body>
+</html>
